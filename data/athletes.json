@@ -2773,17 +2773,17 @@
       "Federation Qualifier",
       "All-Regional in Cross Country"
     ],
-    "status": null,
-    "year_override": 3,
-    "active_override": true,
+    "status": "left",
+    "year_override": null,
+    "active_override": null,
     "results_from": null,
     "results_through": null,
     "athlete_id": 8919567,
     "first_name": "Luke",
     "last_name": "Giangrande",
-    "year": 3,
+    "year": 2,
     "sex": "M",
-    "active": true
+    "active": false
   },
   {
     "nickname": null,
