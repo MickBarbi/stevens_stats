@@ -9,7 +9,7 @@ no database. Files are small enough to keep in git — the history *is* the back
 
 | File | Contents |
 |---|---|
-| `athletes.json` | One entry per athlete. `first_name`, `last_name`, `year`, `sex`, `active` come from the roster scrape. `nickname`, `bio`, `image_path`, `graduation_year`, `awards`, `status`, `year_override` are **preserved** across re-scrapes — edit those here. `year_override` (int) pins the class year when TFRRS is wrong. `"active": false` = a former athlete (dropped off the roster, or an alumnus backfilled via `scraper/rosters.txt`); they get an `/athlete` page and Top 10 links but are hidden from the roster / events / feed. |
+| `athletes.json` | One entry per athlete. `first_name`, `last_name`, `year`, `sex`, `active` come from the roster scrape. `nickname`, `bio`, `image_path`, `graduation_year`, `awards`, `status`, `year_override`, `active_override` are **preserved** across re-scrapes — edit those here. `year_override` (int) pins the class year when TFRRS is wrong. `active_override` (bool) pins `active` when TFRRS's team page disagrees with the official stevensducks.com roster (e.g. someone on this season's Stevens roster TFRRS hasn't re-added); `history.py` honours it too, so their new marks still get scraped. `"active": false` = a former athlete (dropped off the roster, or an alumnus backfilled via `scraper/rosters.txt`); they get an `/athlete` page and Top 10 links but are hidden from the roster / events / feed. |
 
 Roster photos are served from Cloudinary with the athlete's **TFRRS id** as the
 `public_id` (e.g. `8327859.webp`). Set `image_path` on an athlete only to point

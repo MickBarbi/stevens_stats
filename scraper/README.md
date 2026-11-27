@@ -116,6 +116,27 @@ performances to the canonical before flags/ids, gives the alias no
 `athletes.json` row, and lets the canonical inherit any `status` / `bio` / …
 that was set on an alias. Re-run `top10_relink.py` afterwards.
 
+### New season roll-over (each fall, once TFRRS + stevensducks.com update)
+
+```bash
+python roster.py && python history.py --missing && python load.py
+```
+
+Then diff the old vs. new `roster_raw.csv` (back it up first — it's git-ignored)
+and, in `../data/athletes.json`:
+
+- athletes who dropped off: `status` = `"graduated"` (+ `graduation_year`) or
+  `"left"` / `"transferred"`. Check their result span, not just TFRRS's class
+  label — TFRRS often lags a year (a "JR-3" with four seasons of marks graduated).
+- cross-check class years against the Sidearm roster for the new season and set
+  `year_override` where TFRRS is behind; set `active_override: true` for anyone
+  on the Stevens roster but missing from TFRRS's team page.
+- photos: add the new season's explicit `/roster/YYYY-YY` URLs to the top of
+  `photo_rosters.txt` (the bare `/roster` URL lags for weeks), then
+  `photos.py` and `photos_upload.py --only <active ids>`.
+
+Season-best flags roll over on their own on Dec 1 (`load.py`'s default cutoff).
+
 ### Roster photos → Cloudinary
 
 Separate from the TFRRS pipeline. Pulls headshots off the official Stevens site
@@ -158,7 +179,7 @@ python photos_upload.py --only 8919566,9251050
   current roster, 0 otherwise (see *Backfilling alumni*). The scrape owns
   `first_name`, `last_name`, `year`, `sex`, `active`; everything else in
   `athletes.json` (`nickname`, `bio`, `image_path`, `graduation_year`, `awards`,
-  `status`, `year_override`) is hand-maintained and preserved across re-scrapes
+  `status`, `year_override`, `active_override`) is hand-maintained and preserved across re-scrapes
   and `--push`.
 - **events.csv** — the 33 reference rows, derived from the event map in
   `tfrrs.py`. Static; only changes if you add an event.

@@ -58,6 +58,11 @@ _MANUAL_ATHLETE_DEFAULTS = {
     # set to an int to override the class year TFRRS reports (e.g. a 5th-year
     # TFRRS still lists as SO-2). null = use the scraped value.
     "year_override": None,
+    # true/false to override the `active` flag the scrape computes. For when
+    # TFRRS's team page lags the official stevensducks.com roster (e.g. an
+    # athlete on this season's Stevens roster TFRRS hasn't re-added yet).
+    # null = use the scraped value.
+    "active_override": None,
     # transferred athletes only: clip results to the window they actually
     # competed for Stevens. ISO dates; either/both may be null. Marks dated
     # before `results_from` or after `results_through` are their time at
@@ -382,6 +387,8 @@ def _merge_athletes(
             base[field] = a[field]
         if base.get("year_override") is not None:
             base["year"] = base["year_override"]
+        if base.get("active_override") is not None:
+            base["active"] = bool(base["active_override"])
         out.append(base)
 
     # Keep athletes who have dropped off the roster, flagged inactive — but not
@@ -390,9 +397,9 @@ def _merge_athletes(
         if athlete_id in scraped_by_id or athlete_id in aliases:
             continue
         a = dict(a)
-        a["active"] = False
         for field, default in _MANUAL_ATHLETE_DEFAULTS.items():
             a.setdefault(field, default)
+        a["active"] = bool(a["active_override"]) if a["active_override"] is not None else False
         out.append(a)
 
     out.sort(key=lambda r: (str(r.get("last_name", "")).lower(),

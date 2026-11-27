@@ -13,9 +13,15 @@
 #
 # Sidearm keeps rosters back to 2012-13 (2011-12 and earlier 302-redirect away).
 
-# --- current (2025-26) ---
-track  https://stevensducks.com/sports/mens-track-and-field/roster
-track  https://stevensducks.com/sports/womens-track-and-field/roster
+# --- 2026-27 (current) ---
+# Use the explicit season URL: the bare /roster link lags behind and kept
+# serving 2025-26 for weeks after the 2026-27 roster went up.
+track  https://stevensducks.com/sports/mens-track-and-field/roster/2026-27
+track  https://stevensducks.com/sports/womens-track-and-field/roster/2026-27
+
+# --- 2025-26 ---
+track  https://stevensducks.com/sports/mens-track-and-field/roster/2025-26
+track  https://stevensducks.com/sports/womens-track-and-field/roster/2025-26
 
 # --- 2024-25 ---
 track  https://stevensducks.com/sports/mens-track-and-field/roster/2024-25

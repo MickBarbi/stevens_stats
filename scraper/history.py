@@ -3,7 +3,8 @@
 `performances_raw.csv` is a persistent cache: each run re-scrapes only the
 athletes that might have new results and splices them back into the file.
 
-    python history.py                 # only athletes with active=1 in roster_raw.csv
+    python history.py                 # only active athletes (roster_raw.csv active=1,
+                                      #   or active_override in ../data/athletes.json)
     python history.py --all           # every athlete in roster_raw.csv (full sweep)
     python history.py --missing       # + anyone with no cached rows yet (backfill)
     python history.py --stale 90      # + anyone not scraped in the last 90 days
@@ -37,18 +38,34 @@ import tfrrs
 DATA_DIR = pathlib.Path(__file__).resolve().parent / "data"
 COLUMNS = ["athlete_id", "event_id", "mark", "season", "date", "result_link"]
 FLUSH_EVERY = 25
+SITE_ATHLETES = pathlib.Path(__file__).resolve().parent.parent / "data" / "athletes.json"
+
+
+def _active_overrides() -> dict[int, bool]:
+    """`active_override` from the site's athletes.json (hand-maintained; see load.py)."""
+    try:
+        rows = json.loads(SITE_ATHLETES.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {
+        int(a["athlete_id"]): bool(a["active_override"])
+        for a in rows
+        if a.get("active_override") is not None
+    }
 
 
 def _read_roster(path: pathlib.Path) -> list[tuple[int, bool]]:
     if not path.exists():
         sys.exit(f"roster file not found: {path}  (run roster.py first, or pass --ids)")
+    overrides = _active_overrides()
     out: list[tuple[int, bool]] = []
     with path.open(encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
             if not r.get("athlete_id"):
                 continue
+            aid = int(r["athlete_id"])
             active = str(r.get("active", "1")).strip().lower() not in ("0", "false", "no", "")
-            out.append((int(r["athlete_id"]), active))
+            out.append((aid, overrides.get(aid, active)))
     return out
 
 
