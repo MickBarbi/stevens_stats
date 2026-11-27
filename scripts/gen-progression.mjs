@@ -24,7 +24,7 @@ const topTen = read("data/top10.json");
 const athById = new Map(athletes.map((a) => [a.athlete_id, a]));
 const hibById = new Map(events.map((e) => [e.event_id, e.higher_is_better]));
 
-const seasonYearOf = (d) => d.getFullYear() + (d.getMonth() >= 11 ? 1 : 0);
+const seasonYearOf = (d) => d.getFullYear() + (d.getMonth() >= 8 ? 1 : 0); // mirrors lib/season.ts
 
 // all-time team-list rank (mirrors lib/data.ts teamRank)
 const topIdx = new Map();

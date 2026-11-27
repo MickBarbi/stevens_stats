@@ -50,7 +50,7 @@ python scraper/roster.py && python scraper/history.py && python scraper/load.py
 - On the events page an athlete's name turns blue if their best for the selected
   season clears the AARTFC standard, red if it clears the MAC standard.
 
-The events page opens on the current season (indoor Dec–Feb, outdoor otherwise);
+The events page opens on the current season (indoor Sept–Feb, outdoor otherwise);
 `lib/data.ts` `currentSeason()` sets the boundary.
 
 **`blog_posts.json`** — array of:

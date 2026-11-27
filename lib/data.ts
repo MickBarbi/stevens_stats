@@ -390,10 +390,11 @@ export type Season = "indoor" | "outdoor";
 export const seasonName = (flag: string): Season =>
   flag === "i" ? "indoor" : "outdoor";
 
-// Which season the events page defaults to. Indoor runs its core Dec-Feb;
-// everything else (including the March outdoor openers) defaults to outdoor.
+// Which season the events page defaults to. Indoor from the start of the
+// academic year (Sept, the pre-season, when indoor is next up) through Feb;
+// March on (including the outdoor openers) defaults to outdoor.
 export const currentSeason = (date: Date = new Date()): Season =>
-  [11, 0, 1].includes(date.getMonth()) ? "indoor" : "outdoor";
+  [8, 9, 10, 11, 0, 1].includes(date.getMonth()) ? "indoor" : "outdoor";
 
 // ---- Official all-time top-10 lists ---------------------------------------
 // Hand-maintained (data/top10.json). Includes events and athletes not in the

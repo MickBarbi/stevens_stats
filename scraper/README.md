@@ -135,7 +135,8 @@ and, in `../data/athletes.json`:
   `photo_rosters.txt` (the bare `/roster` URL lags for weeks), then
   `photos.py` and `photos_upload.py --only <active ids>`.
 
-Season-best flags roll over on their own on Dec 1 (`load.py`'s default cutoff).
+Season-best flags and "this season" roll over on their own on Sept 1
+(`load.py`'s default cutoff; `lib/season.ts` on the site).
 
 ### Roster photos → Cloudinary
 

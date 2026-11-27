@@ -166639,7 +166639,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 11904,
@@ -166709,7 +166709,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 11909,
@@ -166863,7 +166863,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 11920,
@@ -167045,7 +167045,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 11933,
@@ -167143,7 +167143,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 11940,
@@ -167325,7 +167325,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 11953,
@@ -167409,7 +167409,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 11959,
@@ -167605,7 +167605,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 11973,
@@ -167759,7 +167759,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 11984,
@@ -168067,7 +168067,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12006,
@@ -168095,7 +168095,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12008,
@@ -168431,7 +168431,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12032,
@@ -168501,7 +168501,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12037,
@@ -168851,7 +168851,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12062,
@@ -168893,7 +168893,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12065,
@@ -169173,7 +169173,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12085,
@@ -169229,7 +169229,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12089,
@@ -169411,7 +169411,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12102,
@@ -169607,7 +169607,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12116,
@@ -169817,7 +169817,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12131,
@@ -169915,7 +169915,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12138,
@@ -170307,7 +170307,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12166,
@@ -170377,7 +170377,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12171,
@@ -170629,7 +170629,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12189,
@@ -170769,7 +170769,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12199,
@@ -170853,7 +170853,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12205,
@@ -171385,7 +171385,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12243,
@@ -171497,7 +171497,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12251,
@@ -171735,7 +171735,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12268,
@@ -172001,7 +172001,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12287,
@@ -172295,7 +172295,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12308,
@@ -172337,7 +172337,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12311,
@@ -172799,7 +172799,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12344,
@@ -172911,7 +172911,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12352,
@@ -172953,7 +172953,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12355,
@@ -172995,7 +172995,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12358,
@@ -173009,7 +173009,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12359,
@@ -173611,7 +173611,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12402,
@@ -173653,7 +173653,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12405,
@@ -173779,7 +173779,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12414,
@@ -173821,7 +173821,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12417,
@@ -174059,7 +174059,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12434,
@@ -174143,7 +174143,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12440,
@@ -174157,7 +174157,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12441,
@@ -174619,7 +174619,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12474,
@@ -174689,7 +174689,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12479,
@@ -174703,7 +174703,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12480,
@@ -174745,7 +174745,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12483,
@@ -174787,7 +174787,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12486,
@@ -174815,7 +174815,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12488,
@@ -175249,7 +175249,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12519,
@@ -175291,7 +175291,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12522,
@@ -175389,7 +175389,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12529,
@@ -175529,7 +175529,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12539,
@@ -175823,7 +175823,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12560,
@@ -175935,7 +175935,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12568,
@@ -176159,7 +176159,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12584,
@@ -176313,7 +176313,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12595,
@@ -176481,7 +176481,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12607,
@@ -176593,7 +176593,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12615,
@@ -176803,7 +176803,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12630,
@@ -176817,7 +176817,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12631,
@@ -177027,7 +177027,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12646,
@@ -177279,7 +177279,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12664,
@@ -177489,7 +177489,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12679,
@@ -177993,7 +177993,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12715,
@@ -178175,7 +178175,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12728,
@@ -178609,7 +178609,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12759,
@@ -178623,7 +178623,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12760,
@@ -178679,7 +178679,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12764,
@@ -179253,7 +179253,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12805,
@@ -179365,7 +179365,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12813,
@@ -179393,7 +179393,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12815,
@@ -179421,7 +179421,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12817,
@@ -179589,7 +179589,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12829,
@@ -179603,7 +179603,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12830,
@@ -179785,7 +179785,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12843,
@@ -180037,7 +180037,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12861,
@@ -180149,7 +180149,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12869,
@@ -180247,7 +180247,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12876,
@@ -180625,7 +180625,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12903,
@@ -180681,7 +180681,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12907,
@@ -180793,7 +180793,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12915,
@@ -180919,7 +180919,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12924,
@@ -181003,7 +181003,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12930,
@@ -181227,7 +181227,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12946,
@@ -181241,7 +181241,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12947,
@@ -181283,7 +181283,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12950,
@@ -181689,7 +181689,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12979,
@@ -181759,7 +181759,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12984,
@@ -181969,7 +181969,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 12999,
@@ -181983,7 +181983,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13000,
@@ -182025,7 +182025,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13003,
@@ -182361,7 +182361,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13027,
@@ -182403,7 +182403,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13030,
@@ -182837,7 +182837,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13061,
@@ -183131,7 +183131,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13082,
@@ -184461,7 +184461,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13177,
@@ -184475,7 +184475,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13178,
@@ -184657,7 +184657,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13191,
@@ -184811,7 +184811,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13202,
@@ -184923,7 +184923,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13210,
@@ -184951,7 +184951,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13212,
@@ -185063,7 +185063,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13220,
@@ -185273,7 +185273,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13235,
@@ -185399,7 +185399,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13244,
@@ -185539,7 +185539,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13254,
@@ -185553,7 +185553,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13255,
@@ -185609,7 +185609,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13259,
@@ -185637,7 +185637,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13261,
@@ -185819,7 +185819,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13274,
@@ -186211,7 +186211,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13302,
@@ -186323,7 +186323,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13310,
@@ -186687,7 +186687,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13336,
@@ -186757,7 +186757,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13341,
@@ -186953,7 +186953,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13355,
@@ -187205,7 +187205,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13373,
@@ -187373,7 +187373,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13385,
@@ -187555,7 +187555,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13398,
@@ -187793,7 +187793,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13415,
@@ -187807,7 +187807,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13416,
@@ -187877,7 +187877,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13421,
@@ -188003,7 +188003,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13430,
@@ -188073,7 +188073,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13435,
@@ -188157,7 +188157,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13441,
@@ -188199,7 +188199,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13444,
@@ -188633,7 +188633,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13475,
@@ -188745,7 +188745,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13483,
@@ -188815,7 +188815,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13488,
@@ -188843,7 +188843,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13490,
@@ -188871,7 +188871,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13492,
@@ -189207,7 +189207,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13516,
@@ -189305,7 +189305,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13523,
@@ -189529,7 +189529,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13539,
@@ -189767,7 +189767,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13556,
@@ -189921,7 +189921,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13567,
@@ -189935,7 +189935,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13568,
@@ -189963,7 +189963,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13570,
@@ -190215,7 +190215,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13588,
@@ -190467,7 +190467,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13606,
@@ -190523,7 +190523,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13610,
@@ -190537,7 +190537,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13611,
@@ -190565,7 +190565,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13613,
@@ -190579,7 +190579,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13614,
@@ -190593,7 +190593,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13615,
@@ -190803,7 +190803,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13630,
@@ -190901,7 +190901,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13637,
@@ -191111,7 +191111,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13652,
@@ -191293,7 +191293,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13665,
@@ -191531,7 +191531,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13682,
@@ -191629,7 +191629,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13689,
@@ -191965,7 +191965,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13713,
@@ -191979,7 +191979,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13714,
@@ -192175,7 +192175,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13728,
@@ -192301,7 +192301,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13737,
@@ -192525,7 +192525,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13753,
@@ -192539,7 +192539,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13754,
@@ -192679,7 +192679,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13764,
@@ -192833,7 +192833,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13775,
@@ -193057,7 +193057,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13791,
@@ -193183,7 +193183,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13800,
@@ -193365,7 +193365,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13813,
@@ -193421,7 +193421,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13817,
@@ -193547,7 +193547,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13826,
@@ -193617,7 +193617,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13831,
@@ -193869,7 +193869,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13849,
@@ -193953,7 +193953,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13855,
@@ -194191,7 +194191,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13872,
@@ -194219,7 +194219,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13874,
@@ -194485,7 +194485,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13893,
@@ -194541,7 +194541,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13897,
@@ -194625,7 +194625,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13903,
@@ -194681,7 +194681,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13907,
@@ -194793,7 +194793,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13915,
@@ -195003,7 +195003,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13930,
@@ -195101,7 +195101,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13937,
@@ -195171,7 +195171,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13942,
@@ -195227,7 +195227,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13946,
@@ -195283,7 +195283,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13950,
@@ -195577,7 +195577,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13971,
@@ -195605,7 +195605,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13973,
@@ -195787,7 +195787,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13986,
@@ -195955,7 +195955,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 13998,
@@ -196193,7 +196193,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14015,
@@ -196263,7 +196263,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14020,
@@ -196375,7 +196375,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14028,
@@ -196445,7 +196445,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14033,
@@ -196515,7 +196515,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14038,
@@ -196641,7 +196641,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14047,
@@ -196669,7 +196669,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14049,
@@ -196753,7 +196753,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14055,
@@ -196837,7 +196837,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14061,
@@ -196935,7 +196935,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14068,
@@ -196991,7 +196991,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14072,
@@ -197019,7 +197019,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14074,
@@ -197033,7 +197033,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14075,
@@ -197145,7 +197145,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14083,
@@ -197159,7 +197159,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14084,
@@ -197201,7 +197201,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14087,
@@ -197243,7 +197243,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14090,
@@ -197285,7 +197285,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14093,
@@ -197425,7 +197425,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14103,
@@ -197467,7 +197467,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14106,
@@ -197481,7 +197481,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14107,
@@ -197579,7 +197579,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14114,
@@ -197705,7 +197705,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14123,
@@ -197747,7 +197747,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14126,
@@ -197761,7 +197761,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14127,
@@ -197789,7 +197789,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14129,
@@ -197915,7 +197915,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14138,
@@ -197929,7 +197929,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14139,
@@ -197985,7 +197985,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14143,
@@ -198013,7 +198013,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14145,
@@ -198055,7 +198055,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14148,
@@ -198237,7 +198237,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14161,
@@ -198335,7 +198335,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14168,
@@ -198377,7 +198377,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14171,
@@ -198419,7 +198419,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14174,
@@ -198433,7 +198433,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14175,
@@ -198559,7 +198559,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14184,
@@ -198573,7 +198573,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14185,
@@ -198629,7 +198629,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14189,
@@ -198657,7 +198657,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14191,
@@ -198685,7 +198685,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14193,
@@ -198783,7 +198783,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14200,
@@ -198825,7 +198825,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14203,
@@ -199161,7 +199161,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14227,
@@ -199245,7 +199245,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14233,
@@ -199329,7 +199329,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14239,
@@ -199371,7 +199371,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14242,
@@ -199385,7 +199385,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14243,
@@ -199483,7 +199483,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14250,
@@ -199497,7 +199497,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14251,
@@ -199609,7 +199609,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14259,
@@ -199735,7 +199735,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14268,
@@ -199777,7 +199777,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14271,
@@ -199791,7 +199791,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14272,
@@ -199819,7 +199819,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14274,
@@ -199917,7 +199917,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14281,
@@ -199959,7 +199959,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14284,
@@ -200001,7 +200001,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14287,
@@ -200029,7 +200029,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14289,
@@ -200127,7 +200127,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14296,
@@ -200155,7 +200155,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14298,
@@ -200197,7 +200197,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14301,
@@ -200491,7 +200491,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14322,
@@ -200561,7 +200561,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14327,
@@ -200603,7 +200603,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14330,
@@ -200939,7 +200939,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14354,
@@ -201135,7 +201135,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14368,
@@ -201149,7 +201149,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14369,
@@ -201317,7 +201317,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14381,
@@ -201387,7 +201387,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14386,
@@ -201541,7 +201541,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14397,
@@ -201667,7 +201667,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14406,
@@ -201751,7 +201751,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14412,
@@ -201807,7 +201807,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14416,
@@ -201877,7 +201877,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14421,
@@ -201933,7 +201933,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14425,
@@ -202017,7 +202017,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14431,
@@ -202087,7 +202087,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14436,
@@ -202171,7 +202171,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14442,
@@ -202227,7 +202227,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14446,
@@ -202297,7 +202297,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14451,
@@ -202325,7 +202325,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14453,
@@ -202479,7 +202479,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14464,
@@ -202493,7 +202493,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14465,
@@ -202521,7 +202521,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14467,
@@ -202619,7 +202619,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14474,
@@ -202633,7 +202633,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14475,
@@ -202689,7 +202689,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14479,
@@ -202745,7 +202745,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14483,
@@ -202829,7 +202829,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14489,
@@ -202871,7 +202871,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14492,
@@ -203025,7 +203025,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14503,
@@ -203053,7 +203053,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14505,
@@ -203081,7 +203081,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14507,
@@ -203109,7 +203109,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14509,
@@ -203165,7 +203165,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14513,
@@ -203417,7 +203417,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14531,
@@ -203669,7 +203669,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14549,
@@ -203767,7 +203767,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14556,
@@ -203809,7 +203809,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14559,
@@ -203851,7 +203851,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14562,
@@ -203935,7 +203935,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14568,
@@ -203949,7 +203949,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14569,
@@ -204187,7 +204187,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14586,
@@ -204327,7 +204327,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14596,
@@ -204383,7 +204383,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14600,
@@ -204551,7 +204551,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14612,
@@ -204607,7 +204607,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14616,
@@ -204803,7 +204803,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14630,
@@ -204859,7 +204859,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14634,
@@ -204943,7 +204943,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14640,
@@ -205069,7 +205069,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14649,
@@ -205825,7 +205825,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14703,
@@ -205923,7 +205923,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14710,
@@ -205965,7 +205965,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14713,
@@ -206105,7 +206105,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14723,
@@ -206259,7 +206259,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": false,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14734,
@@ -206315,7 +206315,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14738,
@@ -206343,7 +206343,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14740,
@@ -206469,7 +206469,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14749,
@@ -206497,7 +206497,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14751,
@@ -206609,7 +206609,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14759,
@@ -206651,7 +206651,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14762,
@@ -206721,7 +206721,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14767,
@@ -206735,7 +206735,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14768,
@@ -206749,7 +206749,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14769,
@@ -206791,7 +206791,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14772,
@@ -206847,7 +206847,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14776,
@@ -206875,7 +206875,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14778,
@@ -206889,7 +206889,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14779,
@@ -206917,7 +206917,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14781,
@@ -206945,7 +206945,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14783,
@@ -206973,7 +206973,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14785,
@@ -207001,7 +207001,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14787,
@@ -207029,7 +207029,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14789,
@@ -207043,7 +207043,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14790,
@@ -207057,7 +207057,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14791,
@@ -207085,7 +207085,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14793,
@@ -207113,7 +207113,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14795,
@@ -207141,7 +207141,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14797,
@@ -207197,7 +207197,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14801,
@@ -207239,7 +207239,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14804,
@@ -207253,7 +207253,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14805,
@@ -207295,7 +207295,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14808,
@@ -207323,7 +207323,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14810,
@@ -207351,7 +207351,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14812,
@@ -207365,7 +207365,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14813,
@@ -207393,7 +207393,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14815,
@@ -207407,7 +207407,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14816,
@@ -207421,7 +207421,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14817,
@@ -207463,7 +207463,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14820,
@@ -207491,7 +207491,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14822,
@@ -207533,7 +207533,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14825,
@@ -207603,7 +207603,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14830,
@@ -207617,7 +207617,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14831,
@@ -207631,7 +207631,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14832,
@@ -207659,7 +207659,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14834,
@@ -207673,7 +207673,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14835,
@@ -207701,7 +207701,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14837,
@@ -207785,7 +207785,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14843,
@@ -207813,7 +207813,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14845,
@@ -207827,7 +207827,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14846,
@@ -207855,7 +207855,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14848,
@@ -207883,7 +207883,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14850,
@@ -207897,7 +207897,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14851,
@@ -207939,7 +207939,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14854,
@@ -208009,7 +208009,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14859,
@@ -208023,7 +208023,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14860,
@@ -208037,7 +208037,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14861,
@@ -208079,7 +208079,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14864,
@@ -208121,7 +208121,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14867,
@@ -208163,7 +208163,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14870,
@@ -208177,7 +208177,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14871,
@@ -208205,7 +208205,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14873,
@@ -208247,7 +208247,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14876,
@@ -208289,7 +208289,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14879,
@@ -208345,7 +208345,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14883,
@@ -208387,7 +208387,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14886,
@@ -208401,7 +208401,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14887,
@@ -208429,7 +208429,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14889,
@@ -208457,7 +208457,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14891,
@@ -208471,7 +208471,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14892,
@@ -208485,7 +208485,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14893,
@@ -208527,7 +208527,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14896,
@@ -208541,7 +208541,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14897,
@@ -208611,7 +208611,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14902,
@@ -208625,7 +208625,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14903,
@@ -208681,7 +208681,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14907,
@@ -208709,7 +208709,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14909,
@@ -208723,7 +208723,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14910,
@@ -208765,7 +208765,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14913,
@@ -208793,7 +208793,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14915,
@@ -208821,7 +208821,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14917,
@@ -208835,7 +208835,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14918,
@@ -208849,7 +208849,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14919,
@@ -208905,7 +208905,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14923,
@@ -208919,7 +208919,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14924,
@@ -208961,7 +208961,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14927,
@@ -208989,7 +208989,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14929,
@@ -209031,7 +209031,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14932,
@@ -209059,7 +209059,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14934,
@@ -209087,7 +209087,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14936,
@@ -209101,7 +209101,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14937,
@@ -209129,7 +209129,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14939,
@@ -209213,7 +209213,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14945,
@@ -209227,7 +209227,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14946,
@@ -209241,7 +209241,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14947,
@@ -209339,7 +209339,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14954,
@@ -209381,7 +209381,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14957,
@@ -209409,7 +209409,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14959,
@@ -209437,7 +209437,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14961,
@@ -209465,7 +209465,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14963,
@@ -209549,7 +209549,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14969,
@@ -209605,7 +209605,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14973,
@@ -209647,7 +209647,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14976,
@@ -209703,7 +209703,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14980,
@@ -209745,7 +209745,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14983,
@@ -209773,7 +209773,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14985,
@@ -209857,7 +209857,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14991,
@@ -209899,7 +209899,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14994,
@@ -209927,7 +209927,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14996,
@@ -209941,7 +209941,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 14997,
@@ -209983,7 +209983,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15000,
@@ -210067,7 +210067,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15006,
@@ -210137,7 +210137,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15011,
@@ -210207,7 +210207,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15016,
@@ -210249,7 +210249,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15019,
@@ -210263,7 +210263,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15020,
@@ -210291,7 +210291,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15022,
@@ -210375,7 +210375,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15028,
@@ -210389,7 +210389,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15029,
@@ -210403,7 +210403,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15030,
@@ -210445,7 +210445,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15033,
@@ -210487,7 +210487,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15036,
@@ -210529,7 +210529,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15039,
@@ -210585,7 +210585,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15043,
@@ -210669,7 +210669,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15049,
@@ -210683,7 +210683,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15050,
@@ -210767,7 +210767,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15056,
@@ -210823,7 +210823,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15060,
@@ -210879,7 +210879,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15064,
@@ -210949,7 +210949,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15069,
@@ -210977,7 +210977,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15071,
@@ -210991,7 +210991,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15072,
@@ -211005,7 +211005,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15073,
@@ -211047,7 +211047,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15076,
@@ -211117,7 +211117,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15081,
@@ -211131,7 +211131,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15082,
@@ -211145,7 +211145,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15083,
@@ -211173,7 +211173,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15085,
@@ -211271,7 +211271,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15092,
@@ -211313,7 +211313,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15095,
@@ -211355,7 +211355,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15098,
@@ -211425,7 +211425,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15103,
@@ -211537,7 +211537,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15111,
@@ -211607,7 +211607,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15116,
@@ -211649,7 +211649,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15119,
@@ -211705,7 +211705,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15123,
@@ -211733,7 +211733,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15125,
@@ -211761,7 +211761,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15127,
@@ -211789,7 +211789,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15129,
@@ -211803,7 +211803,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15130,
@@ -211817,7 +211817,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15131,
@@ -211831,7 +211831,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15132,
@@ -211845,7 +211845,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15133,
@@ -211957,7 +211957,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15141,
@@ -211985,7 +211985,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15143,
@@ -212041,7 +212041,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15147,
@@ -212055,7 +212055,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15148,
@@ -212083,7 +212083,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15150,
@@ -212181,7 +212181,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15157,
@@ -212209,7 +212209,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15159,
@@ -212223,7 +212223,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15160,
@@ -212237,7 +212237,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15161,
@@ -212251,7 +212251,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15162,
@@ -212293,7 +212293,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15165,
@@ -212321,7 +212321,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15167,
@@ -212335,7 +212335,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15168,
@@ -212363,7 +212363,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15170,
@@ -212391,7 +212391,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15172,
@@ -212447,7 +212447,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15176,
@@ -212475,7 +212475,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15178,
@@ -212531,7 +212531,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15182,
@@ -212573,7 +212573,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15185,
@@ -212643,7 +212643,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15190,
@@ -212713,7 +212713,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15195,
@@ -212727,7 +212727,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15196,
@@ -212839,7 +212839,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15204,
@@ -212853,7 +212853,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15205,
@@ -212881,7 +212881,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15207,
@@ -212923,7 +212923,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15210,
@@ -213063,7 +213063,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15220,
@@ -213119,7 +213119,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15224,
@@ -213161,7 +213161,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15227,
@@ -213287,7 +213287,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15236,
@@ -213315,7 +213315,7 @@
     "is_personal_best": false,
     "is_collegiate_best": false,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15238,
@@ -213357,7 +213357,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15241,
@@ -213413,7 +213413,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15245,
@@ -213427,7 +213427,7 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   },
   {
     "performance_id": 15246,
@@ -213441,6 +213441,6 @@
     "is_personal_best": true,
     "is_collegiate_best": true,
     "is_overall_best": true,
-    "is_season_best": true
+    "is_season_best": false
   }
 ]
