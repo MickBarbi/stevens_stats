@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { athletePhotoUrl } from "@/lib/photo";
+import { athletePhotoUrl, cloudinaryLoader } from "@/lib/photo";
 
 type A = {
   athlete_id: number;
@@ -40,6 +40,7 @@ export default function AthletePhoto({
 
   return (
     <Image
+      loader={cloudinaryLoader}
       src={athletePhotoUrl(athlete)}
       alt={`${name} ${athlete.last_name}`}
       fill

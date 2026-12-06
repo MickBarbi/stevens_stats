@@ -20,3 +20,23 @@ export const athletePhotoUrl = (a: {
 }): string =>
   `https://res.cloudinary.com/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}` +
   `/image/upload/${a.image_path ?? a.athlete_id}.webp?v=${REV}`;
+
+// next/image loader: have Cloudinary do the resizing instead of Vercel's Image
+// Optimization, whose free tier is 5,000 transformations/month (≈ athletes ×
+// display widths × every `rev` bump — we blew through it in Dec 2026, after
+// which un-cached photos fail to load). Cloudinary's free tier covers this, and
+// its CDN caches each width. `c_limit` never upscales; `q_auto` picks quality.
+// Format stays .webp from the url (every supported browser handles it).
+export const cloudinaryLoader = ({
+  src,
+  width,
+  quality,
+}: {
+  src: string;
+  width: number;
+  quality?: number;
+}): string =>
+  src.replace(
+    "/image/upload/",
+    `/image/upload/c_limit,w_${width},q_${quality ?? "auto"}/`,
+  );
