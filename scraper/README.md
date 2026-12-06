@@ -26,6 +26,19 @@ A "career best" is not its own table: it's a `performances` row with an
 `is_*_best` flag set. `load.py` recomputes those flags from the full list every
 run, so `performances` is the only thing that has to be loaded.
 
+## Running it on GitHub (no laptop needed)
+
+`.github/workflows/update-data.yml` does the whole refresh on GitHub's servers:
+**Actions → Update data → Run workflow** (works from the GitHub mobile app). It
+also runs every Monday. It commits the new `data/*.json` + `public/*.json` to
+`master` only if something changed, after checking the site still builds, and
+Vercel deploys the push. Tick *full_sweep* to re-scrape alumni too (`--all`).
+
+Because `scraper/data/` is git-ignored, the runner starts with no cache;
+`seed_cache.py` rebuilds `roster_raw.csv` + `performances_raw.csv` from the
+committed site JSON first (lossless: seed → `load.py` reproduces the JSON
+byte-for-byte). Hand-edits to `data/athletes.json` survive as usual.
+
 ## Setup
 
 ```bash

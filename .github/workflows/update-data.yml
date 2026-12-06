@@ -1,0 +1,87 @@
+# Re-scrape TFRRS and publish the new results.
+#
+# Run it by hand: GitHub → Actions → "Update data" → Run workflow
+# (works from the GitHub mobile app too). It also runs on its own every Monday.
+#
+# What it does: rebuilds the scraper cache from the committed data/*.json
+# (scraper/data/ is git-ignored, so the runner starts without it), re-scrapes the
+# current roster's TFRRS pages, regenerates data/*.json + public/*.json, checks
+# the site still builds, then commits to master. Vercel deploys that push.
+# If nothing changed on TFRRS, nothing is committed.
+
+name: Update data
+
+on:
+  workflow_dispatch:
+    inputs:
+      full_sweep:
+        description: "Re-scrape every athlete incl. alumni (slow, ~15 min; do after a season ends)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "17 14 * * 1"   # Mondays 14:17 UTC (morning US Eastern), after weekend meets post
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install scraper deps
+        run: pip install "requests>=2.31" "beautifulsoup4>=4.12"
+
+      - name: Seed scraper cache from committed data
+        run: python scraper/seed_cache.py
+
+      - name: Scrape current roster
+        # Archive roster pages are skipped: every alumnus is already in the seed.
+        run: python scraper/roster.py --extra-urls /dev/null
+
+      - name: Scrape athlete histories
+        run: |
+          if [ "${{ inputs.full_sweep }}" = "true" ]; then
+            python scraper/history.py --all
+          else
+            python scraper/history.py
+          fi
+
+      - name: Build site data
+        run: python scraper/load.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install site deps
+        run: npm ci
+
+      - name: Generate derived data + check the site builds
+        run: npm run build   # prebuild runs gen:data (public/*.json)
+
+      - name: Commit and push if anything changed
+        run: |
+          git add data public
+          if git diff --cached --quiet; then
+            echo "No new results on TFRRS — nothing to commit."
+            exit 0
+          fi
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Data refresh $(date -u +%Y-%m-%d) (TFRRS scrape via GitHub Actions)"
+          git push origin HEAD:master
