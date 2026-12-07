@@ -35,46 +35,46 @@
         "date": "2025-02-07"
       },
       {
-        "rank": 5,
+        "rank": 4,
+        "athlete_id": 9479385,
+        "mark": "8.12",
+        "name": "Serena Mazzi",
+        "date": "2026-12-05"
+      },
+      {
+        "rank": 6,
         "athlete_id": null,
         "mark": "8.31",
         "name": "Chika Ekweghariri",
         "date": "2008-12-07"
       },
       {
-        "rank": 6,
+        "rank": 7,
         "athlete_id": 4506444,
         "mark": "8.40",
         "name": "Michelle Moreira",
         "date": "2016-02-21"
       },
       {
-        "rank": 6,
+        "rank": 7,
         "athlete_id": 7498003,
         "mark": "8.40",
         "name": "Kristen Williams",
         "date": "2023-01-28"
       },
       {
-        "rank": 7,
+        "rank": 9,
         "athlete_id": 7778123,
         "mark": "8.42",
         "name": "Allie Canciani",
         "date": "2024-02-03"
       },
       {
-        "rank": 8,
+        "rank": 10,
         "athlete_id": 8327883,
         "mark": "8.49",
         "name": "Stephanie Ryazanova",
         "date": "2024-01-20"
-      },
-      {
-        "rank": 10,
-        "athlete_id": 7974789,
-        "mark": "8.58",
-        "name": "Lauren Ingraham",
-        "date": "2024-02-23"
       }
     ]
   },
@@ -775,17 +775,17 @@
       },
       {
         "rank": 9,
+        "athlete_id": 9479384,
+        "mark": "9.76",
+        "name": "Taylor Loia",
+        "date": "2026-12-05"
+      },
+      {
+        "rank": 10,
         "athlete_id": 7974783,
         "mark": "9.85",
         "name": "Nicole Waletzki",
         "date": "2023-02-24"
-      },
-      {
-        "rank": 10,
-        "athlete_id": 8327883,
-        "mark": "9.88",
-        "name": "Stephanie Ryazanova",
-        "date": "2026-02-07"
       }
     ]
   },
@@ -1328,24 +1328,24 @@
       },
       {
         "rank": 8,
+        "athlete_id": 9479383,
+        "mark": "2323 pts",
+        "name": "Ansley Castro",
+        "date": "2026-12-04"
+      },
+      {
+        "rank": 9,
         "athlete_id": null,
         "mark": "2030 pts",
         "name": "Kristen Wolf",
         "date": "2006-01-28"
       },
       {
-        "rank": 9,
+        "rank": 10,
         "athlete_id": 5108611,
         "mark": "2025 pts",
         "name": "Katie Weeks",
         "date": "2015-01-31"
-      },
-      {
-        "rank": 10,
-        "athlete_id": 2250311,
-        "mark": "1712 pts",
-        "name": "Jenny Wehof",
-        "date": "2009-02-13"
       }
     ]
   },
@@ -2539,6 +2539,13 @@
         "mark": "7.23",
         "name": "Chase Kosiba",
         "date": "2025-12-12"
+      },
+      {
+        "rank": 10,
+        "athlete_id": 9251000,
+        "mark": "7.23",
+        "name": "Chad Francis",
+        "date": "2026-12-05"
       }
     ]
   },
@@ -3231,25 +3238,25 @@
         "date": "2010-01-08"
       },
       {
-        "rank": 8,
+        "rank": 7,
+        "athlete_id": 9479372,
+        "mark": "8.52",
+        "name": "Nicholas Volino",
+        "date": "2026-12-05"
+      },
+      {
+        "rank": 9,
         "athlete_id": 8979736,
         "mark": "8.53",
         "name": "William Ladd",
         "date": "2026-02-28"
       },
       {
-        "rank": 9,
+        "rank": 10,
         "athlete_id": 8979738,
         "mark": "8.63",
         "name": "Joseph Perriello",
         "date": "2026-02-28"
-      },
-      {
-        "rank": 10,
-        "athlete_id": 5666139,
-        "mark": "8.65",
-        "name": "Alex Kainer",
-        "date": "2017-02-19"
       }
     ]
   },
@@ -3507,9 +3514,9 @@
       {
         "rank": 1,
         "athlete_id": 9251004,
-        "mark": "14.03",
+        "mark": "14.19",
         "name": "Jonathan Mordi",
-        "date": "2026-03-07"
+        "date": "2026-12-05"
       },
       {
         "rank": 2,
@@ -3727,10 +3734,10 @@
       },
       {
         "rank": 10,
-        "athlete_id": 6541946,
-        "mark": "14.10",
-        "name": "Brandon Truong",
-        "date": "2019-02-22"
+        "athlete_id": 8681454,
+        "mark": "14.18",
+        "name": "Aidan Greene",
+        "date": "2026-12-05"
       }
     ]
   },
@@ -3865,8 +3872,10 @@
       {
         "rank": 8,
         "athlete_id": 8979732,
-        "mark": "3810 pts",
-        "name": "Calvin Gibson"
+        "mark": "3894 pts",
+        "name": "Calvin Gibson",
+        "date": "2026-12-04",
+        "date_end": "2026-12-05"
       },
       {
         "rank": 9,
@@ -4033,10 +4042,10 @@
       },
       {
         "rank": 10,
-        "athlete_id": 4506436,
-        "mark": "1:09.10",
-        "name": "Nick Zickgraf",
-        "date": "2018-01-18"
+        "athlete_id": 9479369,
+        "mark": "1:09.09",
+        "name": "Ryan Ficarra",
+        "date": "2026-12-05"
       }
     ]
   },

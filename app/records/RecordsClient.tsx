@@ -41,6 +41,18 @@ const fmtDate = (iso: string): string => {
       });
 };
 
+// "December 4–5, 2026" / "Feb 28–March 1, 2026" for a multi-day entry.
+const fmtDateRange = (start: string, end?: string): string => {
+  if (!end || end === start) return fmtDate(start);
+  const a = new Date(`${start}T00:00:00`);
+  const b = new Date(`${end}T00:00:00`);
+  if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return fmtDate(start);
+  const md = (d: Date) => d.toLocaleDateString("en-US", { month: "long", day: "numeric" });
+  return a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()
+    ? `${md(a)}–${b.getDate()}, ${b.getFullYear()}`
+    : `${md(a)}–${fmtDate(end)}`;
+};
+
 // `!font-sans` beats `.data-table a { font-mono }` (equal specificity, so the
 // utility needs the bang) — names read as names, not monospaced marks.
 const athleteLink = (id: number, text: string) => (
@@ -186,7 +198,7 @@ export default function RecordsClient() {
                               )}
                             </td>
                             <td className="whitespace-nowrap text-fg-muted">
-                              {l.relay ? e.year ?? "" : e.date ? fmtDate(e.date) : ""}
+                              {l.relay ? e.year ?? "" : e.date ? fmtDateRange(e.date, e.date_end) : ""}
                             </td>
                           </tr>
                         );

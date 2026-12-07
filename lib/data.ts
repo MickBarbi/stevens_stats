@@ -413,6 +413,7 @@ export type TopTenEntry = {
   members?: RelayMember[]; // relay legs
   mark: string; // as written on the official list
   date?: string; // individual
+  date_end?: string; // individual, multi-day (e.g. heptathlon): last day, YYYY-MM-DD
   year?: number; // relay — tracked one per season, not one per lineup
   link?: string; // results page for the mark
   meet?: string;

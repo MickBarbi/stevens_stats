@@ -99,7 +99,9 @@ can't rank against alumni or handle relays). Array of:
 - `athlete_id` (individual entries) links to `/athlete/<id>` when that person is
   on the current site; `null` for anyone not in the system.
 - `link` (optional) makes the mark a link to the result. `mark` is the string
-  as written on the official list. `date` is `YYYY-MM-DD` (individual entries).
+  as written on the official list. `date` is `YYYY-MM-DD` (individual entries). A multi-day mark (heptathlon,
+  pentathlon over two days) can add `"date_end": "YYYY-MM-DD"`; `/records`
+  then shows the range ("December 4–5, 2026").
 - This file is generated from the official Excel lists (see
   `scraper/`-adjacent one-off scripts / the conversion in the redesign log) but
   is committed as data and can be hand-edited.
