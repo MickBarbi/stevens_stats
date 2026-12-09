@@ -1,13 +1,988 @@
 {
+ "3010": {
+  "track": "flat",
+  "size": 200,
+  "meet": "NYC Gotham Cup"
+ },
+ "5446": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYU Fastrack Invite"
+ },
+ "7439": {
+  "track": "banked",
+  "size": 200,
+  "meet": "New Balance Collegiate Invitational College Division"
+ },
+ "7565": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC Gotham Cup"
+ },
+ "8036": {
+  "track": "banked",
+  "size": 200,
+  "meet": "ECAC Division III Indoor Championships--Entry Declarations"
+ },
+ "10390": {
+  "track": "banked",
+  "size": 200,
+  "meet": "2009 New Balance Collegiate Invitational College Division"
+ },
+ "10442": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Metro Coaches Invitational"
+ },
+ "10443": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC Gotham Cup"
+ },
+ "11114": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYU Fastrack Invitational"
+ },
+ "11201": {
+  "track": "flat",
+  "size": 200,
+  "meet": "2009 ECAC DIII Indoor Championships Event Declarations"
+ },
+ "13673": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Army Carleton Crowell Open"
+ },
+ "13697": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Metro Coaches Invitational"
+ },
+ "13742": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Springfield College Invitational 4"
+ },
+ "13916": {
+  "track": "banked",
+  "size": 200,
+  "meet": "CTC"
+ },
+ "13942": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC Gotham Cup"
+ },
+ "14435": {
+  "track": "flat",
+  "size": 200,
+  "meet": "CTC Indoor Champs 10"
+ },
+ "14515": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Wesleyan Invitational 3"
+ },
+ "14615": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Empire 8 Championship"
+ },
+ "14632": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Columbia Last Chance Meet"
+ },
+ "14677": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYU Fastrack Invite"
+ },
+ "14935": {
+  "track": "flat",
+  "size": 200,
+  "meet": "2010 ECAC DIII Indoor Championships"
+ },
+ "18028": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Springfield College Invitational 3"
+ },
+ "18172": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Metro Coaches Invitational"
+ },
+ "18173": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC Gotham Cup"
+ },
+ "18210": {
+  "track": "banked",
+  "size": 200,
+  "meet": "CTC Relay Carnival"
+ },
+ "18418": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Armory Collegiate Challenge"
+ },
+ "18616": {
+  "track": "flat",
+  "size": 200,
+  "meet": "CTC Indoor Championships"
+ },
+ "18800": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Wesleyan Invitational 3"
+ },
+ "18951": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Empire 8 Championship"
+ },
+ "19094": {
+  "track": "banked",
+  "size": 200,
+  "meet": "ECAC Division III Indoor Track Field Championships"
+ },
+ "22226": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Princeton New Years Invitational"
+ },
+ "22448": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Army Carleton Crowell Open"
+ },
+ "22483": {
+  "track": "banked",
+  "size": 200,
+  "meet": "2012 New Balance Collegiate Invitational"
+ },
+ "22487": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Armory Collegiate Challenge"
+ },
+ "22528": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC Gotham Cup"
+ },
+ "22538": {
+  "track": "banked",
+  "size": 200,
+  "meet": "CTC Relay Carnival"
+ },
+ "22817": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Empire 8 Indoor Track Field Championships"
+ },
+ "22932": {
+  "track": "flat",
+  "size": 200,
+  "meet": "CTC Indoor Track Field Championships"
+ },
+ "23188": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Wesleyan Invitational 3"
+ },
+ "23232": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Springfield College Indoor TF Meet 3"
+ },
+ "23561": {
+  "track": "banked",
+  "size": 200,
+  "meet": "ECAC Division III Indoor Track Field Championships"
+ },
+ "26700": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Ithaca Bomber Invitational"
+ },
+ "26701": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Empire 8 Indoor Track Field Championships"
+ },
+ "26796": {
+  "track": "flat",
+  "size": 200,
+  "meet": "New Years Invitational"
+ },
+ "26961": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Monmouth MAC Classic"
+ },
+ "27137": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC Gotham Cup"
+ },
+ "27164": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Wesleyan Invitational 3"
+ },
+ "27681": {
+  "track": "flat",
+  "size": 200,
+  "meet": "ESU Deschriver Indoor Invite"
+ },
+ "27999": {
+  "track": "banked",
+  "size": 200,
+  "meet": "ECAC DIII Indoor Track and Field Championships"
+ },
+ "28027": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYU Fastrack Team Challenge"
+ },
+ "28369": {
+  "track": "flat",
+  "size": 200,
+  "meet": "NCAA Division III Indoor Track Field Championships"
+ },
+ "31190": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Ramapo College Indoor Select"
+ },
+ "31217": {
+  "track": "flat",
+  "size": 200,
+  "meet": "2014 Deneault Memorial Cornell"
+ },
+ "31552": {
+  "track": "flat",
+  "size": 200,
+  "meet": "5th Annual MAC Classic"
+ },
+ "31593": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Empire 8 Indoor Track Field Championships"
+ },
+ "31786": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC Gotham Cup"
+ },
+ "31804": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Bomber Invitational"
+ },
+ "32074": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Boston University David Hemery Valentine"
+ },
+ "32132": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Wesleyan Indoor TF Invitational 1"
+ },
+ "32154": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Princeton Invitational"
+ },
+ "32199": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Frank Colden Invitational"
+ },
+ "32405": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Springfield College Indoor TF Meet 2"
+ },
+ "33079": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Monmouth Moonlight at the MAC"
+ },
+ "33086": {
+  "track": "banked",
+  "size": 200,
+  "meet": "ECAC Division III Indoor Track Field Championships"
+ },
+ "33206": {
+  "track": "flat",
+  "size": 200,
+  "meet": "NCAA Division III Indoor Track Field Championships"
+ },
+ "36179": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Ramapo College Indoor Select"
+ },
+ "36315": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Roadrunner Tune-Up"
+ },
+ "36420": {
+  "track": "banked",
+  "size": 200,
+  "meet": "2014 Yale Season Opener"
+ },
+ "36421": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Yale Collegiate Invitational"
+ },
+ "36566": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Princeton Invitational College"
+ },
+ "36711": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC Gotham Cup"
+ },
+ "36827": {
+  "track": "banked",
+  "size": 200,
+  "meet": "2015 Armory Track Invitational"
+ },
+ "37573": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Springfield College Indoor TF Meet 3"
+ },
+ "37862": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Kutztown University Mid-Week Multi"
+ },
+ "38012": {
+  "track": "banked",
+  "size": 200,
+  "meet": "ECAC Division III Indoor Track Field Championships"
+ },
+ "38039": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Empire 8 Indoor Track Field Championships"
+ },
+ "38694": {
+  "track": "flat",
+  "size": 200,
+  "meet": "NCAA Division III Indoor Track Field Championships"
+ },
+ "41746": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Metro Holiday Season Opener"
+ },
+ "41824": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC Gotham Cup"
+ },
+ "42002": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Princeton Invitational college"
+ },
+ "42100": {
+  "track": "banked",
+  "size": 200,
+  "meet": "2016 Armory Track Invitational Colleges"
+ },
+ "42161": {
+  "track": "banked",
+  "size": 200,
+  "meet": "John Thomas Terrier Invitational"
+ },
+ "42283": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Empire 8 Indoor Track Field Championships"
+ },
+ "42482": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Tufts Final Qualifying Meet"
+ },
+ "42770": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Springfield College Massasoit Invitational"
+ },
+ "42996": {
+  "track": "flat",
+  "size": 200,
+  "meet": "17th Annual DeSchriver Invite"
+ },
+ "43499": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Fastrack Last Chance"
+ },
+ "43823": {
+  "track": "flat",
+  "size": 200,
+  "meet": "NCAA Division III Indoor Track Field Championships"
+ },
+ "47270": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Springfield College Season Opener"
+ },
+ "47293": {
+  "track": "flat",
+  "size": 200,
+  "meet": "2017 Princeton Invitational"
+ },
+ "47384": {
+  "track": "banked",
+  "size": 200,
+  "meet": "2017 Armory Track Invitational Colleges"
+ },
+ "47481": {
+  "track": "banked",
+  "size": 200,
+  "meet": "John Thomas Terrier Invitational"
+ },
+ "47528": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Utica College Pioneer Invitational 2"
+ },
+ "47573": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC Gotham Cup"
+ },
+ "48054": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Springfield College Maroon White Classic"
+ },
+ "48228": {
+  "track": "flat",
+  "size": 200,
+  "meet": "ECAC DIII Indoor Track Field Championship"
+ },
+ "48321": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Empire 8 Indoor Track Field Championships"
+ },
+ "48514": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Fastrack Last Chance"
+ },
+ "48918": {
+  "track": "flat",
+  "size": 200,
+  "meet": "NCAA Division III Indoor Track Field Championships"
+ },
+ "51959": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Towson Tiger Invitational"
+ },
+ "52161": {
+  "track": "flat",
+  "size": 200,
+  "meet": "2018 Frank Colden Invitational"
+ },
+ "52206": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Dr Sander Invitational Armory Challenge College Open"
+ },
+ "52345": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Lehigh John Covert Classic"
+ },
+ "52467": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Springfield College Indoor TF Meet 1"
+ },
+ "52550": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC Gotham Cup"
+ },
+ "53037": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Empire 8 Indoor Track Field Championships"
+ },
+ "53086": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Boston University David Hemery Valentine Invitational"
+ },
+ "53203": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Springfield College Maroon White Classic"
+ },
+ "54020": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NCAA Division III Indoor Track Field Championships"
+ },
+ "54060": {
+  "track": "flat",
+  "size": 200,
+  "meet": "AARTFC Indoor Track Field Championships"
+ },
+ "57245": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC DIII Invitational"
+ },
+ "57253": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Moravian College Indoor Meet"
+ },
+ "57308": {
+  "track": "banked",
+  "size": 200,
+  "meet": "2018 TCNJ Indoor Open"
+ },
+ "57709": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Bison Opener"
+ },
+ "57767": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC Gotham Cup"
+ },
+ "58249": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Ithaca College Bomber Invitational"
+ },
+ "58305": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Boston University David Hemery Valentine Invitational"
+ },
+ "58945": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Empire 8 Championships"
+ },
+ "59079": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Fastrack Last Chance"
+ },
+ "59655": {
+  "track": "flat",
+  "size": 200,
+  "meet": "AARTFC Indoor Track Field Championships"
+ },
+ "59897": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NCAA Division III Indoor Track Field Championships"
+ },
+ "62870": {
+  "track": "banked",
+  "size": 200,
+  "meet": "2019 TCNJ Indoor Open"
+ },
+ "62878": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Conference Challenge Cup Invite"
+ },
+ "62886": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Ramapo College Indoor Opener"
+ },
+ "62962": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC DIII Invitational"
+ },
+ "62963": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Armory Last Chance"
+ },
+ "63238": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Plex Shootout at Alvernia University"
+ },
+ "63388": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Lehigh Fast Times Before Finals"
+ },
+ "63788": {
+  "track": "banked",
+  "size": 200,
+  "meet": "2020 BU David Hemery Valentine Invitational"
+ },
+ "63792": {
+  "track": "flat",
+  "size": 200,
+  "meet": "2020 Moravian College Indoor Meet"
+ },
+ "63865": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Ithaca Bomber Invitational"
+ },
+ "64460": {
+  "track": "flat",
+  "size": 200,
+  "meet": "AARTFC Indoor Track Field Championships"
+ },
+ "65089": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Middle Atlantic Conference Indoor Track Field Championship"
+ },
+ "70544": {
+  "track": "banked",
+  "size": 200,
+  "meet": "TCNJ Indoor Opener"
+ },
+ "70548": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Lions Indoor Invitational"
+ },
+ "70622": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Monmouth University Winter Collegiate Invitational"
+ },
+ "70639": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC Division III Invitational"
+ },
+ "70757": {
+  "track": "flat",
+  "size": 200,
+  "meet": "West Point Tune Up"
+ },
+ "70916": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Plex Shootout at Alvernia Univ"
+ },
+ "70917": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Alvernia Winter Invite"
+ },
+ "71069": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Fast Times Before Finals 2021"
+ },
+ "71095": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Fastrack National Invite"
+ },
+ "71628": {
+  "track": "flat",
+  "size": 200,
+  "meet": "2022 Kutztown Last Chance Qualifier"
+ },
+ "71957": {
+  "track": "flat",
+  "size": 200,
+  "meet": "2022 Middle Atlantic Conference Indoor Championships"
+ },
+ "72079": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Conference Challenge Cup Invite"
+ },
+ "72579": {
+  "track": "flat",
+  "size": 200,
+  "meet": "AARTFC Indoor Track Field Championships"
+ },
+ "72662": {
+  "track": "flat",
+  "size": 200,
+  "meet": "NCAA Division III Indoor Track Field Championships"
+ },
+ "75496": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Alvernia Winter Invite"
+ },
+ "75503": {
+  "track": "flat",
+  "size": 200,
+  "meet": "West Point Tune Up"
+ },
+ "75572": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Garden State Collegiate Open"
+ },
+ "75585": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Nazareth Conference Challenge Cup"
+ },
+ "75596": {
+  "track": "banked",
+  "size": 200,
+  "meet": "TCNJ Indoor Open"
+ },
+ "75672": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC Gotham Cup"
+ },
+ "75708": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Fast Times Before Finals"
+ },
+ "75735": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Kutztown Last Chance"
+ },
+ "75995": {
+  "track": "flat",
+  "size": 200,
+  "meet": "2023 Middle Atlantic Conference Indoor TF Championships"
+ },
+ "76348": {
+  "track": "flat",
+  "size": 200,
+  "meet": "2023 Bomber Invitational"
+ },
+ "76446": {
+  "track": "banked",
+  "size": 200,
+  "meet": "2023 Boston University David Hemery Valentine Invite"
+ },
+ "76987": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Alvernia University Plex Shootout"
+ },
+ "77650": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NCAA Division III Indoor Track Field Championships"
+ },
+ "77665": {
+  "track": "banked",
+  "size": 200,
+  "meet": "AARTFC Indoor Track Field Championships"
+ },
+ "81382": {
+  "track": "flat",
+  "size": 200,
+  "meet": "2024 Frank Colden Invitational"
+ },
+ "81448": {
+  "track": "banked",
+  "size": 200,
+  "meet": "2023 TCNJ Indoor Open"
+ },
+ "81519": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Spartan Invitational"
+ },
+ "81645": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Boston University John Thomas Terrier Classic"
+ },
  "81839": {
   "track": "flat",
   "size": 200,
   "meet": "Fast Times at Lehigh University"
  },
+ "81853": {
+  "track": "flat",
+  "size": 200,
+  "meet": "West Point Tune Up"
+ },
+ "81887": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Fastrack National Invite"
+ },
+ "82449": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Alvernia Winter Invite"
+ },
+ "82499": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Plex Shootout"
+ },
+ "82562": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Middle Atlantic Conference Indoor Track Field Championship"
+ },
+ "83675": {
+  "track": "flat",
+  "size": 200,
+  "meet": "AARTFC Indoor Track Field Championships"
+ },
+ "83845": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NCAA Division III Indoor Track Field Championships"
+ },
+ "87174": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Seahawk Shootout 2024"
+ },
+ "87194": {
+  "track": "flat",
+  "size": 200,
+  "meet": "2025 Moravian Indoor Meet"
+ },
+ "87241": {
+  "track": "banked",
+  "size": 200,
+  "meet": "2025 Big Apple Invitational"
+ },
+ "87413": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYC Gotham Cup"
+ },
+ "87479": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Widener Winters Evening Invite"
+ },
+ "87580": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Fastrack National Invite"
+ },
+ "87581": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Golden Bear Invitational 2025"
+ },
+ "87609": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Alvernia Rust Buster"
+ },
+ "87612": {
+  "track": "flat",
+  "size": 200,
+  "meet": "West Point Tune Up"
+ },
+ "87806": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Fast Times Before Finals"
+ },
+ "88302": {
+  "track": "flat",
+  "size": 200,
+  "meet": "2025 Middle Atlantic Conference Indoor Track Field Champio"
+ },
+ "88375": {
+  "track": "flat",
+  "size": 200,
+  "meet": "PLEX Shootout"
+ },
+ "88419": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Boston University David Hemery Valentine Invitational"
+ },
+ "89132": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYU DIII Invitational"
+ },
+ "89634": {
+  "track": "flat",
+  "size": 200,
+  "meet": "AARTFC Indoor Track Field Championships"
+ },
+ "92674": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Alvernia Winter Invitational"
+ },
+ "92675": {
+  "track": "flat",
+  "size": 200,
+  "meet": "PLEX Shootout"
+ },
+ "92775": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Crowell Invitational Multi"
+ },
+ "92867": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Big Apple Invitational"
+ },
  "92986": {
   "track": "banked",
   "size": 200,
   "meet": "Seahawk Shootout 25"
+ },
+ "93007": {
+  "track": "banked",
+  "size": 200,
+  "meet": "2026 Widener Indoor Classic"
+ },
+ "93198": {
+  "track": "banked",
+  "size": 200,
+  "meet": "Fastrack National Invite"
+ },
+ "93345": {
+  "track": "flat",
+  "size": 200,
+  "meet": "2026 Seamus McElligott Invitational"
+ },
+ "93472": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Hounds Classic"
  },
  "93690": {
   "track": "flat",
@@ -18,6 +993,31 @@
   "track": "flat",
   "size": 200,
   "meet": "2026 MAC Indoor TF Championships"
+ },
+ "93974": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Bison Challenge Multi"
+ },
+ "94169": {
+  "track": "banked",
+  "size": 200,
+  "meet": "BU David Hemery Valentine Invitational Collegiate"
+ },
+ "94602": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NYU D3 Invitational"
+ },
+ "95147": {
+  "track": "banked",
+  "size": 200,
+  "meet": "NCAA Division III Indoor Track Field Championships"
+ },
+ "95334": {
+  "track": "banked",
+  "size": 200,
+  "meet": "AARTFC Indoor Track Field Championships"
  },
  "96929": {
   "track": "banked",
