@@ -82,6 +82,18 @@ export default function Navbar() {
 
   return (
     <>
+      {/* Status-bar backdrop for the installed iOS app. iOS 26 draws a soft
+          fade behind the status bar, colored from a position:fixed element
+          touching the top edge — our sticky header doesn't count, so it fell
+          back to the page background (an off-white gradient over the red).
+          A fixed strip exactly as tall as the safe area gives it the brand
+          color. Height is env(safe-area-inset-top): 0 in a normal browser tab,
+          so it only exists in the standalone app. Above the header (z-50),
+          below the mobile drawer (z-60) and command palette (z-80). */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-x-0 top-0 z-[55] h-[env(safe-area-inset-top)] bg-brand"
+      />
       <header className="sticky top-0 z-50 bg-gradient-to-b from-brand to-brand-hover pt-[env(safe-area-inset-top)] text-brand-fg shadow-card">
         <nav className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2">
           <Link href="/home" className="shrink-0">
