@@ -11,6 +11,7 @@ import postsJson from "@/data/blog_posts.json";
 import topTenJson from "@/data/top10.json";
 import coachesJson from "@/data/coaches.json";
 import alumniJson from "@/data/alumni.json";
+import meetTracksJson from "@/data/meet_tracks.json";
 import { alumniLabel, isFormerAthlete } from "./athlete";
 import { seasonYearOf, currentSeasonYear } from "./season";
 
@@ -65,6 +66,10 @@ export type QualifyingStandard = {
   season: string;
   mac_qualifying_standard: number | null;
   aartfc_qualifying_standard: number | null;
+  // Indoor events where a banked track has its own (faster) standard. A
+  // banked mark must beat these; a flat (or unknown-track) mark the two above.
+  mac_banked_standard?: number | null;
+  aartfc_banked_standard?: number | null;
 };
 
 export type BlogPost = {
@@ -271,7 +276,17 @@ export type BestCell = {
   date: string;
   result_link: string | null;
   ranking: number | null;
+  banked?: true; // indoor mark on a banked track (absent = flat or unknown)
 } | null;
+
+// Indoor bests split by track type, for banked/flat qualifying standards.
+// "flat" includes marks whose track TFRRS didn't state.
+export type IndoorSplit = {
+  flat: BestCell;
+  banked: BestCell;
+  season_flat: BestCell;
+  season_banked: BestCell;
+};
 
 export type LeaderboardRow = {
   athlete_id: number;
@@ -289,15 +304,31 @@ export type LeaderboardRow = {
   // doesn't need teamRank() (and this module's data) in its bundle
   rank_indoor: number | null;
   rank_outdoor: number | null;
+  indoor_split: IndoorSplit | null;
 };
 
 export type LeaderboardEvent = EventInfo & { rows: LeaderboardRow[] };
+
+// ---- Indoor track type (banked / flat) ---------------------------------------
+// data/meet_tracks.json, written by scraper/track_types.py from the "200m
+// (Banked)" / "200m (Flat)" line on each TFRRS meet page. Keyed by meet id.
+type MeetTrack = { track: "banked" | "flat" | null; size: number | null; meet: string };
+const meetTracks = meetTracksJson as unknown as Record<string, MeetTrack>;
+const MEET_ID_RE = /tfrrs\.org\/results\/(\d+)\//;
+
+/** true when this is an indoor mark from a meet TFRRS lists as banked. */
+export const isBanked = (p: Pick<Performance, "season" | "result_link">): boolean => {
+  if (p.season !== "i" || !p.result_link) return false;
+  const id = MEET_ID_RE.exec(p.result_link)?.[1];
+  return id != null && meetTracks[id]?.track === "banked";
+};
 
 const cell = (p: Performance): BestCell => ({
   mark: p.mark,
   date: p.date,
   result_link: p.result_link,
   ranking: p.ranking,
+  ...(isBanked(p) ? { banked: true as const } : {}),
 });
 
 export const eventLeaderboard = (): LeaderboardEvent[] => {
@@ -347,6 +378,7 @@ export const eventLeaderboard = (): LeaderboardEvent[] => {
         personal_best: null,
         rank_indoor: null,
         rank_outdoor: null,
+        indoor_split: null,
       };
       group.rows.push(row);
     }
@@ -356,6 +388,29 @@ export const eventLeaderboard = (): LeaderboardEvent[] => {
     if (p.is_season_best) row[indoor ? "indoor_season_best" : "outdoor_season_best"] = cell(p);
     if (p.is_collegiate_best) row.collegiate_best = cell(p);
     if (p.is_personal_best) row.personal_best = cell(p);
+  }
+
+  // Second pass over every indoor mark (not just the flagged bests): an
+  // athlete's best banked and best flat mark can both matter for qualifying,
+  // and the slower of the two is never flagged as a best.
+  const seasonStart = `${currentSeasonYear() - 1}-09-01`; // mirrors load.py's cutoff
+  for (const p of performances) {
+    if (p.season !== "i" || !activeIds.has(p.athlete_id)) continue;
+    const row = groups.get(p.event_id)?.rows.find((r) => r.athlete_id === p.athlete_id);
+    if (!row) continue;
+    const hib = higherIsBetterById.get(p.event_id) ?? false;
+    const better = (c: BestCell) => !c || (hib ? p.mark > c.mark : p.mark < c.mark);
+    const split = (row.indoor_split ??= {
+      flat: null,
+      banked: null,
+      season_flat: null,
+      season_banked: null,
+    });
+    const banked = isBanked(p);
+    const all = banked ? "banked" : "flat";
+    const ssn = banked ? "season_banked" : "season_flat";
+    if (better(split[all])) split[all] = cell(p);
+    if (p.date >= seasonStart && better(split[ssn])) split[ssn] = cell(p);
   }
 
   const out = Array.from(groups.values()).sort((a, b) => a.event_id - b.event_id);

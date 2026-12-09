@@ -62,6 +62,10 @@ jobs:
       - name: Build site data
         run: python scraper/load.py
 
+      - name: Banked / flat track for any new indoor meets
+        # Cached in data/meet_tracks.json: only meets not seen before are fetched.
+        run: python scraper/track_types.py
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22

@@ -382,3 +382,28 @@ def parse_history(soup: BeautifulSoup, athlete_id: int) -> list[Performance]:
             out.append(Performance(athlete_id, event_id, mark, season, date, link))
 
     return out
+
+
+# ---------------------------------------------------------------------------
+# Meet page: indoor track type (banked vs flat)
+# ---------------------------------------------------------------------------
+# The meet header carries it as its own cell, e.g.
+#   <div class="panel-heading-normal-text inline-block"> 200m (Banked)</div>
+#   <div class="panel-heading-normal-text inline-block"> 200m (Flat)</div>
+# Some venues repeat it in the venue name ("Ocean Breeze Athletic Complex
+# (Banked) - Staten Island, NY"), so prefer the "<size>m (...)" cell.
+_TRACK_CELL = re.compile(r"^\s*(\d{3})\s*m\s*\(\s*(Banked|Flat)\s*\)\s*$", re.I)
+_TRACK_ANY = re.compile(r"\((Banked|Flat)\)", re.I)
+
+
+def parse_meet_track(soup: BeautifulSoup) -> tuple[str | None, int | None]:
+    """('banked' | 'flat' | None, track length in metres | None) for a meet page."""
+    for cell in soup.select(".panel-heading-normal-text"):
+        m = _TRACK_CELL.match(cell.get_text(" ", strip=True))
+        if m:
+            return m.group(2).lower(), int(m.group(1))
+    for cell in soup.select(".panel-heading-normal-text"):
+        m = _TRACK_ANY.search(cell.get_text(" ", strip=True))
+        if m:
+            return m.group(1).lower(), None
+    return None, None

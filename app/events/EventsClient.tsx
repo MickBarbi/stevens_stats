@@ -79,7 +79,7 @@ const MarkStat = ({
   className?: string;
 }) => (
   <span
-    className={`font-mono text-sm tabular-nums ${muted ? "text-fg-muted" : "text-fg"} ${className}`}
+    className={`relative font-mono text-sm tabular-nums ${muted ? "text-fg-muted" : "text-fg"} ${className}`}
   >
     {label && <span className="font-sans text-xs text-fg-subtle">{label} </span>}
     {cell?.result_link ? (
@@ -95,6 +95,16 @@ const MarkStat = ({
       formatMark(cell.mark, kind)
     ) : (
       "—"
+    )}
+    {/* hangs just past the mark so right-aligned marks still line up */}
+    {cell?.banked && (
+      <span
+        title="Banked track"
+        aria-label="banked track"
+        className="absolute left-full top-0 ml-0.5 font-sans text-[0.6rem] font-bold text-fg-subtle"
+      >
+        B
+      </span>
     )}
   </span>
 );
@@ -292,26 +302,57 @@ const EventsClient = ({
           const aartfc = std?.aartfc_qualifying_standard ?? null;
           const mac = std?.mac_qualifying_standard ?? null;
           const notContested = std != null && aartfc == null && mac == null;
+          // Indoor races with a separate banked standard: a banked mark has to
+          // beat the banked standard, a flat mark the flat one.
+          const indoor = season === "indoor";
+          const aartfcB = indoor ? std?.aartfc_banked_standard ?? null : null;
+          const macB = indoor ? std?.mac_banked_standard ?? null : null;
 
-          const lastClearing = (val: number | null): number => {
-            if (val == null || sort !== "rank") return -1;
-            let i = -1;
-            rows.forEach((r, idx) => {
-              const m = num(bestOf(r));
-              if (m != null && clears(m, val, hib)) i = idx;
-            });
-            return i < rows.length - 1 ? i : -1; // no line dangling at the bottom
+          // The mark that meets a standard (flat, or banked vs. its own
+          // standard), or null. Without a banked standard it's just the best.
+          const qualifyingMark = (
+            r: LeaderboardRow,
+            flatStd: number | null,
+            bankedStd: number | null
+          ): BestCell => {
+            if (flatStd == null) return null;
+            const meets = (c: BestCell) =>
+              !!c &&
+              clears(Number(c.mark), c.banked && bankedStd != null ? bankedStd : flatStd, hib);
+            const best = bestOf(r);
+            if (meets(best)) return best; // the displayed mark explains it
+            const sp = r.indoor_split;
+            if (bankedStd == null || !sp) return null;
+            const f = scope === "season" ? sp.season_flat : sp.flat;
+            const b = scope === "season" ? sp.season_banked : sp.banked;
+            return meets(f) ? f : meets(b) ? b : null;
           };
-          const aartfcIdx = lastClearing(aartfc != null ? Number(aartfc) : null);
-          const macIdx = lastClearing(mac != null ? Number(mac) : null);
+          const qualAartfc = (r: LeaderboardRow) =>
+            qualifyingMark(r, aartfc != null ? Number(aartfc) : null, aartfcB);
+          const qualMac = (r: LeaderboardRow) =>
+            qualifyingMark(r, mac != null ? Number(mac) : null, macB);
 
-          const nameClass = (best: BestCell): string => {
-            if (!best) return "";
-            const m = Number(best.mark);
-            if (aartfc != null && clears(m, Number(aartfc), hib)) return "text-aartfc";
-            if (mac != null && clears(m, Number(mac), hib)) return "text-mac";
+          // Cut line under the last qualifier, but only when the qualifiers
+          // are exactly the top of the list. With banked/flat standards a
+          // faster banked mark can miss while a slower flat one clears; no
+          // single line is true then, and the name colors carry it alone.
+          const cutAfter = (q: (r: LeaderboardRow) => BestCell): number => {
+            if (sort !== "rank") return -1;
+            const ok = rows.map((r) => q(r) != null);
+            const last = ok.lastIndexOf(true);
+            if (last < 0 || last === rows.length - 1) return -1; // none / no dangling line
+            return ok.slice(0, last + 1).every(Boolean) ? last : -1;
+          };
+          const aartfcIdx = aartfc != null ? cutAfter(qualAartfc) : -1;
+          const macIdx = mac != null ? cutAfter(qualMac) : -1;
+
+          const nameClass = (r: LeaderboardRow): string => {
+            if (qualAartfc(r)) return "text-aartfc";
+            if (qualMac(r)) return "text-mac";
             return "";
           };
+          const sameMark = (a: BestCell, b: BestCell) =>
+            !!a && !!b && a.mark === b.mark && a.date === b.date;
 
           return (
             <section
@@ -339,12 +380,16 @@ const EventsClient = ({
                         {mac != null && (
                           <span className="font-medium text-mac">
                             MAC {formatMark(mac, kind)}
+                            {macB != null && <> flat / {formatMark(macB, kind)} banked</>}
                           </span>
                         )}
                         {mac != null && aartfc != null && " · "}
                         {aartfc != null && (
                           <span className="font-medium text-aartfc">
                             AARTFC {formatMark(aartfc, kind)}
+                            {aartfcB != null && (
+                              <> flat / {formatMark(aartfcB, kind)} banked</>
+                            )}
                           </span>
                         )}
                       </>
@@ -358,6 +403,10 @@ const EventsClient = ({
                   <ol className="-mx-2">
                     {rows.map((row, idx) => {
                       const best = bestOf(row);
+                      const qual = qualAartfc(row) ?? qualMac(row);
+                      // e.g. best is a banked 2:01.50 that misses the banked
+                      // standard, but a flat 2:02.90 clears the flat one
+                      const showQual = qual != null && !sameMark(qual, best);
                       const tr = season === "indoor" ? row.rank_indoor : row.rank_outdoor;
                       return (
                         <React.Fragment key={row.athlete_id}>
@@ -368,7 +417,7 @@ const EventsClient = ({
                             <a
                               href={`/athlete/${row.athlete_id}`}
                               title={`${row.first_name} ${row.last_name}`}
-                              className={`truncate font-medium hover:text-link ${nameClass(best)}`}
+                              className={`truncate font-medium hover:text-link ${nameClass(row)}`}
                             >
                               {row.nickname ? row.nickname : row.first_name} {row.last_name}
                             </a>
@@ -381,6 +430,14 @@ const EventsClient = ({
                                 kind={kind}
                                 className="inline-block w-[4.5rem] shrink-0 text-right"
                               />
+                              {showQual && (
+                                <MarkStat
+                                  label={qual.banked ? "Banked" : "Flat"}
+                                  cell={qual}
+                                  kind={kind}
+                                  muted
+                                />
+                              )}
                               {best &&
                                 row.personal_best &&
                                 formatMark(row.personal_best.mark, kind) !==
@@ -407,11 +464,18 @@ const EventsClient = ({
                           {idx === aartfcIdx && idx !== macIdx && (
                             <CutLine
                               tone="aartfc"
-                              label={`AARTFC ${formatMark(Number(aartfc), kind)}`}
+                              label={
+                                aartfcB != null
+                                  ? "AARTFC"
+                                  : `AARTFC ${formatMark(Number(aartfc), kind)}`
+                              }
                             />
                           )}
                           {idx === macIdx && (
-                            <CutLine tone="mac" label={`MAC ${formatMark(Number(mac), kind)}`} />
+                            <CutLine
+                              tone="mac"
+                              label={macB != null ? "MAC" : `MAC ${formatMark(Number(mac), kind)}`}
+                            />
                           )}
                         </React.Fragment>
                       );

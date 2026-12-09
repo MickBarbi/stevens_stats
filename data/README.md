@@ -47,8 +47,29 @@ python scraper/roster.py && python scraper/history.py && python scraper/load.py
   / AARTFC for that season+gender; the events page shows a note instead of
   standard values. One `null` (and one number) just means that meet has no
   standard for it.
-- On the events page an athlete's name turns blue if their best for the selected
-  season clears the AARTFC standard, red if it clears the MAC standard.
+- Indoor races where a banked track has its own, faster standard (200, 400,
+  800, Mile, 3000, 5000) also carry `mac_banked_standard` /
+  `aartfc_banked_standard`. The two plain fields are the **flat** standards; on
+  the standards sheet the banked one is the number in parentheses. Leave the
+  banked fields out where there is only one standard.
+- On the events page an athlete's name turns blue if they meet the AARTFC
+  standard, red if they meet the MAC standard. Where a banked standard exists, a
+  banked mark has to beat the banked standard and a flat mark the flat one, so
+  either can qualify; banked marks show a small **B** (track type comes from
+  `meet_tracks.json`).
+
+**`meet_tracks.json`** — whether each indoor meet was on a banked or flat track.
+Written by `scraper/track_types.py` from the "200m (Banked)" / "200m (Flat)"
+line in the TFRRS meet header; a cache, so each meet is fetched once.
+
+```json
+{ "96929": { "track": "banked", "size": 200, "meet": "Armory Collegiate December Carnival" } }
+```
+
+- Keyed by the TFRRS meet id (the number after `/results/` in a result link).
+- `track` is `"banked"`, `"flat"` or `null` (TFRRS didn't say, treated as flat).
+  `size` is the track length in metres.
+- Hand edits stick: correct an entry and it is not re-fetched.
 
 The events page opens on the current season (indoor Sept–Feb, outdoor otherwise);
 `lib/data.ts` `currentSeason()` sets the boundary.

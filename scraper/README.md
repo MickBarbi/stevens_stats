@@ -228,6 +228,18 @@ started. Pass `--since YYYY-MM-DD` to override.
 If you are not on SQL Server, skip `--push` and import the CSVs directly
 (`BULK INSERT`, `prisma db seed`, `\copy`, etc.) — the column names line up.
 
+## Banked vs. flat (indoor)
+
+```bash
+python track_types.py                  # new indoor meets only (cached)
+python track_types.py --retry-unknown  # re-check meets stored as unknown
+```
+
+Reads the indoor meet ids from `../data/performances.json`, fetches each new
+meet page once and records `"banked"` / `"flat"` from its header ("200m
+(Banked)") in `../data/meet_tracks.json`. Part of `npm run data` and the GitHub
+Action. The events page uses it to hold banked marks to the banked standard.
+
 ## If TFRRS changes its HTML
 
 Everything fragile is in `tfrrs.py`:
@@ -237,6 +249,7 @@ Everything fragile is in `tfrrs.py`:
   each row is `mark | meet | date` with a link to the meet result.
 - `parse_mark`, `parse_meet_date` — cell-text clean-up (wind readings, date
   ranges like `Feb 28-Mar 1, 2025`).
+- `parse_meet_track` — the "<size>m (Banked|Flat)" cell in a meet page's header.
 - `EVENT_IDS` — event name → the site's `event_id`. Add new events here; the
   `Events` table is seeded from this map on `--push`.
 - `HIGHER_IS_BETTER_EVENTS` — which events score "bigger is better" (jumps,
