@@ -43,7 +43,7 @@
       },
       {
         "rank": 6,
-        "athlete_id": null,
+        "athlete_id": 1938388,
         "mark": "8.31",
         "name": "Chika Ekweghariri",
         "date": "2008-12-07"
@@ -675,7 +675,7 @@
       },
       {
         "rank": 6,
-        "athlete_id": null,
+        "athlete_id": 1198710,
         "mark": "18:40.47",
         "name": "Sara Amitrani",
         "date": "2007-12-02"
@@ -1727,7 +1727,7 @@
         "members": [
           {
             "name": "Chika Ekweghariri",
-            "athlete_id": null
+            "athlete_id": 1938388
           },
           {
             "name": "Amethysth Holder",
@@ -2614,14 +2614,14 @@
       },
       {
         "rank": 9,
-        "athlete_id": null,
+        "athlete_id": 789069,
         "mark": "22.89",
         "name": "Matt Savary",
         "date": "2006-03-03"
       },
       {
         "rank": 10,
-        "athlete_id": null,
+        "athlete_id": 789061,
         "mark": "22.93",
         "name": "Trevor Currie",
         "date": "2009-02-27"
@@ -2672,14 +2672,14 @@
       },
       {
         "rank": 6,
-        "athlete_id": null,
+        "athlete_id": 789069,
         "mark": "50.45",
         "name": "Matt Savary",
         "date": "2007-02-23"
       },
       {
         "rank": 7,
-        "athlete_id": null,
+        "athlete_id": 789061,
         "mark": "50.90",
         "name": "Trevor Currie",
         "date": "2009-02-06"
@@ -2823,7 +2823,7 @@
       },
       {
         "rank": 5,
-        "athlete_id": null,
+        "athlete_id": 573132,
         "mark": "1:56.46",
         "name": "Michael Hoffman",
         "date": "2008-03-08"
@@ -2888,7 +2888,7 @@
       },
       {
         "rank": 3,
-        "athlete_id": null,
+        "athlete_id": 573132,
         "mark": "2:33.45",
         "name": "Michael Hoffman",
         "date": "2008-03-03"
@@ -2988,7 +2988,7 @@
       },
       {
         "rank": 6,
-        "athlete_id": null,
+        "athlete_id": 421710,
         "mark": "4:22.01",
         "name": "Philip Mainwaring",
         "date": "2008-02-29"
@@ -3139,7 +3139,7 @@
       },
       {
         "rank": 5,
-        "athlete_id": null,
+        "athlete_id": 754153,
         "mark": "15:19.75",
         "name": "Will Sanders",
         "date": "2006-02-24"
@@ -3348,7 +3348,7 @@
     "entries": [
       {
         "rank": 1,
-        "athlete_id": null,
+        "athlete_id": 789061,
         "mark": "4.55",
         "name": "Trevor Currie",
         "date": "2009-03-06"
@@ -3620,7 +3620,7 @@
       },
       {
         "rank": 5,
-        "athlete_id": null,
+        "athlete_id": 789073,
         "mark": "13.43",
         "name": "Stan Valvis",
         "date": "2007-02-11"
@@ -3942,7 +3942,7 @@
       },
       {
         "rank": 7,
-        "athlete_id": null,
+        "athlete_id": 789069,
         "mark": "36.69",
         "name": "Matt Savary",
         "date": "2007-02-04"
@@ -4014,7 +4014,7 @@
       },
       {
         "rank": 6,
-        "athlete_id": null,
+        "athlete_id": 754149,
         "mark": "1:08.27",
         "name": "John Hoffman",
         "date": "2008-02-29"
@@ -4028,7 +4028,7 @@
       },
       {
         "rank": 8,
-        "athlete_id": null,
+        "athlete_id": 573132,
         "mark": "1:08.57",
         "name": "Michael Hoffman",
         "date": "2008-01-26"
@@ -4540,19 +4540,19 @@
         "members": [
           {
             "name": "Michael Hoffman",
-            "athlete_id": null
+            "athlete_id": 573132
           },
           {
             "name": "John Barnes",
-            "athlete_id": null
+            "athlete_id": 1589143
           },
           {
             "name": "Philip Mainwaring",
-            "athlete_id": null
+            "athlete_id": 421710
           },
           {
             "name": "John Hoffman",
-            "athlete_id": null
+            "athlete_id": 754149
           }
         ],
         "year": 2008
@@ -4701,11 +4701,11 @@
         "members": [
           {
             "name": "John Hoffman",
-            "athlete_id": null
+            "athlete_id": 754149
           },
           {
             "name": "Philip Mainwaring",
-            "athlete_id": null
+            "athlete_id": 421710
           },
           {
             "name": "Kevin Morgera",
@@ -4713,7 +4713,7 @@
           },
           {
             "name": "Michael Hoffman",
-            "athlete_id": null
+            "athlete_id": 573132
           }
         ],
         "year": 2007
@@ -4894,7 +4894,7 @@
         "members": [
           {
             "name": "Michael Hoffman",
-            "athlete_id": null
+            "athlete_id": 573132
           },
           {
             "name": "Mohamed Abuouf",
@@ -4902,11 +4902,11 @@
           },
           {
             "name": "John Hoffman",
-            "athlete_id": null
+            "athlete_id": 754149
           },
           {
             "name": "Phil Mainwaring",
-            "athlete_id": null
+            "athlete_id": 421710
           }
         ],
         "year": 2008
@@ -5077,7 +5077,7 @@
       },
       {
         "rank": 10,
-        "athlete_id": null,
+        "athlete_id": 1938388,
         "mark": "13.36",
         "name": "Chika Ekweghariri",
         "date": "2008-04-12"
@@ -5588,7 +5588,7 @@
       },
       {
         "rank": 4,
-        "athlete_id": null,
+        "athlete_id": 1198710,
         "mark": "40:06.45",
         "name": "Sara Amitrani",
         "date": "2008-05-15"
@@ -6759,7 +6759,7 @@
         "members": [
           {
             "name": "Chika Ekweghariri",
-            "athlete_id": null
+            "athlete_id": 1938388
           },
           {
             "name": "Caroline Pawalowski",
@@ -7360,7 +7360,7 @@
       },
       {
         "rank": 8,
-        "athlete_id": null,
+        "athlete_id": 789061,
         "mark": "11.09",
         "name": "Trevor Currie",
         "date": "2009-04-11"
@@ -7411,7 +7411,7 @@
       },
       {
         "rank": 4,
-        "athlete_id": null,
+        "athlete_id": 789069,
         "mark": "22.25",
         "name": "Matt Savary",
         "date": "2007-05-05"
@@ -7483,7 +7483,7 @@
       },
       {
         "rank": 3,
-        "athlete_id": null,
+        "athlete_id": 789069,
         "mark": "48.84",
         "name": "Matt Savary",
         "date": "2007-04-24"
@@ -7511,7 +7511,7 @@
       },
       {
         "rank": 7,
-        "athlete_id": null,
+        "athlete_id": 789061,
         "mark": "50.14",
         "name": "Trevor Currie",
         "date": "2009-05-08"
@@ -7569,7 +7569,7 @@
       },
       {
         "rank": 4,
-        "athlete_id": null,
+        "athlete_id": 573132,
         "mark": "1:54.68",
         "name": "Michael Hoffman",
         "date": "2008-05-10"
@@ -7662,7 +7662,7 @@
       },
       {
         "rank": 6,
-        "athlete_id": null,
+        "athlete_id": 421710,
         "mark": "4:00.82",
         "name": "Philip Mainwaring",
         "date": "2008-05-10"
@@ -7720,7 +7720,7 @@
       },
       {
         "rank": 3,
-        "athlete_id": null,
+        "athlete_id": 754153,
         "mark": "8:50.36",
         "name": "Will Sanders",
         "date": "2006-05-06"
@@ -7741,7 +7741,7 @@
       },
       {
         "rank": 6,
-        "athlete_id": null,
+        "athlete_id": 421710,
         "mark": "9:01.56",
         "name": "Philip Mainwaring",
         "date": "2008-04-12"
@@ -7848,7 +7848,7 @@
       },
       {
         "rank": 10,
-        "athlete_id": null,
+        "athlete_id": 754153,
         "mark": "15:31.13",
         "name": "Will Sanders",
         "date": "2006-04-23"
@@ -8108,7 +8108,7 @@
       },
       {
         "rank": 2,
-        "athlete_id": null,
+        "athlete_id": 754153,
         "mark": "9:28.75",
         "name": "Will Sanders",
         "date": "2006-05-13"
@@ -8273,7 +8273,7 @@
     "entries": [
       {
         "rank": 1,
-        "athlete_id": null,
+        "athlete_id": 789061,
         "mark": "4.70",
         "name": "Trevor Currie",
         "date": "2009-03-29"
@@ -8580,7 +8580,7 @@
       },
       {
         "rank": 8,
-        "athlete_id": null,
+        "athlete_id": 789073,
         "mark": "13.07",
         "name": "Stan Valvis",
         "date": "2006-04-15"
@@ -8710,7 +8710,7 @@
       },
       {
         "rank": 4,
-        "athlete_id": null,
+        "athlete_id": 458538,
         "mark": "46.07",
         "name": "Fred Hardenbrook",
         "date": "2008-04-19"
@@ -9286,7 +9286,7 @@
           },
           {
             "name": "Trevor Currie",
-            "athlete_id": null
+            "athlete_id": 789061
           }
         ],
         "year": 2009
@@ -9343,7 +9343,7 @@
         "members": [
           {
             "name": "Michael Hoffman",
-            "athlete_id": null
+            "athlete_id": 573132
           },
           {
             "name": "Mohammed Abuouf",
@@ -9351,11 +9351,11 @@
           },
           {
             "name": "John Hoffman",
-            "athlete_id": null
+            "athlete_id": 754149
           },
           {
             "name": "Matt Savary",
-            "athlete_id": null
+            "athlete_id": 789069
           }
         ],
         "year": 2007

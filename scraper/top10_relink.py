@@ -26,6 +26,7 @@ TOP10 = ROOT / "data" / "top10.json"
 # is just for genuine name mismatches.
 OVERRIDES = {
     "sarahlovelsmith": 8979795,  # rosters as "Sarah", athletes.json as "Lillian"
+    "drewballinger": 2114452,    # top-10 uses his nickname; TFRRS has his given name
 }
 
 
