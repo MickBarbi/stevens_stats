@@ -445,9 +445,9 @@
       },
       {
         "rank": 7,
-        "athlete_id": null,
+        "athlete_id": 1596043,
         "mark": "3:07.81",
-        "name": "Shanna Bearisto",
+        "name": "Shanna Beairsto",
         "date": "2010-02-26"
       },
       {
@@ -905,9 +905,9 @@
       },
       {
         "rank": 4,
-        "athlete_id": null,
+        "athlete_id": 4173537,
         "mark": "3.10",
-        "name": "Alexis Douchette",
+        "name": "Alexis Doucette",
         "date": "2013-02-15"
       },
       {
@@ -1170,9 +1170,9 @@
       },
       {
         "rank": 8,
-        "athlete_id": null,
+        "athlete_id": 7498010,
         "mark": "10.45",
-        "name": "Laticia Gonzalez",
+        "name": "Leticia Gonzalez",
         "date": "2020-02-08"
       },
       {
@@ -1680,16 +1680,16 @@
         "mark": "1:56.07",
         "members": [
           {
-            "name": "Tiffany Evangelu",
-            "athlete_id": null
+            "name": "Tiffany Evangelou",
+            "athlete_id": 4173540
           },
           {
             "name": "Gina Salmins",
             "athlete_id": 4506446
           },
           {
-            "name": "Michelle Moriera",
-            "athlete_id": null
+            "name": "Michelle Moreira",
+            "athlete_id": 4506444
           },
           {
             "name": "Glady Njoku",
@@ -1715,8 +1715,8 @@
             "athlete_id": 4173557
           },
           {
-            "name": "Michelle Moriera",
-            "athlete_id": null
+            "name": "Michelle Moreira",
+            "athlete_id": 4506444
           }
         ],
         "year": 2015
@@ -1726,7 +1726,7 @@
         "mark": "1:59.88",
         "members": [
           {
-            "name": "Chika Erweghariri",
+            "name": "Chika Ekweghariri",
             "athlete_id": null
           },
           {
@@ -1862,8 +1862,8 @@
             "athlete_id": 2769223
           },
           {
-            "name": "Shannon Bearisto",
-            "athlete_id": null
+            "name": "Shanna Beairsto",
+            "athlete_id": 1596043
           }
         ],
         "year": 2010
@@ -2051,8 +2051,8 @@
             "athlete_id": 2242934
           },
           {
-            "name": "Shanna Bearisto",
-            "athlete_id": null
+            "name": "Shanna Beairsto",
+            "athlete_id": 1596043
           },
           {
             "name": "Ashley Princiotta",
@@ -2097,8 +2097,8 @@
             "athlete_id": 2242934
           },
           {
-            "name": "Shanna Bearisto",
-            "athlete_id": null
+            "name": "Shanna Beairsto",
+            "athlete_id": 1596043
           },
           {
             "name": "Melissa Franzese",
@@ -3483,9 +3483,9 @@
       },
       {
         "rank": 9,
-        "athlete_id": null,
+        "athlete_id": 6541939,
         "mark": "6.45",
-        "name": "Adam Morningoff",
+        "name": "Adam Moninghoff",
         "date": "2020-02-28"
       },
       {
@@ -3562,9 +3562,9 @@
       },
       {
         "rank": 8,
-        "athlete_id": null,
+        "athlete_id": 6541939,
         "mark": "13.12",
-        "name": "Adam Morninghoff",
+        "name": "Adam Moninghoff",
         "date": "2018-02-24"
       },
       {
@@ -3963,9 +3963,9 @@
       },
       {
         "rank": 10,
-        "athlete_id": null,
+        "athlete_id": 9251009,
         "mark": "36.81",
-        "name": "Ian Rodriquez",
+        "name": "Ian Rodriguez",
         "date": "2025-12-12"
       }
     ]
@@ -4415,8 +4415,8 @@
         "mark": "3:26.15",
         "members": [
           {
-            "name": "Tom Halleran",
-            "athlete_id": null
+            "name": "Tom Halloran",
+            "athlete_id": 4173480
           },
           {
             "name": "Zach Andrews",
@@ -4450,8 +4450,8 @@
             "athlete_id": 4506443
           },
           {
-            "name": "Tom Halleran",
-            "athlete_id": null
+            "name": "Tom Halloran",
+            "athlete_id": 4173480
           }
         ],
         "year": 2014
@@ -4511,8 +4511,8 @@
             "athlete_id": 4173463
           },
           {
-            "name": "Tom Halleran",
-            "athlete_id": null
+            "name": "Tom Halloran",
+            "athlete_id": 4173480
           },
           {
             "name": "Nick Zickgraf",
@@ -4755,11 +4755,11 @@
           },
           {
             "name": "Drew Ballinger",
-            "athlete_id": null
+            "athlete_id": 2114452
           },
           {
-            "name": "Sean Vasquez",
-            "athlete_id": null
+            "name": "Sean Vazquez",
+            "athlete_id": 2242952
           }
         ],
         "year": 2009
@@ -5049,9 +5049,9 @@
       },
       {
         "rank": 6,
-        "athlete_id": null,
+        "athlete_id": 4506444,
         "mark": "13.06",
-        "name": "Michelle Moriera",
+        "name": "Michelle Moreira",
         "date": "2016-04-23"
       },
       {
@@ -5853,9 +5853,9 @@
       },
       {
         "rank": 8,
-        "athlete_id": null,
+        "athlete_id": 1596044,
         "mark": "12:25.15",
-        "name": "Jamie Brabtson",
+        "name": "Jamie Brabston",
         "date": "2010-04-24"
       },
       {
@@ -6176,9 +6176,9 @@
       },
       {
         "rank": 9,
-        "athlete_id": null,
+        "athlete_id": 3778242,
         "mark": "10.09",
-        "name": "Kristen Salmins",
+        "name": "Kirsten Salmins",
         "date": "2012-04-07"
       },
       {
@@ -6720,8 +6720,8 @@
             "athlete_id": 4173557
           },
           {
-            "name": "Michelle Moriera",
-            "athlete_id": null
+            "name": "Michelle Moreira",
+            "athlete_id": 4506444
           },
           {
             "name": "Melissa Gibbons",
@@ -6812,8 +6812,8 @@
             "athlete_id": 1705437
           },
           {
-            "name": "Caroline Pawaloski",
-            "athlete_id": null
+            "name": "Caroline Pawalowski",
+            "athlete_id": 1705438
           },
           {
             "name": "Jenny Wehof",
@@ -6932,16 +6932,16 @@
             "athlete_id": 1705437
           },
           {
-            "name": "Caroline Pawaloski",
-            "athlete_id": null
+            "name": "Caroline Pawalowski",
+            "athlete_id": 1705438
           },
           {
             "name": "Laura Barito",
             "athlete_id": 1938387
           },
           {
-            "name": "Shanna Bearisto",
-            "athlete_id": null
+            "name": "Shanna Beairsto",
+            "athlete_id": 1596043
           }
         ],
         "year": 2010
@@ -7047,16 +7047,16 @@
             "athlete_id": 1705437
           },
           {
-            "name": "Caroline Pawaloski",
-            "athlete_id": null
+            "name": "Caroline Pawalowski",
+            "athlete_id": 1705438
           },
           {
             "name": "Laura Barito",
             "athlete_id": 1938387
           },
           {
-            "name": "Shanna Bearisto",
-            "athlete_id": null
+            "name": "Shanna Beairsto",
+            "athlete_id": 1596043
           }
         ],
         "year": 2009
@@ -7079,12 +7079,12 @@
             "athlete_id": 5486488
           },
           {
-            "name": "Samantha Rokiscsak",
-            "athlete_id": null
+            "name": "Samantha Rokicsak",
+            "athlete_id": 4992419
           },
           {
-            "name": "Jackie Enders",
-            "athlete_id": null
+            "name": "Jackie Endres",
+            "athlete_id": 5311474
           },
           {
             "name": "Paige Metzheiser",
@@ -7213,8 +7213,8 @@
         "mark": "9:43.56",
         "members": [
           {
-            "name": "Jackie Enders",
-            "athlete_id": null
+            "name": "Jackie Endres",
+            "athlete_id": 5311474
           },
           {
             "name": "Brea Veilleux",
@@ -7271,8 +7271,8 @@
             "athlete_id": 7367491
           },
           {
-            "name": "Fionna Ferrick",
-            "athlete_id": null
+            "name": "Fionna Feerick",
+            "athlete_id": 7892460
           }
         ],
         "year": 2022
@@ -9278,11 +9278,11 @@
           },
           {
             "name": "Drew Ballinger",
-            "athlete_id": null
+            "athlete_id": 2114452
           },
           {
-            "name": "Sean Vasquez",
-            "athlete_id": null
+            "name": "Sean Vazquez",
+            "athlete_id": 2242952
           },
           {
             "name": "Trevor Currie",
@@ -9365,8 +9365,8 @@
         "mark": "3:25.42",
         "members": [
           {
-            "name": "Chris Rodriquez",
-            "athlete_id": null
+            "name": "Chris Rodriguez",
+            "athlete_id": 7778115
           },
           {
             "name": "Kyle Savino",
@@ -9409,8 +9409,8 @@
             "athlete_id": 4506436
           },
           {
-            "name": "Louis Stengal",
-            "athlete_id": null
+            "name": "Louis Stengel",
+            "athlete_id": 4173507
           }
         ],
         "year": 2015
@@ -9501,8 +9501,8 @@
             "athlete_id": 4506430
           },
           {
-            "name": "Louis Stengal",
-            "athlete_id": null
+            "name": "Louis Stengel",
+            "athlete_id": 4173507
           }
         ],
         "year": 2014
