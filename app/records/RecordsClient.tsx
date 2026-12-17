@@ -289,7 +289,9 @@ function ClubRecords({ gender }: { gender: "m" | "f" }) {
                             <span className="font-sans">{r.name}</span>
                           )}
                           <span className="mt-0.5 block font-sans text-xs text-fg-muted">
-                            {r.race} · {fmtShortDate(r.date)}
+                            {r.race}
+                            {/* the date wraps as one piece, never split */}
+                            <span className="whitespace-nowrap"> · {fmtShortDate(r.date)}</span>
                           </span>
                         </td>
                         <td className="whitespace-nowrap font-mono tabular-nums">{r.mark}</td>

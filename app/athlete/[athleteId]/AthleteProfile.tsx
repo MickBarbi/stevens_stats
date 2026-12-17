@@ -323,7 +323,6 @@ const AthleteProfile = ({
                     <Trophy className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden />
                     {r.event}
                     <span className="text-fg-subtle">{surfaceLabel(r.surface)}</span>
-                    <span className="font-mono tabular-nums">{r.mark}</span>
                   </li>
                 ))}
               </ul>
