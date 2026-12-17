@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { allMeets, athletes, blogPosts, performances } from "@/lib/data";
+import { RECORDS_GENDERS, RECORDS_VIEWS, recordsHref } from "@/lib/recordsPath";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -19,7 +20,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/events`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/events/progression`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     { url: `${SITE_URL}/meet`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE_URL}/records`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    ...RECORDS_VIEWS.flatMap((v) =>
+      RECORDS_GENDERS.map((g) => ({
+        url: `${SITE_URL}${recordsHref(v, g)}`,
+        lastModified: now,
+        changeFrequency: "monthly" as const,
+        priority: v === "club" ? 0.5 : 0.8,
+      }))
+    ),
     { url: `${SITE_URL}/athlete`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/compare`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/history`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },

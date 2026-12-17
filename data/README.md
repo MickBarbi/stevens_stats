@@ -126,11 +126,16 @@ can't rank against alumni or handle relays). Array of:
 - This file is generated from the official Excel lists (see
   `scraper/`-adjacent one-off scripts / the conversion in the redesign log) but
   is committed as data and can be hand-edited.
-- Powers the `/records` page, the "Team Rank" columns on the events and athlete
+- Powers the `/records/<indoor|outdoor>/<men|women>` pages, the "Team Rank" columns on the events and athlete
   pages, and the "SR" badge (rank 1) on the home feed / athlete page.
 
+The records board's URLs are `/records/<view>/<gender>`: view `indoor`,
+`outdoor` or `club`, gender `men` or `women` (`lib/recordsPath.ts`). `/records`
+redirects to `/records/indoor/men`.
+
 **`club_records.json`** — Castle Point Racing (CPR), the Stevens alumni club's
-records. Shown on `/records` under "CPR (alumni club)" and as a chip on the
+records. Shown at `/records/club/<men|women>` ("CPR (alumni club)" in the view
+dropdown), in search, and as a chip on the
 athlete's profile. Hand-maintained; one row per record:
 
 ```json

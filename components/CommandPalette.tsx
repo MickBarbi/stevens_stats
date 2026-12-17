@@ -16,9 +16,12 @@ import {
   CalendarDays,
   Newspaper,
   Search,
+  Trophy,
   UserRound,
 } from "lucide-react";
 import { SEARCH_EVENT } from "@/lib/search";
+import { clubRecords, surfaceLabel } from "@/lib/clubRecords";
+import { genderSlug, recordsHref, RECORDS_DEFAULT } from "@/lib/recordsPath";
 
 // public/search-index.json — built by scripts/gen-search-index.mjs.
 type AthleteRow = { id: number; name: string; sub: string; alt?: string; alum?: 1 };
@@ -26,13 +29,14 @@ type MeetRow = { slug: string; name: string; sub: string };
 type PostRow = { id: number; name: string; sub: string };
 type IndexPayload = { athletes: AthleteRow[]; meets: MeetRow[]; posts: PostRow[] };
 
-type Kind = "page" | "athlete" | "meet" | "post";
+type Kind = "page" | "record" | "athlete" | "meet" | "post";
 type Common = { name: string; sub: string; href: string; _words: string[] };
 type PageHit = Common & { kind: "page" };
 type AthleteHit = Common & { kind: "athlete"; alum?: 1 };
 type MeetHit = Common & { kind: "meet" };
 type PostHit = Common & { kind: "post" };
-type Hit = PageHit | AthleteHit | MeetHit | PostHit;
+type RecordHit = Common & { kind: "record" };
+type Hit = PageHit | RecordHit | AthleteHit | MeetHit | PostHit;
 
 const PAGES: { name: string; sub: string; href: string }[] = [
   { name: "Home", sub: "Latest results feed", href: "/home" },
@@ -40,13 +44,19 @@ const PAGES: { name: string; sub: string; href: string }[] = [
   { name: "Events", sub: "Leaderboards & qualifying standards", href: "/events" },
   { name: "Progression", sub: "Team best by year, event by event", href: "/events/progression" },
   { name: "Meets", sub: "Every meet, newest first", href: "/meet" },
-  { name: "Top 10", sub: "All-time top-ten board", href: "/records" },
+  { name: "Top 10", sub: "All-time top-ten board, indoor & outdoor", href: RECORDS_DEFAULT },
+  {
+    name: "CPR club records",
+    sub: "Castle Point Racing, the alumni club",
+    href: recordsHref("club", "men"),
+  },
   { name: "Athletes", sub: "Browse every athlete", href: "/athlete" },
   { name: "Compare", sub: "Two athletes head to head", href: "/compare" },
 ];
 
 const KIND_LABEL: Record<Kind, string> = {
   page: "Pages",
+  record: "Club records",
   athlete: "Athletes",
   meet: "Meets",
   post: "News",
@@ -86,6 +96,23 @@ const PAGE_HITS: PageHit[] = PAGES.map((p) => ({
   ...p,
   kind: "page" as const,
   _words: words(p.name, p.sub),
+}));
+
+// Castle Point Racing club records — a small file bundled with the palette, so
+// these match without waiting for the search index. "ruben", "marathon",
+// "cpr", "castle point" and "women 4 mile" all find them.
+const RECORD_HITS: RecordHit[] = clubRecords.map((r) => ({
+  kind: "record" as const,
+  name: `${r.event} · ${surfaceLabel(r.surface)}`,
+  sub: `${r.name} · ${r.mark} · CPR ${r.gender === "f" ? "women" : "men"}`,
+  href: recordsHref("club", genderSlug(r.gender)),
+  _words: words(
+    r.event,
+    surfaceLabel(r.surface),
+    r.name,
+    r.gender === "f" ? "women" : "men",
+    "cpr castle point racing club record"
+  ),
 }));
 
 let cache: { athletes: AthleteHit[]; meets: MeetHit[]; posts: PostHit[] } | null =
@@ -132,7 +159,9 @@ function Icon({ kind }: { kind: Kind }) {
         ? CalendarDays
         : kind === "post"
           ? Newspaper
-          : ArrowRight;
+          : kind === "record"
+            ? Trophy
+            : ArrowRight;
   return <C className="h-4 w-4" aria-hidden />;
 }
 
@@ -199,6 +228,7 @@ export default function CommandPalette() {
     return [
       ...rank(PAGE_HITS, 6),
       ...rank(index.athletes, 6),
+      ...rank(RECORD_HITS, 4),
       ...rank(index.meets, 6),
       ...rank(index.posts, 4),
     ];
@@ -267,7 +297,7 @@ export default function CommandPalette() {
                     fold(query).length > 0 &&
                     (i === 0 || results[i - 1].kind !== hit.kind);
                   return (
-                    <Fragment key={`${hit.kind}:${hit.href}`}>
+                    <Fragment key={`${hit.kind}:${hit.href}:${hit.name}:${hit.sub}`}>
                       {showHeader && (
                         <div className="px-3 pb-1 pt-3 text-[0.65rem] font-semibold uppercase tracking-wide text-fg-subtle first:pt-1">
                           {KIND_LABEL[hit.kind]}

@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Trophy } from "lucide-react";
 import { seasonYearOf } from "@/lib/season";
 import type { TopTenList, TopTenEntry } from "@/lib/data";
 import PageHeader from "@/components/ui/PageHeader";
 import EmptyState from "@/components/ui/EmptyState";
 import { clubRecords, CLUB_SURFACES } from "@/lib/clubRecords";
+import { recordsHref, type RecordsGender, type RecordsView } from "@/lib/recordsPath";
 
 const CURRENT_SEASON_YEAR = seasonYearOf(new Date());
 
@@ -79,10 +81,19 @@ const nameCol = (l: TopTenList, e: TopTenList["entries"][number]) => {
   return <span className="font-sans">{e.name}</span>;
 };
 
-export default function RecordsClient() {
-  const [gender, setGender] = useState<"m" | "f">("m");
-  // "cpr" = the alumni club's records (Castle Point Racing), not a season
-  const [season, setSeason] = useState<"indoor" | "outdoor" | "cpr">("outdoor");
+// The view and gender come from the URL (/records/<view>/<gender>) so every
+// combination can be linked and shared; the dropdowns navigate between them.
+export default function RecordsClient({
+  view,
+  gender: genderSlug,
+}: {
+  view: RecordsView;
+  gender: RecordsGender;
+}) {
+  const router = useRouter();
+  const gender = genderSlug === "women" ? "f" : "m";
+  const season = view; // "indoor" | "outdoor" | "club" (Castle Point Racing)
+  const go = (v: RecordsView, g: RecordsGender) => router.push(recordsHref(v, g), { scroll: false });
   const [lists, setLists] = useState<TopTenList[] | null>(null);
 
   useEffect(() => {
@@ -102,12 +113,12 @@ export default function RecordsClient() {
 
   return (
     <div>
-      <PageHeader title={season === "cpr" ? "CPR Club Records" : "Top 10"}>
+      <PageHeader title={season === "club" ? "CPR Club Records" : "Top 10"}>
         <select
           aria-label="Gender"
           className="field-select"
           value={gender}
-          onChange={(e) => setGender(e.target.value as "m" | "f")}
+          onChange={(e) => go(view, e.target.value === "f" ? "women" : "men")}
         >
           <option value="m">Men</option>
           <option value="f">Women</option>
@@ -116,15 +127,15 @@ export default function RecordsClient() {
           aria-label="Season"
           className="field-select"
           value={season}
-          onChange={(e) => setSeason(e.target.value as "indoor" | "outdoor" | "cpr")}
+          onChange={(e) => go(e.target.value as RecordsView, genderSlug)}
         >
           <option value="indoor">Indoor</option>
           <option value="outdoor">Outdoor</option>
-          <option value="cpr">CPR (alumni club)</option>
+          <option value="club">CPR (alumni club)</option>
         </select>
       </PageHeader>
 
-      {season === "cpr" ? (
+      {season === "club" ? (
         <ClubRecords gender={gender} />
       ) : (
         <>

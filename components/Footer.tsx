@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { latestMarkDate } from "@/lib/data";
 import { SITE_NAME } from "@/lib/site";
+import { RECORDS_DEFAULT } from "@/lib/recordsPath";
 
 const LINKS = [
   { href: "/home", label: "Home" },
   { href: "/roster", label: "Roster" },
   { href: "/events", label: "Events" },
   { href: "/meet", label: "Meets" },
-  { href: "/records", label: "Top 10" },
+  { href: RECORDS_DEFAULT, label: "Top 10" },
   { href: "/compare", label: "Compare" },
 ];
 

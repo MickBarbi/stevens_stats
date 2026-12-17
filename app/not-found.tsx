@@ -1,12 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import DesignerLogo from "../public/Designer.jpeg";
+import { RECORDS_DEFAULT } from "@/lib/recordsPath";
 
 const LINKS = [
   { href: "/home", label: "Home" },
   { href: "/roster", label: "Roster" },
   { href: "/meet", label: "Meets" },
-  { href: "/records", label: "Top 10" },
+  { href: RECORDS_DEFAULT, label: "Top 10" },
   { href: "/athlete", label: "Athletes" },
 ];
 

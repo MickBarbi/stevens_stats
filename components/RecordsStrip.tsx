@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Trophy } from "lucide-react";
-import { seasonHighlights, type SeasonRecord } from "@/lib/data";
+import { currentSeason, seasonHighlights, type SeasonRecord } from "@/lib/data";
+import { recordsHref } from "@/lib/recordsPath";
 
 const fmtDate = (iso: string) =>
   new Date(iso + "T00:00:00").toLocaleDateString(undefined, {
@@ -103,7 +104,8 @@ export default function RecordsStrip() {
       </div>
 
       <p className="mt-3 text-sm">
-        <Link href="/records" className="text-link hover:underline">
+        {/* open the board on the season in progress (indoor Sept–Feb) */}
+        <Link href={recordsHref(currentSeason())} className="text-link hover:underline">
           {records.length} school records · {topTenCount} top-10 marks this
           season — see the all-time board →
         </Link>

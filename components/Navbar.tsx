@@ -15,7 +15,7 @@ const LINKS = [
   { href: "/roster", label: "Roster" },
   { href: "/events", label: "Events" },
   { href: "/meet", label: "Meets" },
-  { href: "/records", label: "Top 10" },
+  { href: "/records", label: "Top 10" }, // redirects to /records/indoor/men; the prefix keeps the tab lit on every view
   { href: "/athlete", label: "Athletes" },
   { href: "/compare", label: "Compare" },
   { href: "/history", label: "History" },

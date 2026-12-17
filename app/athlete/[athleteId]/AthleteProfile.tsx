@@ -13,6 +13,7 @@ import {
 import AthletePicker from "../AthletePicker";
 import { alumniLabel, isFormerAthlete, type EventRankMap } from "@/lib/athlete";
 import { clubRecordsFor, surfaceLabel } from "@/lib/clubRecords";
+import { genderSlug, recordsHref } from "@/lib/recordsPath";
 import type {
   Athlete,
   PickerAthlete,
@@ -313,16 +314,24 @@ const AthleteProfile = ({
           {cprRecords.length > 0 && (
             <div className="mt-4">
               <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-fg-muted">
-                <Link href="/records" className="hover:text-fg hover:underline">
+                <Link
+                  href={recordsHref("club", genderSlug(athlete.sex))}
+                  className="hover:text-fg hover:underline"
+                >
                   Castle Point Racing club records
                 </Link>
               </h2>
               <ul className="flex flex-wrap gap-2">
                 {cprRecords.map((r) => (
-                  <li key={`${r.surface}-${r.event}`} className="chip">
-                    <Trophy className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden />
-                    {r.event}
-                    <span className="text-fg-subtle">{surfaceLabel(r.surface)}</span>
+                  <li key={`${r.surface}-${r.event}`}>
+                    <Link
+                      href={recordsHref("club", genderSlug(r.gender))}
+                      className="chip transition-colors hover:border-link hover:text-fg"
+                    >
+                      <Trophy className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden />
+                      {r.event}
+                      <span className="text-fg-subtle">{surfaceLabel(r.surface)}</span>
+                    </Link>
                   </li>
                 ))}
               </ul>

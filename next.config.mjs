@@ -25,6 +25,13 @@ const nextConfig = {
         destination: '/home',
         permanent: true, // Use a 301 status code for SEO-friendly permanent redirection
       },
+      {
+        // the records board lives at /records/<indoor|outdoor|club>/<men|women>;
+        // temporary (307) so the default view can change without stale caches
+        source: '/records',
+        destination: '/records/indoor/men',
+        permanent: false,
+      },
     ];
   },
 };
