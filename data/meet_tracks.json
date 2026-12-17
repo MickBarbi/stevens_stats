@@ -1,8 +1,18 @@
 {
+ "1934": {
+  "track": "flat",
+  "size": 180,
+  "meet": "Coast Guard Academy Invitational 2"
+ },
  "3010": {
   "track": "flat",
   "size": 200,
   "meet": "NYC Gotham Cup"
+ },
+ "3339": {
+  "track": "banked",
+  "size": 200,
+  "meet": "New Balance NYU Fastrack Invitational"
  },
  "5446": {
   "track": "banked",
