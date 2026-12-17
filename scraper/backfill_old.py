@@ -77,20 +77,36 @@ def _split_name(raw: str) -> tuple[str, str]:
     return first.title() if first.isupper() else first, last.title() if last.isupper() else last
 
 
+def _own_cells(tr):
+    """The row's own cells. Old pages leave <tr>s unclosed, so html.parser nests
+    every later row inside the first one: a whole heat would read as one row
+    (with one Stevens link in it). Only the row's direct <td>s are its own."""
+    return tr.find_all(["td", "th"], recursive=False)
+
+
 def parse_stevens_athletes(soup) -> dict[int, tuple[str, str, str | None]]:
     """{athlete_id: (first, last, class_year)} for every row with a Stevens team link."""
     out: dict[int, tuple[str, str, str | None]] = {}
     for tr in soup.find_all("tr"):
-        html = str(tr)
-        if not _STEVENS_TEAM.search(html):
+        cells = _own_cells(tr)
+        if not any(_STEVENS_TEAM.search(str(td)) for td in cells):
             continue
-        cls = _CLASS.search(tr.get_text(" ", strip=True))
-        for a in tr.find_all("a", href=True):
+        cls = _CLASS.search(" ".join(td.get_text(" ", strip=True) for td in cells))
+        for a in (a for td in cells for a in td.find_all("a", href=True)):
             m = _ATHLETE.search(a["href"])
             if m and a.get_text(strip=True):
                 first, last = _split_name(a.get_text(" ", strip=True))
                 out.setdefault(int(m.group(1)), (first, last, cls.group(0) if cls else None))
     return out
+
+
+def is_stevens_profile(athlete_id: int) -> bool | None:
+    """Does the athlete's own TFRRS page name Stevens as their team? None = no page.
+    The real guard against strays: a parse slip on an event page can't get past it."""
+    soup = tfrrs.fetch(f"{tfrrs.TFRRS_BASE}/athletes/{athlete_id}")
+    if soup is None:
+        return None
+    return any(_STEVENS_TEAM.search(a["href"]) for a in soup.find_all("a", href=True))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -131,6 +147,18 @@ def main(argv: list[str] | None = None) -> int:
         if checked == 10 and misses == 10:
             sys.exit("parser found none of the known athletes on 10 pages — HTML changed? aborting")
 
+    # Confirm each candidate on their own profile; the check must pass for a
+    # known teammate first, or the profile HTML has changed and we stop.
+    probe = next(iter(pages.values()), None)
+    if found and probe is not None and not is_stevens_profile(probe):
+        sys.exit(f"profile check failed for known teammate {probe} — HTML changed? aborting")
+    for aid in sorted(found):
+        ok = is_stevens_profile(aid)
+        if not ok:
+            first, last, *_ = found.pop(aid)
+            print(f"  rejected {aid} {first} {last}: profile "
+                  f"{'not found' if ok is None else 'is not a Stevens athlete'}")
+
     VISITED.write_text(json.dumps(sorted(visited)), encoding="utf-8")
     NEW_IDS.write_text(" ".join(str(i) for i in sorted(found)), encoding="utf-8")
     if found:
@@ -139,7 +167,7 @@ def main(argv: list[str] | None = None) -> int:
             for aid, (first, last, sex, cls) in sorted(found.items()):
                 w.writerow([aid, first, last, cls or "", sex, 0])
     print(f"\nself-check: known teammate found on {checked - misses}/{checked} pages")
-    print(f"{len(found)} new athlete(s) added to {ROSTER.name} as alumni")
+    print(f"{len(found)} new athlete(s) confirmed and added to {ROSTER.name} as alumni")
     return 0
 
 
