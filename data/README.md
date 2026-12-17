@@ -129,6 +129,27 @@ can't rank against alumni or handle relays). Array of:
 - Powers the `/records` page, the "Team Rank" columns on the events and athlete
   pages, and the "SR" badge (rank 1) on the home feed / athlete page.
 
+**`club_records.json`** — Castle Point Racing (CPR), the Stevens alumni club's
+records. Shown on `/records` under "CPR (alumni club)" and as a chip on the
+athlete's profile. Hand-maintained; one row per record:
+
+```json
+{ "gender": "m", "surface": "road", "event": "Marathon", "athlete_id": 7367484,
+  "name": "Ronnie Melao", "mark": "2:34:27",
+  "race": "ACCR Philadelphia Marathon", "date": "2025-11-22" }
+```
+
+- `surface` is `"road"`, `"track"`, `"short_track"` or `"xc"` — the page groups
+  by it, in that order. Within a surface, rows show in file order.
+- `mark` is free text, shown exactly as written (one record per event, so
+  nothing is compared or ranked). `date` is `YYYY-MM-DD`.
+- `athlete_id` links the name to `/athlete/<id>`; `null` for someone not on the
+  site.
+- Only rows that exist are shown: no placeholder for an event without a record,
+  and a surface with no rows for that gender is left out.
+- Never counted in Team Rank, the "SR" badge or the home records strip — those
+  read `top10.json` only.
+
 **`coaches.json`** — head-coach timeline shown on `/history` (most-recent-first
 — storage order doesn't matter, the page sorts by `start_year` descending),
 hand-typed from the program's newspaper archive (`scraper/archives/batches/`).

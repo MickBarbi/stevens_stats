@@ -7,6 +7,7 @@ import { seasonYearOf } from "@/lib/season";
 import type { TopTenList, TopTenEntry } from "@/lib/data";
 import PageHeader from "@/components/ui/PageHeader";
 import EmptyState from "@/components/ui/EmptyState";
+import { clubRecords, CLUB_SURFACES } from "@/lib/clubRecords";
 
 const CURRENT_SEASON_YEAR = seasonYearOf(new Date());
 
@@ -80,7 +81,8 @@ const nameCol = (l: TopTenList, e: TopTenList["entries"][number]) => {
 
 export default function RecordsClient() {
   const [gender, setGender] = useState<"m" | "f">("m");
-  const [season, setSeason] = useState<"indoor" | "outdoor">("outdoor");
+  // "cpr" = the alumni club's records (Castle Point Racing), not a season
+  const [season, setSeason] = useState<"indoor" | "outdoor" | "cpr">("outdoor");
   const [lists, setLists] = useState<TopTenList[] | null>(null);
 
   useEffect(() => {
@@ -100,7 +102,7 @@ export default function RecordsClient() {
 
   return (
     <div>
-      <PageHeader title="Top 10">
+      <PageHeader title={season === "cpr" ? "CPR Club Records" : "Top 10"}>
         <select
           aria-label="Gender"
           className="field-select"
@@ -114,12 +116,18 @@ export default function RecordsClient() {
           aria-label="Season"
           className="field-select"
           value={season}
-          onChange={(e) => setSeason(e.target.value as "indoor" | "outdoor")}
+          onChange={(e) => setSeason(e.target.value as "indoor" | "outdoor" | "cpr")}
         >
           <option value="indoor">Indoor</option>
           <option value="outdoor">Outdoor</option>
+          <option value="cpr">CPR (alumni club)</option>
         </select>
       </PageHeader>
+
+      {season === "cpr" ? (
+        <ClubRecords gender={gender} />
+      ) : (
+        <>
 
       <p className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-fg-muted">
         <span className="inline-flex items-center gap-1.5">
@@ -210,6 +218,90 @@ export default function RecordsClient() {
           ))}
         </div>
       )}
+        </>
+      )}
     </div>
+  );
+}
+
+// ---- Castle Point Racing (alumni club) records ------------------------------
+const fmtShortDate = (iso: string): string => {
+  const d = new Date(`${iso}T00:00:00`);
+  return Number.isNaN(d.getTime())
+    ? iso
+    : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+};
+
+// One record per event, grouped by surface. Only what exists is shown: a
+// surface with no records for this gender is left out entirely.
+function ClubRecords({ gender }: { gender: "m" | "f" }) {
+  const mine = clubRecords.filter((r) => r.gender === gender);
+  const sections = CLUB_SURFACES.map((s) => ({
+    ...s,
+    rows: mine.filter((r) => r.surface === s.key),
+  })).filter((s) => s.rows.length > 0);
+
+  return (
+    <>
+      <p className="mb-6 max-w-2xl text-sm text-fg-muted">
+        Club records of <strong className="text-fg">Castle Point Racing</strong>, the
+        Stevens alumni running club — post-collegiate marks, kept separate from the
+        program&apos;s all-time lists.
+      </p>
+      {sections.length === 0 ? (
+        <EmptyState icon={Trophy} title="No club records yet">
+          Try the other gender.
+        </EmptyState>
+      ) : (
+        <div className="space-y-8">
+          {sections.map((s) => (
+            <section key={s.key}>
+              <h2 className="mb-1 text-2xl font-bold text-brand">{s.label}</h2>
+              <div className="overflow-x-auto">
+                <table className="data-table">
+                  <caption className="sr-only">
+                    Castle Point Racing club records — {gender === "m" ? "men" : "women"},{" "}
+                    {s.label.toLowerCase()}
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" className="text-left">
+                        Event
+                      </th>
+                      <th scope="col" className="text-left">
+                        Athlete
+                      </th>
+                      <th scope="col">Mark</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {s.rows.map((r) => (
+                      <tr key={`${r.surface}-${r.event}`}>
+                        <td className="whitespace-nowrap text-left font-semibold">
+                          {r.event}
+                        </td>
+                        {/* race + date ride under the name: five columns
+                            don't fit a phone */}
+                        <td className="text-left">
+                          {r.athlete_id ? (
+                            athleteLink(r.athlete_id, r.name)
+                          ) : (
+                            <span className="font-sans">{r.name}</span>
+                          )}
+                          <span className="mt-0.5 block font-sans text-xs text-fg-muted">
+                            {r.race} · {fmtShortDate(r.date)}
+                          </span>
+                        </td>
+                        <td className="whitespace-nowrap font-mono tabular-nums">{r.mark}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
+    </>
   );
 }
