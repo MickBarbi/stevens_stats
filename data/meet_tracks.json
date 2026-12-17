@@ -1,8 +1,18 @@
 {
+ "1934": {
+  "track": "flat",
+  "size": 180,
+  "meet": "Coast Guard Academy Invitational 2"
+ },
  "3010": {
   "track": "flat",
   "size": 200,
   "meet": "NYC Gotham Cup"
+ },
+ "3339": {
+  "track": "banked",
+  "size": 200,
+  "meet": "New Balance NYU Fastrack Invitational"
  },
  "5446": {
   "track": "banked",
@@ -234,10 +244,20 @@
   "size": 200,
   "meet": "Wesleyan Invitational 3"
  },
+ "27502": {
+  "track": "flat",
+  "size": 160,
+  "meet": "Albright College Invitational"
+ },
  "27681": {
   "track": "flat",
   "size": 200,
   "meet": "ESU Deschriver Indoor Invite"
+ },
+ "27973": {
+  "track": "flat",
+  "size": 200,
+  "meet": "Franklin Marshall Coach I Open"
  },
  "27999": {
   "track": "banked",
@@ -263,6 +283,11 @@
   "track": "flat",
   "size": 200,
   "meet": "2014 Deneault Memorial Cornell"
+ },
+ "31545": {
+  "track": "flat",
+  "size": 160,
+  "meet": "Albright College Invitational"
  },
  "31552": {
   "track": "flat",
@@ -348,6 +373,11 @@
   "track": "flat",
   "size": 200,
   "meet": "Princeton Invitational College"
+ },
+ "36621": {
+  "track": "flat",
+  "size": 160,
+  "meet": "Albright College Invitational"
  },
  "36711": {
   "track": "banked",
