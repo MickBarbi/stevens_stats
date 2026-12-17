@@ -110,6 +110,26 @@ page and Top 10 links but stay out of the roster, events leaderboards and home
 feed (those filter on `active`). Fill in `graduation_year` / `status` / `bio` by
 hand in `data/athletes.json` — the merge preserves them.
 
+### Athletes from before the rosters (pre fall 2009)
+
+TFRRS's oldest Stevens roster page is 2009-10, so earlier alumni are on no
+roster. `backfill_old.py` finds them from old event results pages instead:
+it reads every pre-2010 result page our athletes' histories link to, takes the
+rows whose team link is exactly Stevens' team page (`NJ_college_{m,f}_Stevens`
+— *not* any URL ending in "Stevens": Thaddeus Stevens, a PA junior college,
+ran many of the same meets), rejects anyone whose own profile names another
+team, and adds the rest to `roster_raw.csv` as alumni. Their histories link
+more old meets, so repeat until a round finds nobody:
+
+```bash
+python backfill_old.py && python history.py --ids $(cat data/backfill_new_ids.txt)
+# ...repeat, then:
+python load.py && python dedupe_scan.py && python top10_relink.py
+```
+
+Done once (Dec 2026: 48 athletes, 5 of them duplicate ids). Only re-run if
+older results get added to TFRRS.
+
 ### Duplicate athletes (one person, two+ TFRRS ids)
 
 TFRRS re-issues an athlete id on re-registration and did a mass split around
@@ -120,6 +140,10 @@ TFRRS re-issues an athlete id on re-registration and did a mass split around
 python dedupe_scan.py            # cluster by name, show the candidates
 python dedupe_scan.py --write    # (re)generate athlete_aliases.csv
 ```
+
+Careful: aliases already folded by `load.py` no longer show up as clusters, so
+`--write` on a loaded dataset *drops* them. To add new ones, run without
+`--write` and append the rows by hand.
 
 `athlete_aliases.csv` is `alias_id,canonical_id,note`. `--write` pre-fills it
 (canonical = the id with the most marks) and comments out clusters whose
