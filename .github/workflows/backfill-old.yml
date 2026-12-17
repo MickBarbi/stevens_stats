@@ -1,7 +1,7 @@
 # ONE-OFF (side branch only): pull in Stevens athletes from before TFRRS's
 # team rosters begin (fall 2009) via old event results pages. Commits the
 # rebuilt data back to this branch for review. Delete after it has run.
-# Run 2: stricter row parsing + profile check (run 1 swept in non-Stevens).
+# Run 3: exact team URL (run 2 matched Thaddeus Stevens), lenient profile check.
 name: Backfill pre-2009 athletes
 on:
   push:

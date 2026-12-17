@@ -42,7 +42,10 @@ NEW_IDS = DATA_DIR / "backfill_new_ids.txt"
 ALIASES = HERE / "athlete_aliases.csv"
 
 _ATHLETE = re.compile(r"/athletes/(\d+)")
-_STEVENS_TEAM = re.compile(r"/teams/[^\"']*_Stevens\b", re.I)
+# Exactly our team pages. A looser "_Stevens" match also hits Thaddeus Stevens
+# (PA_jcollege_m_Thaddeus_Stevens), a PA junior college at the same meets.
+_STEVENS_TEAM = re.compile(r"/teams/(?:tf|xc)/NJ_college_[mf]_Stevens\.html", re.I)
+_ANY_TEAM = re.compile(r"/teams/(?:tf|xc)/[^\"'/]+\.html", re.I)
 _CLASS = re.compile(r"\b(FR|SO|JR|SR|GR)(?:-\d)?\b")
 
 
@@ -101,12 +104,14 @@ def parse_stevens_athletes(soup) -> dict[int, tuple[str, str, str | None]]:
 
 
 def is_stevens_profile(athlete_id: int) -> bool | None:
-    """Does the athlete's own TFRRS page name Stevens as their team? None = no page.
-    The real guard against strays: a parse slip on an event page can't get past it."""
+    """Second guard: False if the athlete's own TFRRS page names another team.
+    Pre-2009 profiles often name no team at all; those pass on the strength of
+    the event-page row. None = the page didn't load."""
     soup = tfrrs.fetch(f"{tfrrs.TFRRS_BASE}/athletes/{athlete_id}")
     if soup is None:
         return None
-    return any(_STEVENS_TEAM.search(a["href"]) for a in soup.find_all("a", href=True))
+    teams = [a["href"] for a in soup.find_all("a", href=True) if _ANY_TEAM.search(a["href"])]
+    return not teams or any(_STEVENS_TEAM.search(t) for t in teams)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -157,7 +162,7 @@ def main(argv: list[str] | None = None) -> int:
         if not ok:
             first, last, *_ = found.pop(aid)
             print(f"  rejected {aid} {first} {last}: profile "
-                  f"{'not found' if ok is None else 'is not a Stevens athlete'}")
+                  f"{'not found' if ok is None else 'names another team'}")
 
     VISITED.write_text(json.dumps(sorted(visited)), encoding="utf-8")
     NEW_IDS.write_text(" ".join(str(i) for i in sorted(found)), encoding="utf-8")
