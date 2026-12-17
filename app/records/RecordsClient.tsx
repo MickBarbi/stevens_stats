@@ -265,36 +265,47 @@ function ClubRecords({ gender }: { gender: "m" | "f" }) {
                   </caption>
                   <thead>
                     <tr>
-                      <th scope="col" className="text-left">
+                      {/* w-px: Event and Mark shrink to their content so the
+                          middle column gets every spare pixel */}
+                      <th scope="col" className="w-px px-2 text-left sm:px-3">
                         Event
                       </th>
-                      <th scope="col" className="text-left">
+                      <th scope="col" className="px-2 text-left sm:px-3">
                         Athlete
                       </th>
-                      <th scope="col">Mark</th>
+                      <th scope="col" className="w-px px-2 sm:px-3">
+                        Mark
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
                     {s.rows.map((r) => (
                       <tr key={`${r.surface}-${r.event}`}>
-                        <td className="whitespace-nowrap text-left font-semibold">
+                        {/* phones: event may wrap ("Half / Marathon") and the
+                            padding tightens, so the middle column gets the room */}
+                        <td className="px-2 text-left font-semibold sm:whitespace-nowrap sm:px-3">
                           {r.event}
                         </td>
                         {/* race + date ride under the name: five columns
                             don't fit a phone */}
-                        <td className="text-left">
+                        <td className="px-2 text-left sm:px-3">
                           {r.athlete_id ? (
                             athleteLink(r.athlete_id, r.name)
                           ) : (
                             <span className="font-sans">{r.name}</span>
                           )}
-                          <span className="mt-0.5 block font-sans text-xs text-fg-muted">
+                          {/* race on its own line, date always on the next:
+                              a race name only wraps if it can't fit at all */}
+                          <span className="race mt-0.5 block font-sans text-xs text-fg-muted">
                             {r.race}
-                            {/* the date wraps as one piece, never split */}
-                            <span className="whitespace-nowrap"> · {fmtShortDate(r.date)}</span>
+                          </span>
+                          <span className="block whitespace-nowrap font-sans text-xs text-fg-subtle">
+                            {fmtShortDate(r.date)}
                           </span>
                         </td>
-                        <td className="whitespace-nowrap font-mono tabular-nums">{r.mark}</td>
+                        <td className="whitespace-nowrap px-2 font-mono tabular-nums sm:px-3">
+                          {r.mark}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
