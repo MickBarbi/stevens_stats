@@ -262,11 +262,12 @@
     "event": "4x800 Relay",
     "gender": "f",
     "team": null,
-    "mark": 584.86,
-    "place": 2,
+    "mark": 642.13,
+    "place": 6,
     "round": null,
     "legs": [],
-    "link": "https://www.tfrrs.org/results/7565/493642/NYC_Gotham_Cup/Womens-4-x-800-Relay"
+    "link": "https://www.tfrrs.org/results/7565/493642/NYC_Gotham_Cup/Womens-4-x-800-Relay",
+    "note": "hand fix: TFRRS has Stevens 2nd in 9:44.86 and Albany 6th in 10:42.13; the two are swapped (Albany ran 9:11 outdoors that year)"
    }
   ]
  },

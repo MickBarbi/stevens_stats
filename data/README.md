@@ -126,7 +126,8 @@ is fetched once.
   That time takes the list's entry for the year if it matches, or is a pending
   top-10 time if it beats what the list has for that year (reported like
   individual marks; see `top10_exclusions.json` for times that don't count).
-- Hand edits stick: correct an entry and it is not re-fetched. A meet with a
+- Hand edits stick: correct an entry and it is not re-fetched (add a `note`
+  on the relay saying what was fixed and why). A meet with a
   relay page that failed to load lists it under `failed` and is tried again on
   the next runs (three tries in all).
 
