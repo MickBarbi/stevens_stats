@@ -56,7 +56,7 @@ top-ten lists · results refreshed automatically every weekend.
   all-time" marks, this season's MAC / AARTFC qualifiers, and an event filter.
   Prev / next through the roster, share and compare buttons, and a generated
   social-share card per athlete. Current athletes have their own RSS feed of
-  results (`/athlete/<id>/feed.xml`, "Follow" on the results log).
+  results (`/athlete/<id>/feed.xml`).
 - **Events**: season and all-time leaderboards for every event, indoor and
   outdoor, with all-time team ranks, banked-track markers, and the MAC / AARTFC
   qualifying standards (banked and flat) marked on the list.
@@ -68,7 +68,9 @@ top-ten lists · results refreshed automatically every weekend.
   with results by event and badges for bests.
 - **RSS feed** (`/feed.xml`): an item per week of meets (the home recap's
   totals and standouts) and one per new school-record or all-time top-10
-  mark. Feed readers find it from any page; "Follow results (RSS)" on Meets.
+  mark. There are no visible links (most fans don't use feed readers), but
+  feed readers find it from any page's `<head>`, as they do an athlete's own
+  feed on their profile. They're also the source for a future email digest.
 - **Top 10**: the official all-time top-ten board for every event, gender and
   season, relays included; one page each at `/records/<indoor|outdoor>/<men|women>`.
   Names link to profiles, marks to the TFRRS result.

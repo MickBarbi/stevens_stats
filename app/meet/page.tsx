@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarPlus, ExternalLink, Rss } from "lucide-react";
+import { CalendarPlus, ExternalLink } from "lucide-react";
 import { allMeets, linkedSchedule, schedule, seasonYearOf } from "@/lib/data";
 import { SITE_URL, pageMetadata } from "@/lib/site";
 import {
@@ -114,23 +114,13 @@ export default function MeetsIndexPage() {
             <h2 className="section-title">
               {schedule.season ? `${schedule.season.replace("-", "–")} ` : ""}Schedule
             </h2>
-            <span className="flex flex-wrap gap-x-4 gap-y-1">
-              <a
-                href={CALENDAR}
-                className="inline-flex items-center gap-1.5 text-sm text-link hover:underline"
-              >
-                <CalendarPlus className="h-4 w-4" aria-hidden />
-                Subscribe in your calendar
-              </a>
-              <a
-                href="/feed.xml"
-                title="An RSS feed: paste this link into a feed reader to get each weekend's results"
-                className="inline-flex items-center gap-1.5 text-sm text-link hover:underline"
-              >
-                <Rss className="h-4 w-4" aria-hidden />
-                Follow results (RSS)
-              </a>
-            </span>
+            <a
+              href={CALENDAR}
+              className="inline-flex items-center gap-1.5 text-sm text-link hover:underline"
+            >
+              <CalendarPlus className="h-4 w-4" aria-hidden />
+              Subscribe in your calendar
+            </a>
           </div>
           <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised">
             {upcoming.map((m) => (

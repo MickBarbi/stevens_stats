@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Rss } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import type { LogMeet, LogRow, LogSeason, ResultsLog as Log } from "@/lib/data";
 import {
   formatMark,
@@ -222,15 +222,7 @@ const onlyEvent = (seasons: LogSeason[], eventId: number): LogSeason[] =>
     })
     .filter((s) => s.meets.length > 0);
 
-export default function ResultsLog({
-  log,
-  feed,
-  name,
-}: {
-  log: Log;
-  feed: string | null; // this athlete's RSS feed (current athletes only)
-  name: string;
-}) {
+export default function ResultsLog({ log }: { log: Log }) {
   const [event, setEvent] = useState<number | null>(null);
   const seasons = event == null ? log.seasons : onlyEvent(log.seasons, event);
   const meetCount = log.seasons.reduce((n, s) => n + s.meets.length, 0);
@@ -239,18 +231,8 @@ export default function ResultsLog({
     <section id="results" className="scroll-mt-[calc(104px+env(safe-area-inset-top))]">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="section-title">Results</h2>
-        <span className="flex flex-wrap items-baseline gap-x-3 text-sm text-fg-subtle">
+        <span className="text-sm text-fg-subtle">
           {plural(meetCount, "meet")} · {plural(log.seasons.length, "season")}
-          {feed && (
-            <a
-              href={feed}
-              title={`An RSS feed: paste this link into a feed reader to get ${name}'s new results`}
-              className="inline-flex items-center gap-1 text-link hover:underline"
-            >
-              <Rss className="h-3.5 w-3.5 self-center" aria-hidden />
-              Follow
-            </a>
-          )}
         </span>
       </div>
 
