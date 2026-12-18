@@ -47,8 +47,11 @@ top-ten lists · results refreshed automatically every weekend.
 - **Athlete profiles**: a player card (photo, class year or alumni status,
   headline event with PB and all-time rank), a tile per event with indoor /
   outdoor / season bests and all-time ranks, and time-scaled progression charts
-  that show how long each improvement took. Prev / next through the roster,
-  share and compare buttons, and a generated social-share card per athlete.
+  that show how long each improvement took. A meet-by-meet results log by
+  season (latest open), with PBs and how much they improved, SBs, "#N
+  all-time" marks, this season's MAC / AARTFC qualifiers, and an event filter.
+  Prev / next through the roster, share and compare buttons, and a generated
+  social-share card per athlete.
 - **Events**: season and all-time leaderboards for every event, indoor and
   outdoor, with all-time team ranks, banked-track markers, and the MAC / AARTFC
   qualifying standards (banked and flat) marked on the list.
@@ -216,13 +219,23 @@ needed at runtime beyond the Cloudinary cloud name.
 Settings only the owner can change (GitHub page, Vercel domains) are tracked in
 [`docs/TODO.md`](docs/TODO.md).
 
-- Cross country results (XC meets, course bests, XC all-time lists).
-- The Stute newspaper archive (505 transcribed clippings in
-  `scraper/archives/`) as a "From the archives" timeline.
-- Automatic "would make the top 10" flags after each refresh.
-- A meet-by-meet results log on each profile.
-- Real brand assets to replace the placeholders
-  ([`docs/BRAND_ASSETS.md`](docs/BRAND_ASSETS.md)).
+Next up, in order (best value for the effort first):
+
+1. Upcoming schedule from stevensducks.com and a "last weekend" recap card.
+2. RSS feed of new results and new top-10 marks.
+3. Relay results on meet pages, the home feed and profiles (read from TFRRS
+   meet pages; athlete pages don't list relays).
+4. The Stute newspaper archive (505 transcribed clippings in
+   `scraper/archives/`) as a "From the archives" timeline.
+5. Cross country results (XC meets, course bests, team scores, XC all-time
+   lists).
+6. More Castle Point Racing: roster, race results, links to alumni profiles.
+7. Email digest (needs a sending service).
+8. Real brand assets to replace the placeholders
+   ([`docs/BRAND_ASSETS.md`](docs/BRAND_ASSETS.md)).
+
+Also possible: places (1st, 3rd in heat) on results, which the scraper
+doesn't save yet.
 
 ## Author
 

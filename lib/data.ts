@@ -664,10 +664,41 @@ export const allTimeOf = (
   _pendingById ??= new Map(pendingTop10().map((x) => [x.performance_id, x]));
   const pending = _pendingById.get(p.performance_id);
   if (pending) return { all_time_rank: pending.rank, all_time_pending: true };
-  const list = gender ? topTenIndex.get(`${p.event_id}|${gender}|${seasonName(p.season)}`) : null;
-  const e = list?.entries.find((x) => x.athlete_id === p.athlete_id);
-  const onList = e != null && Math.abs(listMarkValue(e.mark) - p.mark) < 0.005;
-  return { all_time_rank: onList ? e.rank : null, all_time_pending: false };
+  const credited = listCredit().get(p.performance_id);
+  return {
+    all_time_rank: credited && credited.gender === gender ? credited.rank : null,
+    all_time_pending: false,
+  };
+};
+
+// The one result each linked list entry is credited to. An athlete can hit
+// the same mark more than once (5.25 in 2014 and again in 2015); the list
+// names one meet, so only that result is "#N all-time": the one the entry
+// links to, else the one on its date(s), else the first time they did it.
+let _listCredit: Map<number, { rank: number; gender: string }> | null = null;
+const listCredit = () => {
+  if (_listCredit) return _listCredit;
+  _listCredit = new Map();
+  const byKey = new Map<string, Performance[]>();
+  for (const p of performances) {
+    const k = `${p.athlete_id}|${p.event_id}|${seasonName(p.season)}`;
+    (byKey.get(k) ?? byKey.set(k, []).get(k)!).push(p);
+  }
+  for (const list of topTenIndex.values()) {
+    for (const e of list.entries) {
+      if (e.athlete_id == null) continue;
+      const value = listMarkValue(e.mark);
+      const same = (byKey.get(`${e.athlete_id}|${list.event_id}|${list.season}`) ?? [])
+        .filter((p) => Math.abs(p.mark - value) < 0.005)
+        .sort((x, y) => x.date.localeCompare(y.date) || x.performance_id - y.performance_id);
+      const pick =
+        (e.link && same.find((p) => p.result_link === e.link)) ||
+        (e.date && same.find((p) => p.date >= e.date! && p.date <= (e.date_end ?? e.date!))) ||
+        same[0];
+      if (pick) _listCredit.set(pick.performance_id, { rank: e.rank, gender: list.gender });
+    }
+  }
+  return _listCredit;
 };
 
 // ---- This season's highlights (Home strip) ------------------------------
@@ -989,4 +1020,200 @@ export const latestResults = (meetCount = 2): FeedResult[] => {
         meet: meet ? { name: meet.name, slug: meet.slug } : null,
       };
     });
+};
+
+// ---- Results log (athlete profile) ----------------------------------------
+// Every meet an athlete competed in, newest season first. Built here (server)
+// so the profile's client code never imports lib/data. Badges are worked out
+// "at the time": a PB is a mark better than every earlier mark in the event,
+// an SB better than every earlier mark that season, so an old PB still reads
+// as a PB in its season even after it's been beaten.
+
+export type LogRow = {
+  performance_id: number;
+  event_id: number;
+  event_name: string;
+  mark: number;
+  result_link: string | null;
+  list: boolean; // from the top-10 list, not on TFRRS
+  pb: boolean;
+  pb_delta: number | null; // improvement on the previous best (positive = better)
+  sb: boolean;
+  all_time_rank: number | null;
+  all_time_pending: boolean;
+  qualifier: "mac" | "aartfc" | null; // this season's standard met (current season only)
+  other_rounds: number[]; // the athlete's other marks in this event at this meet
+};
+
+export type LogMeet = {
+  key: string;
+  name: string;
+  slug: string | null; // meet page, if it's a TFRRS meet
+  date: string; // first day
+  banked: boolean;
+  rows: LogRow[];
+};
+
+export type LogSeason = {
+  key: string; // e.g. "2027-i"
+  label: string; // e.g. "Indoor 2026–27"
+  meets: LogMeet[];
+  pb_count: number;
+  top10_count: number;
+};
+
+export type ResultsLog = {
+  seasons: LogSeason[];
+  events: { event_id: number; event_name: string; count: number }[]; // meet order
+};
+
+export const resultsLogForAthlete = (id: number): ResultsLog => {
+  const a = getAthlete(id);
+  if (!a) return { seasons: [], events: [] };
+  const mine = performances.filter((p) => p.athlete_id === id);
+  const hibOf = (eventId: number) => higherIsBetterById.get(eventId) ?? false;
+  const better = (eventId: number, x: number, y: number) =>
+    hibOf(eventId) ? x > y : x < y;
+  const seasonKey = (p: Performance) =>
+    `${seasonYearOf(new Date(`${p.date}T00:00:00`))}-${p.season}`;
+
+  // one entry per meet + event: the best round leads, the others ride along
+  const meetKeyOf = (p: Performance) =>
+    parseMeetLink(p.result_link)?.meetId ?? `list-${p.date}`;
+  const byMeetEvent = new Map<string, { best: Performance; others: Performance[] }>();
+  for (const p of mine) {
+    const k = `${meetKeyOf(p)}|${p.event_id}`;
+    const cur = byMeetEvent.get(k);
+    if (!cur) byMeetEvent.set(k, { best: p, others: [] });
+    else if (better(p.event_id, p.mark, cur.best.mark)) {
+      cur.others.push(cur.best);
+      cur.best = p;
+    } else cur.others.push(p);
+  }
+
+  // PB / SB at the time, walking the results oldest first
+  const entries = [...byMeetEvent.values()].sort(
+    (x, y) =>
+      x.best.date.localeCompare(y.best.date) ||
+      x.best.performance_id - y.best.performance_id
+  );
+  const bestSoFar = new Map<number, number>();
+  const seasonBestSoFar = new Map<string, number>();
+  const thisSeasonYear = currentSeasonYear();
+  const std = (eventId: number, season: string) =>
+    qualifyingStandards.find(
+      (q) => q.event_id === eventId && q.gender === a.sex && q.season === seasonName(season)
+    );
+
+  const meets = new Map<string, LogMeet & { season: string }>();
+  for (const { best: p, others } of entries) {
+    const prev = bestSoFar.get(p.event_id);
+    const pb = prev != null && better(p.event_id, p.mark, prev);
+    if (prev == null || pb) bestSoFar.set(p.event_id, p.mark);
+    const sk = `${seasonKey(p)}|${p.event_id}`;
+    const prevSeason = seasonBestSoFar.get(sk);
+    const sb = prevSeason != null && better(p.event_id, p.mark, prevSeason);
+    if (prevSeason == null || sb) seasonBestSoFar.set(sk, p.mark);
+
+    // qualifying marks: this season only (the standards are this season's)
+    let qualifier: LogRow["qualifier"] = null;
+    const banked = isBanked(p);
+    const s = seasonYearOf(new Date(`${p.date}T00:00:00`)) === thisSeasonYear
+      ? std(p.event_id, p.season)
+      : undefined;
+    if (s) {
+      // a banked mark is held to the banked standard where there is one
+      const line = (flat?: number | null, bank?: number | null) =>
+        banked && bank != null ? bank : flat ?? null;
+      const aLine = line(s.aartfc_qualifying_standard, s.aartfc_banked_standard);
+      const mLine = line(s.mac_qualifying_standard, s.mac_banked_standard);
+      const meets = (l: number | null) => l != null && !better(p.event_id, l, p.mark);
+      if (meets(aLine) && meets(mLine)) {
+        // both met: show the harder one
+        qualifier = better(p.event_id, aLine!, mLine!) ? "aartfc" : "mac";
+      } else if (meets(aLine)) qualifier = "aartfc";
+      else if (meets(mLine)) qualifier = "mac";
+    }
+
+    const meetRef = parseMeetLink(p.result_link);
+    const mk = meetKeyOf(p);
+    let m = meets.get(mk);
+    if (!m) {
+      m = {
+        key: mk,
+        name: meetRef?.name ?? "Meet not on TFRRS",
+        slug: meetRef?.slug ?? null,
+        date: p.date,
+        banked,
+        rows: [],
+        season: seasonKey(p),
+      };
+      meets.set(mk, m);
+    }
+    if (p.date < m.date) m.date = p.date;
+    m.banked ||= banked;
+    m.rows.push({
+      performance_id: p.performance_id,
+      event_id: p.event_id,
+      event_name: eventNameById.get(p.event_id) ?? String(p.event_id),
+      mark: p.mark,
+      result_link: p.result_link,
+      list: p.source === "list",
+      pb,
+      pb_delta: pb ? Math.abs(p.mark - prev!) : null,
+      sb: sb && !pb,
+      ...allTimeOf(p, a.sex),
+      qualifier,
+      other_rounds: others.map((o) => o.mark),
+    });
+  }
+
+  const seasons = new Map<string, LogSeason>();
+  for (const m of meets.values()) {
+    const { season, ...meet } = m;
+    meet.rows.sort((x, y) => eventOrder(x.event_id) - eventOrder(y.event_id));
+    let s = seasons.get(season);
+    if (!s) {
+      const [year, flag] = season.split("-");
+      const y = Number(year);
+      s = {
+        key: season,
+        label:
+          flag === "i" ? `Indoor ${y - 1}–${String(y).slice(2)}` : `Outdoor ${y}`,
+        meets: [],
+        pb_count: 0,
+        top10_count: 0,
+      };
+      seasons.set(season, s);
+    }
+    s.meets.push(meet);
+    s.pb_count += meet.rows.filter((r) => r.pb).length;
+    s.top10_count += meet.rows.filter((r) => r.all_time_rank != null).length;
+  }
+
+  const order = (k: string) => {
+    const [y, f] = k.split("-");
+    return Number(y) * 2 + (f === "o" ? 1 : 0);
+  };
+  const eventCount = new Map<number, number>();
+  for (const { best } of entries) {
+    eventCount.set(best.event_id, (eventCount.get(best.event_id) ?? 0) + 1);
+  }
+  return {
+    seasons: [...seasons.values()]
+      .sort((x, y) => order(y.key) - order(x.key))
+      .map((s) => ({
+        ...s,
+        meets: s.meets.sort(
+          (x, y) => y.date.localeCompare(x.date) || x.name.localeCompare(y.name)
+        ),
+      })),
+    events: [...eventCount]
+      .sort((x, y) => eventOrder(x[0]) - eventOrder(y[0]))
+      .map(([event_id, count]) => ({
+        event_id,
+        event_name: eventNameById.get(event_id) ?? String(event_id),
+        count,
+      })),
+  };
 };

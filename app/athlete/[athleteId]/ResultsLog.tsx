@@ -1,0 +1,237 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ChevronDown } from "lucide-react";
+import type { LogMeet, LogRow, LogSeason, ResultsLog as Log } from "@/lib/data";
+import { formatMark, markKind, type MarkKind } from "@/lib/format";
+import Badge from "@/components/ui/Badge";
+import AllTimeBadge from "@/components/AllTimeBadge";
+
+const LIST_MARK_NOTE = "From the team records list; this meet isn't on TFRRS";
+
+const dateLabel = (iso: string) =>
+  new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
+
+/** How much a PB improved on the previous best: "0.31" s, "12 cm", "123 pts". */
+const deltaLabel = (d: number, kind: MarkKind): string => {
+  if (kind === "points") return `+${Math.round(d)} pts`;
+  if (kind === "distance")
+    return d < 1 ? `+${Math.round(d * 100)} cm` : `+${d.toFixed(2)} m`;
+  return `−${formatMark(d, "time")}`;
+};
+
+const plural = (n: number, one: string, many = `${one}s`) =>
+  `${n} ${n === 1 ? one : many}`;
+
+function Row({ r }: { r: LogRow }) {
+  const kind = markKind(r.event_id);
+  const mark = formatMark(r.mark, kind);
+  const hasExtras =
+    r.all_time_rank != null ||
+    r.pb ||
+    r.sb ||
+    r.qualifier != null ||
+    r.other_rounds.length > 0;
+  return (
+    <li
+      className={`flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-4 py-2 ${
+        r.pb ? "feed-pb" : ""
+      }`}
+    >
+      {/* phone: event and mark on one line, badges under; wider: one row */}
+      <span className="min-w-0 flex-1 truncate text-sm text-fg-muted sm:w-36 sm:flex-none">
+        {r.event_name}
+      </span>
+      <span className="shrink-0 font-mono tabular-nums text-fg">
+        {r.list ? (
+          <span title={LIST_MARK_NOTE}>
+            {mark}
+            <span
+              aria-hidden
+              className="ml-0.5 align-super text-[0.6em] text-fg-subtle"
+            >
+              *
+            </span>
+          </span>
+        ) : (
+          <a
+            href={r.result_link ?? undefined}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-fg hover:text-link hover:underline"
+          >
+            {mark}
+          </a>
+        )}
+      </span>
+      {hasExtras && (
+        <span className="flex w-full flex-wrap items-baseline gap-x-2 gap-y-0.5 sm:w-auto">
+          <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
+          {r.pb && <Badge kind="pb" />}
+          {r.pb && r.pb_delta != null && (
+            <span className="text-xs font-medium text-pb">
+              {deltaLabel(r.pb_delta, kind)}
+            </span>
+          )}
+          {r.sb && <Badge kind="sb" />}
+          {r.qualifier && <Badge kind={r.qualifier} />}
+          {r.other_rounds.length > 0 && (
+            <span className="text-xs text-fg-subtle">
+              also {r.other_rounds.map((m) => formatMark(m, kind)).join(", ")}
+            </span>
+          )}
+        </span>
+      )}
+    </li>
+  );
+}
+
+function Meet({ m }: { m: LogMeet }) {
+  return (
+    <div>
+      <div className="flex flex-wrap items-baseline gap-x-2 border-b border-border bg-surface px-4 py-2 text-sm">
+        <span className="whitespace-nowrap text-fg-subtle">
+          {dateLabel(m.date)}
+        </span>
+        {m.slug ? (
+          <Link
+            href={`/meet/${m.slug}`}
+            className="font-medium text-fg hover:text-link hover:underline"
+          >
+            {m.name}
+          </Link>
+        ) : (
+          <span className="font-medium text-fg">{m.name}</span>
+        )}
+        {m.banked && (
+          <span
+            title="Banked track"
+            className="rounded border border-border px-1 text-[0.65rem] font-semibold text-fg-subtle"
+          >
+            B
+          </span>
+        )}
+      </div>
+      <ul className="divide-y divide-border">
+        {m.rows.map((r) => (
+          <Row key={r.performance_id} r={r} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Season({ s, open }: { s: LogSeason; open: boolean }) {
+  const summary = [
+    plural(s.meets.length, "meet"),
+    s.pb_count > 0 && plural(s.pb_count, "PB"),
+    s.top10_count > 0 && plural(s.top10_count, "top-10 mark"),
+  ].filter(Boolean);
+  const hasList = s.meets.some((m) => m.rows.some((r) => r.list));
+  return (
+    <details
+      open={open}
+      className="group overflow-hidden rounded-card border border-border bg-bg"
+    >
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 hover:bg-surface [&::-webkit-details-marker]:hidden">
+        <span>
+          <span className="font-semibold text-fg">{s.label}</span>
+          <span className="block text-sm text-fg-subtle sm:ml-2 sm:inline">
+            {summary.join(" · ")}
+          </span>
+        </span>
+        <ChevronDown
+          className="h-4 w-4 shrink-0 text-fg-muted transition-transform group-open:rotate-180"
+          aria-hidden
+        />
+      </summary>
+      <div className="divide-y divide-border border-t border-border">
+        {s.meets.map((m) => (
+          <Meet key={m.key} m={m} />
+        ))}
+      </div>
+      {hasList && (
+        <p className="border-t border-border px-4 py-2 text-xs text-fg-subtle">
+          <span aria-hidden>*</span> {LIST_MARK_NOTE}.
+        </p>
+      )}
+    </details>
+  );
+}
+
+/** Keep only one event's rows, dropping meets and seasons left empty, and
+ *  recount the season summaries. */
+const onlyEvent = (seasons: LogSeason[], eventId: number): LogSeason[] =>
+  seasons
+    .map((s) => {
+      const meets = s.meets
+        .map((m) => ({
+          ...m,
+          rows: m.rows.filter((r) => r.event_id === eventId),
+        }))
+        .filter((m) => m.rows.length > 0);
+      const rows = meets.flatMap((m) => m.rows);
+      return {
+        ...s,
+        meets,
+        pb_count: rows.filter((r) => r.pb).length,
+        top10_count: rows.filter((r) => r.all_time_rank != null).length,
+      };
+    })
+    .filter((s) => s.meets.length > 0);
+
+export default function ResultsLog({ log }: { log: Log }) {
+  const [event, setEvent] = useState<number | null>(null);
+  const seasons = event == null ? log.seasons : onlyEvent(log.seasons, event);
+  const meetCount = log.seasons.reduce((n, s) => n + s.meets.length, 0);
+
+  return (
+    <section id="results" className="scroll-mt-20">
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 className="section-title">Results</h2>
+        <span className="text-sm text-fg-subtle">
+          {plural(meetCount, "meet")} · {plural(log.seasons.length, "season")}
+        </span>
+      </div>
+
+      {log.events.length > 1 && (
+        <div
+          className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+          role="group"
+          aria-label="Show one event"
+        >
+          {[{ event_id: null, event_name: "All events" }, ...log.events].map(
+            (e) => (
+              <button
+                key={e.event_id ?? "all"}
+                type="button"
+                aria-pressed={event === e.event_id}
+                onClick={() => setEvent(e.event_id)}
+                className="chip shrink-0 whitespace-nowrap transition-colors hover:text-fg aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-brand-fg"
+              >
+                {e.event_name}
+              </button>
+            ),
+          )}
+        </div>
+      )}
+
+      <div className="space-y-3">
+        {seasons.map((s, i) => (
+          // remount on filter change: one event opens every season, "All"
+          // goes back to just the latest one open
+          <Season
+            key={`${s.key}-${event ?? "all"}`}
+            s={s}
+            open={event != null || i === 0}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
