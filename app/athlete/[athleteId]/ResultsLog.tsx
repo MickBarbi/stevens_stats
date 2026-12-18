@@ -133,7 +133,7 @@ function Row({ r }: { r: LogRow }) {
 function Meet({ m }: { m: LogMeet }) {
   return (
     <div className="md:overflow-hidden md:rounded-lg md:border md:border-border md:bg-bg">
-      <div className="flex flex-wrap items-baseline gap-x-2 border-b border-border bg-surface px-4 py-2 text-sm">
+      <div className="flex flex-wrap items-baseline gap-x-2 border-b border-border bg-brand-wash px-4 py-2 text-sm">
         <span className="whitespace-nowrap text-fg-subtle">
           {dateLabel(m.date)}
         </span>
