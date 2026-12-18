@@ -140,6 +140,21 @@
   html {
     @apply font-sans;
   }
+  /* Installed iOS app: the band behind the status bar takes its color from
+     the page's canvas background. With no background on <html>, the canvas
+     uses <body>'s (off-white in light mode, near-black in dark), which iOS
+     blended into the red header as a pale "fuzz". Giving <html> the header's
+     red makes the canvas red; <body> still paints the page background over
+     everything it covers, so pages look the same. Installed app only, so
+     browser tabs keep their normal overscroll color. */
+  @media (display-mode: standalone) {
+    html {
+      background-color: var(--brand);
+    }
+    body {
+      min-height: 100dvh; /* short pages: page background to the bottom */
+    }
+  }
   h1,
   h2,
   h3,
