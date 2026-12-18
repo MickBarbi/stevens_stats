@@ -43,6 +43,7 @@ import tfrrs
 DATA_DIR = pathlib.Path(__file__).resolve().parent / "data"
 SITE_DATA_DIR = pathlib.Path(__file__).resolve().parent.parent / "data"
 ALIASES_CSV = pathlib.Path(__file__).resolve().parent / "athlete_aliases.csv"
+OWNERS_CSV = pathlib.Path(__file__).resolve().parent / "performance_owners.csv"
 
 # Athlete fields the scraper owns vs. fields a human edits through/for the site.
 _SCRAPED_ATHLETE_FIELDS = ("first_name", "last_name", "year", "sex", "active")
@@ -130,6 +131,27 @@ def load_aliases(path: pathlib.Path) -> dict[int, int]:
     return resolved
 
 
+def load_owners(path: pathlib.Path) -> dict[tuple[int, str, str], int]:
+    """(tfrrs_athlete_id, result_link, mark_key) -> owner athlete_id.
+
+    For results TFRRS files under someone else's id (see performance_owners.csv).
+    Keyed on the result page *and* the mark, since one page can hold several
+    people's rows under the same shared id.
+    """
+    out: dict[tuple[int, str, str], int] = {}
+    if not path.exists():
+        return out
+    lines = [ln for ln in path.read_text("utf-8").splitlines()
+             if ln.strip() and not ln.lstrip().startswith("#")]
+    for r in csv.DictReader(lines):
+        key = (int(r["tfrrs_athlete_id"]), r["result_link"].strip(),
+               mark_key(Decimal(r["mark"])))
+        if key in out and out[key] != int(r["owner_id"]):
+            sys.exit(f"conflicting owners for {key} in {path.name}")
+        out[key] = int(r["owner_id"])
+    return out
+
+
 def load_athletes(roster_csv: pathlib.Path, aliases: dict[int, int]) -> list[dict]:
     if not roster_csv.exists():
         sys.exit(f"missing {roster_csv} (run roster.py)")
@@ -198,10 +220,14 @@ def load_performances(
     known_athletes: set[int],
     aliases: dict[int, int],
     windows: dict[int, tuple[str | None, str | None]] | None = None,
+    owners: dict[tuple[int, str, str], int] | None = None,
 ) -> list[dict]:
     if not perf_csv.exists():
         sys.exit(f"missing {perf_csv} (run history.py)")
     windows = windows or {}
+    owners = owners or {}
+    owned_ids = {k[0] for k in owners}
+    reassigned = 0
 
     seen: set[tuple] = set()
     rows: list[dict] = []
@@ -211,7 +237,14 @@ def load_performances(
     dropped_window_ids: set[int] = set()
     with perf_csv.open(encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
-            athlete_id = aliases.get(int(r["athlete_id"]), int(r["athlete_id"]))
+            athlete_id = int(r["athlete_id"])
+            if athlete_id in owned_ids:  # a shared TFRRS id: move the row to its owner
+                owner = owners.get((athlete_id, (r.get("result_link") or "").strip(),
+                                    mark_key(Decimal(r["mark"]))))
+                if owner is not None:
+                    athlete_id = owner
+                    reassigned += 1
+            athlete_id = aliases.get(athlete_id, athlete_id)
             if known_athletes and athlete_id not in known_athletes:
                 dropped_unknown += 1
                 dropped_ids.add(athlete_id)
@@ -247,6 +280,9 @@ def load_performances(
     for i, row in enumerate(rows, start=1):
         row["performance_id"] = i
 
+    if reassigned:
+        print(f"  {reassigned} result(s) moved from a shared TFRRS id to their owner "
+              f"(performance_owners.csv)")
     if dropped_unknown:
         print(
             f"  note: {dropped_unknown} cached performance rows from {len(dropped_ids)} "
@@ -588,10 +624,14 @@ def main(argv: list[str] | None = None) -> int:
     if windows:
         print(f"result windows: {len(windows)} transferred athlete(s) clipped to their Stevens span")
 
+    owners = load_owners(OWNERS_CSV)
+    if owners:
+        print(f"result owners: {len(owners)} result(s) on shared TFRRS ids pinned to their owner")
+
     athletes = load_athletes(args.data_dir / "roster_raw.csv", aliases)
     known = {a["athlete_id"] for a in athletes}
     performances = load_performances(
-        args.data_dir / "performances_raw.csv", known, aliases, windows
+        args.data_dir / "performances_raw.csv", known, aliases, windows, owners
     )
     n_groups = flag_bests(performances, season_start)
     events = tfrrs.EVENT_ROWS

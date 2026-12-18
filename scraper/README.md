@@ -153,6 +153,23 @@ performances to the canonical before flags/ids, gives the alias no
 `athletes.json` row, and lets the canonical inherit any `status` / `bio` / …
 that was set on an alias. Re-run `top10_relink.py` afterwards.
 
+### Shared TFRRS ids (one id holding several people's results)
+
+Before TFRRS's 2012 profile split, some results were filed under a teammate's
+id. Stevens has one known case: **2672028** (Ashley Princiotta) also holds
+2010-2012 results of Kelly Freed, Amira Dardir, Laura Lemke, Maura Quinn, Amber
+Rorick and Christine Hecker, whose own ids only start 2012-12-01.
+
+`performance_owners.csv` pins each such result to its owner:
+`tfrrs_athlete_id,result_link,mark,owner_id,...`. `load.py` moves a cached row
+to `owner_id` when all three of id, result page and mark match (the mark matters:
+one page can carry two people under the shared id); nothing else is touched, and
+a later re-scrape of the shared id is re-sorted the same way. The list was built
+by reading every result page linked from 2672028 and taking the name printed on
+the row with that mark (all 174 rows matched exactly one name; 43 are
+Princiotta's own and stay). Tell-tale of another case: one athlete with two
+different marks in the same distance race on the same day.
+
 ### New season roll-over (each fall, once TFRRS + stevensducks.com update)
 
 ```bash

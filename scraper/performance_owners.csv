@@ -1,0 +1,141 @@
+# Results TFRRS files under the wrong athlete id. load.py moves each matching
+# row (tfrrs_athlete_id + result_link + mark) to owner_id; everything else is
+# untouched. See scraper/README.md "Shared TFRRS ids".
+#
+# 2672028 (TFRRS profile: Ashley Princiotta) also holds 2010-2012 results of six
+# teammates whose own profiles only begin 2012-12-01. Built Dec 2026 by reading
+# every linked result page: each row is matched by mark to exactly one row on
+# that page linked to 2672028, and owned by the name printed on that row.
+# Princiotta's own 43 results are not listed (they stay where they are).
+tfrrs_athlete_id,result_link,mark,owner_id,owner_name,date,event
+2672028,https://www.tfrrs.org/results/16299/1025416/Farmingdale_State_Invitational/Womens-1500-Meters,393.98,4173562,Amber Rorick,2010-03-27,1500 Meters
+2672028,https://www.tfrrs.org/results/13674/1031232/Army_Dick_Shea_Open/Womens-1500-Meters,407.36,4173562,Amber Rorick,2010-04-03,1500 Meters
+2672028,https://www.tfrrs.org/results/16073/1093404/TCNJ_Lions_Invitational_2010/Womens-1500-Meters,379.10,4173562,Amber Rorick,2010-04-24,1500 Meters
+2672028,https://www.tfrrs.org/results/13562/1124295/NYC_Qualifying_Challenge-College/Womens-10000-Meters,3212.16,4173562,Amber Rorick,2010-05-08,"10,000 Meters"
+2672028,https://www.tfrrs.org/results/23188/1438333/Wesleyan_Invitational_3/Womens-1000-Meters,251.04,4173562,Amber Rorick,2012-01-21,1000 Meters
+2672028,https://www.tfrrs.org/results/22932/1464880/CTC_Indoor_Track__Field_Championships/Womens-1000-Meters,242.51,4173562,Amber Rorick,2012-02-11,1000 Meters
+2672028,https://www.tfrrs.org/results/22641/1530717/VMI-WL_Track__Field_Carnival/Womens-1500-Meters,391.52,4173562,Amber Rorick,2012-03-24,1500 Meters
+2672028,https://www.tfrrs.org/results/22450/1560919/Army_Dick_Shea_Open/Womens-1500-Meters,381.33,4173562,Amber Rorick,2012-03-31,1500 Meters
+2672028,https://www.tfrrs.org/results/23073/1573182/Ramapo_College_Roadrunner_Invitational/Womens-1500-Meters,377.90,4173562,Amber Rorick,2012-04-07,1500 Meters
+2672028,https://www.tfrrs.org/results/25089/1592294/Coach_P_Invitational/Womens-1500-Meters,368.77,4173562,Amber Rorick,2012-04-14,1500 Meters
+2672028,https://www.tfrrs.org/results/25089/1592317/Coach_P_Invitational/Womens-800-Meters,189.60,4173562,Amber Rorick,2012-04-14,800 Meters
+2672028,https://www.tfrrs.org/results/25422/1616502/2012_Empire_8_Outdoor_Championships/Womens-1500-Meters,381.62,4173562,Amber Rorick,2012-04-21,1500 Meters
+2672028,https://www.tfrrs.org/results/24242/1634789/2012_TCNJ_Lions_Invitational/Womens-1500-Meters,379.61,4173562,Amber Rorick,2012-04-28,1500 Meters
+2672028,https://www.tfrrs.org/results/22538/1409189/CTC_Relay_Carnival/Womens-60-Hurdles,10.58,4173535,Amira Dardir,2011-12-04,60 Hurdles
+2672028,https://www.tfrrs.org/results/22538/1409181/CTC_Relay_Carnival/Womens-High-Jump,1.50,4173535,Amira Dardir,2011-12-04,High Jump
+2672028,https://www.tfrrs.org/results/22448/1423051/Army_Carleton_Crowell_Open/Womens-60-Hurdles,10.07,4173535,Amira Dardir,2012-01-07,60 Hurdles
+2672028,https://www.tfrrs.org/results/22448/1424621/Army_Carleton_Crowell_Open/Womens-60-Hurdles,10.10,4173535,Amira Dardir,2012-01-07,60 Hurdles
+2672028,https://www.tfrrs.org/results/22448/1424624/Army_Carleton_Crowell_Open/Womens-800-Meters,177.43,4173535,Amira Dardir,2012-01-07,800 Meters
+2672028,https://www.tfrrs.org/results/22448/1423079/Army_Carleton_Crowell_Open/Womens-High-Jump,1.45,4173535,Amira Dardir,2012-01-07,High Jump
+2672028,https://www.tfrrs.org/results/22448/1424623/Army_Carleton_Crowell_Open/Womens-High-Jump,1.55,4173535,Amira Dardir,2012-01-07,High Jump
+2672028,https://www.tfrrs.org/results/22448/1424620/Army_Carleton_Crowell_Open/Womens-Long-Jump,4.80,4173535,Amira Dardir,2012-01-07,Long Jump
+2672028,https://www.tfrrs.org/results/22448/1423062/Army_Carleton_Crowell_Open/Womens-Pentathlon,2563.00,4173535,Amira Dardir,2012-01-07,Pentathlon
+2672028,https://www.tfrrs.org/results/22448/1424622/Army_Carleton_Crowell_Open/Womens-Shot-Put,6.41,4173535,Amira Dardir,2012-01-07,Shot Put
+2672028,https://www.tfrrs.org/results/22528/1428529/NYC_Gotham_Cup/Womens-60-Hurdles,10.25,4173535,Amira Dardir,2012-01-13,60 Hurdles
+2672028,https://www.tfrrs.org/results/22528/1428538/NYC_Gotham_Cup/Womens-High-Jump,1.50,4173535,Amira Dardir,2012-01-13,High Jump
+2672028,https://www.tfrrs.org/results/23188/1438343/Wesleyan_Invitational_3/Womens-60-Hurdles,10.49,4173535,Amira Dardir,2012-01-21,60 Hurdles
+2672028,https://www.tfrrs.org/results/23188/1438332/Wesleyan_Invitational_3/Womens-600-Meters,118.54,4173535,Amira Dardir,2012-01-21,600 Meters
+2672028,https://www.tfrrs.org/results/23188/1438341/Wesleyan_Invitational_3/Womens-High-Jump,1.47,4173535,Amira Dardir,2012-01-21,High Jump
+2672028,https://www.tfrrs.org/results/22817/1628269/Empire_8_Indoor_Track__Field_Championships/Womens-60-Hurdles,10.16,4173535,Amira Dardir,2012-01-28,60 Hurdles
+2672028,https://www.tfrrs.org/results/22817/1628279/Empire_8_Indoor_Track__Field_Championships/Womens-High-Jump,1.43,4173535,Amira Dardir,2012-01-28,High Jump
+2672028,https://www.tfrrs.org/results/22817/1628263/Empire_8_Indoor_Track__Field_Championships/Womens-Long-Jump,4.48,4173535,Amira Dardir,2012-01-28,Long Jump
+2672028,https://www.tfrrs.org/results/22932/1464917/CTC_Indoor_Track__Field_Championships/Womens-60-Hurdles,10.17,4173535,Amira Dardir,2012-02-11,60 Hurdles
+2672028,https://www.tfrrs.org/results/22932/1464920/CTC_Indoor_Track__Field_Championships/Womens-800-Meters,165.48,4173535,Amira Dardir,2012-02-11,800 Meters
+2672028,https://www.tfrrs.org/results/22932/1464919/CTC_Indoor_Track__Field_Championships/Womens-High-Jump,1.60,4173535,Amira Dardir,2012-02-11,High Jump
+2672028,https://www.tfrrs.org/results/22932/1464916/CTC_Indoor_Track__Field_Championships/Womens-Long-Jump,4.59,4173535,Amira Dardir,2012-02-11,Long Jump
+2672028,https://www.tfrrs.org/results/22932/1464915/CTC_Indoor_Track__Field_Championships/Womens-Pentathlon,2703.00,4173535,Amira Dardir,2012-02-11,Pentathlon
+2672028,https://www.tfrrs.org/results/22932/1464918/CTC_Indoor_Track__Field_Championships/Womens-Shot-Put,6.81,4173535,Amira Dardir,2012-02-11,Shot Put
+2672028,https://www.tfrrs.org/results/22450/1561504/Army_Dick_Shea_Open/Womens-100-Hurdles,16.15,4173535,Amira Dardir,2012-03-31,100 Hurdles
+2672028,https://www.tfrrs.org/results/22450/1561503/Army_Dick_Shea_Open/Womens-200-Meters,29.62,4173535,Amira Dardir,2012-03-31,200 Meters
+2672028,https://www.tfrrs.org/results/22450/1560928/Army_Dick_Shea_Open/Womens-400-Hurdles,75.83,4173535,Amira Dardir,2012-03-31,400 Hurdles
+2672028,https://www.tfrrs.org/results/22450/1561506/Army_Dick_Shea_Open/Womens-800-Meters,161.93,4173535,Amira Dardir,2012-03-31,800 Meters
+2672028,https://www.tfrrs.org/results/22450/1560876/Army_Dick_Shea_Open/Womens-Heptathlon,3399.00,4173535,Amira Dardir,2012-03-31,Heptathlon
+2672028,https://www.tfrrs.org/results/22450/1561507/Army_Dick_Shea_Open/Womens-High-Jump,1.50,4173535,Amira Dardir,2012-03-31,High Jump
+2672028,https://www.tfrrs.org/results/22450/1561502/Army_Dick_Shea_Open/Womens-Javelin,20.36,4173535,Amira Dardir,2012-03-31,Javelin
+2672028,https://www.tfrrs.org/results/22450/1561508/Army_Dick_Shea_Open/Womens-Long-Jump,4.12,4173535,Amira Dardir,2012-03-31,Long Jump
+2672028,https://www.tfrrs.org/results/22450/1561505/Army_Dick_Shea_Open/Womens-Shot-Put,7.85,4173535,Amira Dardir,2012-03-31,Shot Put
+2672028,https://www.tfrrs.org/results/23073/1573191/Ramapo_College_Roadrunner_Invitational/Womens-100-Hurdles,15.83,4173535,Amira Dardir,2012-04-07,100 Hurdles
+2672028,https://www.tfrrs.org/results/23073/1573191/Ramapo_College_Roadrunner_Invitational/Womens-100-Hurdles,20.37,4173535,Amira Dardir,2012-04-07,100 Hurdles
+2672028,https://www.tfrrs.org/results/23073/1573172/Ramapo_College_Roadrunner_Invitational/Womens-High-Jump,1.44,4173535,Amira Dardir,2012-04-07,High Jump
+2672028,https://www.tfrrs.org/results/25089/1592316/Coach_P_Invitational/Womens-100-Hurdles,16.06,4173535,Amira Dardir,2012-04-14,100 Hurdles
+2672028,https://www.tfrrs.org/results/25089/1592315/Coach_P_Invitational/Womens-High-Jump,1.51,4173535,Amira Dardir,2012-04-14,High Jump
+2672028,https://www.tfrrs.org/results/25089/1592324/Coach_P_Invitational/Womens-Javelin,23.03,4173535,Amira Dardir,2012-04-14,Javelin
+2672028,https://www.tfrrs.org/results/25422/1616481/2012_Empire_8_Outdoor_Championships/Womens-100-Hurdles,16.41,4173535,Amira Dardir,2012-04-21,100 Hurdles
+2672028,https://www.tfrrs.org/results/25422/1616481/2012_Empire_8_Outdoor_Championships/Womens-100-Hurdles,16.48,4173535,Amira Dardir,2012-04-21,100 Hurdles
+2672028,https://www.tfrrs.org/results/25422/1616504/2012_Empire_8_Outdoor_Championships/Womens-400-Hurdles,80.16,4173535,Amira Dardir,2012-04-21,400 Hurdles
+2672028,https://www.tfrrs.org/results/25422/1616492/2012_Empire_8_Outdoor_Championships/Womens-High-Jump,1.53,4173535,Amira Dardir,2012-04-21,High Jump
+2672028,https://www.tfrrs.org/results/25422/1616506/2012_Empire_8_Outdoor_Championships/Womens-Javelin,24.20,4173535,Amira Dardir,2012-04-21,Javelin
+2672028,https://www.tfrrs.org/results/24242/1634797/2012_TCNJ_Lions_Invitational/Womens-100-Hurdles,16.00,4173535,Amira Dardir,2012-04-28,100 Hurdles
+2672028,https://www.tfrrs.org/results/24242/1634792/2012_TCNJ_Lions_Invitational/Womens-High-Jump,1.56,4173535,Amira Dardir,2012-04-28,High Jump
+2672028,https://www.tfrrs.org/results/24242/1634777/2012_TCNJ_Lions_Invitational/Womens-Javelin,22.42,4173535,Amira Dardir,2012-04-28,Javelin
+2672028,https://www.tfrrs.org/results/26432/1653145/Matthew_Vassar_Open/Womens-100-Hurdles,20.20,4173535,Amira Dardir,2012-05-04,100 Hurdles
+2672028,https://www.tfrrs.org/results/26432/1653153/Matthew_Vassar_Open/Womens-Javelin,24.27,4173535,Amira Dardir,2012-05-04,Javelin
+2672028,https://www.tfrrs.org/results/26096/1665441/ECAC_DIII_Outdoor_Track__Field_Championships/Womens-100-Hurdles,15.80,4173535,Amira Dardir,2012-05-18,100 Hurdles
+2672028,https://www.tfrrs.org/results/22538/1409192/CTC_Relay_Carnival/Womens-5000-Meters,1308.44,4173547,Christine Hecker,2011-12-04,5000 Meters
+2672028,https://www.tfrrs.org/results/22448/1423050/Army_Carleton_Crowell_Open/Womens-3000-Meters,750.14,4173547,Christine Hecker,2012-01-07,3000 Meters
+2672028,https://www.tfrrs.org/results/23188/1438346/Wesleyan_Invitational_3/Womens-3000-Meters,729.84,4173547,Christine Hecker,2012-01-21,3000 Meters
+2672028,https://www.tfrrs.org/results/22817/1628272/Empire_8_Indoor_Track__Field_Championships/Womens-5000-Meters,1239.02,4173547,Christine Hecker,2012-01-28,5000 Meters
+2672028,https://www.tfrrs.org/results/23232/1455509/Springfield_College_Indoor_TF_Meet_3/Womens-3000-Meters,716.21,4173547,Christine Hecker,2012-02-04,3000 Meters
+2672028,https://www.tfrrs.org/results/23073/1573190/Ramapo_College_Roadrunner_Invitational/Womens-5000-Meters,1268.04,4173547,Christine Hecker,2012-04-07,5000 Meters
+2672028,https://www.tfrrs.org/results/18800/1181245/Wesleyan_Invitational_3/Womens-1000-Meters,196.92,4173541,Kelly Freed,2011-01-22,1000 Meters
+2672028,https://www.tfrrs.org/results/18951/1189926/Empire_8_Championship/Womens-800-Meters,152.13,4173541,Kelly Freed,2011-01-30,800 Meters
+2672028,https://www.tfrrs.org/results/18028/1197929/Springfield_College_Invitational_3/Womens-Mile,368.06,4173541,Kelly Freed,2011-02-05,Mile
+2672028,https://www.tfrrs.org/results/18616/1208252/CTC_Indoor_Championships/Womens-1000-Meters,195.86,4173541,Kelly Freed,2011-02-12,1000 Meters
+2672028,https://www.tfrrs.org/results/18418/1224281/Armory_Collegiate_Challenge/Womens-1000-Meters,189.15,4173541,Kelly Freed,2011-02-25,1000 Meters
+2672028,https://www.tfrrs.org/results/19397/1281974/VMI-Washington_and_Lee_Track__Field_Carnival/Womens-1500-Meters,300.30,4173541,Kelly Freed,2011-03-26,1500 Meters
+2672028,https://www.tfrrs.org/results/19397/1281973/VMI-Washington_and_Lee_Track__Field_Carnival/Womens-800-Meters,147.86,4173541,Kelly Freed,2011-03-26,800 Meters
+2672028,https://www.tfrrs.org/results/20841/1292810/Ramapo_College_Roadrunner_Invitational/Womens-1500-Meters,311.91,4173541,Kelly Freed,2011-04-02,1500 Meters
+2672028,https://www.tfrrs.org/results/20841/1292804/Ramapo_College_Roadrunner_Invitational/Womens-800-Meters,151.05,4173541,Kelly Freed,2011-04-02,800 Meters
+2672028,https://www.tfrrs.org/results/19385/1315722/Delaware_Outdoor_Open/Womens-400-Meters,64.16,4173541,Kelly Freed,2011-04-09,400 Meters
+2672028,https://www.tfrrs.org/results/19385/1315710/Delaware_Outdoor_Open/Womens-800-Meters,149.78,4173541,Kelly Freed,2011-04-09,800 Meters
+2672028,https://www.tfrrs.org/results/21472/1336914/Empire_8_Outdoor_Track_Championship/Womens-1500-Meters,305.78,4173541,Kelly Freed,2011-04-17,1500 Meters
+2672028,https://www.tfrrs.org/results/21472/1336900/Empire_8_Outdoor_Track_Championship/Womens-800-Meters,154.78,4173541,Kelly Freed,2011-04-17,800 Meters
+2672028,https://www.tfrrs.org/results/20087/1342548/Stockton_Quad/Womens-1500-Meters,315.34,4173541,Kelly Freed,2011-04-21,1500 Meters
+2672028,https://www.tfrrs.org/results/20087/1342523/Stockton_Quad/Womens-800-Meters,153.64,4173541,Kelly Freed,2011-04-21,800 Meters
+2672028,https://www.tfrrs.org/results/20203/1363345/TCNJ_Lions_Invitational/Womens-1500-Meters,305.19,4173541,Kelly Freed,2011-04-30,1500 Meters
+2672028,https://www.tfrrs.org/results/21932/1376743/Matthew_Vassar_Open/Womens-1500-Meters,305.57,4173541,Kelly Freed,2011-05-06,1500 Meters
+2672028,https://www.tfrrs.org/results/21134/1385984/Swarthmore_Twilight_Last_Chance_Meet_/Womens-1500-Meters,294.85,4173541,Kelly Freed,2011-05-14,1500 Meters
+2672028,https://www.tfrrs.org/results/22528/1428564/NYC_Gotham_Cup/Womens-3000-Meters,692.08,4173541,Kelly Freed,2012-01-13,3000 Meters
+2672028,https://www.tfrrs.org/results/23188/1438326/Wesleyan_Invitational_3/Womens-800-Meters,163.65,4173541,Kelly Freed,2012-01-21,800 Meters
+2672028,https://www.tfrrs.org/results/23188/1438334/Wesleyan_Invitational_3/Womens-Mile,335.66,4173541,Kelly Freed,2012-01-21,Mile
+2672028,https://www.tfrrs.org/results/22817/1628251/Empire_8_Indoor_Track__Field_Championships/Womens-800-Meters,150.26,4173541,Kelly Freed,2012-01-28,800 Meters
+2672028,https://www.tfrrs.org/results/22817/1628253/Empire_8_Indoor_Track__Field_Championships/Womens-Mile,332.46,4173541,Kelly Freed,2012-01-28,Mile
+2672028,https://www.tfrrs.org/results/23232/1455492/Springfield_College_Indoor_TF_Meet_3/Womens-1000-Meters,191.96,4173541,Kelly Freed,2012-02-04,1000 Meters
+2672028,https://www.tfrrs.org/results/22932/1464880/CTC_Indoor_Track__Field_Championships/Womens-1000-Meters,190.60,4173541,Kelly Freed,2012-02-11,1000 Meters
+2672028,https://www.tfrrs.org/results/22641/1530717/VMI-WL_Track__Field_Carnival/Womens-1500-Meters,314.01,4173541,Kelly Freed,2012-03-24,1500 Meters
+2672028,https://www.tfrrs.org/results/22641/1530716/VMI-WL_Track__Field_Carnival/Womens-800-Meters,149.80,4173541,Kelly Freed,2012-03-24,800 Meters
+2672028,https://www.tfrrs.org/results/18173/1174090/NYC_Gotham_Cup/Womens-1000-Meters,214.13,4173551,Laura Lemke,2011-01-14,1000 Meters
+2672028,https://www.tfrrs.org/results/18800/1181259/Wesleyan_Invitational_3/Womens-3000-Meters,741.20,4173551,Laura Lemke,2011-01-22,3000 Meters
+2672028,https://www.tfrrs.org/results/18951/1189947/Empire_8_Championship/Womens-5000-Meters,1223.00,4173551,Laura Lemke,2011-01-30,5000 Meters
+2672028,https://www.tfrrs.org/results/18616/1208243/CTC_Indoor_Championships/Womens-5000-Meters,1303.81,4173551,Laura Lemke,2011-02-12,5000 Meters
+2672028,https://www.tfrrs.org/results/19397/1281917/VMI-Washington_and_Lee_Track__Field_Carnival/Womens-5000-Meters,1316.97,4173551,Laura Lemke,2011-03-26,5000 Meters
+2672028,https://www.tfrrs.org/results/19397/1281973/VMI-Washington_and_Lee_Track__Field_Carnival/Womens-800-Meters,168.04,4173551,Laura Lemke,2011-03-26,800 Meters
+2672028,https://www.tfrrs.org/results/20841/1292818/Ramapo_College_Roadrunner_Invitational/Womens-5000-Meters,1280.96,4173551,Laura Lemke,2011-04-02,5000 Meters
+2672028,https://www.tfrrs.org/results/19385/1315718/Delaware_Outdoor_Open/Womens-5000-Meters,1289.55,4173551,Laura Lemke,2011-04-09,5000 Meters
+2672028,https://www.tfrrs.org/results/21472/1336913/Empire_8_Outdoor_Track_Championship/Womens-5000-Meters,1299.56,4173551,Laura Lemke,2011-04-17,5000 Meters
+2672028,https://www.tfrrs.org/results/20087/1342540/Stockton_Quad/Womens-5000-Meters,1329.81,4173551,Laura Lemke,2011-04-21,5000 Meters
+2672028,https://www.tfrrs.org/results/22448/1423050/Army_Carleton_Crowell_Open/Womens-3000-Meters,738.56,4173551,Laura Lemke,2012-01-07,3000 Meters
+2672028,https://www.tfrrs.org/results/22528/1428564/NYC_Gotham_Cup/Womens-3000-Meters,683.03,4173551,Laura Lemke,2012-01-13,3000 Meters
+2672028,https://www.tfrrs.org/results/23188/1438333/Wesleyan_Invitational_3/Womens-1000-Meters,212.87,4173551,Laura Lemke,2012-01-21,1000 Meters
+2672028,https://www.tfrrs.org/results/23188/1438334/Wesleyan_Invitational_3/Womens-Mile,359.64,4173551,Laura Lemke,2012-01-21,Mile
+2672028,https://www.tfrrs.org/results/22817/1628272/Empire_8_Indoor_Track__Field_Championships/Womens-5000-Meters,1240.42,4173551,Laura Lemke,2012-01-28,5000 Meters
+2672028,https://www.tfrrs.org/results/23232/1455509/Springfield_College_Indoor_TF_Meet_3/Womens-3000-Meters,704.65,4173551,Laura Lemke,2012-02-04,3000 Meters
+2672028,https://www.tfrrs.org/results/23073/1573190/Ramapo_College_Roadrunner_Invitational/Womens-5000-Meters,1238.94,4173551,Laura Lemke,2012-04-07,5000 Meters
+2672028,https://www.tfrrs.org/results/25089/1592294/Coach_P_Invitational/Womens-1500-Meters,325.47,4173551,Laura Lemke,2012-04-14,1500 Meters
+2672028,https://www.tfrrs.org/results/25089/1592317/Coach_P_Invitational/Womens-800-Meters,164.08,4173551,Laura Lemke,2012-04-14,800 Meters
+2672028,https://www.tfrrs.org/results/25422/1616510/2012_Empire_8_Outdoor_Championships/Womens-5000-Meters,1213.59,4173551,Laura Lemke,2012-04-21,5000 Meters
+2672028,https://www.tfrrs.org/results/24242/1634770/2012_TCNJ_Lions_Invitational/Womens-5000-Meters,1240.23,4173551,Laura Lemke,2012-04-28,5000 Meters
+2672028,https://www.tfrrs.org/results/22538/1409192/CTC_Relay_Carnival/Womens-5000-Meters,1360.24,4173560,Maura Quinn,2011-12-04,5000 Meters
+2672028,https://www.tfrrs.org/results/22448/1423090/Army_Carleton_Crowell_Open/Womens-800-Meters,185.64,4173560,Maura Quinn,2012-01-07,800 Meters
+2672028,https://www.tfrrs.org/results/22448/1423097/Army_Carleton_Crowell_Open/Womens-Mile,425.45,4173560,Maura Quinn,2012-01-07,Mile
+2672028,https://www.tfrrs.org/results/23188/1438326/Wesleyan_Invitational_3/Womens-800-Meters,173.47,4173560,Maura Quinn,2012-01-21,800 Meters
+2672028,https://www.tfrrs.org/results/22817/1628251/Empire_8_Indoor_Track__Field_Championships/Womens-800-Meters,174.39,4173560,Maura Quinn,2012-01-28,800 Meters
+2672028,https://www.tfrrs.org/results/22932/1464872/CTC_Indoor_Track__Field_Championships/Womens-5000-Meters,1410.97,4173560,Maura Quinn,2012-02-11,5000 Meters
+2672028,https://www.tfrrs.org/results/22932/1464867/CTC_Indoor_Track__Field_Championships/Womens-800-Meters,179.32,4173560,Maura Quinn,2012-02-11,800 Meters
+2672028,https://www.tfrrs.org/results/22450/1560919/Army_Dick_Shea_Open/Womens-1500-Meters,351.07,4173560,Maura Quinn,2012-03-31,1500 Meters
+2672028,https://www.tfrrs.org/results/22450/1560884/Army_Dick_Shea_Open/Womens-800-Meters,172.00,4173560,Maura Quinn,2012-03-31,800 Meters
+2672028,https://www.tfrrs.org/results/23073/1573182/Ramapo_College_Roadrunner_Invitational/Womens-1500-Meters,350.73,4173560,Maura Quinn,2012-04-07,1500 Meters
+2672028,https://www.tfrrs.org/results/23073/1573176/Ramapo_College_Roadrunner_Invitational/Womens-800-Meters,167.22,4173560,Maura Quinn,2012-04-07,800 Meters
+2672028,https://www.tfrrs.org/results/25089/1592317/Coach_P_Invitational/Womens-800-Meters,161.01,4173560,Maura Quinn,2012-04-14,800 Meters
+2672028,https://www.tfrrs.org/results/25422/1616502/2012_Empire_8_Outdoor_Championships/Womens-1500-Meters,344.70,4173560,Maura Quinn,2012-04-21,1500 Meters
+2672028,https://www.tfrrs.org/results/24242/1634789/2012_TCNJ_Lions_Invitational/Womens-1500-Meters,338.87,4173560,Maura Quinn,2012-04-28,1500 Meters
