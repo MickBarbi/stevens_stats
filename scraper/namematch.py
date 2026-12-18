@@ -52,7 +52,9 @@ class Matcher:
     def __init__(self, athletes, has_marks=None, overrides=None):
         self.by_last: dict[str, list[dict]] = {}
         for a in athletes:
-            self.by_last.setdefault(fold(a["last_name"]), []).append(a)
+            # strip a suffix here too ("Luna Jr"), as id_for does for the name looked up
+            last = [t for t in a["last_name"].split() if t.strip(".").lower() not in NAME_SUFFIX]
+            self.by_last.setdefault(fold("".join(last) or a["last_name"]), []).append(a)
         self.has_marks = set(has_marks or ())
         self.overrides = {fold(k): v for k, v in (overrides or {}).items()}
 
