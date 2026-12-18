@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Info } from "lucide-react";
-import { SPORT_LABEL, clippingById, clippingDate, clippings } from "@/lib/archives";
+import { SPORT_LABEL, clippingById, clippingDate, clippingSource, clippings } from "@/lib/archives";
 import { pageMetadata } from "@/lib/site";
 import Card from "@/components/ui/Card";
 
@@ -46,6 +46,7 @@ export default async function ClippingPage({
   const prev = all[i - 1];
   const next = all[i + 1];
   const paragraphs = c.transcription.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  const source = clippingSource(c);
   const linked = c.names.filter((n) => n.href);
   const plain = c.names.filter((n) => !n.href);
 
@@ -61,7 +62,7 @@ export default async function ClippingPage({
           <span>{clippingDate(c)}</span>
           {SPORT_LABEL[c.sport] && <span>· {SPORT_LABEL[c.sport]}</span>}
           <span>
-            · <i>The Stute</i>
+            · <i>{source.paper}</i>
           </span>
           {KIND[c.notability] && (
             <span className="rounded-full border border-current px-1.5 py-px text-[0.65rem] font-bold uppercase leading-none tracking-wide text-brand">
@@ -116,7 +117,17 @@ export default async function ClippingPage({
         )}
 
         <p className="mt-6 text-xs text-fg-subtle">
-          Transcribed from a scan of the original clipping ({c.deck}, slide {c.slide}).
+          {source.url ? (
+            <>
+              Transcribed from the scanned page in the{" "}
+              <a href={source.url} className="text-link hover:underline" target="_blank" rel="noopener noreferrer">
+                Stevens digital archives
+              </a>{" "}
+              (<i>{source.paper}</i>, item {c.slide}).
+            </>
+          ) : (
+            <>Transcribed from a scan of the original clipping ({c.deck}, slide {c.slide}).</>
+          )}{" "}
           A name or time may be misread.
         </p>
       </article>
