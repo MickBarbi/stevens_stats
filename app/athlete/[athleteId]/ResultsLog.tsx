@@ -4,7 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import type { LogMeet, LogRow, LogSeason, ResultsLog as Log } from "@/lib/data";
-import { formatMark, markKind, type MarkKind } from "@/lib/format";
+import {
+  formatMark,
+  improvementLabel,
+  markKind,
+  type MarkKind,
+} from "@/lib/format";
 import Badge from "@/components/ui/Badge";
 import AllTimeBadge from "@/components/AllTimeBadge";
 
@@ -25,14 +30,6 @@ const offLabel = (d: number, kind: MarkKind): string => {
       ? `${Math.round(d * 100)} cm off PB`
       : `${d.toFixed(2)} m off PB`;
   return `${formatMark(d, "time")} off PB`;
-};
-
-/** How much a PB improved on the previous best: "0.31" s, "12 cm", "123 pts". */
-const deltaLabel = (d: number, kind: MarkKind): string => {
-  if (kind === "points") return `+${Math.round(d)} pts`;
-  if (kind === "distance")
-    return d < 1 ? `+${Math.round(d * 100)} cm` : `+${d.toFixed(2)} m`;
-  return `−${formatMark(d, "time")}`;
 };
 
 const plural = (n: number, one: string, many = `${one}s`) =>
@@ -99,7 +96,7 @@ function Row({ r }: { r: LogRow }) {
             <span
               className={`text-xs font-medium text-pb ${r.pb === "past" ? "opacity-60" : ""}`}
             >
-              {deltaLabel(r.pb_delta, kind)}
+              {improvementLabel(r.pb_delta, kind)}
             </span>
           )}
           {r.sb && (

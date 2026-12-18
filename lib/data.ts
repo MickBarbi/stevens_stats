@@ -13,6 +13,8 @@ import coachesJson from "@/data/coaches.json";
 import alumniJson from "@/data/alumni.json";
 import meetTracksJson from "@/data/meet_tracks.json";
 import top10ExclusionsJson from "@/data/top10_exclusions.json";
+import scheduleJson from "@/data/schedule.json";
+import type { LinkedMeet, Schedule } from "./schedule";
 import { alumniLabel, isFormerAthlete } from "./athlete";
 import { seasonYearOf, currentSeasonYear } from "./season";
 import { formatMark, listMarkValue, markKind } from "./format";
@@ -1243,5 +1245,184 @@ export const resultsLogForAthlete = (id: number): ResultsLog => {
         event_name: eventNameById.get(event_id) ?? String(event_id),
         count,
       })),
+  };
+};
+
+// ---- Schedule (stevensducks.com) -------------------------------------------
+// data/schedule.json lists the season's meets as the athletics site names
+// them; each finished one is linked here to our meet page(s) for it. TFRRS
+// often dates a two-day meet by its last day and names it differently
+// ("Crowell Invitational & Multi" vs "Army Crowell Invitational"), so a
+// match needs a date within a day of the schedule's and, when two meets are
+// that close, the most shared words in the name.
+
+export const schedule = scheduleJson as unknown as Schedule;
+
+const GENERIC = new Set(
+  "the and of at invitational invite inv meet open classic college university indoor outdoor track field championships championship multi tf t f".split(" ")
+);
+const nameWords = (name: string) =>
+  new Set(
+    name
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w && !GENERIC.has(w) && !/^\d+$/.test(w))
+  );
+const shiftDay = (iso: string, n: number) => {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+
+let _linked: LinkedMeet[] | null = null;
+
+export const linkedSchedule = (): LinkedMeet[] => {
+  if (_linked) return _linked;
+  const out: LinkedMeet[] = schedule.meets.map((m) => ({ ...m, results: [] }));
+  for (const meet of allMeets()) {
+    const near = out.filter(
+      (m) => meet.date >= shiftDay(m.start, -1) && meet.date <= shiftDay(m.end, 1)
+    );
+    if (near.length === 0) continue;
+    const words = nameWords(meet.name);
+    const scored = near
+      .map((m) => ({ m, score: [...nameWords(m.name)].filter((w) => words.has(w)).length }))
+      .sort((a, b) => b.score - a.score);
+    // one candidate: take it; several: only a clear name match
+    const pick =
+      near.length === 1
+        ? scored[0].m
+        : scored[0].score > 0 && scored[0].score > (scored[1]?.score ?? 0)
+          ? scored[0].m
+          : null;
+    pick?.results.push({ name: meet.name, slug: meet.slug });
+  }
+  _linked = out;
+  return out;
+};
+
+// ---- Weekend recap (home) --------------------------------------------------
+// The latest weekend of meets in one card: totals and a few standouts. Badges
+// come from the results log (resultsLogForAthlete), so a PB here is the same
+// "at the time" PB the profile shows.
+
+export type RecapStandout = {
+  athlete_id: number;
+  name: string;
+  event_name: string;
+  event_id: number;
+  mark: number;
+  result_link: string | null;
+  kind: "sr" | "top10" | "qual" | "pb";
+  rank: number | null; // all-time place for sr/top10
+  pending: boolean; // a top-10 mark not on the list yet
+  qualifier: "mac" | "aartfc" | null;
+  pb_delta: number | null;
+};
+
+export type WeekendRecap = {
+  start: string;
+  end: string;
+  meets: { name: string; slug: string }[];
+  recaps: LinkedMeet["recaps"]; // Stevens Athletics stories for these meets
+  athletes: number;
+  results: number;
+  pbs: number;
+  sbs: number;
+  records: number;
+  top10: number;
+  qualifiers: number; // first qualifying mark of the season in an event
+  standouts: RecapStandout[];
+};
+
+export const weekendRecap = (limit = 5): WeekendRecap | null => {
+  const meets = allMeets();
+  if (meets.length === 0) return null;
+  const end = meets[0].date; // newest first
+  const start = shiftDay(end, -2); // Fri-Sun
+  const weekend = meets.filter((m) => m.date >= start && m.date <= end);
+  const meetIds = new Set(weekend.map((m) => m.meet_id));
+  const athleteIds = new Set(weekend.flatMap((m) => m.results.map((r) => r.athlete_id)));
+
+  const all: (LogRow & { athlete_id: number; name: string; first_qual: boolean })[] = [];
+  for (const id of athleteIds) {
+    const a = getAthlete(id);
+    if (!a) continue;
+    const name = `${a.nickname ?? a.first_name} ${a.last_name}`;
+    for (const season of resultsLogForAthlete(id).seasons) {
+      // oldest first, to tell a first qualifying mark from a repeat
+      const qualified = new Set<number>();
+      const meetsOldFirst = [...season.meets].reverse();
+      for (const m of meetsOldFirst) {
+        for (const r of m.rows) {
+          const first = r.qualifier != null && !qualified.has(r.event_id);
+          if (r.qualifier) qualified.add(r.event_id);
+          if (meetIds.has(m.key)) all.push({ ...r, athlete_id: id, name, first_qual: first });
+        }
+      }
+    }
+  }
+
+  const prevMark = (r: LogRow) => {
+    const hib = higherIsBetterById.get(r.event_id) ?? false;
+    return hib ? r.mark - r.pb_delta! : r.mark + r.pb_delta!;
+  };
+  type Scored = RecapStandout & { score: number };
+  const candidates: Scored[] = all.flatMap((r): Scored[] => {
+    const base = {
+      athlete_id: r.athlete_id,
+      name: r.name,
+      event_name: r.event_name,
+      event_id: r.event_id,
+      mark: r.mark,
+      result_link: r.result_link,
+      rank: r.all_time_rank,
+      pending: r.all_time_pending,
+      qualifier: r.qualifier,
+      pb_delta: r.pb && r.pb_delta != null ? r.pb_delta : null,
+    };
+    // bigger score = more notable; tiers keep the order SR > top 10 > first
+    // qualifier > PB, and within a tier better rank / bigger % improvement
+    if (r.all_time_rank === 1) return [{ ...base, kind: "sr", score: 4000 }];
+    if (r.all_time_rank != null)
+      return [{ ...base, kind: "top10", score: 3000 - r.all_time_rank }];
+    if (r.first_qual)
+      return [{ ...base, kind: "qual", score: r.qualifier === "aartfc" ? 2001 : 2000 }];
+    if (r.pb && r.pb_delta != null && r.pb_delta > 0)
+      return [{ ...base, kind: "pb", score: 1000 + (r.pb_delta / prevMark(r)) * 100 }];
+    return [];
+  });
+  candidates.sort((x, y) => y.score - x.score);
+  // at most two standouts per athlete, so one big day doesn't fill the card
+  const perAthlete = new Map<number, number>();
+  const standouts: RecapStandout[] = [];
+  for (const c of candidates) {
+    const n = perAthlete.get(c.athlete_id) ?? 0;
+    if (n >= 2) continue;
+    perAthlete.set(c.athlete_id, n + 1);
+    const { score, ...rest } = c;
+    void score;
+    standouts.push(rest);
+    if (standouts.length === limit) break;
+  }
+
+  const slugs = new Set(weekend.map((m) => m.slug));
+  const recaps = linkedSchedule()
+    .filter((m) => m.results.some((r) => slugs.has(r.slug)))
+    .flatMap((m) => m.recaps);
+
+  return {
+    start: weekend.at(-1)!.date,
+    end,
+    meets: [...weekend].reverse().map((m) => ({ name: m.name, slug: m.slug })),
+    recaps,
+    athletes: athleteIds.size,
+    results: all.length,
+    pbs: all.filter((r) => r.pb).length,
+    sbs: all.filter((r) => !r.pb && r.sb === "current").length,
+    records: all.filter((r) => r.all_time_rank === 1).length,
+    top10: all.filter((r) => r.all_time_rank != null).length,
+    qualifiers: all.filter((r) => r.first_qual).length,
+    standouts,
   };
 };
