@@ -45,9 +45,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Build first: it writes next-env.d.ts (git-ignored), which declares
+      # Next's types such as image imports; tsc needs it on a fresh checkout.
+      - name: Build
+        run: npm run build
       - name: Type check
         run: npx tsc --noEmit
       - name: Lint
         run: npx next lint
-      - name: Build
-        run: npm run build
