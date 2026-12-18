@@ -18,6 +18,14 @@ const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
 
 const topTen = read("data/top10.json");
 const performances = read("data/performances.json");
+const athletes = read("data/athletes.json");
+
+// Linked entries / relay legs show the profile name (mirrors lib/data.ts).
+const shown = new Map(athletes.map((a) => [a.athlete_id, `${a.nickname || a.first_name} ${a.last_name}`]));
+for (const list of topTen)
+  for (const e of list.entries)
+    for (const m of list.relay ? e.members ?? [] : [e])
+      if (m.athlete_id != null) m.name = shown.get(m.athlete_id) ?? m.name;
 
 const toSeconds = (raw) => {
   const t = String(raw).replace(/[^\d:.]/g, "");
