@@ -23,7 +23,7 @@ import { SEARCH_EVENT } from "@/lib/search";
 import { clubRecords, surfaceLabel } from "@/lib/clubRecords";
 import { genderSlug, recordsHref, RECORDS_DEFAULT } from "@/lib/recordsPath";
 
-// public/search-index.json — built by scripts/gen-search-index.mjs.
+// /search-index.json — built at build time by lib/publicData.ts.
 type AthleteRow = { id: number; name: string; sub: string; alt?: string; alum?: 1 };
 type MeetRow = { slug: string; name: string; sub: string };
 type PostRow = { id: number; name: string; sub: string };

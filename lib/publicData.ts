@@ -1,0 +1,334 @@
+// The client-fetched datasets, built from lib/data.ts so they share its logic
+// (ranks, meet identity, names, mark formatting) instead of copying it.
+//
+// Each is served by a static route handler (app/<name>.json/route.ts,
+// `dynamic = "force-static"`), so `next build` writes it out as a plain file
+// next to the pages: same URL as before (/search-index.json, ...), no runtime
+// code, nothing extra in any page's JS bundle.
+//
+//   /search-index.json   ⌘K palette: athletes, meets, news posts
+//   /compare-data.json   /compare: per-athlete best-mark lines + PBs + ranks
+//   /calendar.json       home "on this day": one headline per year per MM-DD
+//   /progression.json    /events/progression: the team's best per season
+
+import {
+  allMeets,
+  athletes,
+  events,
+  parseMeetLink,
+  performances,
+  seasonName,
+  sortedPosts,
+  teamRank,
+  topTen,
+  type Performance,
+} from "./data";
+import { alumniLabel, isFormerAthlete } from "./athlete";
+import { formatMark, listMarkValue, markKind } from "./format";
+import { seasonYearOf } from "./season";
+
+const eventName = new Map(events.map((e) => [e.event_id, e.event_name]));
+const higherIsBetter = new Map(events.map((e) => [e.event_id, e.higher_is_better]));
+const athleteById = new Map(athletes.map((a) => [a.athlete_id, a]));
+
+const displayName = (a: { nickname: string | null; first_name: string; last_name: string }) =>
+  `${a.nickname || a.first_name} ${a.last_name}`;
+
+// "Kristopher" should find someone shown as "Kris"
+const altName = (a: { nickname: string | null; first_name: string; last_name: string }) =>
+  a.nickname && a.nickname.toLowerCase() !== a.first_name.toLowerCase()
+    ? `${a.first_name} ${a.last_name}`
+    : undefined;
+
+const shortDate = (iso: string) =>
+  new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+
+// ---- /search-index.json ---------------------------------------------------
+
+export const buildSearchIndex = () => {
+  // Top event per athlete: most performances, ties to the lower event_id.
+  const counts = new Map<number, Map<number, number>>();
+  for (const p of performances) {
+    let m = counts.get(p.athlete_id);
+    if (!m) counts.set(p.athlete_id, (m = new Map()));
+    m.set(p.event_id, (m.get(p.event_id) ?? 0) + 1);
+  }
+  const topEvent = (id: number): string | null => {
+    const m = counts.get(id);
+    if (!m) return null;
+    let best: { ev: number; n: number } | null = null;
+    for (const [ev, n] of m) {
+      if (!best || n > best.n || (n === best.n && ev < best.ev)) best = { ev, n };
+    }
+    return best ? eventName.get(best.ev) ?? null : null;
+  };
+
+  const byName = (a: { last_name: string; first_name: string }, b: typeof a) =>
+    a.last_name.localeCompare(b.last_name) || a.first_name.localeCompare(b.first_name);
+
+  const athleteRows = [...athletes]
+    .sort(
+      (a, b) => Number(isFormerAthlete(a)) - Number(isFormerAthlete(b)) || byName(a, b)
+    )
+    .map((a) => {
+      const former = isFormerAthlete(a);
+      const ev = topEvent(a.athlete_id);
+      // main event; alumni also get their class year; a status word for the
+      // few with no results
+      const sub = ev
+        ? former && a.graduation_year
+          ? `${ev} · Class of '${String(a.graduation_year).slice(-2)}`
+          : ev
+        : former
+          ? alumniLabel(a)
+          : "Current athlete";
+      const row: { id: number; name: string; sub: string; alt?: string; alum?: 1 } = {
+        id: a.athlete_id,
+        name: displayName(a),
+        sub,
+      };
+      const alt = altName(a);
+      if (alt) row.alt = alt;
+      if (former) row.alum = 1;
+      return row;
+    });
+
+  // Distinct athletes per meet, counted over every result (allMeets() keeps
+  // one row per athlete per event, which has the same athletes).
+  const meetRows = allMeets().map((m) => ({
+    slug: m.slug,
+    name: m.name,
+    sub: `${shortDate(m.date)} · ${m.athlete_count} ${m.athlete_count === 1 ? "athlete" : "athletes"}`,
+  }));
+
+  const postRows = sortedPosts().map((p) => ({
+    id: p.post_id,
+    name: p.title,
+    sub: p.subheading || (p.created_on ? shortDate(String(p.created_on).slice(0, 10)) : "News"),
+  }));
+
+  return { athletes: athleteRows, meets: meetRows, posts: postRows };
+};
+
+// ---- /compare-data.json ---------------------------------------------------
+
+export const buildCompareData = () => {
+  const byAthlete = new Map<number, Map<string, Performance[]>>();
+  for (const p of performances) {
+    let m = byAthlete.get(p.athlete_id);
+    if (!m) byAthlete.set(p.athlete_id, (m = new Map()));
+    const k = `${p.event_id}|${p.season}`;
+    const arr = m.get(k);
+    if (arr) arr.push(p);
+    else m.set(k, [p]);
+  }
+
+  type Ev = { e: number; s: string; pb: number; d: string; r: number | null; p: [string, number][] };
+  const out: {
+    id: number;
+    n: string;
+    x: string | null;
+    ev: Ev[];
+    alt?: string;
+    f?: 1;
+    gy?: number;
+    st?: string;
+  }[] = [];
+
+  for (const a of athletes) {
+    const groups = byAthlete.get(a.athlete_id);
+    if (!groups) continue;
+    const evOut: Ev[] = [];
+    for (const [key, perfs] of groups) {
+      const [eventId, season] = key.split("|");
+      const eid = Number(eventId);
+      const hib = higherIsBetter.get(eid) ?? false;
+      const sorted = [...perfs].sort((x, y) => x.date.localeCompare(y.date));
+      // monotonic best-to-date line (only the marks that improved)
+      const prog: [string, number][] = [];
+      let best = hib ? -Infinity : Infinity;
+      let pbRow: Performance | null = null;
+      for (const p of sorted) {
+        if (hib ? p.mark > best : p.mark < best) {
+          best = p.mark;
+          prog.push([p.date, p.mark]);
+          pbRow = p;
+        }
+      }
+      if (!pbRow) continue;
+      evOut.push({
+        e: eid,
+        s: season, // "i" | "o"
+        pb: pbRow.mark,
+        d: pbRow.date,
+        r: teamRank(a.athlete_id, eid, seasonName(season), a.sex),
+        p: prog,
+      });
+    }
+    if (evOut.length === 0) continue;
+    evOut.sort((x, y) => x.e - y.e || x.s.localeCompare(y.s));
+
+    const row: (typeof out)[number] = { id: a.athlete_id, n: displayName(a), x: a.sex, ev: evOut };
+    const alt = altName(a);
+    if (alt) row.alt = alt;
+    if (isFormerAthlete(a)) {
+      row.f = 1;
+      if (a.graduation_year) row.gy = a.graduation_year;
+      if (a.status) row.st = a.status;
+    }
+    out.push(row);
+  }
+  return out.sort((a, b) => a.n.localeCompare(b.n));
+};
+
+// ---- /calendar.json -------------------------------------------------------
+
+export const buildCalendar = () => {
+  const byDay = new Map<string, Performance[]>(); // "MM-DD"
+  for (const p of performances) {
+    const k = p.date.slice(5);
+    const arr = byDay.get(k);
+    if (arr) arr.push(p);
+    else byDay.set(k, [p]);
+  }
+
+  type Row = {
+    y: number;
+    id: number;
+    n: string;
+    e: string;
+    m: string;
+    pb: 0 | 1;
+    sr: 0 | 1;
+    t10: number;
+    meet: { name: string; slug: string } | null;
+  };
+  // One headline per year ("on this day, N years ago" reads best as a spread
+  // across the program's history): the day's most notable mark that year,
+  //   school record > all-time top-10 mark > lifetime best > PB > SB > anything.
+  const out: Record<string, Row[]> = {};
+  for (const [day, list] of byDay) {
+    const byYear = new Map<number, { t: number; row: Row }>();
+    for (const p of list) {
+      const a = athleteById.get(p.athlete_id);
+      if (!a) continue;
+      const rank = teamRank(p.athlete_id, p.event_id, seasonName(p.season), a.sex);
+      const isSR = rank === 1 && p.is_overall_best;
+      // a #2-10 mark counts only when it's a genuine best, so an older, slower
+      // run on the same calendar date isn't mistaken for the ranked one
+      const isTop10 =
+        rank != null && rank <= 10 && !isSR && (p.is_overall_best || p.is_personal_best);
+      const t = isSR
+        ? 0
+        : isTop10
+          ? 1
+          : p.is_overall_best
+            ? 2
+            : p.is_personal_best
+              ? 3
+              : p.is_season_best
+                ? 4
+                : 5;
+      const year = Number(p.date.slice(0, 4));
+      const cur = byYear.get(year);
+      if (cur && cur.t <= t) continue;
+      const meet = parseMeetLink(p.result_link);
+      byYear.set(year, {
+        t,
+        row: {
+          y: year,
+          id: p.athlete_id,
+          n: displayName(a),
+          e: eventName.get(p.event_id) ?? String(p.event_id),
+          m: formatMark(p.mark, markKind(p.event_id)),
+          pb: p.is_personal_best ? 1 : 0,
+          sr: isSR ? 1 : 0,
+          t10: isTop10 ? rank! : 0,
+          meet: meet ? { name: meet.name, slug: meet.slug } : null,
+        },
+      });
+    }
+    const rows = [...byYear.values()]
+      .sort((a, b) => a.t - b.t || b.row.y - a.row.y) // the 6 most notable years
+      .slice(0, 6)
+      .sort((a, b) => b.row.y - a.row.y) // ...shown newest first
+      .map((x) => x.row);
+    if (rows.length) out[day] = rows;
+  }
+  return out;
+};
+
+// ---- /progression.json ----------------------------------------------------
+
+export const buildProgression = () => {
+  type YearBest = {
+    y: number;
+    m: number;
+    id: number;
+    n: string;
+    d: string;
+    l: string | null;
+    r: number | null;
+  };
+
+  const topIdx = new Map(
+    topTen
+      .filter((l) => l.event_id != null && !l.relay)
+      .map((l) => [`${l.event_id}|${l.gender}|${l.season}`, l])
+  );
+
+  // Chip = the all-time rank of *this result*. The list holds one entry per
+  // athlete (their best), so each entry is pinned to the single row that IS
+  // that mark (athlete + mark within 0.015); the date only breaks ties, since
+  // the list's dates are sometimes off from TFRRS's.
+  const assignRanks = (rows: YearBest[], key: string) => {
+    const list = topIdx.get(key);
+    if (!list) return;
+    for (const e of list.entries) {
+      if (e.athlete_id == null) continue;
+      const want = listMarkValue(e.mark);
+      const when = e.date ? Date.parse(e.date) : null;
+      let best: { row: YearBest; gap: number } | null = null;
+      for (const row of rows) {
+        if (row.id !== e.athlete_id || Math.abs(row.m - want) > 0.015) continue;
+        const gap = when == null ? 0 : Math.abs(Date.parse(row.d) - when);
+        if (!best || gap < best.gap) best = { row, gap };
+      }
+      if (best) best.row.r = e.rank;
+    }
+  };
+
+  const groups = new Map<string, Map<number, YearBest>>(); // key -> season year -> best
+  for (const p of performances) {
+    const a = athleteById.get(p.athlete_id);
+    if (!a || !a.sex) continue;
+    const key = `${p.event_id}|${a.sex}|${seasonName(p.season)}`;
+    const year = seasonYearOf(new Date(`${p.date}T00:00:00`));
+    const hib = higherIsBetter.get(p.event_id) ?? false;
+    let byYear = groups.get(key);
+    if (!byYear) groups.set(key, (byYear = new Map()));
+    const cur = byYear.get(year);
+    if (cur && (hib ? cur.m >= p.mark : cur.m <= p.mark)) continue;
+    byYear.set(year, {
+      y: year,
+      m: p.mark,
+      id: p.athlete_id,
+      n: displayName(a),
+      d: p.date,
+      l: p.result_link,
+      r: null,
+    });
+  }
+
+  const out: Record<string, YearBest[]> = {};
+  for (const [key, byYear] of groups) {
+    const rows = [...byYear.values()].sort((a, b) => a.y - b.y);
+    assignRanks(rows, key);
+    out[key] = rows;
+  }
+  return out;
+};

@@ -95,12 +95,12 @@ jobs:
       - name: Install site deps
         run: npm ci
 
-      - name: Generate derived data + check the site builds
-        run: npm run build   # prebuild runs gen:data (public/*.json)
+      - name: Check the site builds
+        run: npm run build
 
       - name: Commit and push if anything changed
         run: |
-          git add data public
+          git add data
           if git diff --cached --quiet; then
             echo "No new results on TFRRS — nothing to commit."
             exit 0

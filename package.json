@@ -6,14 +6,11 @@
     "node": "22.x"
   },
   "scripts": {
-    "gen:data": "node scripts/gen-search-index.mjs && node scripts/gen-compare-data.mjs && node scripts/gen-calendar.mjs && node scripts/gen-progression.mjs",
-    "predev": "npm run gen:data",
     "dev": "next dev",
-    "prebuild": "npm run gen:data",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "data": "python scraper/roster.py && python scraper/history.py && python scraper/load.py && python scraper/track_types.py && npm run gen:data"
+    "data": "python scraper/roster.py && python scraper/history.py && python scraper/load.py && python scraper/track_types.py"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.0",
