@@ -1,0 +1,211 @@
+"""Consistency checks across the committed data files. Exits 1 on any error.
+
+    python scraper/check_data.py
+
+Run on every push by .github/workflows/checks.yml (so a hand edit to
+top10.json or one of the fix files is checked before anyone relies on it),
+and by check_refresh.py during the data refresh. Needs the scraper deps
+(requests, beautifulsoup4) because it reuses load.py's parsers.
+
+Errors (fail):
+- performances.json: unknown athlete or event, mark <= 0, bad or future date,
+  season not i/o
+- top10.json: an athlete_id that doesn't exist; an athlete on a list of the
+  other gender; the same athlete twice on one list; a mark that can't be
+  parsed; a rank that doesn't fit the marks (a rank must come after every
+  better mark; tied marks may share a rank or be split, e.g. on misses)
+- list_marks.csv: a row whose athlete doesn't exist, that no longer matches
+  a top-10 entry, or that isn't in performances.json
+- athlete_aliases.csv: an alias id still present in athletes.json, or a
+  canonical id that isn't
+- performance_owners.csv: an owner id that doesn't exist
+- club_records / coaches / alumni: a linked athlete_id that doesn't exist
+- qualifying_standards.json: an unknown event or a bad gender/season
+
+Warnings (printed, don't fail):
+- a linked individual top-10 mark that isn't among the athlete's results in
+  that event and season (a typo on the list, or a meet that's not on TFRRS:
+  then add it to list_marks.csv)
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import pathlib
+import re
+import sys
+from collections import Counter
+from datetime import date, timedelta
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from load import (  # noqa: E402  (reuse the loader's own parsers)
+    ALIASES_CSV,
+    LIST_MARKS_CSV,
+    OWNERS_CSV,
+    load_aliases,
+    load_list_marks,
+    load_owners,
+    mark_key,
+    parse_list_mark,
+)
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _json(name: str):
+    return json.loads((DATA / name).read_text("utf-8"))
+
+
+def performance_problems(athletes: list[dict], perfs: list[dict], events: list[dict]) -> list[str]:
+    """Bad values in performances.json (also used by check_refresh.py)."""
+    ids = {a["athlete_id"] for a in athletes}
+    event_ids = {e["event_id"] for e in events}
+    latest_ok = (date.today() + timedelta(days=1)).isoformat()
+    bad = Counter()
+    for p in perfs:
+        if p["athlete_id"] not in ids:
+            bad["unknown athlete"] += 1
+        if p["event_id"] not in event_ids:
+            bad["unknown event"] += 1
+        if not (isinstance(p["mark"], (int, float)) and p["mark"] > 0):
+            bad["mark <= 0"] += 1
+        if not (isinstance(p["date"], str) and _DATE.match(p["date"])):
+            bad["bad date"] += 1
+        elif p["date"] > latest_ok:
+            bad["date in the future"] += 1
+        if p["season"] not in ("i", "o"):
+            bad["season not i/o"] += 1
+    return [f"performances.json: {n} result(s) with {what}" for what, n in bad.items()]
+
+
+def check() -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    athletes = _json("athletes.json")
+    perfs = _json("performances.json")
+    events = _json("events.json")
+    top10 = _json("top10.json")
+    ids = {a["athlete_id"] for a in athletes}
+    sex = {a["athlete_id"]: (a.get("sex") or "").lower() for a in athletes}
+    hib = {e["event_id"]: e["higher_is_better"] for e in events}
+
+    errors += performance_problems(athletes, perfs, events)
+
+    # athlete -> event -> season -> mark keys, to find list marks in the data
+    have: set[tuple] = {(p["athlete_id"], p["event_id"], p["season"], mark_key(p["mark"]))
+                        for p in perfs}
+
+    # ---- top10.json ----------------------------------------------------------
+    on_list: set[tuple] = set()
+    for lst in top10:
+        where = f'top10.json {lst["event_name"]} ({lst["gender"]}, {lst["season"]})'
+        if lst["gender"] not in ("m", "f") or lst["season"] not in ("indoor", "outdoor"):
+            errors.append(f"{where}: bad gender/season")
+            continue
+        s = "i" if lst["season"] == "indoor" else "o"
+        higher = False if lst.get("relay") else hib.get(lst["event_id"], False)
+        if not lst.get("relay") and lst["event_id"] not in hib:
+            errors.append(f"{where}: unknown event_id {lst['event_id']}")
+
+        vals = []
+        seen_ids: Counter = Counter()
+        for e in lst["entries"]:
+            try:
+                v = float(parse_list_mark(e["mark"]))
+            except Exception:
+                errors.append(f'{where}: can\'t read mark {e.get("mark")!r} (#{e.get("rank")})')
+                continue
+            vals.append((e["rank"], v, e))
+            people = (e.get("members") or []) if lst.get("relay") else [e]
+            for m in people:
+                aid = m.get("athlete_id")
+                if aid is None:
+                    continue
+                if aid not in ids:
+                    errors.append(f'{where}: #{e["rank"]} {m.get("name")} links missing athlete {aid}')
+                elif sex.get(aid) and sex[aid] != lst["gender"]:
+                    errors.append(f'{where}: #{e["rank"]} {m.get("name")} ({aid}) is on a '
+                                  f'{"women" if lst["gender"] == "f" else "men"}\'s list')
+                if not lst.get("relay"):
+                    seen_ids[aid] += 1
+        for aid, n in seen_ids.items():
+            if n > 1:
+                errors.append(f"{where}: athlete {aid} appears {n} times")
+
+        for rank, v, e in vals:
+            better = sum(1 for _, w, _ in vals if (w > v if higher else w < v))
+            tied = sum(1 for _, w, _ in vals if w == v)
+            if not (better + 1 <= rank <= better + tied):
+                fit = f"#{better + 1}" if tied == 1 else f"#{better + 1}-{better + tied}"
+                errors.append(f'{where}: #{rank} {e.get("name")} {e["mark"]} should be {fit} '
+                              f"({better} better mark(s) on the list)")
+
+        if lst.get("relay"):
+            continue
+        for rank, v, e in vals:
+            aid = e.get("athlete_id")
+            if aid is None:
+                continue
+            on_list.add((aid, lst["event_id"], s, e["mark"], e.get("date")))
+            if (aid, lst["event_id"], s, mark_key(v)) not in have:
+                warnings.append(f'{where}: #{rank} {e.get("name")} {e["mark"]} is not among '
+                                f"their results (list typo, or a meet not on TFRRS: "
+                                f"add it to list_marks.csv)")
+
+    # ---- scraper fix files ----------------------------------------------------
+    aliases = load_aliases(ALIASES_CSV)
+    for alias, canon in aliases.items():
+        if alias in ids:
+            errors.append(f"athlete_aliases.csv: alias {alias} is still in athletes.json")
+        if canon not in ids:
+            errors.append(f"athlete_aliases.csv: canonical id {canon} isn't in athletes.json")
+
+    for (_, link, _), owner in load_owners(OWNERS_CSV).items():
+        if owner not in ids:
+            errors.append(f"performance_owners.csv: owner {owner} isn't in athletes.json ({link})")
+
+    list_rows = {(p["athlete_id"], p["event_id"], p["season"], mark_key(p["mark"]), p["date"])
+                 for p in perfs if p.get("source") == "list"}
+    for lm in load_list_marks(LIST_MARKS_CSV):
+        aid = aliases.get(lm["athlete_id"], lm["athlete_id"])
+        label = f'list_marks.csv: {lm["label"]} {lm["mark_text"]}'
+        if aid not in ids:
+            errors.append(f"{label}: athlete {aid} isn't in athletes.json")
+            continue
+        if (aid, lm["event_id"], lm["season"], lm["mark_text"], lm["date"]) not in on_list:
+            errors.append(f"{label}: no longer matches a top-10 entry")
+        key = (aid, lm["event_id"], lm["season"], mark_key(lm["mark"]), lm["date"])
+        if key not in list_rows and (aid, lm["event_id"], lm["season"], mark_key(lm["mark"])) not in have:
+            errors.append(f"{label}: not in performances.json (run load.py)")
+
+    # ---- other hand-maintained files ----------------------------------------------
+    for name in ("club_records.json", "coaches.json", "alumni.json"):
+        for row in _json(name):
+            aid = row.get("athlete_id")
+            if aid is not None and aid not in ids:
+                errors.append(f'{name}: {row.get("name")} links missing athlete {aid}')
+
+    for q in _json("qualifying_standards.json"):
+        if q["event_id"] not in hib or q["gender"] not in ("m", "f") or q["season"] not in ("indoor", "outdoor"):
+            errors.append(f"qualifying_standards.json: bad row {q}")
+
+    return errors, warnings
+
+
+def main() -> int:
+    errors, warnings = check()
+    in_actions = os.environ.get("GITHUB_ACTIONS") == "true"
+    for w in warnings:
+        print(f"::warning::{w}" if in_actions else f"warning: {w}")
+    for e in errors:
+        print(f"::error::{e}" if in_actions else f"ERROR: {e}")
+    print(f"\n{len(errors)} error(s), {len(warnings)} warning(s)")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
