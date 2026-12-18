@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { athletePickerList, events, getAthlete } from "@/lib/data";
-import { SITE_NAME, pageMetadata } from "@/lib/site";
+import { FEED_TYPES, SITE_NAME, pageMetadata } from "@/lib/site";
 import CompareClient from "./CompareClient";
 
 const eventMeta: Record<number, { name: string; hib: boolean }> =
@@ -63,7 +63,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, types: FEED_TYPES },
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
