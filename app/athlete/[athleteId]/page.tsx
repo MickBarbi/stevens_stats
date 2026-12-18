@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
+  relayBestsFor,
   resultsLogForAthlete,
   athletes,
   getAthlete,
@@ -151,6 +152,7 @@ export default async function AthletePage({
         athlete={athlete}
         progression={progression}
         log={log}
+        relayBests={relayBestsFor(id)}
         ranks={ranks}
         others={athletePickerList()}
         prev={prev}

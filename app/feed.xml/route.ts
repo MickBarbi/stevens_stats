@@ -1,4 +1,4 @@
-import { weeklyRecaps, type RecapStandout } from "@/lib/data";
+import { parseMeetLink, weeklyRecaps, type RecapStandout } from "@/lib/data";
 import { abs, deltaText, h, markText, rss, type RssItem } from "@/lib/rss";
 import { recapLinks } from "@/lib/schedule";
 
@@ -25,6 +25,15 @@ const standoutLine = (s: RecapStandout) => {
         : s.pb_delta != null
           ? `PB, ${deltaText(s.pb_delta, s.event_id)}`
           : "PB";
+  if (s.athlete_id == null)
+    return (
+      `${h(s.name)} ${h(markText(s.mark, s.event_id))} (${h(why)}): ` +
+      (s.relay ?? [])
+        .map((l) =>
+          l.athlete_id ? `<a href="${abs(`/athlete/${l.athlete_id}`)}">${h(l.name)}</a>` : h(l.name)
+        )
+        .join(", ")
+    );
   return (
     `<a href="${abs(`/athlete/${s.athlete_id}`)}">${h(s.name)}</a>, ` +
     `${h(s.event_name)} ${h(markText(s.mark, s.event_id))} (${h(why)})`
@@ -36,6 +45,7 @@ export function GET() {
   for (const w of weeklyRecaps()) {
     const stats = [
       plural(w.athletes, "athlete"),
+      w.relays > 0 && plural(w.relays, "relay"),
       w.pbs > 0 && plural(w.pbs, "PB"),
       w.sbs > 0 && plural(w.sbs, "SB"),
       w.records > 0 && plural(w.records, "school record"),
@@ -68,13 +78,23 @@ export function GET() {
     });
 
     for (const s of w.marks) {
+      const what =
+        s.athlete_id == null
+          ? `${s.name} ${markText(s.mark, s.event_id)}` // "Men's 4x400 Relay 3:21.45"
+          : `${s.name}, ${s.event_name} ${markText(s.mark, s.event_id)}`;
       items.push({
         title:
           s.rank === 1
-            ? `School record: ${s.name}, ${s.event_name} ${markText(s.mark, s.event_id)}`
-            : `${s.name}: ${s.event_name} ${markText(s.mark, s.event_id)}, #${s.rank} all-time`,
-        link: abs(`/athlete/${s.athlete_id}#results`),
-        guid: `stevens-stats-mark-${s.athlete_id}-${s.event_id}-${s.date}-${s.mark}`,
+            ? `School record: ${what}`
+            : `${s.athlete_id == null ? what : `${s.name}: ${s.event_name} ${markText(s.mark, s.event_id)}`}, #${s.rank} all-time`,
+        link:
+          s.athlete_id == null
+            ? abs(`/meet/${parseMeetLink(s.result_link)?.slug ?? w.meets.at(-1)!.slug}#relays`)
+            : abs(`/athlete/${s.athlete_id}#results`),
+        guid:
+          s.athlete_id == null
+            ? `stevens-stats-relay-${s.name.replace(/\W+/g, "-")}-${s.date}-${s.mark}`
+            : `stevens-stats-mark-${s.athlete_id}-${s.event_id}-${s.date}-${s.mark}`,
         date: s.date,
         html:
           `<p>${standoutLine(s)}</p>` +

@@ -1,4 +1,4 @@
-import { activeAthletes, getAthlete, resultsLogForAthlete, type LogRow } from "@/lib/data";
+import { activeAthletes, getAthlete, resultsLogForAthlete, type LogRelay, type LogRow } from "@/lib/data";
 import { abs, deltaText, h, markText, rss, type RssItem } from "@/lib/rss";
 
 // One athlete's results as a feed: an item per meet, with each event's mark
@@ -34,6 +34,18 @@ const line = (r: LogRow) => {
   return `${r.event_name} ${markText(r.mark, r.event_id)}${t.length ? ` (${t.join(", ")})` : ""}`;
 };
 
+const LEG = ["", "1st", "2nd", "3rd", "4th"];
+
+const relayLine = (r: LogRelay) => {
+  const t = [
+    r.leg > 0 && `${LEG[r.leg]} leg`,
+    r.all_time_rank === 1
+      ? "school record"
+      : r.all_time_rank != null && `#${r.all_time_rank} all-time`,
+  ].filter(Boolean);
+  return `${r.event} ${markText(r.mark, 0)}${t.length ? ` (${t.join(", ")})` : ""}`;
+};
+
 export async function GET(
   _req: Request,
   { params }: { params: Promise<{ athleteId: string }> }
@@ -47,15 +59,16 @@ export async function GET(
     .seasons.flatMap((s) => s.meets) // newest first
     .slice(0, MEETS)
     .map((m) => {
-      const lead = m.rows.slice(0, 2).map(line);
-      const more = m.rows.length - lead.length;
+      const lines = [...m.rows.map(line), ...m.relays.map(relayLine)];
+      const lead = lines.slice(0, 2);
+      const more = lines.length - lead.length;
       return {
         title: `${name} at ${m.name}: ${lead.join("; ")}${more > 0 ? `; +${more} more` : ""}`,
         link: m.slug ? abs(`/meet/${m.slug}`) : `${profile}#results`,
         guid: `stevens-stats-athlete-${a.athlete_id}-${m.key}`,
         date: m.date,
         html:
-          `<ul>${m.rows.map((r) => `<li>${h(line(r))}</li>`).join("")}</ul>` +
+          `<ul>${lines.map((l) => `<li>${h(l)}</li>`).join("")}</ul>` +
           `<p><a href="${profile}">${h(name)}'s profile</a>` +
           (m.slug ? ` · <a href="${abs(`/meet/${m.slug}`)}">every Stevens result from the meet</a>` : "") +
           `</p>`,

@@ -3,7 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
-import type { LogMeet, LogRow, LogSeason, ResultsLog as Log } from "@/lib/data";
+import type { LogMeet, LogRelay, LogRow, LogSeason, ResultsLog as Log } from "@/lib/data";
+
+// "Relays" in the event filter (RELAYS_FILTER in lib/data; not imported, so
+// the client bundle doesn't pull in the data module)
+const RELAYS = -1;
 import {
   formatMark,
   improvementLabel,
@@ -127,6 +131,55 @@ function Row({ r }: { r: LogRow }) {
   );
 }
 
+const LEG = ["", "1st", "2nd", "3rd", "4th"];
+
+/** One relay, from this athlete's side: the leg they ran and who with. */
+function RelayRow({ r }: { r: LogRelay }) {
+  const detail = [r.leg > 0 && `${LEG[r.leg] ?? r.leg} leg`, r.team && `team ${r.team}`, r.round]
+    .filter(Boolean)
+    .join(" · ");
+  return (
+    <li className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-4 py-2">
+      <span className="min-w-0 flex-1 truncate text-sm text-fg-muted lg:w-32 lg:flex-none">
+        {r.event}
+      </span>
+      <span className="shrink-0 font-mono tabular-nums text-fg">
+        <a
+          href={r.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-fg hover:text-link hover:underline"
+        >
+          {formatMark(r.mark, "time")}
+        </a>
+      </span>
+      <span className="flex w-full flex-wrap items-baseline gap-x-2 gap-y-0.5 lg:w-auto lg:flex-1">
+        <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
+        <span className="text-xs text-fg-subtle">
+          {detail}
+          {r.teammates.length > 0 && (
+            <>
+              {detail && " · "}with{" "}
+              {r.teammates.map((t, i) => (
+                <span key={i}>
+                  {i > 0 && ", "}
+                  {t.athlete_id ? (
+                    <Link href={`/athlete/${t.athlete_id}`} className="hover:text-link hover:underline">
+                      {t.name}
+                    </Link>
+                  ) : (
+                    t.name
+                  )}
+                </span>
+              ))}
+            </>
+          )}
+        </span>
+      </span>
+    </li>
+  );
+}
+
 function Meet({ m }: { m: LogMeet }) {
   return (
     <div className="md:overflow-hidden md:rounded-lg md:border md:border-border md:bg-bg">
@@ -156,6 +209,9 @@ function Meet({ m }: { m: LogMeet }) {
       <ul className="divide-y divide-border">
         {m.rows.map((r) => (
           <Row key={r.performance_id} r={r} />
+        ))}
+        {m.relays.map((r) => (
+          <RelayRow key={r.key} r={r} />
         ))}
       </ul>
     </div>
@@ -209,15 +265,19 @@ const onlyEvent = (seasons: LogSeason[], eventId: number): LogSeason[] =>
       const meets = s.meets
         .map((m) => ({
           ...m,
-          rows: m.rows.filter((r) => r.event_id === eventId),
+          rows: eventId === RELAYS ? [] : m.rows.filter((r) => r.event_id === eventId),
+          relays: eventId === RELAYS ? m.relays : [],
         }))
-        .filter((m) => m.rows.length > 0);
+        .filter((m) => m.rows.length + m.relays.length > 0);
       const rows = meets.flatMap((m) => m.rows);
+      const relays = meets.flatMap((m) => m.relays);
       return {
         ...s,
         meets,
         pb_count: rows.filter((r) => r.pb).length,
-        top10_count: rows.filter((r) => r.all_time_rank != null).length,
+        top10_count:
+          rows.filter((r) => r.all_time_rank != null).length +
+          relays.filter((r) => r.all_time_rank != null).length,
       };
     })
     .filter((s) => s.meets.length > 0);
