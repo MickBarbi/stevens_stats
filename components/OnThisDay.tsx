@@ -5,6 +5,9 @@ import Link from "next/link";
 import { CalendarClock } from "lucide-react";
 import Badge from "@/components/ui/Badge";
 
+// a Stute clipping from this date (From the Archives)
+type ClipRow = { y: number; a: string; h: string };
+
 // one row of /calendar.json (built by lib/publicData.ts)
 type Row = {
   y: number;
@@ -26,6 +29,7 @@ const agoLabel = (n: number) =>
  *  history (most of the off-season). */
 export default function OnThisDay() {
   const [entries, setEntries] = useState<Row[] | null>(null);
+  const [clip, setClip] = useState<ClipRow | null>(null);
   const [heading, setHeading] = useState("");
   const [thisYear, setThisYear] = useState(0);
 
@@ -33,7 +37,7 @@ export default function OnThisDay() {
     let live = true;
     fetch("/calendar.json")
       .then((r) => r.json())
-      .then((data: Record<string, Row[]>) => {
+      .then((data: Record<string, (Row | ClipRow)[]>) => {
         if (!live) return;
         const now = new Date();
         const key = `${String(now.getMonth() + 1).padStart(2, "0")}-${String(
@@ -41,7 +45,11 @@ export default function OnThisDay() {
         ).padStart(2, "0")}`;
         // "history" means a past year — this year's own mark belongs to the
         // Latest Results feed, not a nostalgia widget
-        setEntries((data[key] ?? []).filter((r) => r.y !== now.getFullYear()));
+        const day = (data[key] ?? []) as (Row | ClipRow)[];
+        setEntries(
+          day.filter((r): r is Row => !("a" in r) && r.y !== now.getFullYear())
+        );
+        setClip(day.find((r): r is ClipRow => "a" in r) ?? null);
         setThisYear(now.getFullYear());
         setHeading(
           now.toLocaleDateString(undefined, { month: "long", day: "numeric" })
@@ -53,7 +61,7 @@ export default function OnThisDay() {
     };
   }, []);
 
-  if (!entries || entries.length === 0) return null;
+  if (!entries || (entries.length === 0 && !clip)) return null;
 
   return (
     <section aria-labelledby="on-this-day" className="card overflow-hidden">
@@ -117,6 +125,27 @@ export default function OnThisDay() {
             </div>
           </li>
         ))}
+        {clip && (
+          <li className="px-4 py-2.5">
+            <div className="flex items-baseline gap-x-2">
+              <span className="shrink-0 rounded-full bg-brand-wash px-2 py-0.5 text-xs font-semibold text-brand">
+                {agoLabel(thisYear - clip.y)}
+              </span>
+              <Link
+                href={`/history/archives/${clip.a}`}
+                className="min-w-0 font-medium text-fg hover:text-link"
+              >
+                {clip.h}
+              </Link>
+            </div>
+            <div className="mt-0.5 text-xs text-fg-subtle">
+              In the <i>Stute</i>, {clip.y} ·{" "}
+              <Link href="/history/archives" className="hover:text-brand hover:underline">
+                From the Archives
+              </Link>
+            </div>
+          </li>
+        )}
       </ul>
     </section>
   );

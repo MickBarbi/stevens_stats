@@ -9,6 +9,7 @@
 //   /search-index.json   ⌘K palette: athletes, meets, news posts
 //   /compare-data.json   /compare: per-athlete best-mark lines + PBs + ranks
 //   /calendar.json       home "on this day": one headline per year per MM-DD
+//                        (plus a Stute clipping from that date, if any)
 //   /progression.json    /events/progression: the team's best per season
 
 import {
@@ -24,6 +25,7 @@ import {
   type Performance,
 } from "./data";
 import { alumniLabel, isFormerAthlete } from "./athlete";
+import { clippings, isHighlight } from "./archives";
 import { formatMark, listMarkValue, markKind } from "./format";
 import { seasonYearOf } from "./season";
 
@@ -111,7 +113,16 @@ export const buildSearchIndex = () => {
     sub: p.subheading || (p.created_on ? shortDate(String(p.created_on).slice(0, 10)) : "News"),
   }));
 
-  return { athletes: athleteRows, meets: meetRows, posts: postRows };
+  // Stute clippings: headline, year and the names in them, so "alonso" or
+  // "penn relays 1929" finds them
+  const clipRows = clippings().map((c) => ({
+    id: c.id,
+    name: c.headline,
+    sub: `The Stute · ${c.year}`,
+    w: c.names.map((n) => n.name).join(" "),
+  }));
+
+  return { athletes: athleteRows, meets: meetRows, posts: postRows, clips: clipRows };
 };
 
 // ---- /compare-data.json ---------------------------------------------------
@@ -259,7 +270,22 @@ export const buildCalendar = () => {
       .map((x) => x.row);
     if (rows.length) out[day] = rows;
   }
-  return out;
+
+  // ...plus the day's Stute clipping, when there is one with an exact date
+  // (records and championships first, then the oldest): one per day, after
+  // the results, as { y, a: id, h: headline }
+  const clipByDay = new Map<string, ReturnType<typeof clippings>[number]>();
+  for (const c of clippings()) {
+    if (c.date_confidence !== "exact" || c.date.length !== 10) continue;
+    const k = c.date.slice(5);
+    const cur = clipByDay.get(k);
+    if (!cur || (isHighlight(c.notability) && !isHighlight(cur.notability))) clipByDay.set(k, c);
+  }
+  const merged = out as Record<string, (Row | { y: number; a: string; h: string })[]>;
+  for (const [day, c] of clipByDay) {
+    (merged[day] ??= []).push({ y: c.year, a: c.id, h: c.headline });
+  }
+  return merged;
 };
 
 // ---- /progression.json ----------------------------------------------------

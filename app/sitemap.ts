@@ -1,3 +1,4 @@
+import { clippings } from "@/lib/archives";
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { allMeets, athletes, blogPosts, performances } from "@/lib/data";
@@ -30,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/athlete`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/compare`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/history`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE_URL}/history/archives`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
   ];
 
   const meetRoutes: MetadataRoute.Sitemap = allMeets().map((m) => ({
@@ -56,5 +58,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  return [...staticRoutes, ...meetRoutes, ...athleteRoutes, ...postRoutes];
+  // Stute clippings: they don't change once transcribed
+  const clipRoutes: MetadataRoute.Sitemap = clippings().map((c) => ({
+    url: `${SITE_URL}/history/archives/${c.id}`,
+    changeFrequency: "yearly",
+    priority: 0.3,
+  }));
+
+  return [...staticRoutes, ...meetRoutes, ...athleteRoutes, ...postRoutes, ...clipRoutes];
 }

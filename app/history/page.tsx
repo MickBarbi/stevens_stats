@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { History } from "lucide-react";
 import { sortedCoaches, sortedAlumni } from "@/lib/data";
+import { clippingDate, clippings, isHighlight, mentionCount } from "@/lib/archives";
 import { pageMetadata } from "@/lib/site";
 import PageHeader from "@/components/ui/PageHeader";
 import Card from "@/components/ui/Card";
@@ -36,6 +37,32 @@ export const metadata = pageMetadata({
     "country history, drawn from the program's newspaper archive.",
 });
 
+/** "In the Stute: 12 clippings →", to the archive filtered to this person. */
+function InTheStute({ href, name }: { href: string; name: string }) {
+  const n = mentionCount(href);
+  if (n === 0) return null;
+  const q = new URLSearchParams({ who: href, name });
+  return (
+    <Link
+      href={`/history/archives?${q}`}
+      className="mt-2 mr-4 inline-block text-sm text-link hover:underline"
+    >
+      In the <i>Stute</i>: {n} {n === 1 ? "clipping" : "clippings"} →
+    </Link>
+  );
+}
+
+/** A few record / championship clippings spread across the decades. */
+const archiveHighlights = (n = 4) => {
+  const firstPerDecade = new Map<number, ReturnType<typeof clippings>[number]>();
+  for (const c of clippings())
+    if (isHighlight(c.notability) && !firstPerDecade.has(Math.floor(c.year / 10)))
+      firstPerDecade.set(Math.floor(c.year / 10), c);
+  const all = [...firstPerDecade.values()];
+  if (all.length <= n) return all;
+  return Array.from({ length: n }, (_, i) => all[Math.round((i * (all.length - 1)) / (n - 1))]);
+};
+
 const yearLabel = (year: number, approximate: boolean) =>
   approximate ? `${year}?` : `${year}`;
 
@@ -58,23 +85,26 @@ export default function HistoryPage() {
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">
             {alumni.map((a) => (
-              <Card key={a.alumnus_id} className="p-4">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-semibold text-fg">{a.name}</span>
-                  <span className="text-sm text-fg-muted">{a.years_label}</span>
-                </div>
-                <p className="mt-2 text-sm text-fg">
-                  <NoteText text={a.note} />
-                </p>
-                {a.athlete_id != null && (
-                  <Link
-                    href={`/athlete/${a.athlete_id}`}
-                    className="mt-2 inline-block text-sm text-link hover:underline"
-                  >
-                    View athlete profile →
-                  </Link>
-                )}
-              </Card>
+              <div key={a.alumnus_id} id={`alumnus-${a.alumnus_id}`} className={scrollMt}>
+                <Card className="h-full p-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="font-semibold text-fg">{a.name}</span>
+                    <span className="text-sm text-fg-muted">{a.years_label}</span>
+                  </div>
+                  <p className="mt-2 text-sm text-fg">
+                    <NoteText text={a.note} />
+                  </p>
+                  <InTheStute href={`/history#alumnus-${a.alumnus_id}`} name={a.name.split(",")[0]} />
+                  {a.athlete_id != null && (
+                    <Link
+                      href={`/athlete/${a.athlete_id}`}
+                      className="mt-2 inline-block text-sm text-link hover:underline"
+                    >
+                      View athlete profile →
+                    </Link>
+                  )}
+                </Card>
+              </div>
             ))}
           </div>
         )}
@@ -90,7 +120,7 @@ export default function HistoryPage() {
               const next = coaches[i + 1]; // next-older coach, chronologically before c
               const gap = next?.end_year != null ? c.start_year - next.end_year : 0;
               return (
-                <div key={c.coach_id}>
+                <div key={c.coach_id} id={`coach-${c.coach_id}`} className={scrollMt}>
                   <Card className="p-4">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="font-semibold text-fg">
@@ -118,6 +148,7 @@ export default function HistoryPage() {
                         <NoteText text={c.note} />
                       </p>
                     )}
+                    <InTheStute href={`/history#coach-${c.coach_id}`} name={c.name} />
                     {c.assistants && c.assistants.length > 0 && (
                       <AssistantChips assistants={c.assistants} />
                     )}
@@ -132,6 +163,31 @@ export default function HistoryPage() {
             })}
           </div>
         )}
+      </section>
+
+      <section id="archives" className={scrollMt}>
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 className="section-title">From the Archives</h2>
+          <Link href="/history/archives" className="text-sm text-link hover:underline">
+            All {clippings().length} clippings →
+          </Link>
+        </div>
+        <p className="mb-4 max-w-2xl text-sm text-fg-muted">
+          Stevens cross country and track &amp; field as the <i>Stute</i> reported
+          it, {clippings()[0].year}–{clippings().at(-1)!.year}: race reports,
+          records and championships, transcribed from the original clippings.
+        </p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {archiveHighlights().map((c) => (
+            <Link key={c.id} href={`/history/archives/${c.id}`} className="block">
+              <Card interactive className="h-full p-4">
+                <p className="text-xs text-fg-subtle">{clippingDate(c, false)}</p>
+                <p className="mt-1 font-semibold leading-snug text-fg">{c.headline}</p>
+                <p className="mt-1 text-sm text-fg-muted">{c.summary}</p>
+              </Card>
+            </Link>
+          ))}
+        </div>
       </section>
     </div>
   );

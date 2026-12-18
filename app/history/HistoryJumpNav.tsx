@@ -3,6 +3,7 @@
 const SECTIONS = [
   { id: "alumni", label: "Notable Alumni" },
   { id: "coaches", label: "Head Coaches" },
+  { id: "archives", label: "From the Archives" },
 ];
 
 const scrollTo = (id: string) => {
