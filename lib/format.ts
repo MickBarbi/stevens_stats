@@ -37,3 +37,11 @@ export const listMarkValue = (raw: string): number => {
   }
   return Number(t);
 };
+
+/** How much a best improved on the one before: "−0.31" (time), "+12 cm" /
+ *  "+1.05 m" (distance), "+91 pts" (multis). `d` is the positive gap. */
+export const improvementLabel = (d: number, kind: MarkKind): string => {
+  if (kind === "points") return `+${Math.round(d)} pts`;
+  if (kind === "distance") return d < 1 ? `+${Math.round(d * 100)} cm` : `+${d.toFixed(2)} m`;
+  return `−${formatMark(d, "time")}`;
+};

@@ -37,7 +37,11 @@ top-ten lists · results refreshed automatically every weekend.
 
 ## Features
 
-- **Home**: this season's school records and top-10 count, the latest meets
+- **Home**: the next meet (dates, place, a countdown that rolls on by itself)
+  and a recap of the latest meet weekend (totals, up to five standouts:
+  school records, top-10 marks, first qualifiers, biggest PB jumps, plus
+  Stevens Athletics' write-ups). Then this season's school records and
+  top-10 count, the latest meets
   with every athlete's result and PB / SB / school-record / "#N all-time"
   badges (a new top-10 mark is badged as soon as it's scraped, before it's on
   the hand-kept list), and "on this day" moments from past seasons.
@@ -57,8 +61,10 @@ top-ten lists · results refreshed automatically every weekend.
   qualifying standards (banked and flat) marked on the list.
 - **Team progression**: the team's best mark in each event, season by season,
   back to 2005.
-- **Meets**: every meet Stevens has results for on TFRRS, each with results by
-  event and badges for bests.
+- **Meets**: this season's schedule from stevensducks.com (finished meets
+  link to their results and write-ups) with a calendar feed to subscribe to
+  (`/schedule.ics`), then every meet Stevens has results for on TFRRS, each
+  with results by event and badges for bests.
 - **Top 10**: the official all-time top-ten board for every event, gender and
   season, relays included; one page each at `/records/<indoor|outdoor>/<men|women>`.
   Names link to profiles, marks to the TFRRS result.
@@ -85,7 +91,11 @@ top-ten lists · results refreshed automatically every weekend.
    results disappear or a value looks wrong, so a TFRRS layout change can't wipe
    the site. Each run's summary page lists the new results.
 3. If the site still builds, the Action commits to `master` and Vercel deploys.
-4. Any new result that would make an all-time top-10 list opens a **GitHub
+4. The same run fetches the **meet schedule** from stevensducks.com
+   ([`scraper/schedule.py`](scraper/schedule.py)), and a Thursday run
+   ([`update-schedule.yml`](.github/workflows/update-schedule.yml)) catches
+   midweek changes. A schedule problem never blocks the results.
+5. Any new result that would make an all-time top-10 list opens a **GitHub
    issue** ([`scraper/top10_report.py`](scraper/top10_report.py)), so the
    hand-kept lists get updated. Marks that don't count (wind-aided,
    unattached) go in `data/top10_exclusions.json`.
@@ -207,6 +217,7 @@ npm run data
 | `python scraper/check_data.py` | Data consistency checks (run on every push) |
 | `python scraper/check_refresh.py` | Compare the data with the last commit (the refresh safety check) |
 | `python scraper/top10_report.py` | List results waiting to go on a top-10 list (after a build) |
+| `python scraper/schedule.py` | Fetch the meet schedule from stevensducks.com into `data/schedule.json` |
 
 ## Deployment
 
@@ -221,17 +232,16 @@ Settings only the owner can change (GitHub page, Vercel domains) are tracked in
 
 Next up, in order (best value for the effort first):
 
-1. Upcoming schedule from stevensducks.com and a "last weekend" recap card.
-2. RSS feed of new results and new top-10 marks.
-3. Relay results on meet pages, the home feed and profiles (read from TFRRS
+1. RSS feed of new results and new top-10 marks.
+2. Relay results on meet pages, the home feed and profiles (read from TFRRS
    meet pages; athlete pages don't list relays).
-4. The Stute newspaper archive (505 transcribed clippings in
+3. The Stute newspaper archive (505 transcribed clippings in
    `scraper/archives/`) as a "From the archives" timeline.
-5. Cross country results (XC meets, course bests, team scores, XC all-time
+4. Cross country results (XC meets, course bests, team scores, XC all-time
    lists).
-6. More Castle Point Racing: roster, race results, links to alumni profiles.
-7. Email digest (needs a sending service).
-8. Real brand assets to replace the placeholders
+5. More Castle Point Racing: roster, race results, links to alumni profiles.
+6. Email digest (needs a sending service).
+7. Real brand assets to replace the placeholders
    ([`docs/BRAND_ASSETS.md`](docs/BRAND_ASSETS.md)).
 
 Also possible: places (1st, 3rd in heat) on results, which the scraper

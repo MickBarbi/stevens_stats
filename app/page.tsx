@@ -1,11 +1,14 @@
 import Link from "next/link";
-import { allMeets, sortedPosts } from "@/lib/data";
+import { allMeets, schedule, sortedPosts } from "@/lib/data";
+import { todayIso } from "@/lib/schedule";
 import { SITE_DESCRIPTION, pageMetadata } from "@/lib/site";
 import Card from "@/components/ui/Card";
 import PageHeader from "@/components/ui/PageHeader";
 import LatestResults from "@/components/LatestResults";
 import RecordsStrip from "@/components/RecordsStrip";
 import OnThisDay from "@/components/OnThisDay";
+import NextMeet from "@/components/NextMeet";
+import WeekendRecap from "@/components/WeekendRecap";
 
 // no `title` — the site default title is the strongest for a "Stevens stats" query
 export const metadata = pageMetadata({
@@ -19,7 +22,17 @@ export default function HomePage() {
 
   return (
     <div className="space-y-10">
-      {/* quick hits first — each hides itself when it has nothing */}
+      {/* what's next and how the latest meets went */}
+      <div className="grid gap-4 lg:grid-cols-5">
+        <div className="lg:col-span-2">
+          <NextMeet meets={schedule.meets} builtOn={todayIso()} />
+        </div>
+        <div className="lg:col-span-3">
+          <WeekendRecap />
+        </div>
+      </div>
+
+      {/* quick hits — each hides itself when it has nothing */}
       <OnThisDay />
 
       {posts.length > 0 && (
@@ -48,7 +61,7 @@ export default function HomePage() {
 
       <RecordsStrip />
 
-      <section>
+      <section id="latest-results" className="scroll-mt-20">
         <PageHeader title="Latest Results" />
         <LatestResults />
         <p className="mt-4 text-sm">
