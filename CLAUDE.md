@@ -20,15 +20,18 @@ knowing the events). See `README.md` for the full picture.
   public_id = TFRRS id).
 - Old DB/Prisma API routes are parked in `archive/` (excluded from the build);
   `prisma/schema.prisma` is kept as a data-model reference only.
-- Deploys on Vercel as static, $0. Refresh: `npm run data` → commit
-  `data/*.json` → push.
+- Deploys on Vercel, $0. Data refresh: the "Update data" GitHub Action
+  (Sun + Mon, or run by hand) scrapes, runs `scraper/check_refresh.py` (the
+  safety net), builds, and commits to `master`. By hand: `npm run data`.
+- TFRRS corrections live in hand-maintained files that every refresh applies:
+  `scraper/athlete_aliases.csv`, `performance_owners.csv`, `meet_seasons.csv`,
+  `list_marks.csv` (see `scraper/README.md`).
 
-## Active work
+## Where things stand
 
-**`docs/REDESIGN.md`** is the live plan + progress tracker for the current
-effort (making the site look/feel great, fixing dark mode & mobile). It has the
-vision, the diagnosis, a tiered checklist, and a progress log. Update it as work
-lands.
+The redesign in **`docs/REDESIGN.md`** is complete (it's now a design
+history). Open ideas are listed at the end of `README.md`; the user picks
+what's next.
 
 ## Working agreements
 
