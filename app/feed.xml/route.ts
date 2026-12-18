@@ -4,8 +4,8 @@ import { recapLinks } from "@/lib/schedule";
 
 // The team feed: one item per week of meets (the same totals and standouts as
 // the home page's "Latest meets" card) plus one item per new school-record or
-// all-time top-10 mark. Linked from <head> (feed readers find it from the
-// home page) and from the Meets page. Rebuilt with the site, so it updates
+// all-time top-10 mark. Linked only from <head> (feed readers find it from any
+// page); no visible link, since most fans don't use feed readers. Rebuilt with the site, so it updates
 // whenever the data does.
 export const dynamic = "force-static";
 
