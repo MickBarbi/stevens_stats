@@ -200,6 +200,9 @@ needed at runtime beyond the Cloudinary cloud name.
 
 ## Ideas and open items
 
+Settings only the owner can change (GitHub page, Vercel domains) are tracked in
+[`docs/TODO.md`](docs/TODO.md).
+
 - Cross country results (XC meets, course bests, XC all-time lists).
 - The Stute newspaper archive (505 transcribed clippings in
   `scraper/archives/`) as a "From the archives" timeline.
