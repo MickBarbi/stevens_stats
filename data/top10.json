@@ -1379,52 +1379,52 @@
       },
       {
         "rank": 4,
+        "athlete_id": 9479385,
+        "mark": "43.60",
+        "name": "Serena Mazzi",
+        "date": "2026-12-11"
+      },
+      {
+        "rank": 5,
         "athlete_id": 8979796,
         "mark": "43.85",
         "name": "Lauren Alley",
         "date": "2025-12-12"
       },
       {
-        "rank": 5,
+        "rank": 6,
         "athlete_id": 7778123,
         "mark": "45.05",
         "name": "Allie Canciani",
         "date": "2022-12-03"
       },
       {
-        "rank": 6,
+        "rank": 7,
         "athlete_id": 8919558,
         "mark": "45.31",
         "name": "Anya Sadowski",
         "date": "2024-12-13"
       },
       {
-        "rank": 7,
+        "rank": 8,
+        "athlete_id": 9479384,
+        "mark": "45.56",
+        "name": "Taylor Loia",
+        "date": "2026-12-11"
+      },
+      {
+        "rank": 9,
         "athlete_id": 7498003,
         "mark": "45.72",
         "name": "Kristen Williams",
         "date": "2019-12-07"
       },
       {
-        "rank": 8,
+        "rank": 10,
         "athlete_id": 7974783,
         "mark": "45.84",
         "name": "Nicole Waletzki",
         "date": "2021-12-04"
-      },
-      {
-        "rank": 9,
-        "athlete_id": 6090331,
-        "mark": "46.09",
-        "name": "Melissa Barnes",
-        "date": "2019-12-07"
-      },
-      {
-        "rank": 10,
-        "athlete_id": 8327883,
-        "mark": "46.19",
-        "name": "Stephanie Ryazanova",
-        "date": "2022-12-03"
       }
     ]
   },
@@ -2902,45 +2902,45 @@
       },
       {
         "rank": 5,
+        "athlete_id": 9205120,
+        "mark": "2:36.36",
+        "name": "Markus Soennichsen",
+        "date": "2026-12-11"
+      },
+      {
+        "rank": 6,
         "athlete_id": 4173507,
         "mark": "2:37.04",
         "name": "Louis Stengel",
         "date": "2013-02-15"
       },
       {
-        "rank": 6,
+        "rank": 7,
         "athlete_id": 2672008,
         "mark": "2:38.09",
         "name": "David Dewan",
         "date": "2010-01-15"
       },
       {
-        "rank": 7,
+        "rank": 8,
         "athlete_id": 4173495,
         "mark": "2:38.22",
         "name": "Zach McKeehan",
         "date": "2015-01-31"
       },
       {
-        "rank": 8,
+        "rank": 9,
         "athlete_id": 4506443,
         "mark": "2:38.56",
         "name": "Michael John",
         "date": "2014-02-23"
       },
       {
-        "rank": 9,
+        "rank": 10,
         "athlete_id": 4992395,
         "mark": "2:38.67",
         "name": "Nathan Schaefer",
         "date": "2018-01-19"
-      },
-      {
-        "rank": 10,
-        "athlete_id": 4173490,
-        "mark": "2:38.99",
-        "name": "Brian Lawrey",
-        "date": "2013-01-11"
       }
     ]
   },
@@ -3942,31 +3942,31 @@
       },
       {
         "rank": 7,
+        "athlete_id": 9251008,
+        "mark": "36.64",
+        "name": "Iyasu Richards",
+        "date": "2026-12-11"
+      },
+      {
+        "rank": 8,
         "athlete_id": 789069,
         "mark": "36.69",
         "name": "Matt Savary",
         "date": "2007-02-04"
       },
       {
-        "rank": 8,
+        "rank": 9,
         "athlete_id": 8327852,
         "mark": "36.70",
         "name": "Brandon Kiefer",
         "date": "2024-12-13"
       },
       {
-        "rank": 9,
+        "rank": 10,
         "athlete_id": 6987517,
         "mark": "36.72",
         "name": "Jon Cucci",
         "date": "2018-12-01"
-      },
-      {
-        "rank": 10,
-        "athlete_id": 9251009,
-        "mark": "36.81",
-        "name": "Ian Rodriguez",
-        "date": "2025-12-12"
       }
     ]
   },
