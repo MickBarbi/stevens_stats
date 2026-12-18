@@ -91,7 +91,7 @@ export default function NextMeet({
         </p>
       )}
 
-      <Link href="/meet#schedule" className="mt-4 text-sm text-link hover:underline">
+      <Link href="/meet" className="mt-4 text-sm text-link hover:underline">
         {remaining > 1 ? `Full schedule · ${remaining} meets to go →` : "Full schedule →"}
       </Link>
     </Card>

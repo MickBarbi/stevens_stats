@@ -228,7 +228,7 @@ export default function ResultsLog({ log }: { log: Log }) {
   const meetCount = log.seasons.reduce((n, s) => n + s.meets.length, 0);
 
   return (
-    <section id="results" className="scroll-mt-20">
+    <section id="results" className="scroll-mt-[calc(104px+env(safe-area-inset-top))]">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="section-title">Results</h2>
         <span className="text-sm text-fg-subtle">

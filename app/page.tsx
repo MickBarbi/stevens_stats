@@ -22,6 +22,9 @@ export default function HomePage() {
 
   return (
     <div className="space-y-10">
+      {/* this season's school records lead (hides itself when there are none) */}
+      <RecordsStrip />
+
       {/* what's next and how the latest meets went */}
       <div className="grid gap-4 lg:grid-cols-5">
         <div className="lg:col-span-2">
@@ -59,9 +62,7 @@ export default function HomePage() {
         </section>
       )}
 
-      <RecordsStrip />
-
-      <section id="latest-results" className="scroll-mt-20">
+      <section id="latest-results" className="scroll-mt-[calc(104px+env(safe-area-inset-top))]">
         <PageHeader title="Latest Results" />
         <LatestResults />
         <p className="mt-4 text-sm">
