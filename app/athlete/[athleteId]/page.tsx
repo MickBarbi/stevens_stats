@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
+  resultsLogForAthlete,
   athletes,
   getAthlete,
   progressionForAthlete,
@@ -90,6 +91,7 @@ export default async function AthletePage({
 
   const { prev, next } = adjacentActiveAthletes(id);
   const progression = progressionForAthlete(id);
+  const log = resultsLogForAthlete(id);
 
   // Precompute team-list ranks here (server) so AthleteProfile never has to
   // import lib/data — that import pulls the whole dataset into the client bundle.
@@ -137,6 +139,7 @@ export default async function AthletePage({
       <AthleteProfile
         athlete={athlete}
         progression={progression}
+        log={log}
         ranks={ranks}
         others={athletePickerList()}
         prev={prev}

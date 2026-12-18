@@ -18,6 +18,7 @@ import type {
   Athlete,
   PickerAthlete,
   ProgressionPerformance,
+  ResultsLog as Log,
 } from "@/lib/data";
 import { formatMark, markKind } from "@/lib/format";
 import Badge from "@/components/ui/Badge";
@@ -25,6 +26,7 @@ import Card from "@/components/ui/Card";
 import AthletePhoto from "@/components/ui/AthletePhoto";
 import ShareButton from "@/components/ui/ShareButton";
 import EmptyState from "@/components/ui/EmptyState";
+import ResultsLog from "./ResultsLog";
 
 // Recharts is the single biggest chunk of this page's JS and doesn't
 // tree-shake well — load it only once the rest of the profile has rendered,
@@ -187,6 +189,7 @@ const buildBests = (progression: Perf[]): BestsRow[] => {
 const AthleteProfile = ({
   athlete,
   progression,
+  log,
   ranks,
   others,
   prev,
@@ -194,6 +197,7 @@ const AthleteProfile = ({
 }: {
   athlete: Athlete;
   progression: Perf[];
+  log: Log;
   ranks: EventRankMap;
   others: PickerAthlete[];
   prev: PickerAthlete | null;
@@ -350,7 +354,14 @@ const AthleteProfile = ({
       </Card>
 
       <div>
-        <h2 className="section-title mb-4">Bests</h2>
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 className="section-title">Bests</h2>
+          {log.seasons.length > 0 && (
+            <a href="#results" className="text-sm text-link hover:underline">
+              Meet-by-meet results ↓
+            </a>
+          )}
+        </div>
         {bestsRows.length > 0 ? (
           <div className="space-y-8">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -491,6 +502,8 @@ const AthleteProfile = ({
           </EmptyState>
         )}
       </div>
+
+      {log.seasons.length > 0 && <ResultsLog log={log} />}
     </div>
   );
 };
