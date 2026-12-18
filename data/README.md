@@ -187,7 +187,8 @@ Array of:
 - `start_year_approximate` / `end_year_approximate` flag each year
   independently — hire years are often solid, departure years are often
   inferred from a last mention, and those are different levels of confidence.
-- `note` is the public-facing bio shown on `/history` — written to be
+- `note` is the public-facing bio shown on `/history` (plain text; an
+  in-site link can be written as `[Michael Hoffman](/athlete/573132)`) — written to be
   readable/interesting for a random visitor, not a research log. Pull the
   color from the actual clippings (`scraper/archives/batches/`), not just the
   bare facts.
