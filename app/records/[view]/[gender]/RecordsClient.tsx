@@ -11,20 +11,6 @@ import EmptyState from "@/components/ui/EmptyState";
 import { clubRecords, CLUB_SURFACES } from "@/lib/clubRecords";
 import { recordsHref, type RecordsGender, type RecordsView } from "@/lib/recordsPath";
 
-const CURRENT_SEASON_YEAR = seasonYearOf(new Date());
-
-// public/top10.json — built by scripts/gen-top10.mjs. Used to be passed in
-// as a page prop (the whole 216 KB board, serialized into every visit's page
-// payload, even though only one gender/season slice is ever shown); fetched
-// lazily instead, like the site's other client-only datasets.
-let cache: TopTenList[] | null = null;
-async function loadData(): Promise<TopTenList[]> {
-  if (cache) return cache;
-  const res = await fetch("/top10.json");
-  cache = await res.json();
-  return cache!;
-}
-
 const entrySeasonYear = (e: TopTenEntry): number | null => {
   if (e.date) {
     const d = new Date(`${e.date}T00:00:00`);
@@ -83,33 +69,30 @@ const nameCol = (l: TopTenList, e: TopTenList["entries"][number]) => {
 
 // The view and gender come from the URL (/records/<view>/<gender>) so every
 // combination can be linked and shared; the dropdowns navigate between them.
+// The lists for this page (one gender x season) arrive as a prop from the
+// server page, so the board is in the prerendered HTML: readable by search
+// engines and link previews, no loading flash. The club view gets none.
 export default function RecordsClient({
   view,
   gender: genderSlug,
+  lists,
+  builtSeasonYear,
 }: {
   view: RecordsView;
   gender: RecordsGender;
+  lists: TopTenList[];
+  builtSeasonYear: number;
 }) {
   const router = useRouter();
   const gender = genderSlug === "women" ? "f" : "m";
   const season = view; // "indoor" | "outdoor" | "club" (Castle Point Racing)
   const go = (v: RecordsView, g: RecordsGender) => router.push(recordsHref(v, g), { scroll: false });
-  const [lists, setLists] = useState<TopTenList[] | null>(null);
 
-  useEffect(() => {
-    let live = true;
-    loadData().then((d) => live && setLists(d));
-    return () => {
-      live = false;
-    };
-  }, []);
-
-  const visible = (lists ?? [])
-    .filter((l) => l.gender === gender && l.season === season)
-    .sort(
-      (a, b) =>
-        Number(a.relay) - Number(b.relay) || (a.event_id ?? 999) - (b.event_id ?? 999)
-    );
+  // This/last-season row accents. The HTML carries the season of the build;
+  // after hydration switch to today's, in case the page was built before a
+  // new season started (no new results = no rebuild).
+  const [currentYear, setCurrentYear] = useState(builtSeasonYear);
+  useEffect(() => setCurrentYear(seasonYearOf(new Date())), []);
 
   return (
     <div>
@@ -149,19 +132,13 @@ export default function RecordsClient({
         </span>
       </p>
 
-      {lists === null ? (
-        <p className="py-8 text-center text-sm text-fg-subtle">Loading…</p>
-      ) : lists.length === 0 ? (
-        <EmptyState icon={Trophy} title="The record book is empty">
-          The all-time top-ten lists haven&apos;t been loaded yet.
-        </EmptyState>
-      ) : visible.length === 0 ? (
+      {lists.length === 0 ? (
         <EmptyState icon={Trophy} title="No lists for this selection">
           Try the other gender or season.
         </EmptyState>
       ) : (
         <div className="space-y-8">
-          {visible.map((l) => (
+          {lists.map((l) => (
             <section key={`${l.event_name}-${l.gender}-${l.season}`}>
               <h2 className="mb-1 text-2xl font-bold text-brand">{l.event_name}</h2>
               <div className="overflow-x-auto">
@@ -187,9 +164,9 @@ export default function RecordsClient({
                       .map((e, i) => {
                         const sy = entrySeasonYear(e);
                         const rowCls =
-                          sy === CURRENT_SEASON_YEAR
+                          sy === currentYear
                             ? "row-current"
-                            : sy === CURRENT_SEASON_YEAR - 1
+                            : sy === currentYear - 1
                               ? "row-prior"
                               : undefined;
                         return (

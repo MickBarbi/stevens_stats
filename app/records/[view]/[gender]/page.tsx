@@ -6,6 +6,8 @@ import {
   type RecordsGender,
   type RecordsView,
 } from "@/lib/recordsPath";
+import { topTen } from "@/lib/data";
+import { seasonYearOf } from "@/lib/season";
 import RecordsClient from "./RecordsClient";
 
 type Params = { view: RecordsView; gender: RecordsGender };
@@ -43,5 +45,23 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
 
 export default async function RecordsPage({ params }: { params: Promise<Params> }) {
   const { view, gender } = await params;
-  return <RecordsClient view={view} gender={gender} />;
+  // Only this page's slice of the board goes to the client.
+  const g = gender === "women" ? "f" : "m";
+  const lists =
+    view === "club"
+      ? []
+      : topTen
+          .filter((l) => l.gender === g && l.season === view)
+          .sort(
+            (a, b) =>
+              Number(a.relay) - Number(b.relay) || (a.event_id ?? 999) - (b.event_id ?? 999)
+          );
+  return (
+    <RecordsClient
+      view={view}
+      gender={gender}
+      lists={lists}
+      builtSeasonYear={seasonYearOf(new Date())}
+    />
+  );
 }

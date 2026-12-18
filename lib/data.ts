@@ -490,8 +490,7 @@ export const topTen = topTenJson as unknown as TopTenList[];
 
 // A linked entry (or relay leg) shows the athlete's profile name, so a name is
 // managed in one place (athletes.json: TFRRS name + optional nickname). The
-// stored `name` is only the fallback for unlinked entries. Mirrored in
-// scripts/gen-top10.mjs for the client copy.
+// stored `name` is only the fallback for unlinked entries.
 {
   const shown = new Map(athletes.map((a) => [a.athlete_id, `${a.nickname || a.first_name} ${a.last_name}`]));
   for (const list of topTen)
