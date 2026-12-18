@@ -21,9 +21,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: '/',
-        destination: '/home',
-        permanent: true, // Use a 301 status code for SEO-friendly permanent redirection
+        // the home page used to live at /home (with / redirecting to it); keep
+        // old links and bookmarks working. News posts stay at /home/<id>.
+        source: '/home',
+        destination: '/',
+        permanent: true,
       },
       {
         // the records board lives at /records/<indoor|outdoor|club>/<men|women>;

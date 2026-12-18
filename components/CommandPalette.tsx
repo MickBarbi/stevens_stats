@@ -39,7 +39,7 @@ type RecordHit = Common & { kind: "record" };
 type Hit = PageHit | RecordHit | AthleteHit | MeetHit | PostHit;
 
 const PAGES: { name: string; sub: string; href: string }[] = [
-  { name: "Home", sub: "Latest results feed", href: "/home" },
+  { name: "Home", sub: "Latest results feed", href: "/" },
   { name: "Roster", sub: "The full team, filterable", href: "/roster" },
   { name: "Events", sub: "Leaderboards & qualifying standards", href: "/events" },
   { name: "Progression", sub: "Team best by year, event by event", href: "/events/progression" },
