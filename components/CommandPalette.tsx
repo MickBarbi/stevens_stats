@@ -17,6 +17,7 @@ import {
   Newspaper,
   Search,
   Trophy,
+  ScrollText,
   UserRound,
 } from "lucide-react";
 import { SEARCH_EVENT } from "@/lib/search";
@@ -27,16 +28,23 @@ import { genderSlug, recordsHref, RECORDS_DEFAULT } from "@/lib/recordsPath";
 type AthleteRow = { id: number; name: string; sub: string; alt?: string; alum?: 1 };
 type MeetRow = { slug: string; name: string; sub: string };
 type PostRow = { id: number; name: string; sub: string };
-type IndexPayload = { athletes: AthleteRow[]; meets: MeetRow[]; posts: PostRow[] };
+type ClipRow = { id: string; name: string; sub: string; w: string };
+type IndexPayload = {
+  athletes: AthleteRow[];
+  meets: MeetRow[];
+  posts: PostRow[];
+  clips: ClipRow[];
+};
 
-type Kind = "page" | "record" | "athlete" | "meet" | "post";
+type Kind = "page" | "record" | "athlete" | "meet" | "post" | "clip";
 type Common = { name: string; sub: string; href: string; _words: string[] };
 type PageHit = Common & { kind: "page" };
 type AthleteHit = Common & { kind: "athlete"; alum?: 1 };
 type MeetHit = Common & { kind: "meet" };
 type PostHit = Common & { kind: "post" };
 type RecordHit = Common & { kind: "record" };
-type Hit = PageHit | RecordHit | AthleteHit | MeetHit | PostHit;
+type ClipHit = Common & { kind: "clip" };
+type Hit = PageHit | RecordHit | AthleteHit | MeetHit | PostHit | ClipHit;
 
 const PAGES: { name: string; sub: string; href: string }[] = [
   { name: "Home", sub: "Latest results feed", href: "/" },
@@ -52,6 +60,12 @@ const PAGES: { name: string; sub: string; href: string }[] = [
   },
   { name: "Athletes", sub: "Browse every athlete", href: "/athlete" },
   { name: "Compare", sub: "Two athletes head to head", href: "/compare" },
+  { name: "History", sub: "Notable alumni and head coaches", href: "/history" },
+  {
+    name: "From the Archives",
+    sub: "The Stute on Stevens XC and track, 1905–2000",
+    href: "/history/archives",
+  },
 ];
 
 const KIND_LABEL: Record<Kind, string> = {
@@ -60,6 +74,7 @@ const KIND_LABEL: Record<Kind, string> = {
   athlete: "Athletes",
   meet: "Meets",
   post: "News",
+  clip: "From the Archives",
 };
 
 const DIACRITICS = /[̀-ͯ]/g;
@@ -115,8 +130,12 @@ const RECORD_HITS: RecordHit[] = clubRecords.map((r) => ({
   ),
 }));
 
-let cache: { athletes: AthleteHit[]; meets: MeetHit[]; posts: PostHit[] } | null =
-  null;
+let cache: {
+  athletes: AthleteHit[];
+  meets: MeetHit[];
+  posts: PostHit[];
+  clips: ClipHit[];
+} | null = null;
 
 async function loadIndex() {
   if (cache) return cache;
@@ -147,6 +166,13 @@ async function loadIndex() {
       href: `/home/${r.id}`,
       _words: words(r.name, r.sub),
     })),
+    clips: (data.clips ?? []).map((r) => ({
+      kind: "clip",
+      name: r.name,
+      sub: r.sub,
+      href: `/history/archives/${r.id}`,
+      _words: words(r.name, r.sub, r.w),
+    })),
   };
   return cache;
 }
@@ -161,7 +187,9 @@ function Icon({ kind }: { kind: Kind }) {
           ? Newspaper
           : kind === "record"
             ? Trophy
-            : ArrowRight;
+            : kind === "clip"
+              ? ScrollText
+              : ArrowRight;
   return <C className="h-4 w-4" aria-hidden />;
 }
 
@@ -231,6 +259,7 @@ export default function CommandPalette() {
       ...rank(RECORD_HITS, 4),
       ...rank(index.meets, 6),
       ...rank(index.posts, 4),
+      ...rank(index.clips, 4),
     ];
   }, [query, index]);
 
