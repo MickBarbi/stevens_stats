@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { History } from "lucide-react";
 import { sortedCoaches, sortedAlumni } from "@/lib/data";
 import { pageMetadata } from "@/lib/site";
@@ -6,6 +7,25 @@ import PageHeader from "@/components/ui/PageHeader";
 import Card from "@/components/ui/Card";
 import EmptyState from "@/components/ui/EmptyState";
 import HistoryJumpNav from "./HistoryJumpNav";
+
+// Notes are plain text plus optional in-site links written as
+// [Name](/athlete/123); those render as regular site links.
+const NOTE_LINK = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+function NoteText({ text }: { text: string }) {
+  const out: ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(NOTE_LINK)) {
+    out.push(text.slice(last, m.index));
+    out.push(
+      <Link key={m.index} href={m[2]} className="text-link hover:underline">
+        {m[1]}
+      </Link>
+    );
+    last = m.index + m[0].length;
+  }
+  out.push(text.slice(last));
+  return <>{out}</>;
+}
 
 export const metadata = pageMetadata({
   title: "Program History",
@@ -42,7 +62,9 @@ export default function HistoryPage() {
                   <span className="font-semibold text-fg">{a.name}</span>
                   <span className="text-sm text-fg-muted">{a.years_label}</span>
                 </div>
-                <p className="mt-2 text-sm text-fg">{a.note}</p>
+                <p className="mt-2 text-sm text-fg">
+                  <NoteText text={a.note} />
+                </p>
                 {a.athlete_id != null && (
                   <Link
                     href={`/athlete/${a.athlete_id}`}
@@ -90,7 +112,11 @@ export default function HistoryPage() {
                       </span>
                     </div>
                     <p className="mt-1 text-sm text-fg-subtle">{c.role}</p>
-                    {c.note && <p className="mt-2 text-sm text-fg">{c.note}</p>}
+                    {c.note && (
+                      <p className="mt-2 text-sm text-fg">
+                        <NoteText text={c.note} />
+                      </p>
+                    )}
                   </Card>
                   {gap > 3 && (
                     <p className="my-2 text-sm italic text-fg-subtle">
