@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CalendarClock } from "lucide-react";
 import Badge from "@/components/ui/Badge";
 
-// one row of public/calendar.json (built by scripts/gen-calendar.mjs)
+// one row of /calendar.json (built by lib/publicData.ts)
 type Row = {
   y: number;
   id: number;

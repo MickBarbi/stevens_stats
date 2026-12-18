@@ -23,7 +23,7 @@ const CompareChart = dynamic(() => import("./CompareChart"), {
   loading: () => <div className="h-[190px] animate-pulse rounded-card bg-surface" />,
 });
 
-// ---- data shapes (public/compare-data.json, built by gen-compare-data.mjs) ---
+// ---- data shapes (/compare-data.json, built by lib/publicData.ts) ----------
 type EvRow = {
   e: number; // event_id
   s: "i" | "o"; // season

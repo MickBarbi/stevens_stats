@@ -31,8 +31,8 @@ run, so `performances` is the only thing that has to be loaded.
 `.github/workflows/update-data.yml` does the whole refresh on GitHub's servers:
 **Actions → Update data → Run workflow** (works from the GitHub mobile app). It
 also runs Sunday evening and Monday morning (US Eastern; GitHub often starts
-scheduled runs a few hours late). It commits the new `data/*.json` +
-`public/*.json` to `master` only if something changed, after checking the site
+scheduled runs a few hours late). It commits the new `data/*.json` to
+`master` only if something changed, after checking the site
 still builds, and Vercel deploys the push. Tick *full_sweep* to re-scrape
 alumni too (`--all`).
 

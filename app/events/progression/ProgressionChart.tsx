@@ -14,7 +14,7 @@ import {
 } from "recharts";
 import { formatMark, markKind } from "@/lib/format";
 
-// mirrors the shape in ProgressionClient.tsx (public/progression.json)
+// mirrors the shape in ProgressionClient.tsx (/progression.json)
 type YearBest = {
   y: number;
   m: number;

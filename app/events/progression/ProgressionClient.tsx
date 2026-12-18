@@ -18,7 +18,7 @@ const ProgressionChart = dynamic(() => import("./ProgressionChart"), {
   loading: () => <div className="h-[280px] animate-pulse rounded-card bg-surface" />,
 });
 
-// public/progression.json — built by scripts/gen-progression.mjs
+// /progression.json — built at build time by lib/publicData.ts
 type YearBest = {
   y: number;
   m: number;

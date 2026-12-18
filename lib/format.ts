@@ -26,3 +26,14 @@ export const formatMark = (
   }
   return n.toFixed(2);
 };
+
+/** A top-10 list mark as written on the list ("1:52.34", "21.52",
+ *  "4321 pts") -> the unit-less number performances.json uses. */
+export const listMarkValue = (raw: string): number => {
+  const t = String(raw).replace(/[^\d:.]/g, "");
+  if (t.includes(":")) {
+    const [m, s] = t.split(":");
+    return Number(m) * 60 + Number(s);
+  }
+  return Number(t);
+};

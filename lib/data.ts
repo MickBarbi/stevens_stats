@@ -14,6 +14,7 @@ import alumniJson from "@/data/alumni.json";
 import meetTracksJson from "@/data/meet_tracks.json";
 import { alumniLabel, isFormerAthlete } from "./athlete";
 import { seasonYearOf, currentSeasonYear } from "./season";
+import { listMarkValue } from "./format";
 
 // Re-exported so existing server-side imports keep working. Client components
 // import these straight from "@/lib/athlete" / "@/lib/season" instead, so they
@@ -505,14 +506,6 @@ export const topTen = topTenJson as unknown as TopTenList[];
 // day or two on multi-day meets). Entries without a linked athlete or a
 // matching scraped row just stay unlinked.
 {
-  const toSeconds = (raw: string): number => {
-    const t = String(raw).replace(/[^\d:.]/g, "");
-    if (t.includes(":")) {
-      const [m, s] = t.split(":");
-      return Number(m) * 60 + Number(s);
-    }
-    return Number(t);
-  };
   const dayGap = (a: string, b: string) =>
     Math.abs(Date.parse(a) - Date.parse(b)) / 86_400_000;
 
@@ -529,7 +522,7 @@ export const topTen = topTenJson as unknown as TopTenList[];
       if (e.link || !e.athlete_id || !e.date) continue;
       const cands = perfByAthleteEvent.get(`${e.athlete_id}|${list.event_id}`);
       if (!cands) continue;
-      const target = toSeconds(e.mark);
+      const target = listMarkValue(e.mark);
       const match = cands
         .filter(
           (p) =>

@@ -114,12 +114,13 @@ Athlete photos come from Cloudinary.
 ```
 
 - About 1,000 pages are prerendered at build (every athlete, meet and top-10
-  board), plus a share image per athlete. Pages are Server Components that read `lib/data.ts`; the interactive
-  parts (filters, charts, search, compare) are small Client Components given
-  only the data they need.
+  board), plus a share image per athlete. Pages are Server Components that
+  read `lib/data.ts`; the interactive parts (filters, charts, search, compare)
+  are small Client Components given only the data they need.
 - Large client-only datasets (search index, compare data, the "on this day"
-  calendar, team progression) are generated into `public/*.json` by
-  `npm run gen:data` (part of every build) and fetched when needed.
+  calendar, team progression) are built from the same `lib/data.ts` by
+  `lib/publicData.ts` and written out at build as static files
+  (`/search-index.json`, ...; see `app/*.json/route.ts`), fetched when needed.
 - The only server-rendered routes are Compare (it reads its two athletes from
   the URL) and its share image, `/api/og/compare`.
 - No database. A "career best" is a `data/performances.json` row with an
@@ -145,8 +146,8 @@ components/       Navbar, bottom tabs, search, home-page sections, shared UI
 lib/              data.ts (typed loaders and derived data), format.ts, photo.ts, ...
 data/             The dataset (see data/README.md)
 scraper/          Python data collection and fixes (see scraper/README.md)
-scripts/          gen:data scripts that build public/*.json
-public/           Icons, service worker, generated JSON, README screenshots
+scripts/          gen-favicon.mjs (raster icons from app/icon.svg)
+public/           Icons, service worker, README screenshots
 docs/             Design history (REDESIGN.md) and the brand-asset brief
 archive/          Old database-backed API routes, not built
 prisma/           Data-model reference
@@ -184,11 +185,10 @@ npm run data
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Dev server (runs `gen:data` first) |
-| `npm run build` | Production build (runs `gen:data` first) |
+| `npm run dev` | Dev server |
+| `npm run build` | Production build |
 | `npm run start` | Serve the build |
 | `npm run lint` | ESLint |
-| `npm run gen:data` | Rebuild `public/*.json` from `data/*.json` |
 | `npm run data` | Re-scrape TFRRS and regenerate everything |
 | `python scraper/check_refresh.py` | Compare the data with the last commit (the refresh safety check) |
 
