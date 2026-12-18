@@ -1,0 +1,48 @@
+{
+  "_doc": "Hand corrections build_archives.py applies to the batches before building data/archives.json. The batches stay as transcribed; fixes to how clippings are cut up go here. Clippings are addressed by deck + slide (+ headline_starts when a slide holds more than one). Applied in order: split, merge, drop.",
+
+  "split": [
+    {
+      "deck": "Stevens XCTF Stute Archives Pre-1920",
+      "slide": 79,
+      "at": "RUTGERS ALSO TAKES DUAL MEET",
+      "reason": "The slide holds the end of the Lafayette summary and a separate Rutgers meet report.",
+      "new": {
+        "headline": "RUTGERS ALSO TAKES DUAL MEET",
+        "meet_or_event": "Stevens vs. Rutgers dual meet",
+        "summary": "Rutgers beat Stevens 68-44 in their dual meet at New Brunswick on May 27, 1916; Gennert set a new Stevens hammer record for the third time that year and Mesloh tied the existing mark.",
+        "notability": "record",
+        "notability_note": "Gennert's hammer throw of 134 feet was his third new Stevens record of the season.",
+        "confidence_notes": null
+      }
+    }
+  ],
+
+  "merge": [
+    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 14, "from": 15 },
+    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 19, "from": 20 },
+    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 21, "from": 22 },
+    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 34, "from": 35 },
+    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 39, "from": 40 },
+    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 47, "from": 48 },
+    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 51, "from": 52 },
+    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 54, "from": 55 },
+    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 58, "from": 59 },
+    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 66, "from": 67 },
+    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 78, "from": 79, "from_headline_starts": "TRACK TEAM LOSES" },
+    { "deck": "Stevens XCTF Stute Archives 2000", "into": 18, "from": 19 }
+  ],
+
+  "drop": [
+    {
+      "deck": "Stevens XCTF Stute Archives 1920-1970",
+      "slide": 52,
+      "reason": "Same Gingrich notice as the archive-search copy (StevensNP01 item 4676), which reads 'University of Pennsylvania' where this crop has '[unclear]'."
+    },
+    {
+      "deck": "Stevens XCTF Stute Archives 70s",
+      "slide": 7,
+      "reason": "Same clipping as slide 8; this crop's 1974-11-06 caption contradicts the article (events on Dec 1 and Dec 11), slide 8's 1974-12-06 fits it."
+    }
+  ]
+}
