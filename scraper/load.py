@@ -2,6 +2,9 @@
 
 Reads   data/roster_raw.csv        (from roster.py)
         data/performances_raw.csv   (from history.py)
+        athlete_aliases.csv, performance_owners.csv, meet_seasons.csv,
+        list_marks.csv
+                                    (hand-maintained fixes; see README.md)
 
 Writes  ../data/athletes.json       what the static site imports at build time
         ../data/events.json
@@ -33,6 +36,7 @@ import csv
 import json
 import os
 import pathlib
+import re
 import sys
 from collections import defaultdict
 from datetime import date
@@ -44,6 +48,9 @@ DATA_DIR = pathlib.Path(__file__).resolve().parent / "data"
 SITE_DATA_DIR = pathlib.Path(__file__).resolve().parent.parent / "data"
 ALIASES_CSV = pathlib.Path(__file__).resolve().parent / "athlete_aliases.csv"
 OWNERS_CSV = pathlib.Path(__file__).resolve().parent / "performance_owners.csv"
+LIST_MARKS_CSV = pathlib.Path(__file__).resolve().parent / "list_marks.csv"
+MEET_SEASONS_CSV = pathlib.Path(__file__).resolve().parent / "meet_seasons.csv"
+_MEET_ID = re.compile(r"/results/(?:xc/)?(\d+)/")
 
 # Athlete fields the scraper owns vs. fields a human edits through/for the site.
 _SCRAPED_ATHLETE_FIELDS = ("first_name", "last_name", "year", "sex", "active")
@@ -152,6 +159,21 @@ def load_owners(path: pathlib.Path) -> dict[tuple[int, str, str], int]:
     return out
 
 
+def load_meet_seasons(path: pathlib.Path) -> dict[str, str]:
+    """meet id -> "i"/"o" for meets TFRRS files under the wrong season."""
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8") as fh:
+        lines = [ln for ln in fh if not ln.lstrip().startswith("#")]
+    out: dict[str, str] = {}
+    for r in csv.DictReader(lines):
+        season = r["season"].strip()
+        if season not in ("i", "o"):
+            sys.exit(f"{path.name}: season must be i or o, got {season!r} ({r})")
+        out[r["meet_id"].strip()] = season
+    return out
+
+
 def load_athletes(roster_csv: pathlib.Path, aliases: dict[int, int]) -> list[dict]:
     if not roster_csv.exists():
         sys.exit(f"missing {roster_csv} (run roster.py)")
@@ -221,6 +243,7 @@ def load_performances(
     aliases: dict[int, int],
     windows: dict[int, tuple[str | None, str | None]] | None = None,
     owners: dict[tuple[int, str, str], int] | None = None,
+    meet_seasons: dict[str, str] | None = None,
 ) -> list[dict]:
     if not perf_csv.exists():
         sys.exit(f"missing {perf_csv} (run history.py)")
@@ -228,6 +251,8 @@ def load_performances(
     owners = owners or {}
     owned_ids = {k[0] for k in owners}
     reassigned = 0
+    meet_seasons = meet_seasons or {}
+    reseasoned = 0
 
     seen: set[tuple] = set()
     rows: list[dict] = []
@@ -252,6 +277,12 @@ def load_performances(
             event_id = int(r["event_id"])
             mark = Decimal(r["mark"]).quantize(_CENTS)
             season = r["season"].strip()[:1]
+            if meet_seasons:
+                m = _MEET_ID.search(r.get("result_link") or "")
+                fixed = meet_seasons.get(m.group(1)) if m else None
+                if fixed and fixed != season:
+                    season = fixed
+                    reseasoned += 1
             d = r["date"].strip()
             win = windows.get(athlete_id)
             if win and ((win[0] and d < win[0]) or (win[1] and d > win[1])):
@@ -275,11 +306,8 @@ def load_performances(
                 row[flag] = False
             rows.append(row)
 
-    # Deterministic ids so re-runs stay consistent.
-    rows.sort(key=lambda x: (x["athlete_id"], x["event_id"], x["date"], x["mark"]))
-    for i, row in enumerate(rows, start=1):
-        row["performance_id"] = i
-
+    if reseasoned:
+        print(f"  {reseasoned} result(s) moved to the right season (meet_seasons.csv)")
     if reassigned:
         print(f"  {reassigned} result(s) moved from a shared TFRRS id to their owner "
               f"(performance_owners.csv)")
@@ -295,6 +323,105 @@ def load_performances(
             f"athlete(s) dropped — outside their Stevens window (results_from/through)."
         )
     return rows
+
+
+def assign_ids(rows: list[dict]) -> None:
+    """Deterministic ids so re-runs stay consistent."""
+    rows.sort(key=lambda x: (x["athlete_id"], x["event_id"], x["date"], x["mark"]))
+    for i, row in enumerate(rows, start=1):
+        row["performance_id"] = i
+
+
+def parse_list_mark(text: str) -> Decimal:
+    """A top-10 list mark as stored: '4:22.01' -> 262.01 s, '13.43' -> 13.43,
+    '3152 pts' -> 3152."""
+    t = text.strip().removesuffix("pts").strip()
+    if ":" in t:
+        mins, secs = t.split(":")
+        return (int(mins) * 60 + Decimal(secs)).quantize(_CENTS)
+    return Decimal(t).quantize(_CENTS)
+
+
+def load_list_marks(path: pathlib.Path) -> list[dict]:
+    """Rows of list_marks.csv: top-10 list marks from meets that are not on
+    TFRRS, added as performances so profiles agree with the list."""
+    if not path.exists():
+        return []
+    rows = []
+    with path.open(encoding="utf-8") as fh:
+        lines = [ln for ln in fh if not ln.lstrip().startswith("#")]
+    for r in csv.DictReader(lines):
+        season = r["season"].strip()
+        if season not in ("i", "o"):
+            sys.exit(f"{path.name}: season must be i or o, got {season!r} ({r})")
+        rows.append({
+            "athlete_id": int(r["athlete_id"]),
+            "event_id": int(r["event_id"]),
+            "season": season,
+            "mark_text": r["mark"].strip(),
+            "mark": parse_list_mark(r["mark"]),
+            "date": r["date"].strip(),
+            "label": f'{r.get("athlete", "").strip()} {r.get("event", "").strip()}'.strip(),
+        })
+    return rows
+
+
+def add_list_marks(
+    performances: list[dict],
+    list_marks: list[dict],
+    known_athletes: set[int],
+    aliases: dict[int, int],
+    top10_path: pathlib.Path,
+) -> int:
+    """Append the list_marks.csv rows to the TFRRS performances (before ids and
+    flags are assigned). Exits on a row that names an unknown athlete; warns when
+    a row no longer matches the top-10 list or TFRRS now has the same mark."""
+    on_list: set[tuple] = set()
+    if top10_path.exists():
+        for lst in json.loads(top10_path.read_text("utf-8")):
+            if lst.get("relay"):
+                continue
+            s = "i" if lst["season"] == "indoor" else "o"
+            for e in lst["entries"]:
+                if e.get("athlete_id") is not None:
+                    on_list.add((e["athlete_id"], lst["event_id"], s, e["mark"], e.get("date")))
+
+    tfrrs_marks = {(p["athlete_id"], p["event_id"], p["season"], mark_key(p["mark"]))
+                   for p in performances}
+    seen = {(p["athlete_id"], p["event_id"], mark_key(p["mark"]), p["season"], p["date"])
+            for p in performances}
+    added = 0
+    for lm in list_marks:
+        aid = aliases.get(lm["athlete_id"], lm["athlete_id"])
+        if known_athletes and aid not in known_athletes:
+            sys.exit(f"list_marks.csv: athlete {lm['athlete_id']} ({lm['label']}) is not "
+                     f"in the roster")
+        if on_list and (aid, lm["event_id"], lm["season"], lm["mark_text"], lm["date"]) not in on_list:
+            print(f"  WARNING: list_marks.csv row no longer matches the top-10 list: "
+                  f"{lm['label']} {lm['mark_text']} {lm['date']}")
+        if (aid, lm["event_id"], lm["season"], mark_key(lm["mark"])) in tfrrs_marks:
+            print(f"  note: TFRRS now has {lm['label']} {lm['mark_text']}; its "
+                  f"list_marks.csv row can be deleted")
+            continue
+        key = (aid, lm["event_id"], mark_key(lm["mark"]), lm["season"], lm["date"])
+        if key in seen:
+            continue
+        seen.add(key)
+        row = {
+            "athlete_id": aid,
+            "event_id": lm["event_id"],
+            "mark": lm["mark"],
+            "season": lm["season"],
+            "date": lm["date"],
+            "result_link": None,
+            "ranking": None,
+            "source": "list",
+        }
+        for flag in _FLAGS:
+            row[flag] = False
+        performances.append(row)
+        added += 1
+    return added
 
 
 # ---------------------------------------------------------------------------
@@ -470,6 +597,7 @@ def write_site_json(site_dir: pathlib.Path, athletes, events, performances, alia
             "result_link": p["result_link"],
             "ranking": p["ranking"],
             **{flag: bool(p[flag]) for flag in _FLAGS},
+            **({"source": p["source"]} if p.get("source") else {}),
         }
         for p in performances
     ])
@@ -631,8 +759,14 @@ def main(argv: list[str] | None = None) -> int:
     athletes = load_athletes(args.data_dir / "roster_raw.csv", aliases)
     known = {a["athlete_id"] for a in athletes}
     performances = load_performances(
-        args.data_dir / "performances_raw.csv", known, aliases, windows, owners
+        args.data_dir / "performances_raw.csv", known, aliases, windows, owners,
+        load_meet_seasons(MEET_SEASONS_CSV),
     )
+    n_list = add_list_marks(performances, load_list_marks(LIST_MARKS_CSV), known, aliases,
+                            args.site_dir / "top10.json")
+    if n_list:
+        print(f"list marks: {n_list} top-10 mark(s) not on TFRRS added (list_marks.csv)")
+    assign_ids(performances)
     n_groups = flag_bests(performances, season_start)
     events = tfrrs.EVENT_ROWS
 

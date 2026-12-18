@@ -1,0 +1,10 @@
+# Meets TFRRS files under the wrong season.
+#
+# A result's season (indoor/outdoor) comes from the athlete's TFRRS profile,
+# which files each meet under "(Indoor)" or "(Outdoors)". When TFRRS has a
+# whole meet in the wrong season, list it here and load.py sets the season of
+# every result from that meet (matched by the meet id in the result link).
+#
+# season is i or o.
+meet_id,season,meet,note
+8473,i,NYU Fastrack Invitational (2008-02-29),indoor meet that TFRRS profiles list under Outdoors

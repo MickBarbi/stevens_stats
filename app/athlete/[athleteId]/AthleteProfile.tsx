@@ -44,6 +44,15 @@ const pickerLabel = (a: PickerAthlete) =>
 
 type Perf = ProgressionPerformance;
 
+// Marks added from the top-10 list (performance.source === "list") have no
+// TFRRS result page: shown unlinked with an asterisk and a footnote.
+const LIST_MARK_NOTE = "From the team records list; this meet isn't on TFRRS";
+const ListMarker = () => (
+  <span aria-hidden="true" className="ml-0.5 align-super text-[0.6em] text-fg-subtle">
+    *
+  </span>
+);
+
 const YEAR_LABEL: Record<number, string> = {
   1: "First-Year",
   2: "Sophomore",
@@ -357,16 +366,30 @@ const AthleteProfile = ({
                 const spark = bestProgression(evPerfs, hib).map((p) => Number(p.mark));
                 const pbText = formatMark(pb.mark, kind);
 
-                const markLink = (p: Perf) => (
-                  <a
-                    href={p.result_link ?? undefined}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-fg hover:text-link"
-                  >
-                    {formatMark(p.mark, kind)}
-                  </a>
-                );
+                const markLink = (p: Perf) =>
+                  p.source === "list" ? (
+                    <span className="text-fg" title={LIST_MARK_NOTE}>
+                      {formatMark(p.mark, kind)}
+                      <ListMarker />
+                    </span>
+                  ) : (
+                    <a
+                      href={p.result_link ?? undefined}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-fg hover:text-link"
+                    >
+                      {formatMark(p.mark, kind)}
+                    </a>
+                  );
+                const hasListMark = [
+                  pb,
+                  row.indoor_overall_best,
+                  row.outdoor_overall_best,
+                  row.indoor_season_best,
+                  row.outdoor_season_best,
+                  row.collegiate_best,
+                ].some((p) => p?.source === "list");
 
                 const detailRows: { label: string; best: Perf; rank: number | null }[] = [
                   { label: "Indoor", best: row.indoor_overall_best, rank: ri },
@@ -394,14 +417,24 @@ const AthleteProfile = ({
                     </div>
 
                     <div className="mt-1 flex items-end justify-between gap-3">
-                      <a
-                        href={pb.result_link ?? undefined}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-mono text-2xl font-semibold tabular-nums text-fg hover:text-link"
-                      >
-                        {pbText}
-                      </a>
+                      {pb.source === "list" ? (
+                        <span
+                          className="font-mono text-2xl font-semibold tabular-nums text-fg"
+                          title={LIST_MARK_NOTE}
+                        >
+                          {pbText}
+                          <ListMarker />
+                        </span>
+                      ) : (
+                        <a
+                          href={pb.result_link ?? undefined}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-mono text-2xl font-semibold tabular-nums text-fg hover:text-link"
+                        >
+                          {pbText}
+                        </a>
+                      )}
                       <Sparkline points={spark} />
                     </div>
                     <p className="mt-0.5 text-xs uppercase tracking-wide text-fg-subtle">
@@ -433,6 +466,13 @@ const AthleteProfile = ({
                           </div>
                         ))}
                       </dl>
+                    )}
+
+                    {hasListMark && (
+                      <p className="mt-3 text-xs text-fg-subtle">
+                        <span aria-hidden="true">*</span> From the team records list;
+                        this meet isn&apos;t on TFRRS.
+                      </p>
                     )}
                   </Card>
                 );

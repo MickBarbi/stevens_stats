@@ -170,6 +170,29 @@ the row with that mark (all 174 rows matched exactly one name; 43 are
 Princiotta's own and stay). Tell-tale of another case: one athlete with two
 different marks in the same distance race on the same day.
 
+### Meets filed under the wrong season
+
+A result's indoor/outdoor season comes from the section of the TFRRS profile it
+sits in. If TFRRS files a whole meet under the wrong one, add it to
+`meet_seasons.csv` (`meet_id,season,meet,note`; season `i`/`o`) and `load.py`
+sets the season of every result whose link has that meet id. Known case: the
+NYU Fastrack Invitational of 2008-02-29 (meet 8473), listed under "Outdoors".
+After adding an indoor meet, run `track_types.py` so it gets a banked/flat entry.
+
+### Top-10 marks that aren't on TFRRS
+
+Some 2006-2010 list marks come from meets that never made it onto TFRRS, so
+the profile would show a worse best (or nothing) next to the athlete's
+all-time rank. `list_marks.csv` holds those marks
+(`athlete_id,event_id,season,mark,date,...`, mark written exactly as on the
+list) and `load.py` adds each as a performance with no result link and
+`"source": "list"`; the profile shows them unlinked with an asterisk and a
+footnote. `seed_cache.py` leaves them out of the cache (load re-adds them).
+`load.py` warns if a row stops matching `data/top10.json`, and skips it with a
+note if TFRRS ever shows the same mark (the row can then be deleted). Add a row
+only after checking the athlete's TFRRS profile really lacks the mark — check
+the other season too, see above.
+
 ### New season roll-over (each fall, once TFRRS + stevensducks.com update)
 
 ```bash

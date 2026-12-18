@@ -73,6 +73,8 @@ def main(argv: list[str] | None = None) -> int:
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
         for p in performances:
+            if p.get("source"):  # list_marks.csv rows: load.py re-adds them
+                continue
             w.writerow({
                 "athlete_id": p["athlete_id"],
                 "event_id": p["event_id"],

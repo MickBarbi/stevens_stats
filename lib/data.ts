@@ -58,6 +58,9 @@ export type Performance = {
   is_collegiate_best: boolean;
   is_overall_best: boolean;
   is_season_best: boolean;
+  // "list": a top-10 list mark from a meet that isn't on TFRRS
+  // (scraper/list_marks.csv). No result link.
+  source?: "list";
 };
 
 export type QualifyingStandard = {

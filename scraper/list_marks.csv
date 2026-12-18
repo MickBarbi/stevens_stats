@@ -1,0 +1,40 @@
+# Top-10 list marks that are not on TFRRS.
+#
+# The Stevens top-10 lists (data/top10.json) include marks from 2006-2010 meets
+# that were never put on TFRRS, so the athlete's TFRRS profile has a worse best,
+# or no result at all, in that event. load.py adds each row below as a
+# performance (no result link, "source": "list") so the athlete's profile, rank
+# and charts agree with the list. The site labels these marks as coming from
+# the team records list.
+#
+# mark is written exactly as on the list (4:22.01, 13.43, 3152 pts); season is
+# i/o. load.py warns if a row stops matching the list, or if TFRRS later turns
+# up the same mark (then the row can be deleted).
+athlete_id,event_id,season,mark,date,athlete,event,list_rank
+1198710,11,i,18:40.47,2007-12-02,Sara Amitrani,Women indoor 5000 Meters,6
+1596043,5,i,1:47.54,2009-01-24,Shanna Beairsto,Women indoor 600 Meters,9
+1705437,3,i,27.34,2009-02-01,Salme Cook,Women indoor 200 Meters,6
+1705437,20,o,5.10,2009-04-18,Salme Cook,Women outdoor Long Jump,10
+789061,19,o,4.70,2009-03-29,Trevor Currie,Men outdoor Pole Vault,1
+789061,4,o,50.14,2009-05-08,Trevor Currie,Men outdoor 400 Meters,7
+1938388,2,o,13.36,2008-04-12,Chika Ekweghariri,Women outdoor 100 Meters,10
+1938388,1,i,8.31,2008-12-07,Chika Ekweghariri,Women indoor 60 Meters,6
+789062,27,i,1992 pts,2007-02-11,Michael Gallo,Men indoor Pentathlon,10
+458538,24,o,46.07,2008-04-19,Fred Hardenbrook,Men outdoor Hammer,4
+573132,31,i,1:08.57,2008-01-26,Michael Hoffman,Men indoor 500 Meters,8
+573132,7,i,2:33.45,2008-03-03,Michael Hoffman,Men indoor 1000 Meters,3
+573132,6,o,1:54.68,2008-05-10,Michael Hoffman,Men outdoor 800 Meters,4
+1710558,21,i,13.51,2009-01-24,Nicholas Lowe,Men indoor Triple Jump,3
+421710,10,o,9:01.56,2008-04-12,Philip Mainwaring,Men outdoor 3000 Meters,6
+421710,8,o,4:00.82,2008-05-10,Philip Mainwaring,Men outdoor 1500 Meters,6
+2242934,31,i,1:22.46,2009-02-15,Hilary Paul,Women indoor 500 Meters,4
+1705438,21,o,10.57,2009-04-19,Caroline Pawalowski,Women outdoor Triple Jump,6
+1705438,21,i,10.63,2010-02-28,Caroline Pawalowski,Women indoor Triple Jump,4
+754153,11,i,15:19.75,2006-02-24,Will Sanders,Men indoor 5000 Meters,5
+754153,11,o,15:31.13,2006-04-23,Will Sanders,Men outdoor 5000 Meters,10
+754153,17,o,9:28.75,2006-05-13,Will Sanders,Men outdoor 3000 Steeplechase,2
+789069,3,i,22.89,2006-03-03,Matt Savary,Men indoor 200 Meters,9
+789069,30,i,36.69,2007-02-04,Matt Savary,Men indoor 300 Meters,8
+789069,4,o,48.84,2007-04-24,Matt Savary,Men outdoor 400 Meters,3
+2249781,27,i,3152 pts,2010-02-28,Victor Servito,Men indoor Pentathlon,1
+789073,22,i,13.43,2007-02-11,Stan Valvis,Men indoor Shot Put,5
