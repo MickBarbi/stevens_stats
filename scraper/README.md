@@ -216,7 +216,7 @@ python photos_upload.py --only 8919566,9251050
   TFRRS is wrong (e.g. a 5th-year still listed SO-2). `active` is 1 for the
   current roster, 0 otherwise (see *Backfilling alumni*). The scrape owns
   `first_name`, `last_name`, `year`, `sex`, `active`; everything else in
-  `athletes.json` (`nickname`, `bio`, `image_path`, `graduation_year`, `awards`,
+  `athletes.json` (`nickname`, `last_name_override`, `bio`, `image_path`, `graduation_year`, `awards`,
   `status`, `year_override`, `active_override`) is hand-maintained and preserved across re-scrapes
   and `--push`.
 - **events.csv** — the 33 reference rows, derived from the event map in

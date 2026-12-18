@@ -15,7 +15,7 @@ Writes  ../data/athletes.json       what the static site imports at build time
 There is no separate "bests" table. A career best is just a performances row
 with the matching is_*_best flag set, recomputed from the full list each run.
 
-Hand-maintained athlete fields (nickname, bio, image_path, graduation_year,
+Hand-maintained athlete fields (nickname, last_name_override, bio, image_path, graduation_year,
 awards) are preserved across re-scrapes; athletes no longer on the roster are
 kept in athletes.json with "active": false.
 
@@ -47,7 +47,10 @@ ALIASES_CSV = pathlib.Path(__file__).resolve().parent / "athlete_aliases.csv"
 # Athlete fields the scraper owns vs. fields a human edits through/for the site.
 _SCRAPED_ATHLETE_FIELDS = ("first_name", "last_name", "year", "sex", "active")
 _MANUAL_ATHLETE_DEFAULTS = {
-    "nickname": None,
+    "nickname": None,  # shown in place of first_name
+    # shown in place of the TFRRS last_name (e.g. "Diaz-Borda" where TFRRS has
+    # "Diaz Borda"). null = use the scraped value.
+    "last_name_override": None,
     "bio": None,
     "image_path": None,
     "graduation_year": None,
@@ -387,6 +390,8 @@ def _merge_athletes(
             base[field] = a[field]
         if base.get("year_override") is not None:
             base["year"] = base["year_override"]
+        if base.get("last_name_override"):
+            base["last_name"] = base["last_name_override"]
         if base.get("active_override") is not None:
             base["active"] = bool(base["active_override"])
         out.append(base)
@@ -400,6 +405,8 @@ def _merge_athletes(
         for field, default in _MANUAL_ATHLETE_DEFAULTS.items():
             a.setdefault(field, default)
         a["active"] = bool(a["active_override"]) if a["active_override"] is not None else False
+        if a.get("last_name_override"):
+            a["last_name"] = a["last_name_override"]
         out.append(a)
 
     out.sort(key=lambda r: (str(r.get("last_name", "")).lower(),
