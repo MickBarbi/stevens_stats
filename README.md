@@ -1,174 +1,212 @@
 # Stevens Stats
 
-A fast, static web app that tracks a college track & field team — rosters, career
-bests, season-by-season progression, all-time top-ten lists, and conference
-qualifying standards. Built with Next.js (App Router) and TypeScript.
+The unofficial stats home of Stevens track & field: every result since 2005,
+athlete profiles with career bests and progression, meet recaps, the all-time
+top-ten board, program history, and the Castle Point Racing (alumni club)
+records. Built for teammates, families, and alumni who want to follow along,
+whether or not they know the events.
 
 **Live:** [stevens-stats.com](https://stevens-stats.com)
 
-> Personal project, not affiliated with Stevens Institute of Technology. Results
-> are scraped from [TFRRS](https://www.tfrrs.org) by [`scraper/`](scraper/README.md)
-> into the JSON files in [`data/`](data/README.md), which the site imports at
-> build time — no database, no server-side code at request time.
+> Personal project, not affiliated with Stevens Institute of Technology.
+> Results come from [TFRRS](https://www.tfrrs.org), scraped by
+> [`scraper/`](scraper/README.md) into the JSON files in [`data/`](data/README.md),
+> which the site reads at build time. There's no database: the site is static
+> pages, rebuilt whenever the data changes.
+
+**At a glance:** 558 athletes · 15,700+ results · 423 meets · 93 all-time
+top-ten lists · results refreshed automatically every weekend.
 
 ## Screenshots
 
 > Real, publicly available team results (the same data shown on TFRRS and the
 > official athletics site).
 
-### Home — the "this week" feed
-
-![Home page: recent results grouped by date, with PB / SB / school-record badges](public/screenshots/home.png)
-
-### Roster — filter by event, class year, or era
-
-![Roster grid of athlete cards with photos, class year and event specialties](public/screenshots/roster.jpg)
-
-### Athlete profile — bests and time-scaled progression charts
-
-![Athlete profile: player-card header, a grid of per-event bests with sparklines, and progression line charts](public/screenshots/athlete.png)
-
-### Events — per-event leaderboards with conference standards
-
-![Events page: two-column per-event leaderboards with all-time team ranks and PB context](public/screenshots/events.png)
-
-### Top 10 — the all-time board
-
-![Top 10 page: all-time top-ten table per event, with recent seasons highlighted](public/screenshots/records.png)
+| | |
+| --- | --- |
+| **Home**: the season's school records and the latest meets, with PB / SB badges | **Roster**: filter by event, class year, gender, current team or alumni |
+| ![Home page: school records this season and the latest results grouped by meet](public/screenshots/home.png) | ![Roster grid of athlete cards with photos, class year and event specialties](public/screenshots/roster.jpg) |
+| **Athlete profile**: bests per event with all-time ranks, sparklines and progression charts | **Top 10**: the all-time board for every event, this and last season highlighted |
+| ![Athlete profile: player card, per-event bests with ranks and sparklines](public/screenshots/athlete.jpg) | ![Top 10: all-time top-ten tables for every women's indoor event](public/screenshots/records.png) |
+| **Events**: season and all-time leaderboards with conference standards | **Meets**: every meet's results with PB / SB badges |
+| ![Events page: per-event leaderboards with ranks, PBs and banked-track markers](public/screenshots/events.png) | ![Meet page: results by event with PB and SB badges](public/screenshots/meet.png) |
+| **Compare**: two athletes head to head, event by event | **History**: notable alumni and head coaches |
+| ![Compare: two athletes' bests and progression lines in each shared event](public/screenshots/compare.png) | ![Program history: notable alumni write-ups](public/screenshots/history.png) |
+| **CPR club records**: Castle Point Racing, road / track / XC | |
+| ![Castle Point Racing club records by surface](public/screenshots/club.png) | |
 
 ## Features
 
-- **Command palette** — `⌘K` / `Ctrl-K` (or the nav search button) opens a
-  fuzzy search over every athlete and the main pages; the index is a small
-  static file fetched on first open, not shipped in the JS bundle.
-- **Home** — every current athlete's latest result, grouped by date, with
-  personal-best / season-best / school-record badges and PB context.
-- **Roster** — filterable grid (event, class year, gender, current vs. alumni),
-  photos, event specialties, and a marker when the last result was a best.
-- **Athlete profiles** — a player-card header (photo, class year or alumni
-  status, headline event + PB + all-time rank); a stat-tile grid of bests per
-  event, each with an inline sparkline; time-scaled progression charts (Recharts)
-  that show *how long* each improvement took; roster-order prev/next nav; a share
-  button; and a generated social-share card.
-- **Events** — per-event season and all-time leaderboards, indoor and outdoor,
-  with each athlete's all-time team rank and the MAC / AARTFC qualifying cut
-  lines drawn on the list.
-- **Top 10** — the all-time top-ten board for every event × gender × season,
-  relays included; this-season and last-season rows highlighted; marks link to
-  the TFRRS meet result, names to the profile.
-- **Dark mode** — system-aware with a manual toggle; a warm-tinted palette in
-  both themes, driven by CSS-variable design tokens.
-- **Installable (PWA)** — add to home screen, works offline for pages you've
-  opened, iOS safe-area aware.
-- **SEO** — per-page metadata, `sitemap.xml`, `robots.txt`, and WebSite /
-  SportsTeam / per-athlete `Person` structured data.
-- **Static & fast** — every route (500+ athlete pages included) is prerendered at
-  build; the dataset never ships to the browser.
+- **Home**: this season's school records and top-10 count, the latest meets
+  with every athlete's result and PB / SB / school-record badges, and "on this
+  day" moments from past seasons.
+- **Roster**: photo cards for the current team or alumni, filterable by event,
+  class year and gender, with each athlete's specialties and a marker when
+  their latest result was a best.
+- **Athlete profiles**: a player card (photo, class year or alumni status,
+  headline event with PB and all-time rank), a tile per event with indoor /
+  outdoor / season bests and all-time ranks, and time-scaled progression charts
+  that show how long each improvement took. Prev / next through the roster,
+  share and compare buttons, and a generated social-share card per athlete.
+- **Events**: season and all-time leaderboards for every event, indoor and
+  outdoor, with all-time team ranks, banked-track markers, and the MAC / AARTFC
+  qualifying standards (banked and flat) marked on the list.
+- **Team progression**: the team's best mark in each event, season by season,
+  back to 2005.
+- **Meets**: every meet Stevens has results for on TFRRS, each with results by
+  event and badges for bests.
+- **Top 10**: the official all-time top-ten board for every event, gender and
+  season, relays included; one page each at `/records/<indoor|outdoor>/<men|women>`.
+  Names link to profiles, marks to the TFRRS result.
+- **CPR club records**: Castle Point Racing, the Stevens alumni running club
+  (`/records/club/<men|women>`).
+- **Compare**: any two athletes side by side in every event they share, with
+  overlaid progression lines and a shareable link and image.
+- **History**: notable alumni and the program's head coaches back to the
+  1910s, researched from the Stevens archives and athletics site.
+- **Search**: `⌘K` / `Ctrl-K` (or the search button) finds athletes, meets,
+  CPR club records and pages.
+- **Installable app**: add it to your home screen; pages you've opened recently
+  work offline. Light and dark mode.
+- **SEO**: per-page titles and descriptions, a sitemap, and structured data.
+
+## How the data stays current
+
+1. **Every Sunday evening and Monday morning** a GitHub Action
+   ([`update-data.yml`](.github/workflows/update-data.yml)) re-scrapes the
+   current team's TFRRS profiles and rebuilds `data/*.json`. It can also be run
+   by hand (Actions → Update data → Run workflow, including from the GitHub app).
+2. A **safety check** ([`scraper/check_refresh.py`](scraper/check_refresh.py))
+   compares the new data with what's live and stops the run if athletes or
+   results disappear or a value looks wrong, so a TFRRS layout change can't wipe
+   the site. Each run's summary page lists the new results.
+3. If the site still builds, the Action commits to `master` and Vercel deploys.
+
+TFRRS isn't perfect, so a few hand-maintained files in `scraper/` correct it on
+every run: duplicate profiles (`athlete_aliases.csv`), one profile holding
+several people's results (`performance_owners.csv`), meets filed under the
+wrong season (`meet_seasons.csv`), and top-10 marks from meets that never made
+it onto TFRRS (`list_marks.csv`). The top-10 lists, club records, coaches,
+alumni and qualifying standards are maintained by hand in `data/`. See
+[`scraper/README.md`](scraper/README.md) and [`data/README.md`](data/README.md).
 
 ## Tech stack
 
 | Area | Choice |
 | --- | --- |
-| Framework | Next.js 15 (App Router, React 18, TypeScript), fully prerendered |
-| Data | JSON in [`data/`](data/README.md), imported at build time via `lib/data.ts` |
-| Ingestion | Python scraper ([`scraper/`](scraper/README.md)) — TFRRS → JSON |
+| Framework | Next.js 15 (App Router, React 18, TypeScript) |
+| Data | JSON in [`data/`](data/README.md), read at build time by `lib/data.ts` |
+| Ingestion | Python scraper ([`scraper/`](scraper/README.md)): TFRRS → JSON, run by GitHub Actions |
 | Styling | Tailwind CSS with CSS-variable design tokens (light / dark) |
 | Type | Geist Sans + Geist Mono via `next/font` |
 | Charts | Recharts |
-| Images | Cloudinary (public URLs), keyed by TFRRS id |
-| Hosting | Vercel, static ($0) |
+| Images | Cloudinary, keyed by TFRRS athlete id, resized by Cloudinary |
+| Hosting | Vercel (free tier) |
 
 ## Architecture
 
 ```text
-scraper/ (Python, TFRRS)  ──►  data/*.json  ──►  lib/data.ts  ──►  app/** (prerendered pages)
-                               (in the repo)     (build time)
+TFRRS ──► scraper/ (Python) ──► data/*.json ──► lib/data.ts ──► app/** (prerendered pages)
+          GitHub Action,          committed       build time
+          Sun + Mon
 
-Athlete photos are served from Cloudinary via public image URLs.
+Athlete photos come from Cloudinary.
 ```
 
-- Every route is prerendered at build time. Pages are Server Components that read
-  from `lib/data.ts`; the interactive parts (filters, sorting, the athlete
-  picker, the charts) are small Client Components handed only the data they need.
-- **No API routes and no database.** A "career best" is a `data/performances.json`
-  row with an `is_*_best` flag, computed by the scraper. `prisma/schema.prisma`
-  is kept as a data-model reference and the target for `scraper/load.py --push`
-  if a live DB is ever wanted again.
-- The old DB-backed API routes live in [`archive/`](archive/README.md), excluded
-  from the build.
+- About 1,000 pages are prerendered at build (every athlete, meet and top-10
+  board), plus a share image per athlete. Pages are Server Components that read `lib/data.ts`; the interactive
+  parts (filters, charts, search, compare) are small Client Components given
+  only the data they need.
+- Large client-only datasets (search index, compare data, the "on this day"
+  calendar, team progression) are generated into `public/*.json` by
+  `npm run gen:data` (part of every build) and fetched when needed.
+- The only server-rendered routes are Compare (it reads its two athletes from
+  the URL) and its share image, `/api/og/compare`.
+- No database. A "career best" is a `data/performances.json` row with an
+  `is_*_best` flag, recomputed by the scraper on every run.
+  `prisma/schema.prisma` is kept as a data-model reference and the old
+  database-backed API routes live in [`archive/`](archive/README.md), outside
+  the build.
 
 ## Project structure
 
 ```text
 app/
-  athlete/        Athlete picker (page.tsx) + profile pages ([athleteId]/)
+  page.tsx        Home
+  athlete/        Athlete picker + profile pages ([athleteId]/, with share image)
   roster/         Team roster
-  events/         Event leaderboards & qualifying standards
-  records/        All-time top-ten board
-  home/           Results feed + news post detail
-  opengraph-image.tsx   Site social card;  athlete/[athleteId]/ has a per-athlete one
-  sitemap.ts / robots.ts
-  layout.tsx      Root layout, metadata, structured data
-components/        Navbar, bottom tabs, shared UI
-lib/              data.ts (typed loaders/helpers), format.ts, site.ts, photo.ts
+  events/         Event leaderboards; progression/ is the team progression page
+  meet/           Meet list + one page per meet
+  records/        Top 10 and CPR club records: [view]/[gender]/
+  compare/        Head-to-head comparison (+ api/og/compare share image)
+  history/        Notable alumni and head coaches
+  home/[post_id]/ News posts (when there are any)
+components/       Navbar, bottom tabs, search, home-page sections, shared UI
+lib/              data.ts (typed loaders and derived data), format.ts, photo.ts, ...
 data/             The dataset (see data/README.md)
-scraper/          Python data collection (see scraper/README.md)
-prisma/           Data-model reference + optional --push target
-archive/          Old DB-backed API routes, not built
-public/           Favicons, PWA icons, README screenshots
+scraper/          Python data collection and fixes (see scraper/README.md)
+scripts/          gen:data scripts that build public/*.json
+public/           Icons, service worker, generated JSON, README screenshots
+docs/             Design history (REDESIGN.md) and the brand-asset brief
+archive/          Old database-backed API routes, not built
+prisma/           Data-model reference
 ```
 
 ## Getting started
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 22
 - Python 3.10+ (only to refresh the data)
-- A Cloudinary account (for athlete images)
 
 ### Setup
 
 ```bash
 npm install
-cp .env.example .env          # set NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
+cp .env.example .env          # set NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME for photos
 
-# refresh the data (optional — data/*.json is committed)
+npm run dev                   # http://localhost:3000
+
+# optional: refresh the data yourself (data/*.json is committed)
 pip install -r scraper/requirements.txt
 npm run data
-
-npm run dev                   # http://localhost:3000  (/ redirects to /home)
 ```
 
 ### Environment variables
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name for building public image URLs. |
-| `NEXT_PUBLIC_SITE_URL` | Optional. Overrides the canonical origin (defaults to `https://stevens-stats.com`). |
+| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name for athlete photo URLs. Without it, profiles show initials. |
+| `NEXT_PUBLIC_SITE_URL` | Optional. Overrides the canonical origin (default `https://stevens-stats.com`). |
+| `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Only for `scraper/photos_upload.py` (uploading roster photos). |
 
 ## Scripts
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start the dev server |
-| `npm run build` | Static production build |
+| `npm run dev` | Dev server (runs `gen:data` first) |
+| `npm run build` | Production build (runs `gen:data` first) |
 | `npm run start` | Serve the build |
-| `npm run lint` | Run ESLint |
-| `npm run data` | Re-scrape TFRRS and regenerate `data/*.json` |
+| `npm run lint` | ESLint |
+| `npm run gen:data` | Rebuild `public/*.json` from `data/*.json` |
+| `npm run data` | Re-scrape TFRRS and regenerate everything |
+| `python scraper/check_refresh.py` | Compare the data with the last commit (the refresh safety check) |
 
 ## Deployment
 
-Deploys on Vercel as a fully static site — no server functions, no secrets in the
-build beyond the Cloudinary name. To refresh: `npm run data`, commit the changed
-`data/*.json`, push — the deploy rebuilds. Portable to any static host with
-`output: 'export'` + `images.unoptimized` in `next.config.mjs`.
+Vercel builds and deploys every push to `master`. Data refreshes arrive the
+same way: the Action commits new data and Vercel rebuilds. Nothing else is
+needed at runtime beyond the Cloudinary cloud name.
 
-## Status
+## Ideas and open items
 
-The visual/UX redesign (see [`docs/REDESIGN.md`](docs/REDESIGN.md)) is complete.
-Recent work: full historical backfill of alumni and results, SEO, and a
-client-bundle diet. Open items: repopulate `data/blog_posts.json`, a scheduled
-scraper Action, replacing placeholder graphics ([`docs/BRAND_ASSETS.md`](docs/BRAND_ASSETS.md)).
+- Cross country results (XC meets, course bests, XC all-time lists).
+- The Stute newspaper archive (505 transcribed clippings in
+  `scraper/archives/`) as a "From the archives" timeline.
+- Automatic "would make the top 10" flags after each refresh.
+- A meet-by-meet results log on each profile.
+- Real brand assets to replace the placeholders
+  ([`docs/BRAND_ASSETS.md`](docs/BRAND_ASSETS.md)).
 
 ## Author
 
