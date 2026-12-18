@@ -10,7 +10,7 @@ export default function OfflinePage() {
   return (
     <EmptyState icon={WifiOff} title="You're offline">
       {
-        "Pages you've already opened still work from the cache. Reconnect to load anything new."
+        "Pages you've opened recently still work from the cache. Reconnect to load anything new."
       }
     </EmptyState>
   );
