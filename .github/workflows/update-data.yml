@@ -1,13 +1,16 @@
 # Re-scrape TFRRS and publish the new results.
 #
 # Run it by hand: GitHub → Actions → "Update data" → Run workflow
-# (works from the GitHub mobile app too). It also runs on its own every Monday.
+# (works from the GitHub mobile app too). It also runs on its own every Sunday
+# evening and Monday morning (US Eastern).
 #
 # What it does: rebuilds the scraper cache from the committed data/*.json
 # (scraper/data/ is git-ignored, so the runner starts without it), re-scrapes the
-# current roster's TFRRS pages, regenerates data/*.json + public/*.json, checks
-# the site still builds, then commits to master. Vercel deploys that push.
-# If nothing changed on TFRRS, nothing is committed.
+# current roster's TFRRS pages, regenerates data/*.json, checks the new data
+# against what's live (scraper/check_refresh.py: stops if results vanish or look
+# broken), checks the site still builds, then commits to master. Vercel deploys
+# that push. If nothing changed on TFRRS, nothing is committed. The run's
+# summary page lists the new results.
 
 name: Update data
 
@@ -18,8 +21,15 @@ on:
         description: "Re-scrape every athlete incl. alumni (slow, ~15 min; do after a season ends)"
         type: boolean
         default: false
+      allow_drops:
+        description: "Publish even if results disappeared (only after a deliberate merge/split)"
+        type: boolean
+        default: false
+  # GitHub often starts scheduled runs hours late, so the Sunday run is early
+  # enough to land on Sunday and the Monday run catches late uploads.
   schedule:
-    - cron: "17 14 * * 1"   # Mondays 14:17 UTC (morning US Eastern), after weekend meets post
+    - cron: "17 22 * * 0"   # Sundays 22:17 UTC (Sunday evening US Eastern)
+    - cron: "17 14 * * 1"   # Mondays 14:17 UTC (Monday morning US Eastern)
 
 permissions:
   contents: write
@@ -65,6 +75,17 @@ jobs:
       - name: Banked / flat track for any new indoor meets
         # Cached in data/meet_tracks.json: only meets not seen before are fetched.
         run: python scraper/track_types.py
+
+      - name: Safety check (nothing is published if this fails)
+        # Compares the new data with what's committed: fails if athletes or
+        # results disappear (e.g. TFRRS changed its HTML and pages parse as
+        # empty) or a value looks wrong. Writes the run summary (new results).
+        run: |
+          if [ "${{ inputs.allow_drops }}" = "true" ]; then
+            python scraper/check_refresh.py --allow-drops
+          else
+            python scraper/check_refresh.py
+          fi
 
       - uses: actions/setup-node@v4
         with:

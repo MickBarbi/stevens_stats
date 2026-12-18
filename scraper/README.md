@@ -30,9 +30,22 @@ run, so `performances` is the only thing that has to be loaded.
 
 `.github/workflows/update-data.yml` does the whole refresh on GitHub's servers:
 **Actions → Update data → Run workflow** (works from the GitHub mobile app). It
-also runs every Monday. It commits the new `data/*.json` + `public/*.json` to
-`master` only if something changed, after checking the site still builds, and
-Vercel deploys the push. Tick *full_sweep* to re-scrape alumni too (`--all`).
+also runs Sunday evening and Monday morning (US Eastern; GitHub often starts
+scheduled runs a few hours late). It commits the new `data/*.json` +
+`public/*.json` to `master` only if something changed, after checking the site
+still builds, and Vercel deploys the push. Tick *full_sweep* to re-scrape
+alumni too (`--all`).
+
+**Safety net:** before anything is built or committed, `check_refresh.py`
+compares the new data with what's committed and stops the run (nothing is
+published) if an athlete disappears, an athlete with 3+ results loses more than
+half of them, more than 25 results vanish, the result count shrinks by over 1%,
+or a value looks wrong (unknown athlete/event, bad or future date, top-10 link
+to a missing athlete). That's what a TFRRS layout change looks like: pages still
+load but parse as empty. A failed run shows a red X (GitHub emails you) with
+the reasons on its summary page; every run's summary also lists the new
+results. After a deliberate big change, tick *allow_drops* (bad values still
+fail). Run it locally with `python scraper/check_refresh.py`.
 
 Because `scraper/data/` is git-ignored, the runner starts with no cache;
 `seed_cache.py` rebuilds `roster_raw.csv` + `performances_raw.csv` from the
