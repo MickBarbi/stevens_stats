@@ -84,7 +84,11 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: "Stevens Stats",
-    statusBarStyle: "black-translucent",
+    // "default", not "black-translucent": since iOS 26.1 the installed app no
+    // longer draws under a translucent status bar — iOS paints a fade/scrim
+    // over that strip instead (the "white fuzz"). With "default" iOS gives the
+    // status bar its own solid band and the page starts below it.
+    statusBarStyle: "default",
   },
   // <link rel="icon"> (app/icon.svg) and <link rel="apple-touch-icon">
   // (app/apple-icon.png) are emitted by Next's file convention; browsers also
