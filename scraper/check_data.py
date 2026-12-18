@@ -21,7 +21,10 @@ Errors (fail):
 - performance_owners.csv: an owner id that doesn't exist
 - club_records / coaches / alumni: a linked athlete_id that doesn't exist
 - qualifying_standards.json: an unknown event or a bad gender/season
-- top10_exclusions.json: an unknown athlete or event, a bad season, or no reason
+- top10_exclusions.json: an unknown athlete or event (or for a relay, a bad
+  gender), a bad season, or no reason
+- relays.json: a meet without a date or season, a relay with a bad gender,
+  an unknown relay event, a time that isn't plausible, or over 4 legs
 - schedule.json: a meet without a name, a bad or backwards date range, or an
   unknown team
 
@@ -214,7 +217,28 @@ def check() -> tuple[list[str], list[str]]:
         if any(r.get("team") not in ("m", "f") or not r.get("url") for r in m.get("recaps", [])):
             errors.append(f"{where}: bad recap link")
 
+    relays = [
+        {**r, "season": m["season"], "date": m["date"]}
+        for m in _json("relays.json").values() for r in m["relays"]
+    ]
     for x in _json("top10_exclusions.json"):
+        if "relay" in x:  # a relay time: relay + gender, no athlete
+            where = f'top10_exclusions.json: {x.get("gender")} {x.get("relay")}'
+            if x.get("gender") not in ("m", "f"):
+                errors.append(f"{where}: bad gender {x.get('gender')!r}")
+            if x.get("season") not in ("indoor", "outdoor"):
+                errors.append(f'{where}: bad season {x.get("season")!r}')
+            if not x.get("reason"):
+                errors.append(f"{where}: give a reason")
+            if not any(
+                r["event"] == x["relay"] and r["gender"] == x.get("gender")
+                and r["season"] == (x.get("season") or "?")[0]
+                and ("mark" not in x or abs(r["mark"] - x["mark"]) < 0.005)
+                and ("date" not in x or r["date"] == x["date"])
+                for r in relays
+            ):
+                warnings.append(f"{where}: matches none of the relays")
+            continue
         where = f'top10_exclusions.json: {x.get("athlete_id")} event {x.get("event_id")}'
         if x.get("athlete_id") not in ids:
             errors.append(f"{where}: athlete isn't in athletes.json")
@@ -232,6 +256,33 @@ def check() -> tuple[list[str], list[str]]:
             for p in perfs
         ):
             warnings.append(f"{where}: matches none of the athlete's results")
+
+    # relays.json (scraper/relays.py): what the site reads has to make sense.
+    # Each relay's fastest plausible time, so a decoy cell or a split read as
+    # the mark is caught (4x100 world record ~36.8 s).
+    floors = {"4x100 Relay": 36, "4x200 Relay": 76, "4x400 Relay": 170,
+              "4x800 Relay": 410, "Distance Medley Relay": 540,
+              "4x440 Relay": 170, "4x880 Relay": 410,  # yards, on old meets
+              "Sprint Medley Relay": 180,  # 200-200-400-800 on the meets so far
+              "4x1500 Relay": 850, "4x1600 Relay": 900, "4xMile Relay": 900}
+    for mid, m in _json("relays.json").items():
+        where = f"relays.json: meet {mid}"
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", m.get("date") or ""):
+            errors.append(f"{where}: bad date {m.get('date')!r}")
+        if m.get("season") not in ("i", "o"):
+            errors.append(f"{where}: bad season {m.get('season')!r}")
+        for r in m.get("relays", []):
+            w = f"{where} {r.get('gender')} {r.get('event')}"
+            if r.get("gender") not in ("m", "f"):
+                errors.append(f"{w}: bad gender")
+            floor = floors.get(r.get("event"))
+            if floor is None and "Shuttle" not in (r.get("event") or ""):
+                errors.append(f"{w}: unknown relay event")
+            if not isinstance(r.get("mark"), (int, float)) or r["mark"] < (floor or 30) \
+                    or r["mark"] > (floor or 30) * 2.5:
+                errors.append(f"{w}: implausible time {r.get('mark')!r}")
+            if len(r.get("legs", [])) > 4:
+                errors.append(f"{w}: {len(r['legs'])} legs")
 
     return errors, warnings
 
