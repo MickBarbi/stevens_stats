@@ -22,6 +22,9 @@ knowing the events). See `README.md` for the full picture.
 - `data/relays.json` is every Stevens relay, read from TFRRS meet pages
   (`scraper/relays.py`, cached per meet). Relays count one team per season
   on the all-time lists (`relayResults()` in `lib/data.ts`).
+- `data/archives.json` is the *Stute* newspaper clippings (`/history/archives`),
+  built by `scraper/archives/build_archives.py` from the transcribed batches;
+  name links in `lib/archives.ts`.
 - `data/schedule.json` is the season's meet schedule from stevensducks.com
   (`scraper/schedule.py`; refresh runs + a Thursday "Update schedule" run).
 - `data/qualifying_standards.json` / `blog_posts.json` /
