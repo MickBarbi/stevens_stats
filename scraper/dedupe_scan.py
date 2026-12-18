@@ -23,7 +23,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from namematch import _first_ok, fold  # noqa: E402
+from namematch import NAME_SUFFIX, _first_ok, fold  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ALIASES_CSV = pathlib.Path(__file__).resolve().parent / "athlete_aliases.csv"
@@ -42,7 +42,9 @@ def clusters():
 
     by_last: dict[str, list] = collections.defaultdict(list)
     for a in A:
-        by_last[fold(a["last_name"])].append(a)
+        # "Luna" and "Luna Jr" are the same surname for clustering
+        last = [t for t in a["last_name"].split() if t.strip(".").lower() not in NAME_SUFFIX]
+        by_last[fold("".join(last) or a["last_name"])].append(a)
 
     def compat(a, b) -> bool:
         fa, fb = fold(a["first_name"]), fold(b["first_name"])
