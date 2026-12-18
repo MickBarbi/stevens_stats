@@ -73,20 +73,30 @@ is the traceability key back to a specific PDF page if the source image is
 ever needed again (e.g. to re-check a transcription, or to pull the scan
 itself for an eventual archives page).
 
-## 4. What happens with it
+## 4. Building the site's archive
 
-Once there's a real batch to look at, decide per-article:
+`build_archives.py` turns every batch into `data/archives.json`, which feeds
+`/history/archives` (timeline with search and filters), one page per clipping
+(`/history/archives/<id>`), the "From the Archives" section and "In the
+Stute" counts on `/history`, On this day and search:
 
-- **Most of it** → becomes the content for a future `/archives` (or similar)
-  page on the site: browsable history, the transcription, the scan, tagged
-  by sport/era/notability. This is the natural home for the bulk of what
-  comes out of this — these are stories and photos, not tabular results.
-- **A small, hand-verified subset** → a mark/date/name an article reports
-  clearly enough, from before the site's scraped TFRRS coverage (~2008 on),
-  could extend `data/top10.json` — already explicitly hand-maintained for
-  entries without a TFRRS link. This needs a human confirming each one
-  individually; old newspaper reporting on exact marks is exactly the kind
-  of thing that's sometimes wrong.
+```sh
+python3 scraper/archives/build_archives.py
+```
 
-No aggregation/build script yet — that gets written once there's a first real
-batch to build it against, rather than guessing at the shape now.
+It drops photo-only entries and repeats (the same clipping in two decks: same
+date and opening text, or same date and printed headline), gives each
+clipping an id (`<date>-<headline slug>`), and supplies a headline where the
+clipping had none: the event name, or a label such as "Cross country
+editorial" (`headline_added: true`, shown in italics with a note). Run it
+after adding or fixing a batch, then commit both.
+
+Names in a clipping link to `/history` when they match a notable alumnus or
+coach (full name, or surname within that person's years; titles like "Coach"
+and "Prof." are ignored) or an athlete with a profile. That matching lives
+in `lib/archives.ts`.
+
+A small, hand-verified subset (a mark, date and name an article reports
+clearly) could still extend the hand-maintained top-10 entries before TFRRS
+coverage (~2008 on), but each needs a human to confirm it: old newspaper
+reporting on exact marks is sometimes wrong.

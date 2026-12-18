@@ -103,6 +103,14 @@ line in the TFRRS meet header; a cache, so each meet is fetched once.
   `size` is the track length in metres.
 - Hand edits stick: correct an entry and it is not re-fetched.
 
+**`archives.json`** — *Stute* clippings built by
+`scraper/archives/build_archives.py` from `scraper/archives/batches/*.json`.
+Don't edit it: fix the batch file and re-run the script. Each item has `id`,
+`date` (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`; `date_confidence`), `sport`,
+`headline` (`headline_added` when the clipping had none), `summary`,
+`transcription`, `names`, `notability`, notes, and `deck` / `slide` (the
+source scan).
+
 **`relays.json`** — every Stevens relay, read from TFRRS meet pages (athlete
 pages don't list relays). Written by `scraper/relays.py`; a cache, so each meet
 is fetched once.

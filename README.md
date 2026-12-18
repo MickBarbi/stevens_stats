@@ -86,8 +86,12 @@ top-ten lists · results refreshed automatically every weekend.
   overlaid progression lines and a shareable link and image.
 - **History**: notable alumni and the program's head coaches back to the
   1910s, researched from the Stevens archives and athletics site.
+- **From the Archives**: about 485 *Stute* clippings on Stevens cross country
+  and track, 1905–2000, transcribed from scans: a searchable timeline by
+  decade and sport, a page per clipping with its full text, names linked to
+  the History page, and a clipping in On this day.
 - **Search**: `⌘K` / `Ctrl-K` (or the search button) finds athletes, meets,
-  CPR club records and pages.
+  CPR club records, archive clippings and pages.
 - **Installable app**: add it to your home screen; pages you've opened recently
   work offline. Light and dark mode.
 - **SEO**: per-page titles and descriptions, a sitemap, and structured data.
@@ -244,13 +248,11 @@ Settings only the owner can change (GitHub page, Vercel domains) are tracked in
 
 Next up, in order (best value for the effort first):
 
-1. The Stute newspaper archive (505 transcribed clippings in
-   `scraper/archives/`) as a "From the archives" timeline.
-2. Cross country results (XC meets, course bests, team scores, XC all-time
+1. Cross country results (XC meets, course bests, team scores, XC all-time
    lists).
-3. More Castle Point Racing: roster, race results, links to alumni profiles.
-4. Email digest (needs a sending service; the RSS feeds are its source).
-5. Real brand assets to replace the placeholders
+2. More Castle Point Racing: roster, race results, links to alumni profiles.
+3. Email digest (needs a sending service; the RSS feeds are its source).
+4. Real brand assets to replace the placeholders
    ([`docs/BRAND_ASSETS.md`](docs/BRAND_ASSETS.md)).
 
 Also possible: places (1st, 3rd in heat) on results, which the scraper
