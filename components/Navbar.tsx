@@ -85,7 +85,12 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-gradient-to-b from-brand to-brand-hover pt-[env(safe-area-inset-top)] text-brand-fg shadow-card">
+      {/* bg-brand: a solid background-color under the gradient. The gradient
+          is a background-image, so without it the header's background-color
+          is transparent, and iOS (which tints the status-bar area from the
+          top element's background color) fell back to the off-white page:
+          the "fuzz". #992211 = the manifest's theme_color. */}
+      <header className="sticky top-0 z-50 bg-brand bg-gradient-to-b from-brand to-brand-hover pt-[env(safe-area-inset-top)] text-brand-fg shadow-card">
         <nav className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2">
           <Link href="/" className="shrink-0">
             <Image
