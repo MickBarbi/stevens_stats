@@ -35,15 +35,15 @@ import argparse
 import json
 import os
 import pathlib
-import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
-from datetime import date, timedelta
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from check_data import performance_problems  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 MAX_TOTAL_DROPS = 25
 MAX_SHRINK = 0.01
@@ -97,25 +97,8 @@ def main(argv: list[str] | None = None) -> int:
                      ", ".join(f"{old_name[i]} ({i})" for i in gone_athletes[:10]))
     new_athletes = sorted(ids - set(old_name))
 
-    # ---- each result is sane -----------------------------------------------
-    event_ids = {e["event_id"] for e in events}
-    latest_ok = (date.today() + timedelta(days=1)).isoformat()
-    bad = Counter()
-    for p in perfs:
-        if p["athlete_id"] not in ids:
-            bad["unknown athlete"] += 1
-        if p["event_id"] not in event_ids:
-            bad["unknown event"] += 1
-        if not (isinstance(p["mark"], (int, float)) and p["mark"] > 0):
-            bad["mark <= 0"] += 1
-        if not (isinstance(p["date"], str) and _DATE.match(p["date"])):
-            bad["bad date"] += 1
-        elif p["date"] > latest_ok:
-            bad["date in the future"] += 1
-        if p["season"] not in ("i", "o"):
-            bad["season not i/o"] += 1
-    for what, n in bad.items():
-        errors.append(f"{n} result(s) with {what}")
+    # ---- each result is sane (same checks as check_data.py) ---------------
+    errors += performance_problems(athletes, perfs, events)
 
     for lst in top10:
         for e in lst["entries"]:

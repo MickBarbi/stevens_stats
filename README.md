@@ -82,6 +82,12 @@ top-ten lists · results refreshed automatically every weekend.
    the site. Each run's summary page lists the new results.
 3. If the site still builds, the Action commits to `master` and Vercel deploys.
 
+Every push (any branch) also runs the **Checks** workflow
+([`checks.yml`](.github/workflows/checks.yml)): a type check, lint, a full
+build, and [`scraper/check_data.py`](scraper/check_data.py), which makes sure
+the data files agree with each other (top-10 links and rank order, the fix
+files below, linked athletes). It catches a bad hand edit to the top-10 lists.
+
 TFRRS isn't perfect, so a few hand-maintained files in `scraper/` correct it on
 every run: duplicate profiles (`athlete_aliases.csv`), one profile holding
 several people's results (`performance_owners.csv`), meets filed under the
@@ -190,6 +196,7 @@ npm run data
 | `npm run start` | Serve the build |
 | `npm run lint` | ESLint |
 | `npm run data` | Re-scrape TFRRS and regenerate everything |
+| `python scraper/check_data.py` | Data consistency checks (run on every push) |
 | `python scraper/check_refresh.py` | Compare the data with the last commit (the refresh safety check) |
 
 ## Deployment

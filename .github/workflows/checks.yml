@@ -1,0 +1,53 @@
+# Checks on every push (any branch) and pull request.
+#
+# - data: scraper/check_data.py — the data files agree with each other (top-10
+#   links and rank order, the scraper fix files, linked athletes in the club
+#   records / coaches / alumni, sane result values). Catches a bad hand edit to
+#   top10.json or a fix file.
+# - site: type check, lint and a full static build.
+#
+# A failure shows a red X on the commit and GitHub emails you; it doesn't stop
+# Vercel, which deploys master on its own. Pushes made by the "Update data"
+# Action don't trigger this (GitHub doesn't start workflows from its own
+# token's pushes); that Action runs its own checks before committing.
+
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install scraper deps
+        run: pip install "requests>=2.31" "beautifulsoup4>=4.12"
+      - name: Data consistency
+        run: python scraper/check_data.py
+
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npx next lint
+      - name: Build
+        run: npm run build

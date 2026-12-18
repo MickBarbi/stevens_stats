@@ -47,6 +47,13 @@ the reasons on its summary page; every run's summary also lists the new
 results. After a deliberate big change, tick *allow_drops* (bad values still
 fail). Run it locally with `python scraper/check_refresh.py`.
 
+**On every push:** `.github/workflows/checks.yml` runs `check_data.py`
+(consistency across the data files: top-10 athlete links, genders and rank
+order, `list_marks.csv` / `athlete_aliases.csv` / `performance_owners.csv`
+pointing at real athletes and list entries, linked athletes in club records,
+coaches and alumni) plus the site's type check, lint and build. Run
+`python scraper/check_data.py` after editing `data/top10.json` by hand.
+
 Because `scraper/data/` is git-ignored, the runner starts with no cache;
 `seed_cache.py` rebuilds `roster_raw.csv` + `performances_raw.csv` from the
 committed site JSON first (lossless: seed → `load.py` reproduces the JSON
