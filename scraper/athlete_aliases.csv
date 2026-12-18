@@ -129,3 +129,7 @@
 
 # Joseph Fullam  -- one 2005 mile and one 2007 5000, same name; treated as one person
 421708,1374073,Joseph Fullam
+
+# Sebastian Luna -- javelin only; 2249780 runs 2009-2012 (JR-3), 4173492 is 2013
+# (SR-4): the usual 2012 split. "Jr" hid it from dedupe_scan. Kept the Jr profile.
+2249780,4173492,Sebastian Luna
