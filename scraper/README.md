@@ -28,6 +28,15 @@ run, so `performances` is the only thing that has to be loaded.
 
 ## Running it on GitHub (no laptop needed)
 
+**Schedule:** every refresh also runs `schedule.py`, which reads the men's and
+women's track & field schedules on stevensducks.com into `data/schedule.json`
+(one entry per meet, two-day meets joined, both teams merged). A Thursday
+workflow, `update-schedule.yml` ("Update schedule"), re-fetches it alone and
+commits only if it changed, to catch midweek changes before a weekend. If the
+site is down or its layout changes, `schedule.py` keeps the committed file,
+leaves a warning on the run and exits 0: the results refresh is never held up
+by the schedule. Check it by hand with `python scraper/schedule.py --check`.
+
 `.github/workflows/update-data.yml` does the whole refresh on GitHub's servers:
 **Actions → Update data → Run workflow** (works from the GitHub mobile app). It
 also runs Sunday evening and Monday morning (US Eastern; GitHub often starts
