@@ -17,6 +17,16 @@ const dateLabel = (iso: string) =>
     day: "numeric",
   });
 
+/** How far short of the current PB: "0.21", "12 cm", "91 pts" off PB. */
+const offLabel = (d: number, kind: MarkKind): string => {
+  if (kind === "points") return `${Math.round(d)} pts off PB`;
+  if (kind === "distance")
+    return d < 1
+      ? `${Math.round(d * 100)} cm off PB`
+      : `${d.toFixed(2)} m off PB`;
+  return `${formatMark(d, "time")} off PB`;
+};
+
 /** How much a PB improved on the previous best: "0.31" s, "12 cm", "123 pts". */
 const deltaLabel = (d: number, kind: MarkKind): string => {
   if (kind === "points") return `+${Math.round(d)} pts`;
@@ -43,8 +53,9 @@ function Row({ r }: { r: LogRow }) {
         r.pb === "current" ? "feed-pb" : ""
       }`}
     >
-      {/* phone: event and mark on one line, badges under; wider: one row */}
-      <span className="min-w-0 flex-1 truncate text-sm text-fg-muted sm:w-36 sm:flex-none">
+      {/* phone (and the narrow md cards): event and mark on one line, badges
+          under; lg: one row, with the gap to the PB on the right */}
+      <span className="min-w-0 flex-1 truncate text-sm text-fg-muted lg:w-32 lg:flex-none">
         {r.event_name}
       </span>
       <span className="shrink-0 font-mono tabular-nums text-fg">
@@ -70,7 +81,7 @@ function Row({ r }: { r: LogRow }) {
         )}
       </span>
       {hasExtras && (
-        <span className="flex w-full flex-wrap items-baseline gap-x-2 gap-y-0.5 sm:w-auto">
+        <span className="flex w-full flex-wrap items-baseline gap-x-2 gap-y-0.5 lg:w-auto">
           <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
           {r.pb && (
             <Badge
@@ -110,13 +121,18 @@ function Row({ r }: { r: LogRow }) {
           )}
         </span>
       )}
+      {r.off_pb != null && (
+        <span className="ml-auto hidden whitespace-nowrap text-xs tabular-nums text-fg-subtle lg:inline">
+          {offLabel(r.off_pb, kind)}
+        </span>
+      )}
     </li>
   );
 }
 
 function Meet({ m }: { m: LogMeet }) {
   return (
-    <div>
+    <div className="md:overflow-hidden md:rounded-lg md:border md:border-border md:bg-bg">
       <div className="flex flex-wrap items-baseline gap-x-2 border-b border-border bg-surface px-4 py-2 text-sm">
         <span className="whitespace-nowrap text-fg-subtle">
           {dateLabel(m.date)}
@@ -173,7 +189,8 @@ function Season({ s, open }: { s: LogSeason; open: boolean }) {
           aria-hidden
         />
       </summary>
-      <div className="divide-y divide-border border-t border-border">
+      {/* phone: one list; md+: meet cards two across, newest first left to right */}
+      <div className="divide-y divide-border border-t border-border md:grid md:grid-cols-2 md:items-start md:gap-3 md:divide-y-0 md:bg-surface md:p-3">
         {s.meets.map((m) => (
           <Meet key={m.key} m={m} />
         ))}
