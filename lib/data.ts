@@ -1044,6 +1044,7 @@ export type LogRow = {
   // as "past" on a past PB; a past PB that's still the season's best keeps
   // its solid SB, so the season's real best always stands out.
   sb: BestState;
+  off_pb: number | null; // how far short of the athlete's current PB (null on the PB itself)
   all_time_rank: number | null;
   all_time_pending: boolean;
   qualifier: "mac" | "aartfc" | null; // this season's standard met (current season only)
@@ -1171,6 +1172,7 @@ export const resultsLogForAthlete = (id: number): ResultsLog => {
       pb: pb ? "past" : null,
       pb_delta: pb && prev != null ? Math.abs(p.mark - prev) : null,
       sb: sb ? "past" : null,
+      off_pb: null, // filled in once the current PB is known
       ...allTimeOf(p, a.sex),
       qualifier,
       other_rounds: others.map((o) => o.mark),
@@ -1181,6 +1183,12 @@ export const resultsLogForAthlete = (id: number): ResultsLog => {
   }
   // the last PB / SB set is the one that still stands
   for (const r of latestPb.values()) r.pb = "current";
+  for (const m of meets.values()) {
+    for (const r of m.rows) {
+      const gap = Math.abs(r.mark - bestSoFar.get(r.event_id)!);
+      r.off_pb = r.pb === "current" || gap < 0.005 ? null : gap;
+    }
+  }
   for (const r of latestSb.values()) r.sb = "current";
   for (const m of meets.values()) {
     for (const r of m.rows) {
