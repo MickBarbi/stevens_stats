@@ -13,16 +13,18 @@ export default function Badge({
   kind,
   label,
   title,
+  past = false,
 }: {
   kind: BadgeKind;
   label?: string; // override the kind's text, e.g. "#4 all-time"
   title?: string;
+  past?: boolean; // a best that has since been beaten: dashed and faded
 }) {
   const c = { ...CONFIG[kind], ...(label && { label }), ...(title && { title }) };
   return (
     <span
       title={c.title}
-      className={`inline-flex items-center rounded-full border border-current px-1.5 py-px text-[0.65rem] font-bold uppercase leading-none tracking-wide ${c.color}`}
+      className={`inline-flex items-center rounded-full border border-current px-1.5 ${past ? "border-dashed opacity-60" : ""} py-px text-[0.65rem] font-bold uppercase leading-none tracking-wide ${c.color}`}
     >
       {c.label}
     </span>

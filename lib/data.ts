@@ -1025,9 +1025,11 @@ export const latestResults = (meetCount = 2): FeedResult[] => {
 // ---- Results log (athlete profile) ----------------------------------------
 // Every meet an athlete competed in, newest season first. Built here (server)
 // so the profile's client code never imports lib/data. Badges are worked out
-// "at the time": a PB is a mark better than every earlier mark in the event,
-// an SB better than every earlier mark that season, so an old PB still reads
-// as a PB in its season even after it's been beaten.
+// "at the time": a PB is a mark better than every earlier mark in the event
+// (a first time in an event is a PB), an SB better than every earlier mark
+// that season (a season's first mark is an SB). Each is "current" if it's
+// still the best (the athlete's PB now / that season's best) or "past" if it
+// was later beaten, so an old PB still reads as one, but differently.
 
 export type LogRow = {
   performance_id: number;
@@ -1036,14 +1038,19 @@ export type LogRow = {
   mark: number;
   result_link: string | null;
   list: boolean; // from the top-10 list, not on TFRRS
-  pb: boolean;
-  pb_delta: number | null; // improvement on the previous best (positive = better)
-  sb: boolean;
+  pb: BestState; // personal best at the time
+  pb_delta: number | null; // improvement on the previous best (null for a first time)
+  // season best at the time. Not shown on a current PB (that says more), nor
+  // as "past" on a past PB; a past PB that's still the season's best keeps
+  // its solid SB, so the season's real best always stands out.
+  sb: BestState;
   all_time_rank: number | null;
   all_time_pending: boolean;
   qualifier: "mac" | "aartfc" | null; // this season's standard met (current season only)
   other_rounds: number[]; // the athlete's other marks in this event at this meet
 };
+
+export type BestState = "current" | "past" | null;
 
 export type LogMeet = {
   key: string;
@@ -1106,14 +1113,16 @@ export const resultsLogForAthlete = (id: number): ResultsLog => {
     );
 
   const meets = new Map<string, LogMeet & { season: string }>();
+  const latestPb = new Map<number, LogRow>(); // event -> the row with the PB now
+  const latestSb = new Map<string, LogRow>(); // season|event -> that season's best
   for (const { best: p, others } of entries) {
     const prev = bestSoFar.get(p.event_id);
-    const pb = prev != null && better(p.event_id, p.mark, prev);
-    if (prev == null || pb) bestSoFar.set(p.event_id, p.mark);
+    const pb = prev == null || better(p.event_id, p.mark, prev);
+    if (pb) bestSoFar.set(p.event_id, p.mark);
     const sk = `${seasonKey(p)}|${p.event_id}`;
     const prevSeason = seasonBestSoFar.get(sk);
-    const sb = prevSeason != null && better(p.event_id, p.mark, prevSeason);
-    if (prevSeason == null || sb) seasonBestSoFar.set(sk, p.mark);
+    const sb = prevSeason == null || better(p.event_id, p.mark, prevSeason);
+    if (sb) seasonBestSoFar.set(sk, p.mark);
 
     // qualifying marks: this season only (the standards are this season's)
     let qualifier: LogRow["qualifier"] = null;
@@ -1152,20 +1161,31 @@ export const resultsLogForAthlete = (id: number): ResultsLog => {
     }
     if (p.date < m.date) m.date = p.date;
     m.banked ||= banked;
-    m.rows.push({
+    const row: LogRow = {
       performance_id: p.performance_id,
       event_id: p.event_id,
       event_name: eventNameById.get(p.event_id) ?? String(p.event_id),
       mark: p.mark,
       result_link: p.result_link,
       list: p.source === "list",
-      pb,
-      pb_delta: pb ? Math.abs(p.mark - prev!) : null,
-      sb: sb && !pb,
+      pb: pb ? "past" : null,
+      pb_delta: pb && prev != null ? Math.abs(p.mark - prev) : null,
+      sb: sb ? "past" : null,
       ...allTimeOf(p, a.sex),
       qualifier,
       other_rounds: others.map((o) => o.mark),
-    });
+    };
+    m.rows.push(row);
+    if (pb) latestPb.set(p.event_id, row);
+    if (sb) latestSb.set(sk, row);
+  }
+  // the last PB / SB set is the one that still stands
+  for (const r of latestPb.values()) r.pb = "current";
+  for (const r of latestSb.values()) r.sb = "current";
+  for (const m of meets.values()) {
+    for (const r of m.rows) {
+      if (r.pb === "current" || (r.pb === "past" && r.sb === "past")) r.sb = null;
+    }
   }
 
   const seasons = new Map<string, LogSeason>();

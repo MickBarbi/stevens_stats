@@ -40,7 +40,7 @@ function Row({ r }: { r: LogRow }) {
   return (
     <li
       className={`flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-4 py-2 ${
-        r.pb ? "feed-pb" : ""
+        r.pb === "current" ? "feed-pb" : ""
       }`}
     >
       {/* phone: event and mark on one line, badges under; wider: one row */}
@@ -72,13 +72,36 @@ function Row({ r }: { r: LogRow }) {
       {hasExtras && (
         <span className="flex w-full flex-wrap items-baseline gap-x-2 gap-y-0.5 sm:w-auto">
           <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
-          {r.pb && <Badge kind="pb" />}
+          {r.pb && (
+            <Badge
+              kind="pb"
+              past={r.pb === "past"}
+              title={
+                (r.pb === "current"
+                  ? "Personal best: still their best"
+                  : "Personal best at the time; since improved") +
+                (r.pb_delta == null ? " (first time in this event)" : "")
+              }
+            />
+          )}
           {r.pb && r.pb_delta != null && (
-            <span className="text-xs font-medium text-pb">
+            <span
+              className={`text-xs font-medium text-pb ${r.pb === "past" ? "opacity-60" : ""}`}
+            >
               {deltaLabel(r.pb_delta, kind)}
             </span>
           )}
-          {r.sb && <Badge kind="sb" />}
+          {r.sb && (
+            <Badge
+              kind="sb"
+              past={r.sb === "past"}
+              title={
+                r.sb === "current"
+                  ? "Season best: their best mark of the season"
+                  : "Season best at the time; improved later that season"
+              }
+            />
+          )}
           {r.qualifier && <Badge kind={r.qualifier} />}
           {r.other_rounds.length > 0 && (
             <span className="text-xs text-fg-subtle">
@@ -220,6 +243,15 @@ export default function ResultsLog({ log }: { log: Log }) {
           )}
         </div>
       )}
+
+      <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg-subtle">
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <Badge kind="pb" /> <Badge kind="sb" /> still the best
+        </span>
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <Badge kind="pb" past /> <Badge kind="sb" past /> best at the time
+        </span>
+      </p>
 
       <div className="space-y-3">
         {seasons.map((s, i) => (
