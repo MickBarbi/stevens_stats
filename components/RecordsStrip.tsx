@@ -106,8 +106,9 @@ export default function RecordsStrip() {
       <p className="mt-3 text-sm">
         {/* open the board on the season in progress (indoor Sept–Feb) */}
         <Link href={recordsHref(currentSeason())} className="text-link hover:underline">
-          {records.length} school records · {topTenCount} top-10 marks this
-          season — see the all-time board →
+          {records.length} school record{records.length === 1 ? "" : "s"} ·{" "}
+          {topTenCount} top-10 mark{topTenCount === 1 ? "" : "s"} this season — see
+          the all-time board →
         </Link>
       </p>
     </section>

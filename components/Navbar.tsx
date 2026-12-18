@@ -98,13 +98,15 @@ export default function Navbar() {
             />
           </Link>
 
-          <ul className="ml-auto hidden items-center gap-0.5 md:flex">
+          {/* full link row from lg: eight links + search + theme need ~1000px, so
+              tablets (md) use the menu button like phones */}
+          <ul className="ml-auto hidden items-center gap-0.5 lg:flex">
             {LINKS.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
                   aria-current={isActive(l.href) ? "page" : undefined}
-                  className={`rounded-md px-3 py-2 text-base transition-colors hover:bg-white/10 ${
+                  className={`whitespace-nowrap rounded-md px-3 py-2 text-base transition-colors hover:bg-white/10 ${
                     isActive(l.href) ? "bg-white/15 font-semibold" : ""
                   }`}
                 >
@@ -120,7 +122,7 @@ export default function Navbar() {
                 aria-label="Search"
               >
                 <Search className="h-4 w-4" aria-hidden />
-                <kbd className="hidden rounded border border-white/30 px-1.5 py-0.5 text-xs font-medium text-brand-fg/80 md:block">
+                <kbd className="hidden rounded border border-white/30 px-1.5 py-0.5 whitespace-nowrap text-xs font-medium text-brand-fg/80 lg:block">
                   {mac ? "⌘K" : "Ctrl K"}
                 </kbd>
               </button>
@@ -130,7 +132,7 @@ export default function Navbar() {
             </li>
           </ul>
 
-          <div className="ml-auto flex items-center gap-1 md:hidden">
+          <div className="ml-auto flex items-center gap-1 lg:hidden">
             <button
               type="button"
               onClick={openSearch}
@@ -160,7 +162,7 @@ export default function Navbar() {
         aria-label="Close menu"
         tabIndex={open ? 0 : -1}
         onClick={() => setOpen(false)}
-        className={`fixed inset-0 z-50 bg-black/40 transition-opacity duration-200 md:hidden ${
+        className={`fixed inset-0 z-50 bg-black/40 transition-opacity duration-200 lg:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
@@ -171,7 +173,7 @@ export default function Navbar() {
         aria-label="Site menu"
         aria-hidden={!open}
         onKeyDown={trapTab}
-        className={`fixed right-0 top-0 z-[60] flex h-full w-72 max-w-[82vw] flex-col bg-surface-raised pt-[env(safe-area-inset-top)] text-fg shadow-card-hover transition-transform duration-200 md:hidden ${
+        className={`fixed right-0 top-0 z-[60] flex h-full w-72 max-w-[82vw] flex-col bg-surface-raised pt-[env(safe-area-inset-top)] text-fg shadow-card-hover transition-transform duration-200 lg:hidden ${
           open ? "translate-x-0" : "pointer-events-none translate-x-full"
         }`}
       >
