@@ -485,6 +485,18 @@ export type TopTenList = {
 
 export const topTen = topTenJson as unknown as TopTenList[];
 
+// A linked entry (or relay leg) shows the athlete's profile name, so a name is
+// managed in one place (athletes.json: TFRRS name + optional nickname). The
+// stored `name` is only the fallback for unlinked entries. Mirrored in
+// scripts/gen-top10.mjs for the client copy.
+{
+  const shown = new Map(athletes.map((a) => [a.athlete_id, `${a.nickname || a.first_name} ${a.last_name}`]));
+  for (const list of topTen)
+    for (const e of list.entries)
+      for (const m of list.relay ? e.members ?? [] : [e])
+        if (m.athlete_id != null) m.name = shown.get(m.athlete_id) ?? m.name;
+}
+
 // Attach the TFRRS results-page link to each individual entry, matched to a
 // scraped performance by (athlete_id, event_id) + a near-exact mark, with the
 // date as a tie-breaker (the official list and TFRRS sometimes disagree by a

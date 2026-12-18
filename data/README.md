@@ -110,6 +110,12 @@ can't rank against alumni or handle relays). Array of:
 }
 ```
 
+Names: a linked entry or relay leg (`athlete_id` set) is **displayed with the
+athlete's profile name** (`nickname` or `first_name`, then `last_name` from
+`athletes.json`), so to change how someone's name reads, set their `nickname`
+in `athletes.json` — the stored `name` here only shows for unlinked entries
+(and helps `top10_relink.py` match them).
+
 - `event_id` — the numeric id from `events.json` for individual events; `null`
   for relays. `event_name` is always shown as-is.
 - `gender` is `"m"` / `"f"`, `season` is `"indoor"` / `"outdoor"`.
