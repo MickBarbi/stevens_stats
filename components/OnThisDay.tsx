@@ -85,7 +85,9 @@ export default function OnThisDay() {
                 {r.m}
               </span>
               {r.sr ? (
-                <Badge kind="sr" />
+                // a filled #1 next to the #N pills; "School record" would
+                // crowd the name in this row (the tooltip says it)
+                <Badge kind="sr" label="#1" />
               ) : r.t10 ? (
                 <span
                   title={`#${r.t10} all-time`}

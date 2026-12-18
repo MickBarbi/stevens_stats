@@ -223,7 +223,9 @@ export default function ProgressionClient({ events }: { events: EventInfo[] }) {
                     {r.n}
                   </Link>
                   {r.r === 1 ? (
-                    <Badge kind="sr" />
+                    // the long "School record" label crowds the name in this
+                    // tight row; a filled #1 matches the list's #N pills
+                    <Badge kind="sr" label="#1" />
                   ) : r.r != null && r.r <= 10 ? (
                     <span
                       title={`#${r.r} all-time`}
