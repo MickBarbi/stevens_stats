@@ -50,10 +50,12 @@ top-ten lists · results refreshed automatically every weekend.
   their latest result was a best.
 - **Athlete profiles**: a player card (photo, class year or alumni status,
   headline event with PB and all-time rank), a tile per event with indoor /
-  outdoor / season bests and all-time ranks, and time-scaled progression charts
+  outdoor / season bests and all-time ranks (relays too: the fastest team
+  they ran on and its all-time place), and time-scaled progression charts
   that show how long each improvement took. A meet-by-meet results log by
   season (latest open), with PBs and how much they improved, SBs, "#N
-  all-time" marks, this season's MAC / AARTFC qualifiers, and an event filter.
+  all-time" marks, this season's MAC / AARTFC qualifiers, their relays (leg,
+  teammates, all-time place), and an event filter.
   Prev / next through the roster, share and compare buttons, and a generated
   social-share card per athlete. Current athletes have their own RSS feed of
   results (`/athlete/<id>/feed.xml`).
@@ -65,7 +67,11 @@ top-ten lists · results refreshed automatically every weekend.
 - **Meets**: this season's schedule from stevensducks.com (finished meets
   link to their results and write-ups) with a calendar feed to subscribe to
   (`/schedule.ics`), then every meet Stevens has results for on TFRRS, each
-  with results by event and badges for bests.
+  with results by event, the relays (team, round, place, the four runners)
+  and badges for bests.
+- **Relays** (from TFRRS meet pages, `data/relays.json`) also show in the home
+  recap and latest results. All-time places follow the lists' rule: one team
+  per season (indoor and outdoor apart), the season's fastest, whoever ran.
 - **RSS feed** (`/feed.xml`): an item per week of meets (the home recap's
   totals and standouts) and one per new school-record or all-time top-10
   mark. There are no visible links (most fans don't use feed readers), but
@@ -238,15 +244,13 @@ Settings only the owner can change (GitHub page, Vercel domains) are tracked in
 
 Next up, in order (best value for the effort first):
 
-1. Relay results on meet pages, the home feed and profiles (read from TFRRS
-   meet pages; athlete pages don't list relays).
-2. The Stute newspaper archive (505 transcribed clippings in
+1. The Stute newspaper archive (505 transcribed clippings in
    `scraper/archives/`) as a "From the archives" timeline.
-3. Cross country results (XC meets, course bests, team scores, XC all-time
+2. Cross country results (XC meets, course bests, team scores, XC all-time
    lists).
-4. More Castle Point Racing: roster, race results, links to alumni profiles.
-5. Email digest (needs a sending service; the RSS feeds are its source).
-6. Real brand assets to replace the placeholders
+3. More Castle Point Racing: roster, race results, links to alumni profiles.
+4. Email digest (needs a sending service; the RSS feeds are its source).
+5. Real brand assets to replace the placeholders
    ([`docs/BRAND_ASSETS.md`](docs/BRAND_ASSETS.md)).
 
 Also possible: places (1st, 3rd in heat) on results, which the scraper

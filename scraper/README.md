@@ -340,6 +340,27 @@ meet page once and records `"banked"` / `"flat"` from its header ("200m
 (Banked)") in `../data/meet_tracks.json`. Part of `npm run data` and the GitHub
 Action. The events page uses it to hold banked marks to the banked standard.
 
+## Relays
+
+```bash
+python relays.py              # new meets only (cached)
+python relays.py --meet 95929 # re-fetch one meet
+python relays.py --workers 6  # a backfill: several meets at a time
+```
+
+Athlete pages don't list relays, so `relays.py` reads them from the meets: for
+every meet in `../data/performances.json` not yet in `../data/relays.json`,
+it opens the meet page, follows each relay event and keeps the Stevens rows
+(event, A/B team, round, time, place, the four runners with their TFRRS ids).
+Part of `npm run data` and the GitHub Action, after `track_types.py`. The
+first full run (2005 on, ~420 meets) takes over an hour; a weekly run fetches
+only that weekend's meets.
+
+TFRRS prints several decoy TIME cells per row and hides all but one with a
+`<style>` rule (`.round_… { display: none }`); the time is the cell whose class
+isn't hidden. Each round has a full-width summary table followed by one table
+per heat repeating it with last names only; only the summaries are read.
+
 ## If TFRRS changes its HTML
 
 Everything fragile is in `tfrrs.py`:

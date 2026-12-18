@@ -53,6 +53,10 @@ to be added. An array of:
   the badge stays; it just comes from the list.
 - Common reasons not to count a mark: wind over +2.0 m/s (sprints, hurdles,
   jumps outdoors), competing unattached. TFRRS shows wind on the result page.
+- A relay time is excluded by relay instead of athlete:
+  `{ "relay": "4x400 Relay", "gender": "m", "season": "outdoor", "mark": 201.5,
+  "date": "2026-04-18", "reason": "mixed team" }` (`mark` in seconds; leave
+  out `mark` / `date` as above). The season's next-fastest team then counts.
 
 `load.py` creates the files below empty if missing and never overwrites them:
 
@@ -98,6 +102,33 @@ line in the TFRRS meet header; a cache, so each meet is fetched once.
 - `track` is `"banked"`, `"flat"` or `null` (TFRRS didn't say, treated as flat).
   `size` is the track length in metres.
 - Hand edits stick: correct an entry and it is not re-fetched.
+
+**`relays.json`** — every Stevens relay, read from TFRRS meet pages (athlete
+pages don't list relays). Written by `scraper/relays.py`; a cache, so each meet
+is fetched once.
+
+```json
+{ "95929": { "meet": "2026 MAC Outdoor Track Field Championships", "date": "2026-05-01", "season": "o",
+  "relays": [ { "event": "4x100 Relay", "gender": "m", "team": null, "mark": 42.98, "place": 4,
+    "round": "Finals", "legs": [ { "name": "Connor Robinson", "athlete_id": 8327857 } ],
+    "link": "https://www.tfrrs.org/results/95929/5975210/…/Mens-4-x-100-Relay" } ] } }
+```
+
+- Keyed by the TFRRS meet id; a meet with no Stevens relays has `"relays": []`.
+  `date` / `season` come from the meet's results in `performances.json`.
+- `team` is `"A"` / `"B"` when Stevens ran more than one, `round` is
+  `"Prelims"` / `"Finals"` when there were rounds (each round its own row),
+  `mark` is seconds. `legs` are in running order (four of them; very old meets
+  name no runners, so none). A leg's `athlete_id` is its TFRRS id with merged
+  ids applied; it links to a profile when it's in `athletes.json`.
+- All-time places are worked out on the site, one team per season: a season
+  (indoor or outdoor, one year) puts its fastest team on a list, whoever ran.
+  That time takes the list's entry for the year if it matches, or is a pending
+  top-10 time if it beats what the list has for that year (reported like
+  individual marks; see `top10_exclusions.json` for times that don't count).
+- Hand edits stick: correct an entry and it is not re-fetched. A meet with a
+  relay page that failed to load lists it under `failed` and is tried again on
+  the next runs (three tries in all).
 
 The events page opens on the current season (indoor Sept–Feb, outdoor otherwise);
 `lib/data.ts` `currentSeason()` sets the boundary.
