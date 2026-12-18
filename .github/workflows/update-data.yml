@@ -10,7 +10,8 @@
 # against what's live (scraper/check_refresh.py: stops if results vanish or look
 # broken), checks the site still builds, then commits to master. Vercel deploys
 # that push. If nothing changed on TFRRS, nothing is committed. The run's
-# summary page lists the new results.
+# summary page lists the new results, and any new result that would make an
+# all-time top-10 list opens a GitHub issue (scraper/top10_report.py).
 
 name: Update data
 
@@ -33,6 +34,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # top10_report.py opens an issue for new all-time marks
 
 concurrency:
   group: update-data
@@ -99,6 +101,7 @@ jobs:
         run: npm run build
 
       - name: Commit and push if anything changed
+        id: commit
         run: |
           git add data
           if git diff --cached --quiet; then
@@ -110,3 +113,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Data refresh $(date -u +%Y-%m-%d) (TFRRS scrape via GitHub Actions)"
           git push origin HEAD:master
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Report new all-time top-10 marks
+        # Reads the list the build wrote (/top10-pending.json). Runs after the
+        # push so a mark is only ever "new" once (the next run's HEAD has it).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ steps.commit.outputs.committed }}" = "true" ]; then
+            python scraper/top10_report.py --base-ref HEAD~1 --issue
+          else
+            python scraper/top10_report.py
+          fi

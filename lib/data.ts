@@ -12,9 +12,10 @@ import topTenJson from "@/data/top10.json";
 import coachesJson from "@/data/coaches.json";
 import alumniJson from "@/data/alumni.json";
 import meetTracksJson from "@/data/meet_tracks.json";
+import top10ExclusionsJson from "@/data/top10_exclusions.json";
 import { alumniLabel, isFormerAthlete } from "./athlete";
 import { seasonYearOf, currentSeasonYear } from "./season";
-import { listMarkValue } from "./format";
+import { formatMark, listMarkValue, markKind } from "./format";
 
 // Re-exported so existing server-side imports keep working. Client components
 // import these straight from "@/lib/athlete" / "@/lib/season" instead, so they
@@ -556,6 +557,119 @@ export const teamRank = (
   return entry ? entry.rank : null;
 };
 
+// ---- Top-10 marks not on the list yet ------------------------------------
+// The lists are maintained by hand, so a new top-10 mark exists in the data
+// before it's on the list. A result is "pending" when it's the athlete's best
+// eligible mark in that event x season, it beats the mark the list has for
+// them (or they're not on the list), and it would place in the top 10 against
+// everyone else on the list. Marks that don't count (wind-aided, unattached)
+// are in data/top10_exclusions.json. Used by the home feed badges and by the
+// data refresh, which reports new ones (/top10-pending.json).
+
+type Top10Exclusion = {
+  athlete_id: number;
+  event_id: number;
+  season: Season;
+  mark?: number; // omitted = all of the athlete's marks in this event/season
+  date?: string;
+  reason: string;
+};
+export const top10Exclusions = top10ExclusionsJson as unknown as Top10Exclusion[];
+
+const excluded = (p: Performance): boolean =>
+  top10Exclusions.some(
+    (x) =>
+      x.athlete_id === p.athlete_id &&
+      x.event_id === p.event_id &&
+      x.season === seasonName(p.season) &&
+      (x.mark == null || Math.abs(x.mark - p.mark) < 0.005) &&
+      (x.date == null || x.date === p.date)
+  );
+
+export type PendingTop10 = {
+  performance_id: number;
+  athlete_id: number;
+  name: string;
+  event_id: number;
+  event_name: string;
+  gender: string;
+  season: Season;
+  mark: number;
+  mark_display: string;
+  date: string;
+  result_link: string | null;
+  rank: number; // where it would place
+  list_rank: number | null; // the athlete's current place, if on the list
+};
+
+let _pending: PendingTop10[] | null = null;
+
+export const pendingTop10 = (): PendingTop10[] => {
+  if (_pending) return _pending;
+  const athleteById = new Map(athletes.map((a) => [a.athlete_id, a]));
+  const best = new Map<string, Performance>(); // athlete|event|season -> best eligible
+  for (const p of performances) {
+    if (excluded(p)) continue;
+    const k = `${p.athlete_id}|${p.event_id}|${p.season}`;
+    const cur = best.get(k);
+    const hib = higherIsBetterById.get(p.event_id) ?? false;
+    if (!cur || (hib ? p.mark > cur.mark : p.mark < cur.mark)) best.set(k, p);
+  }
+  const out: PendingTop10[] = [];
+  for (const p of best.values()) {
+    const a = athleteById.get(p.athlete_id);
+    if (!a?.sex) continue;
+    const season = seasonName(p.season);
+    const list = topTenIndex.get(`${p.event_id}|${a.sex}|${season}`);
+    if (!list) continue;
+    const hib = higherIsBetterById.get(p.event_id) ?? false;
+    const better = (x: number, y: number) => (hib ? x > y + 0.005 : x < y - 0.005);
+    const mine = list.entries.find((e) => e.athlete_id === p.athlete_id);
+    if (mine && !better(p.mark, listMarkValue(mine.mark))) continue; // list is current
+    const rank =
+      1 +
+      list.entries.filter(
+        (e) => e.athlete_id !== p.athlete_id && better(listMarkValue(e.mark), p.mark)
+      ).length;
+    if (rank > 10) continue;
+    out.push({
+      performance_id: p.performance_id,
+      athlete_id: p.athlete_id,
+      name: `${a.nickname ?? a.first_name} ${a.last_name}`,
+      event_id: p.event_id,
+      event_name: list.event_name,
+      gender: a.sex,
+      season,
+      mark: p.mark,
+      mark_display: formatMark(p.mark, markKind(p.event_id)),
+      date: p.date,
+      result_link: p.result_link,
+      rank,
+      list_rank: mine?.rank ?? null,
+    });
+  }
+  _pending = out.sort((x, y) => y.date.localeCompare(x.date) || x.rank - y.rank);
+  return _pending;
+};
+
+let _pendingById: Map<number, PendingTop10> | null = null;
+
+/** All-time place of this exact result: its spot on the list if it's the mark
+ *  the list has for the athlete, or where it would place if it's a pending
+ *  top-10 mark (all_time_pending); otherwise null. */
+export const allTimeOf = (
+  p: Performance,
+  gender: string | null
+): { all_time_rank: number | null; all_time_pending: boolean } => {
+  _pendingById ??= new Map(pendingTop10().map((x) => [x.performance_id, x]));
+  const pending = _pendingById.get(p.performance_id);
+  if (pending) return { all_time_rank: pending.rank, all_time_pending: true };
+  const list = gender ? topTenIndex.get(`${p.event_id}|${gender}|${seasonName(p.season)}`) : null;
+  const e = list?.entries.find((x) => x.athlete_id === p.athlete_id);
+  const onList = e != null && Math.abs(listMarkValue(e.mark) - p.mark) < 0.005;
+  return { all_time_rank: onList ? e.rank : null, all_time_pending: false };
+};
+
 // ---- This season's highlights (Home strip) ------------------------------
 
 export type SeasonRecord = {
@@ -667,6 +781,8 @@ export type MeetResult = {
   is_season_best: boolean;
   is_overall_best: boolean;
   team_rank: number | null; // all-time team-list place for the event/season
+  all_time_rank: number | null; // this result's place on that list (see allTimeRankOf)
+  all_time_pending: boolean; // ...and it's not on the list yet
   result_link: string | null;
 };
 
@@ -733,6 +849,7 @@ export const allMeets = (): Meet[] => {
         seasonName(p.season),
         a?.sex ?? null
       ),
+      ...allTimeOf(p, a?.sex ?? null),
       result_link: p.result_link,
     });
   }
@@ -792,6 +909,8 @@ export type FeedResult = Performance & {
   higher_is_better: boolean;
   pb_mark: number | null; // athlete's all-time best for this event, for context
   team_rank: number | null;
+  all_time_rank: number | null;
+  all_time_pending: boolean;
   meet: { name: string; slug: string } | null;
 };
 
@@ -866,6 +985,7 @@ export const latestResults = (meetCount = 2): FeedResult[] => {
         higher_is_better: higherIsBetterById.get(p.event_id) ?? false,
         pb_mark: pbByKey.get(`${p.athlete_id}|${p.event_id}`) ?? null,
         team_rank: teamRank(p.athlete_id, p.event_id, seasonName(p.season), a.sex),
+        ...allTimeOf(p, a.sex),
         meet: meet ? { name: meet.name, slug: meet.slug } : null,
       };
     });

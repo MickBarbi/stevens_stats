@@ -38,8 +38,9 @@ top-ten lists · results refreshed automatically every weekend.
 ## Features
 
 - **Home**: this season's school records and top-10 count, the latest meets
-  with every athlete's result and PB / SB / school-record badges, and "on this
-  day" moments from past seasons.
+  with every athlete's result and PB / SB / school-record / "#N all-time"
+  badges (a new top-10 mark is badged as soon as it's scraped, before it's on
+  the hand-kept list), and "on this day" moments from past seasons.
 - **Roster**: photo cards for the current team or alumni, filterable by event,
   class year and gender, with each athlete's specialties and a marker when
   their latest result was a best.
@@ -81,6 +82,10 @@ top-ten lists · results refreshed automatically every weekend.
    results disappear or a value looks wrong, so a TFRRS layout change can't wipe
    the site. Each run's summary page lists the new results.
 3. If the site still builds, the Action commits to `master` and Vercel deploys.
+4. Any new result that would make an all-time top-10 list opens a **GitHub
+   issue** ([`scraper/top10_report.py`](scraper/top10_report.py)), so the
+   hand-kept lists get updated. Marks that don't count (wind-aided,
+   unattached) go in `data/top10_exclusions.json`.
 
 Every push (any branch) also runs the **Checks** workflow
 ([`checks.yml`](.github/workflows/checks.yml)): a type check, lint, a full
@@ -198,6 +203,7 @@ npm run data
 | `npm run data` | Re-scrape TFRRS and regenerate everything |
 | `python scraper/check_data.py` | Data consistency checks (run on every push) |
 | `python scraper/check_refresh.py` | Compare the data with the last commit (the refresh safety check) |
+| `python scraper/top10_report.py` | List results waiting to go on a top-10 list (after a build) |
 
 ## Deployment
 

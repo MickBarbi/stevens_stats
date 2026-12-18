@@ -47,6 +47,14 @@ the reasons on its summary page; every run's summary also lists the new
 results. After a deliberate big change, tick *allow_drops* (bad values still
 fail). Run it locally with `python scraper/check_refresh.py`.
 
+**New top-10 marks:** after the push, `top10_report.py` reads the list the
+build wrote (`/top10-pending.json`: results that would make an all-time top-10
+list but aren't on `data/top10.json` yet), puts every one on the run's summary
+page, and opens a GitHub issue for the ones this refresh added. Check each on
+TFRRS (wind, unattached), then add it to `data/top10.json` or, if it doesn't
+count, to `data/top10_exclusions.json` (see `data/README.md`). Locally:
+`npm run build && python scraper/top10_report.py`.
+
 **On every push:** `.github/workflows/checks.yml` runs `check_data.py`
 (consistency across the data files: top-10 athlete links, genders and rank
 order, `list_marks.csv` / `athlete_aliases.csv` / `performance_owners.csv`

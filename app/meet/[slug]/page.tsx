@@ -7,6 +7,7 @@ import { formatMark, markKind } from "@/lib/format";
 import { SITE_URL, TEAM_NAME, pageMetadata } from "@/lib/site";
 import PageHeader from "@/components/ui/PageHeader";
 import Badge from "@/components/ui/Badge";
+import AllTimeBadge from "@/components/AllTimeBadge";
 import JsonLd from "@/components/JsonLd";
 
 export function generateStaticParams() {
@@ -194,9 +195,10 @@ export default async function MeetPage({
                             )}
                           </span>
 
-                          {r.team_rank === 1 && r.is_overall_best && (
-                            <Badge kind="sr" />
-                          )}
+                          <AllTimeBadge
+                            rank={r.all_time_rank}
+                            pending={r.all_time_pending}
+                          />
                           {r.is_personal_best && <Badge kind="pb" />}
                           {!r.is_personal_best && r.is_season_best && (
                             <Badge kind="sb" />
