@@ -41,5 +41,28 @@
     "event_id": 24,
     "season": "outdoor",
     "reason": "competed unattached (UNAT-Stevens), not for the team"
+  },
+  {
+    "relay": "4x200 Relay",
+    "gender": "f",
+    "season": "indoor",
+    "date": "2008-02-09",
+    "reason": "not Stevens: both 4x200 times (1:42.78, 1:43.01) are from the meet's high school races (Suffern HS girls), credited to Stevens on TFRRS"
+  },
+  {
+    "relay": "4x400 Relay",
+    "gender": "f",
+    "season": "indoor",
+    "mark": 238.99,
+    "date": "2008-02-09",
+    "reason": "not Stevens: a Suffern HS girls' time from the meet's high school races, credited to Stevens on TFRRS"
+  },
+  {
+    "relay": "4x800 Relay",
+    "gender": "f",
+    "season": "indoor",
+    "mark": 584.86,
+    "date": "2008-01-18",
+    "reason": "likely Albany's time (Albany ran 9:11 outdoors that year); Stevens's 800 bests that season add up to about 10:41, close to the 10:42.13 credited to Albany"
   }
 ]
