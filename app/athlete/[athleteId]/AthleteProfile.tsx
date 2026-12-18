@@ -18,6 +18,7 @@ import type {
   Athlete,
   PickerAthlete,
   ProgressionPerformance,
+  RelayBest,
   ResultsLog as Log,
 } from "@/lib/data";
 import { formatMark, markKind } from "@/lib/format";
@@ -186,10 +187,67 @@ const buildBests = (progression: Perf[]): BestsRow[] => {
     .sort((a, b) => a.event_id - b.event_id);
 };
 
+/** A relay's tile in Bests: the fastest team the athlete ran on, and its
+ *  all-time place indoors / outdoors, like an individual event's tile. */
+const RelayTile = ({ b }: { b: RelayBest }) => {
+  const time = (mark: number, link: string | null, big = false) => {
+    const text = formatMark(mark, "time");
+    const cls = big
+      ? "font-mono text-2xl font-semibold tabular-nums text-fg"
+      : "text-fg";
+    return link ? (
+      <a href={link} target="_blank" rel="noopener noreferrer" className={`${cls} hover:text-link`}>
+        {text}
+      </a>
+    ) : (
+      <span className={cls} title="From the team records list">
+        {text}
+        <ListMarker />
+      </span>
+    );
+  };
+  const listOnly = b.seasons.some((s) => s.link == null);
+  return (
+    <Card className="p-4">
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="font-semibold text-fg">{b.event}</h3>
+        {b.seasons.some((s) => s.rank === 1) && <Badge kind="sr" />}
+      </div>
+      <div className="mt-1">{time(b.mark, b.link, true)}</div>
+      <p className="mt-0.5 text-xs uppercase tracking-wide text-fg-subtle">Relay best</p>
+      <dl className="mt-3 space-y-1 border-t border-border pt-3 text-sm">
+        {b.seasons.map((s) => (
+          <div key={s.season} className="flex items-baseline justify-between gap-3">
+            <dt className="text-fg-muted">{s.season === "indoor" ? "Indoor" : "Outdoor"}</dt>
+            <dd className="flex items-baseline gap-2 font-mono tabular-nums">
+              {time(s.mark, s.link)}
+              {s.rank != null && (
+                <span
+                  className={s.rank === 1 ? "font-semibold text-brand" : "text-fg-subtle"}
+                  title={`All-time #${s.rank}${s.pending ? " (not on the official list yet)" : ""}`}
+                >
+                  #{s.rank}
+                </span>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {listOnly && (
+        <p className="mt-3 text-xs text-fg-subtle">
+          <span aria-hidden="true">*</span> From the team records list;
+          this relay isn&apos;t on TFRRS.
+        </p>
+      )}
+    </Card>
+  );
+};
+
 const AthleteProfile = ({
   athlete,
   progression,
   log,
+  relayBests,
   ranks,
   others,
   prev,
@@ -198,6 +256,7 @@ const AthleteProfile = ({
   athlete: Athlete;
   progression: Perf[];
   log: Log;
+  relayBests: RelayBest[];
   ranks: EventRankMap;
   others: PickerAthlete[];
   prev: PickerAthlete | null;
@@ -362,7 +421,7 @@ const AthleteProfile = ({
             </a>
           )}
         </div>
-        {bestsRows.length > 0 ? (
+        {bestsRows.length + relayBests.length > 0 ? (
           <div className="space-y-8">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {bestsRows.map((row) => {
@@ -488,12 +547,17 @@ const AthleteProfile = ({
                   </Card>
                 );
               })}
+              {relayBests.map((b) => (
+                <RelayTile key={b.event} b={b} />
+              ))}
             </div>
 
-            <div>
-              <h3 className="mb-3 text-lg font-semibold text-fg">College Best Progression</h3>
-              <EventCharts data={progression} />
-            </div>
+            {progression.length > 0 && (
+              <div>
+                <h3 className="mb-3 text-lg font-semibold text-fg">College Best Progression</h3>
+                <EventCharts data={progression} />
+              </div>
+            )}
           </div>
         ) : (
           <EmptyState icon={LineChart} title="No results on file yet">

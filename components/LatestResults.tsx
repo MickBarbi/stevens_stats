@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalendarClock } from "lucide-react";
-import { latestResults, type FeedResult } from "@/lib/data";
+import { latestResults, relayResults, type FeedResult, type RelayResult } from "@/lib/data";
 import { formatMark, markKind } from "@/lib/format";
 import Badge from "@/components/ui/Badge";
 import AllTimeBadge from "@/components/AllTimeBadge";
@@ -23,7 +23,14 @@ type Group = {
   // header; when the day spans two or more, name it on each row instead
   soloMeet: MeetRef | null;
   perRowMeet: boolean;
+  relays: RelayResult[];
 };
+
+/** "Men's 4x400 Relay · B · Finals" */
+const relayLabel = (r: RelayResult) =>
+  [`${r.gender === "m" ? "Men's" : "Women's"} ${r.event}`, r.team, r.round]
+    .filter(Boolean)
+    .join(" · ");
 
 export default function LatestResults() {
   const results = latestResults();
@@ -41,13 +48,16 @@ export default function LatestResults() {
   for (const r of results) {
     const last = groups[groups.length - 1];
     if (last && last.date === r.date) last.items.push(r);
-    else groups.push({ date: r.date, items: [r], soloMeet: null, perRowMeet: false });
+    else groups.push({ date: r.date, items: [r], soloMeet: null, perRowMeet: false, relays: [] });
   }
+  // the same meets' relays, under each day's individual results
+  const relays = relayResults();
   for (const g of groups) {
     const bySlug = new Map<string, MeetRef>();
     for (const it of g.items) if (it.meet) bySlug.set(it.meet.slug, it.meet);
     if (bySlug.size === 1) g.soloMeet = [...bySlug.values()][0];
     else if (bySlug.size >= 2) g.perRowMeet = true;
+    g.relays = relays.filter((r) => r.date === g.date && r.meet_slug && bySlug.has(r.meet_slug));
   }
 
   return (
@@ -165,6 +175,43 @@ export default function LatestResults() {
               );
             })}
           </ul>
+
+          {g.relays.length > 0 && (
+            <ul className="mt-2 divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised">
+              {g.relays.map((r) => (
+                <li key={r.key} className="px-4 py-2.5">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                    <span className="min-w-0 font-medium text-fg">{relayLabel(r)}</span>
+                    <a
+                      href={r.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-auto shrink-0 font-mono tabular-nums text-fg no-underline hover:text-brand hover:underline"
+                    >
+                      {formatMark(r.mark, "time")}
+                    </a>
+                    <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
+                  </div>
+                  {r.legs.length > 0 && (
+                    <p className="mt-0.5 text-sm text-fg-muted">
+                      {r.legs.map((l, i) => (
+                        <span key={i}>
+                          {i > 0 && ", "}
+                          {l.athlete_id ? (
+                            <Link href={`/athlete/${l.athlete_id}`} className="hover:text-link">
+                              {l.name}
+                            </Link>
+                          ) : (
+                            l.name
+                          )}
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       ))}
     </div>

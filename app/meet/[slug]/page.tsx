@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { allMeets, meetBySlug, type MeetResult } from "@/lib/data";
+import { allMeets, meetBySlug, relaysForMeet, type MeetResult, type RelayResult } from "@/lib/data";
 import { formatMark, markKind } from "@/lib/format";
 import { SITE_URL, TEAM_NAME, pageMetadata } from "@/lib/site";
 import PageHeader from "@/components/ui/PageHeader";
@@ -73,6 +73,31 @@ const groupResults = (results: MeetResult[]): EventGroup[] => {
     });
 };
 
+/** "Team A · Finals · 4th" — whatever applies. */
+const relayDetail = (r: RelayResult) =>
+  [
+    r.team && `Team ${r.team}`,
+    r.round,
+    r.place != null && ordinal(r.place),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+const ordinal = (n: number) => {
+  const s = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th";
+  return `${n}${s}`;
+};
+
+/** Relays by event, men then women within each (already in that order). */
+const groupRelays = (relays: RelayResult[]) => {
+  const byEvent = new Map<string, RelayResult[]>();
+  for (const r of relays) {
+    const k = `${r.gender}|${r.event}`;
+    (byEvent.get(k) ?? byEvent.set(k, []).get(k)!).push(r);
+  }
+  return [...byEvent.values()];
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -105,6 +130,7 @@ export default async function MeetPage({
   if (!meet) notFound();
 
   const groups = groupResults(meet.results);
+  const relays = groupRelays(relaysForMeet(meet.meet_id));
   const season = seasonWord(meet.results);
   const showSexHeadings = (g: EventGroup) => g.bySex.length > 1;
 
@@ -217,6 +243,55 @@ export default async function MeetPage({
             </section>
           );
         })}
+
+        {relays.length > 0 && (
+          <section id="relays">
+            <h2 className="section-title mb-3">Relays</h2>
+            <div className="space-y-4">
+              {relays.map((rs) => (
+                <div key={`${rs[0].gender}|${rs[0].event}`}>
+                  <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-fg-subtle">
+                    {sexLabel(rs[0].gender) === "Men" ? "Men's" : "Women's"} {rs[0].event}
+                  </h3>
+                  <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised">
+                    {rs.map((r) => (
+                      <li key={r.key} className="px-4 py-2.5">
+                        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                          <span className="text-sm text-fg-muted">{relayDetail(r) || "Stevens"}</span>
+                          <a
+                            href={r.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="ml-auto font-mono tabular-nums text-fg no-underline hover:text-brand hover:underline"
+                          >
+                            {formatMark(r.mark, "time")}
+                          </a>
+                          <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
+                        </div>
+                        {r.legs.length > 0 && (
+                          <p className="mt-1 text-sm leading-relaxed">
+                            {r.legs.map((l, i) => (
+                              <span key={i}>
+                                {i > 0 && <span className="text-fg-subtle">, </span>}
+                                {l.athlete_id ? (
+                                  <Link href={`/athlete/${l.athlete_id}`} className="font-medium text-fg hover:text-link">
+                                    {l.name}
+                                  </Link>
+                                ) : (
+                                  <span className="text-fg">{l.name}</span>
+                                )}
+                              </span>
+                            ))}
+                          </p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </>
   );

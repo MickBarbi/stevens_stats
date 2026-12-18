@@ -12,13 +12,19 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 function Standout({ s }: { s: RecapStandout }) {
   return (
     <li className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
-      <Link
-        href={`/athlete/${s.athlete_id}`}
-        className="font-medium text-fg hover:text-link"
-      >
-        {s.name}
-      </Link>
-      <span className="text-sm text-fg-muted">{s.event_name}</span>
+      {s.athlete_id != null ? (
+        <>
+          <Link
+            href={`/athlete/${s.athlete_id}`}
+            className="font-medium text-fg hover:text-link"
+          >
+            {s.name}
+          </Link>
+          <span className="text-sm text-fg-muted">{s.event_name}</span>
+        </>
+      ) : (
+        <span className="font-medium text-fg">{s.name}</span>
+      )}
       <span className="font-mono tabular-nums text-fg">
         {s.result_link ? (
           <a
@@ -45,6 +51,22 @@ function Standout({ s }: { s: RecapStandout }) {
           </>
         )}
       </span>
+      {s.relay && (
+        <span className="w-full text-sm text-fg-muted">
+          {s.relay.map((l, i) => (
+            <span key={i}>
+              {i > 0 && ", "}
+              {l.athlete_id ? (
+                <Link href={`/athlete/${l.athlete_id}`} className="hover:text-link">
+                  {l.name}
+                </Link>
+              ) : (
+                l.name
+              )}
+            </span>
+          ))}
+        </span>
+      )}
     </li>
   );
 }
@@ -58,6 +80,7 @@ export default function WeekendRecap() {
 
   const stats = [
     plural(r.athletes, "athlete"),
+    r.relays > 0 && plural(r.relays, "relay"),
     r.pbs > 0 && plural(r.pbs, "PB"),
     r.sbs > 0 && plural(r.sbs, "SB"),
     r.records > 0 && plural(r.records, "school record"),
