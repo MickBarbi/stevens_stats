@@ -37,11 +37,11 @@ top-ten lists · results refreshed automatically every weekend.
 
 ## Features
 
-- **Home**: the next meet (dates, place, a countdown that rolls on by itself)
-  and a recap of the latest meet weekend (totals, up to five standouts:
-  school records, top-10 marks, first qualifiers, biggest PB jumps, plus
-  Stevens Athletics' write-ups). Then this season's school records and
-  top-10 count, the latest meets
+- **Home**: this season's school records and top-10 count first, then the
+  next meet (dates, place, a countdown that rolls on by itself) and a recap
+  of the latest meet weekend (totals, up to five standouts: school records,
+  top-10 marks, first qualifiers, biggest PB jumps, plus Stevens Athletics'
+  write-ups). Then the latest meets
   with every athlete's result and PB / SB / school-record / "#N all-time"
   badges (a new top-10 mark is badged as soon as it's scraped, before it's on
   the hand-kept list), and "on this day" moments from past seasons.
@@ -55,7 +55,8 @@ top-ten lists · results refreshed automatically every weekend.
   season (latest open), with PBs and how much they improved, SBs, "#N
   all-time" marks, this season's MAC / AARTFC qualifiers, and an event filter.
   Prev / next through the roster, share and compare buttons, and a generated
-  social-share card per athlete.
+  social-share card per athlete. Current athletes have their own RSS feed of
+  results (`/athlete/<id>/feed.xml`, "Follow" on the results log).
 - **Events**: season and all-time leaderboards for every event, indoor and
   outdoor, with all-time team ranks, banked-track markers, and the MAC / AARTFC
   qualifying standards (banked and flat) marked on the list.
@@ -65,6 +66,9 @@ top-ten lists · results refreshed automatically every weekend.
   link to their results and write-ups) with a calendar feed to subscribe to
   (`/schedule.ics`), then every meet Stevens has results for on TFRRS, each
   with results by event and badges for bests.
+- **RSS feed** (`/feed.xml`): an item per week of meets (the home recap's
+  totals and standouts) and one per new school-record or all-time top-10
+  mark. Feed readers find it from any page; "Follow results (RSS)" on Meets.
 - **Top 10**: the official all-time top-ten board for every event, gender and
   season, relays included; one page each at `/records/<indoor|outdoor>/<men|women>`.
   Names link to profiles, marks to the TFRRS result.
@@ -232,16 +236,15 @@ Settings only the owner can change (GitHub page, Vercel domains) are tracked in
 
 Next up, in order (best value for the effort first):
 
-1. RSS feed of new results and new top-10 marks.
-2. Relay results on meet pages, the home feed and profiles (read from TFRRS
+1. Relay results on meet pages, the home feed and profiles (read from TFRRS
    meet pages; athlete pages don't list relays).
-3. The Stute newspaper archive (505 transcribed clippings in
+2. The Stute newspaper archive (505 transcribed clippings in
    `scraper/archives/`) as a "From the archives" timeline.
-4. Cross country results (XC meets, course bests, team scores, XC all-time
+3. Cross country results (XC meets, course bests, team scores, XC all-time
    lists).
-5. More Castle Point Racing: roster, race results, links to alumni profiles.
-6. Email digest (needs a sending service).
-7. Real brand assets to replace the placeholders
+4. More Castle Point Racing: roster, race results, links to alumni profiles.
+5. Email digest (needs a sending service; the RSS feeds are its source).
+6. Real brand assets to replace the placeholders
    ([`docs/BRAND_ASSETS.md`](docs/BRAND_ASSETS.md)).
 
 Also possible: places (1st, 3rd in heat) on results, which the scraper
