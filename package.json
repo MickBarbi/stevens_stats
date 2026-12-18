@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "data": "python scraper/roster.py && python scraper/history.py && python scraper/load.py && python scraper/track_types.py"
+    "data": "python scraper/roster.py && python scraper/history.py && python scraper/load.py && python scraper/track_types.py && python scraper/relays.py"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.0",
