@@ -21,11 +21,13 @@ Errors (fail):
 - performance_owners.csv: an owner id that doesn't exist
 - club_records / coaches / alumni: a linked athlete_id that doesn't exist
 - qualifying_standards.json: an unknown event or a bad gender/season
+- top10_exclusions.json: an unknown athlete or event, a bad season, or no reason
 
 Warnings (printed, don't fail):
 - a linked individual top-10 mark that isn't among the athlete's results in
   that event and season (a typo on the list, or a meet that's not on TFRRS:
   then add it to list_marks.csv)
+- a top10_exclusions.json row that matches none of the athlete's results
 """
 
 from __future__ import annotations
@@ -192,6 +194,25 @@ def check() -> tuple[list[str], list[str]]:
     for q in _json("qualifying_standards.json"):
         if q["event_id"] not in hib or q["gender"] not in ("m", "f") or q["season"] not in ("indoor", "outdoor"):
             errors.append(f"qualifying_standards.json: bad row {q}")
+
+    for x in _json("top10_exclusions.json"):
+        where = f'top10_exclusions.json: {x.get("athlete_id")} event {x.get("event_id")}'
+        if x.get("athlete_id") not in ids:
+            errors.append(f"{where}: athlete isn't in athletes.json")
+        if x.get("event_id") not in hib:
+            errors.append(f"{where}: unknown event")
+        if x.get("season") not in ("indoor", "outdoor"):
+            errors.append(f'{where}: bad season {x.get("season")!r}')
+        if not x.get("reason"):
+            errors.append(f"{where}: give a reason")
+        if not any(
+            p["athlete_id"] == x.get("athlete_id") and p["event_id"] == x.get("event_id")
+            and p["season"] == (x.get("season") or "?")[0]
+            and ("mark" not in x or abs(p["mark"] - x["mark"]) < 0.005)
+            and ("date" not in x or p["date"] == x["date"])
+            for p in perfs
+        ):
+            warnings.append(f"{where}: matches none of the athlete's results")
 
     return errors, warnings
 

@@ -1,0 +1,45 @@
+[
+  {
+    "athlete_id": 2250311,
+    "name": "Jenny Wehof",
+    "event_id": 14,
+    "season": "outdoor",
+    "mark": 16.41,
+    "date": "2010-05-08",
+    "reason": "wind-aided (+5.2)"
+  },
+  {
+    "athlete_id": 4506446,
+    "name": "Gina Salmins",
+    "event_id": 14,
+    "season": "outdoor",
+    "mark": 16.55,
+    "date": "2015-04-04",
+    "reason": "wind-aided (+5.4)"
+  },
+  {
+    "athlete_id": 7974783,
+    "name": "Nicole Waletzki",
+    "event_id": 21,
+    "season": "outdoor",
+    "mark": 10.33,
+    "date": "2022-05-07",
+    "reason": "wind-aided (+2.7)"
+  },
+  {
+    "athlete_id": 7497818,
+    "name": "Kenny Howell",
+    "event_id": 20,
+    "season": "outdoor",
+    "mark": 6.59,
+    "date": "2022-03-26",
+    "reason": "wind-aided (+4.2)"
+  },
+  {
+    "athlete_id": 1436128,
+    "name": "Robert Willmott",
+    "event_id": 24,
+    "season": "outdoor",
+    "reason": "competed unattached (UNAT-Stevens), not for the team"
+  }
+]

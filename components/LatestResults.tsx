@@ -3,6 +3,7 @@ import { CalendarClock } from "lucide-react";
 import { latestResults, type FeedResult } from "@/lib/data";
 import { formatMark, markKind } from "@/lib/format";
 import Badge from "@/components/ui/Badge";
+import AllTimeBadge from "@/components/AllTimeBadge";
 import EmptyState from "@/components/ui/EmptyState";
 
 const dateLabel = (iso: string) =>
@@ -92,7 +93,7 @@ export default function LatestResults() {
 
               const badges = (
                 <>
-                  {r.team_rank === 1 && r.is_overall_best && <Badge kind="sr" />}
+                  <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
                   {r.is_personal_best && <Badge kind="pb" />}
                   {!r.is_personal_best && r.is_season_best && <Badge kind="sb" />}
                 </>

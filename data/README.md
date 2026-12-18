@@ -26,7 +26,34 @@ python scraper/roster.py && python scraper/history.py && python scraper/load.py
 
 ## Hand-maintained
 
-`load.py` creates these empty if missing and never overwrites them:
+**`top10_exclusions.json`**: results that would place on an all-time top-10
+list but don't count, so the site doesn't flag them as top-10 marks waiting
+to be added. An array of:
+
+```json
+{
+  "athlete_id": 7974783,
+  "name": "Nicole Waletzki",
+  "event_id": 21,
+  "season": "outdoor",
+  "mark": 10.33,
+  "date": "2022-05-07",
+  "reason": "wind-aided (+2.7)"
+}
+```
+
+- Leave out `mark` and `date` to exclude all of the athlete's marks in that
+  event and season (e.g. they competed unattached). `name` is just for reading.
+- What it's for: the lists in `top10.json` are kept by hand, so a new top-10
+  mark is in the results before it's on a list. The build works these out
+  (`pendingTop10()` in `lib/data.ts`): the home feed and meet pages badge them
+  ("#4 all-time", or SR for a new #1), and the data refresh opens a GitHub
+  issue for new ones (`scraper/top10_report.py`). Once a mark is on the list,
+  the badge stays; it just comes from the list.
+- Common reasons not to count a mark: wind over +2.0 m/s (sprints, hurdles,
+  jumps outdoors), competing unattached. TFRRS shows wind on the result page.
+
+`load.py` creates the files below empty if missing and never overwrites them:
 
 **`qualifying_standards.json`** — array of:
 
