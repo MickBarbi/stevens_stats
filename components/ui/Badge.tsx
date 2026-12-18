@@ -1,9 +1,11 @@
 export type BadgeKind = "pb" | "sb" | "sr" | "top10" | "mac" | "aartfc";
 
+// A school record is the biggest thing a badge can say, so it's the one
+// filled badge (the rest are outlined) and spelled out.
 const CONFIG: Record<BadgeKind, { label: string; title: string; color: string }> = {
   pb: { label: "PB", title: "Personal best", color: "text-pb" },
   sb: { label: "SB", title: "Season best", color: "text-sb" },
-  sr: { label: "SR", title: "School record", color: "text-brand" },
+  sr: { label: "School record", title: "School record", color: "border-brand bg-brand text-brand-fg" },
   top10: { label: "Top 10", title: "All-time top-10 mark", color: "text-brand" },
   mac: { label: "MAC Q", title: "Meets the MAC qualifying standard", color: "text-mac" },
   aartfc: { label: "AARTFC Q", title: "Meets the AARTFC qualifying standard", color: "text-aartfc" },
@@ -24,7 +26,9 @@ export default function Badge({
   return (
     <span
       title={c.title}
-      className={`inline-flex items-center rounded-full border border-current px-1.5 ${past ? "border-dashed opacity-60" : ""} py-px text-[0.65rem] font-bold uppercase leading-none tracking-wide ${c.color}`}
+      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-1.5 py-px text-[0.65rem] font-bold uppercase leading-none tracking-wide ${
+        kind === "sr" ? "" : "border-current"
+      } ${past ? "border-dashed opacity-60" : ""} ${c.color}`}
     >
       {c.label}
     </span>
