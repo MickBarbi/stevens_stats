@@ -503,7 +503,13 @@ const AthleteProfile = ({
         )}
       </div>
 
-      {log.seasons.length > 0 && <ResultsLog log={log} />}
+      {log.seasons.length > 0 && (
+        <ResultsLog
+          log={log}
+          name={athlete.nickname ?? athlete.first_name}
+          feed={isFormerAthlete(athlete) ? null : `/athlete/${athlete.athlete_id}/feed.xml`}
+        />
+      )}
     </div>
   );
 };

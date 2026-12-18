@@ -4,7 +4,7 @@
 #   links and rank order, the scraper fix files, linked athletes in the club
 #   records / coaches / alumni, sane result values). Catches a bad hand edit to
 #   top10.json or a fix file.
-# - site: type check, lint and a full static build.
+# - site: a full static build, type check, lint, and the RSS feeds parse.
 #
 # A failure shows a red X on the commit and GitHub emails you; it doesn't stop
 # Vercel, which deploys master on its own. Pushes made by the "Update data"
@@ -53,3 +53,16 @@ jobs:
         run: npx tsc --noEmit
       - name: Lint
         run: npx next lint
+      # The RSS feeds are hand-built XML: every one must parse, and an item's
+      # guid must be unique within its feed (a repeat shows twice in readers).
+      - name: Feeds are valid
+        run: |
+          python3 - <<'EOF'
+          import glob, sys, xml.etree.ElementTree as ET
+          files = [".next/server/app/feed.xml.body"] + glob.glob(".next/server/app/athlete/*/feed.xml.body")
+          for f in files:
+              guids = [g.text for g in ET.parse(f).iter("guid")]
+              if len(guids) != len(set(guids)):
+                  sys.exit(f"{f}: duplicate guid")
+          print(f"{len(files)} feeds OK")
+          EOF

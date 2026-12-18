@@ -1077,7 +1077,17 @@ export type ResultsLog = {
   events: { event_id: number; event_name: string; count: number }[]; // meet order
 };
 
+const _logs = new Map<number, ResultsLog>();
+
+/** Memoized: the weekend recaps (home and the feeds) ask for the same
+ *  athletes' logs many times over in one build. */
 export const resultsLogForAthlete = (id: number): ResultsLog => {
+  let log = _logs.get(id);
+  if (!log) _logs.set(id, (log = buildResultsLog(id)));
+  return log;
+};
+
+const buildResultsLog = (id: number): ResultsLog => {
   const a = getAthlete(id);
   if (!a) return { seasons: [], events: [] };
   const mine = performances.filter((p) => p.athlete_id === id);
@@ -1318,6 +1328,7 @@ export type RecapStandout = {
   pending: boolean; // a top-10 mark not on the list yet
   qualifier: "mac" | "aartfc" | null;
   pb_delta: number | null;
+  date: string; // the meet's date
 };
 
 export type WeekendRecap = {
@@ -1333,18 +1344,49 @@ export type WeekendRecap = {
   top10: number;
   qualifiers: number; // first qualifying mark of the season in an event
   standouts: RecapStandout[];
+  marks: RecapStandout[]; // every school-record / top-10 mark, best first
 };
 
+/** The latest weekend: the newest meet and any in the two days before it. */
 export const weekendRecap = (limit = 5): WeekendRecap | null => {
   const meets = allMeets();
   if (meets.length === 0) return null;
   const end = meets[0].date; // newest first
   const start = shiftDay(end, -2); // Fri-Sun
-  const weekend = meets.filter((m) => m.date >= start && m.date <= end);
+  return recapOf(meets.filter((m) => m.date >= start && m.date <= end), limit);
+};
+
+/** One recap per week (Monday-Sunday) the team competed, newest first — the
+ *  RSS feed's items. Keyed by the week's Sunday, so a week's item keeps its
+ *  id when a late meet is added to it. */
+export const weeklyRecaps = (
+  weeks = 15,
+  limit = 5
+): (WeekendRecap & { week: string })[] => {
+  const byWeek = new Map<string, Meet[]>();
+  for (const m of allMeets()) {
+    const dow = new Date(`${m.date}T00:00:00Z`).getUTCDay(); // 0 = Sunday
+    const sunday = shiftDay(m.date, (7 - dow) % 7);
+    if (!byWeek.has(sunday)) {
+      if (byWeek.size === weeks) break; // meets are newest first
+      byWeek.set(sunday, []);
+    }
+    byWeek.get(sunday)!.push(m);
+  }
+  return [...byWeek].map(([week, ms]) => ({ ...recapOf(ms, limit), week }));
+};
+
+const recapOf = (weekend: Meet[], limit: number): WeekendRecap => {
+  const end = weekend[0].date; // newest first
   const meetIds = new Set(weekend.map((m) => m.meet_id));
   const athleteIds = new Set(weekend.flatMap((m) => m.results.map((r) => r.athlete_id)));
 
-  const all: (LogRow & { athlete_id: number; name: string; first_qual: boolean })[] = [];
+  const all: (LogRow & {
+    athlete_id: number;
+    name: string;
+    first_qual: boolean;
+    date: string;
+  })[] = [];
   for (const id of athleteIds) {
     const a = getAthlete(id);
     if (!a) continue;
@@ -1357,7 +1399,8 @@ export const weekendRecap = (limit = 5): WeekendRecap | null => {
         for (const r of m.rows) {
           const first = r.qualifier != null && !qualified.has(r.event_id);
           if (r.qualifier) qualified.add(r.event_id);
-          if (meetIds.has(m.key)) all.push({ ...r, athlete_id: id, name, first_qual: first });
+          if (meetIds.has(m.key))
+            all.push({ ...r, athlete_id: id, name, first_qual: first, date: m.date });
         }
       }
     }
@@ -1380,6 +1423,7 @@ export const weekendRecap = (limit = 5): WeekendRecap | null => {
       pending: r.all_time_pending,
       qualifier: r.qualifier,
       pb_delta: r.pb && r.pb_delta != null ? r.pb_delta : null,
+      date: r.date,
     };
     // bigger score = more notable; tiers keep the order SR > top 10 > first
     // qualifier > PB, and within a tier better rank / bigger % improvement
@@ -1424,5 +1468,8 @@ export const weekendRecap = (limit = 5): WeekendRecap | null => {
     top10: all.filter((r) => r.all_time_rank != null).length,
     qualifiers: all.filter((r) => r.first_qual).length,
     standouts,
+    marks: candidates
+      .filter((c) => c.kind === "sr" || c.kind === "top10")
+      .map(({ score, ...rest }) => (void score, rest)),
   };
 };
