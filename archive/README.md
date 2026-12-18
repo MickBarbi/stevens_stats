@@ -21,7 +21,8 @@ git mv archive/api app/api
 git mv archive/lib/prisma.ts lib/prisma.ts
 ```
 
-Then restore `DATABASE_URL`, run `npx prisma generate`, and point the routes at
-whatever store you choose. `prisma/schema.prisma` is still maintained as the
+Then `npm install prisma @prisma/client` (removed from package.json so every
+build doesn't install it), set `DATABASE_URL`, run `npx prisma generate`, and
+point the routes at whatever store you choose. `prisma/schema.prisma` is still maintained as the
 data-model reference, and `scraper/load.py --push` can still load a SQL Server
 database directly.

@@ -294,8 +294,7 @@ started. Pass `--since YYYY-MM-DD` to override.
 
 `load.py` reads, in order:
 
-1. `STEVENS_DATABASE_URL` — a Prisma `sqlserver://…` URL. You can point it at the
-   site's own `DATABASE_URL`.
+1. `STEVENS_DATABASE_URL` — a Prisma-style `sqlserver://…` URL.
 2. else `STEVENS_DB_SERVER` / `STEVENS_DB_NAME` / `STEVENS_DB_USER` /
    `STEVENS_DB_PASSWORD` (defaults to the local `MICKLAPTOP\TEW_SQLEXPRESS`
    instance the old tools used).
