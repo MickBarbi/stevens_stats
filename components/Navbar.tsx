@@ -11,7 +11,7 @@ import { openSearch } from "@/lib/search";
 import { isMacPlatform } from "@/lib/platform";
 
 const LINKS = [
-  { href: "/home", label: "Home" },
+  { href: "/", label: "Home" },
   { href: "/roster", label: "Roster" },
   { href: "/events", label: "Events" },
   { href: "/meet", label: "Meets" },
@@ -24,8 +24,11 @@ const LINKS = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  // Home ("/") also owns the news posts at /home/<id>.
   const isActive = (href: string) =>
-    pathname === href || pathname?.startsWith(href + "/");
+    href === "/"
+      ? pathname === "/" || !!pathname?.startsWith("/home/")
+      : pathname === href || !!pathname?.startsWith(href + "/");
 
   const openBtnRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -84,7 +87,7 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-50 bg-gradient-to-b from-brand to-brand-hover pt-[env(safe-area-inset-top)] text-brand-fg shadow-card">
         <nav className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2">
-          <Link href="/home" className="shrink-0">
+          <Link href="/" className="shrink-0">
             <Image
               src={DesignerLogo}
               alt="Stevens Stats"

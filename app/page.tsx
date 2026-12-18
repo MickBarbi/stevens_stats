@@ -10,7 +10,7 @@ import OnThisDay from "@/components/OnThisDay";
 // no `title` — the site default title is the strongest for a "Stevens stats" query
 export const metadata = pageMetadata({
   description: SITE_DESCRIPTION,
-  path: "/home",
+  path: "/",
 });
 
 export default function HomePage() {

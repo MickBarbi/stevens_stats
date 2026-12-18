@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "Stevens Stats",
     description:
       "Track & field results for the Stevens team — rosters, event bests and season progressions.",
-    start_url: "/home",
+    start_url: "/",
     scope: "/",
     display: "standalone",
     background_color: "#992211",

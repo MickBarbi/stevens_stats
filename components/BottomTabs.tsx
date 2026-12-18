@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Home, Users, BarChart3, UserRound } from "lucide-react";
 
 const TABS = [
-  { href: "/home", label: "Home", Icon: Home },
+  { href: "/", label: "Home", Icon: Home },
   { href: "/roster", label: "Roster", Icon: Users },
   { href: "/events", label: "Events", Icon: BarChart3 },
   { href: "/athlete", label: "Athletes", Icon: UserRound },
@@ -15,8 +15,11 @@ const TABS = [
  *  (incl. Top 10) lives in the header drawer. */
 export default function BottomTabs() {
   const pathname = usePathname();
+  // Home ("/") also owns the news posts at /home/<id>.
   const isActive = (href: string) =>
-    pathname === href || pathname?.startsWith(href + "/");
+    href === "/"
+      ? pathname === "/" || !!pathname?.startsWith("/home/")
+      : pathname === href || !!pathname?.startsWith(href + "/");
 
   return (
     <nav

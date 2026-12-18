@@ -4,7 +4,7 @@ import { SITE_NAME } from "@/lib/site";
 import { RECORDS_DEFAULT } from "@/lib/recordsPath";
 
 const LINKS = [
-  { href: "/home", label: "Home" },
+  { href: "/", label: "Home" },
   { href: "/roster", label: "Roster" },
   { href: "/events", label: "Events" },
   { href: "/meet", label: "Meets" },

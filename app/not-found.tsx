@@ -4,7 +4,7 @@ import DesignerLogo from "../public/Designer.jpeg";
 import { RECORDS_DEFAULT } from "@/lib/recordsPath";
 
 const LINKS = [
-  { href: "/home", label: "Home" },
+  { href: "/", label: "Home" },
   { href: "/roster", label: "Roster" },
   { href: "/meet", label: "Meets" },
   { href: RECORDS_DEFAULT, label: "Top 10" },
