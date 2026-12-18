@@ -22,6 +22,8 @@ Errors (fail):
 - club_records / coaches / alumni: a linked athlete_id that doesn't exist
 - qualifying_standards.json: an unknown event or a bad gender/season
 - top10_exclusions.json: an unknown athlete or event, a bad season, or no reason
+- schedule.json: a meet without a name, a bad or backwards date range, or an
+  unknown team
 
 Warnings (printed, don't fail):
 - a linked individual top-10 mark that isn't among the athlete's results in
@@ -32,6 +34,7 @@ Warnings (printed, don't fail):
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
 import pathlib
@@ -194,6 +197,22 @@ def check() -> tuple[list[str], list[str]]:
     for q in _json("qualifying_standards.json"):
         if q["event_id"] not in hib or q["gender"] not in ("m", "f") or q["season"] not in ("indoor", "outdoor"):
             errors.append(f"qualifying_standards.json: bad row {q}")
+
+    sched = _json("schedule.json")
+    for m in sched.get("meets", []):
+        where = f'schedule.json: {m.get("name")!r} {m.get("start")}'
+        try:
+            start, end = (dt.date.fromisoformat(m[k]) for k in ("start", "end"))
+            if end < start or (end - start).days > 4:
+                errors.append(f"{where}: dates {m['start']}..{m['end']} look wrong")
+        except (KeyError, TypeError, ValueError):
+            errors.append(f"{where}: bad start/end date")
+        if not m.get("name"):
+            errors.append(f"{where}: no name")
+        if not m.get("teams") or not set(m["teams"]) <= {"m", "f"}:
+            errors.append(f"{where}: bad teams {m.get('teams')!r}")
+        if any(r.get("team") not in ("m", "f") or not r.get("url") for r in m.get("recaps", [])):
+            errors.append(f"{where}: bad recap link")
 
     for x in _json("top10_exclusions.json"):
         where = f'top10_exclusions.json: {x.get("athlete_id")} event {x.get("event_id")}'

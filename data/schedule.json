@@ -1,0 +1,283 @@
+{
+  "season": "2026-27",
+  "source": "https://stevensducks.com (men's and women's track & field schedules)",
+  "meets": [
+    {
+      "name": "Armory Collegiate Carnival",
+      "start": "2026-12-04",
+      "end": "2026-12-04",
+      "time": "11:00 AM",
+      "city": "New York, N.Y.",
+      "venue": null,
+      "teams": [
+        "m"
+      ],
+      "info": "https://www.armorytrack.org/gprofile.php?do=view_event&event_id=15000&mgroup_id=45586&year=2026",
+      "recaps": [
+        {
+          "team": "m",
+          "date": "2026-12-04",
+          "url": "https://stevensducks.com/news/2026/12/4/mens-track-field-mens-track-and-field-open-indoor-season-with-multi-event-day-in-new-york.aspx"
+        }
+      ],
+      "done": true
+    },
+    {
+      "name": "Crowell Invitational & Multi",
+      "start": "2026-12-04",
+      "end": "2026-12-05",
+      "time": "3:00 PM",
+      "city": "West Point, N.Y.",
+      "venue": null,
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": "http://goarmywestpoint.com/",
+      "recaps": [
+        {
+          "team": "m",
+          "date": "2026-12-04",
+          "url": "https://stevensducks.com/news/2026/12/4/mens-track-field-mens-track-and-field-open-indoor-season-with-multi-event-day-in-new-york.aspx"
+        },
+        {
+          "team": "m",
+          "date": "2026-12-05",
+          "url": "https://stevensducks.com/news/2026/12/5/mens-track-field-mens-track-and-fields-mordi-breaks-own-triple-jump-school-record-at-crowell-invitational-and-multi.aspx"
+        },
+        {
+          "team": "f",
+          "date": "2026-12-04",
+          "url": "https://stevensducks.com/news/2026/12/4/womens-track-field-womens-track-and-field-opens-indoor-season-at-cromwell-invitational-and-multi.aspx"
+        },
+        {
+          "team": "f",
+          "date": "2026-12-05",
+          "url": "https://stevensducks.com/news/2026/12/5/womens-track-field-womens-track-and-field-wrap-crowell-invitational-and-multi-with-five-top-5-finishes.aspx"
+        }
+      ],
+      "done": true
+    },
+    {
+      "name": "Seahawk Shootout",
+      "start": "2026-12-11",
+      "end": "2026-12-11",
+      "time": "12:00 PM",
+      "city": "Staten Island, N.Y.",
+      "venue": "Ocean Breeze Athletic Complex",
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": null,
+      "recaps": [
+        {
+          "team": "m",
+          "date": "2026-12-11",
+          "url": "https://stevensducks.com/news/2026/12/11/mens-track-field-mens-indoor-closes-out-fall-slate-at-seahawk-shootout.aspx"
+        },
+        {
+          "team": "f",
+          "date": "2026-12-11",
+          "url": "https://stevensducks.com/news/2026/12/11/womens-track-field-womens-indoor-track-competes-at-seahawk-shootout.aspx"
+        }
+      ],
+      "done": true
+    },
+    {
+      "name": "Wagner Invitational",
+      "start": "2027-01-16",
+      "end": "2027-01-16",
+      "time": null,
+      "city": "Staten Island, N.Y.",
+      "venue": "Ocean Breeze Athletic Complex",
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": null,
+      "recaps": [],
+      "done": false
+    },
+    {
+      "name": "Ramapo College Season Opener",
+      "start": "2027-01-22",
+      "end": "2027-01-22",
+      "time": null,
+      "city": "New York, N.Y.",
+      "venue": "New York City Armory",
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": null,
+      "recaps": [],
+      "done": false
+    },
+    {
+      "name": "Moravian Hounds Classic",
+      "start": "2027-01-23",
+      "end": "2027-01-23",
+      "time": null,
+      "city": "Bethlehem, Pa.",
+      "venue": null,
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": null,
+      "recaps": [],
+      "done": false
+    },
+    {
+      "name": "Bison Challenge & Multi",
+      "start": "2027-01-29",
+      "end": "2027-01-30",
+      "time": null,
+      "city": "Lewisburg, Pa.",
+      "venue": null,
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": null,
+      "recaps": [],
+      "done": false
+    },
+    {
+      "name": "Fastrack National Invite",
+      "start": "2027-02-05",
+      "end": "2027-02-05",
+      "time": null,
+      "city": "Staten Island, N.Y.",
+      "venue": "Ocean Breeze Athletic Complex",
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": null,
+      "recaps": [],
+      "done": false
+    },
+    {
+      "name": "Big Apple Invite",
+      "start": "2027-02-06",
+      "end": "2027-02-06",
+      "time": null,
+      "city": "Staten Island, N.Y.",
+      "venue": "Ocean Breeze Athletic Complex",
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": null,
+      "recaps": [],
+      "done": false
+    },
+    {
+      "name": "David Hemery Valentine Invitational",
+      "start": "2027-02-12",
+      "end": "2027-02-13",
+      "time": null,
+      "city": "Boston, Mass.",
+      "venue": null,
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": "http://www.goterriers.com/",
+      "recaps": [],
+      "done": false
+    },
+    {
+      "name": "Frank Colden Invitational",
+      "start": "2027-02-12",
+      "end": "2027-02-12",
+      "time": null,
+      "city": "Collegeville, Pa.",
+      "venue": null,
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": "http://www.ursinusathletics.com",
+      "recaps": [],
+      "done": false
+    },
+    {
+      "name": "Armory Collegiate Last Chance",
+      "start": "2027-02-19",
+      "end": "2027-02-19",
+      "time": null,
+      "city": "New York, N.Y.",
+      "venue": "New York City Armory",
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": null,
+      "recaps": [],
+      "done": false
+    },
+    {
+      "name": "West Point Tune-Up",
+      "start": "2027-02-20",
+      "end": "2027-02-20",
+      "time": null,
+      "city": "West Point, N.Y.",
+      "venue": null,
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": "http://goarmywestpoint.com/",
+      "recaps": [],
+      "done": false
+    },
+    {
+      "name": "MAC Championships",
+      "start": "2027-02-26",
+      "end": "2027-02-27",
+      "time": null,
+      "city": "Reading, Pa.",
+      "venue": null,
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": "https://gomacsports.com/index.aspx",
+      "recaps": [],
+      "done": false
+    },
+    {
+      "name": "AARTFC Indoor Championships",
+      "start": "2027-03-05",
+      "end": "2027-03-06",
+      "time": null,
+      "city": "Rochester, N.Y.",
+      "venue": null,
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": "http://bombers.ithaca.edu/",
+      "recaps": [],
+      "done": false
+    },
+    {
+      "name": "NCAA Indoor Championships",
+      "start": "2027-03-12",
+      "end": "2027-03-13",
+      "time": null,
+      "city": "Spokane, Wash.",
+      "venue": null,
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": "http://www.nazathletics.com/",
+      "recaps": [],
+      "done": false
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+# Refresh the meet schedule midweek.
+#
+# The Sunday/Monday "Update data" run already fetches the schedule; this
+# Thursday run catches changes made during the week (a meet added, moved or
+# cancelled) so the home page's next-meet card, the Meets page schedule and
+# the calendar feed (/schedule.ics) stay right before the weekend. It only
+# fetches the schedule (scraper/schedule.py); if nothing changed, nothing is
+# built or committed. Run it by hand: Actions -> Update schedule -> Run workflow.
+
+name: Update schedule
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 15 * * 4"   # Thursdays 15:41 UTC (late morning US Eastern)
+
+permissions:
+  contents: write
+
+# same group as "Update data", so the two never push at once
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install scraper deps
+        run: pip install "requests>=2.31" "beautifulsoup4>=4.12"
+
+      - name: Fetch the schedule
+        run: python scraper/schedule.py
+
+      - name: Anything new?
+        id: diff
+        run: |
+          if git diff --quiet data/schedule.json; then
+            echo "Schedule unchanged — nothing to do."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --stat data/schedule.json
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v7
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check the site builds
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Commit and push
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/schedule.json
+          git commit -m "Schedule update $(date -u +%Y-%m-%d) (stevensducks.com via GitHub Actions)"
+          git push origin HEAD:master
