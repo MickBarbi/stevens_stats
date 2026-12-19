@@ -200,7 +200,7 @@ const RosterClient = ({
                         {e.specialties.slice(0, 2).map((s) => (
                           <span
                             key={s.event_id}
-                            className="rounded-full border border-border bg-surface px-1.5 py-0.5 text-[0.7rem] font-medium text-fg-muted"
+                            className="rounded-full border border-border bg-surface px-1.5 py-0.5 text-2xs font-medium text-fg-muted"
                           >
                             {s.event_name}
                           </span>

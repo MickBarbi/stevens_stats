@@ -181,7 +181,7 @@ export default function ArchivesClient({ items }: { items: ArchiveItem[] }) {
                         {i.sport === "cross_country" && <span>· Cross country</span>}
                         {i.sport === "track_field" && <span>· Track &amp; field</span>}
                         {i.kind && (
-                          <span className="rounded-full border border-current px-1.5 py-px text-[0.65rem] font-bold uppercase leading-none tracking-wide text-brand-ink">
+                          <span className="rounded-full border border-current px-1.5 py-px text-2xs font-bold uppercase leading-none tracking-wide text-brand-ink">
                             {i.kind}
                           </span>
                         )}

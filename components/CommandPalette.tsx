@@ -312,7 +312,7 @@ export default function CommandPalette({ clubRecords }: { clubRecords: ClubRecor
                 onChange={(e) => setQuery(e.target.value)}
                 displayValue={() => ""}
               />
-              <kbd className="hidden shrink-0 rounded-sm border border-border px-1.5 py-0.5 text-[0.65rem] font-medium text-fg-subtle sm:block">
+              <kbd className="hidden shrink-0 rounded-sm border border-border px-1.5 py-0.5 text-2xs font-medium text-fg-subtle sm:block">
                 Esc
               </kbd>
             </div>
@@ -330,7 +330,7 @@ export default function CommandPalette({ clubRecords }: { clubRecords: ClubRecor
                   return (
                     <Fragment key={`${hit.kind}:${hit.href}:${hit.name}:${hit.sub}`}>
                       {showHeader && (
-                        <div className="px-3 pb-1 pt-3 text-[0.65rem] font-semibold uppercase tracking-wide text-fg-subtle first:pt-1">
+                        <div className="px-3 pb-1 pt-3 text-2xs font-semibold uppercase tracking-wide text-fg-subtle first:pt-1">
                           {KIND_LABEL[hit.kind]}
                         </div>
                       )}
@@ -347,7 +347,7 @@ export default function CommandPalette({ clubRecords }: { clubRecords: ClubRecor
                               {hit.name}
                             </span>
                             {hit.kind === "athlete" && hit.alum && (
-                              <span className="shrink-0 rounded-full border border-border px-1.5 text-[0.6rem] font-semibold uppercase leading-4 text-fg-subtle">
+                              <span className="shrink-0 rounded-full border border-border px-1.5 text-2xs font-semibold uppercase leading-4 text-fg-subtle">
                                 alum
                               </span>
                             )}

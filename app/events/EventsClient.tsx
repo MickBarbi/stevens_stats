@@ -101,7 +101,7 @@ const MarkStat = ({
       <span
         title="Banked track"
         aria-label="banked track"
-        className="absolute left-full top-0 ml-0.5 font-sans text-[0.6rem] leading-5 font-bold text-fg-subtle"
+        className="absolute left-full top-0 ml-0.5 font-sans text-2xs leading-5 font-bold text-fg-subtle"
       >
         B
       </span>
@@ -113,7 +113,7 @@ const CutLine = ({ label, tone }: { label: string; tone: "mac" | "aartfc" }) => 
   <li aria-hidden className="flex items-center gap-2 px-2 py-1">
     <span className={`h-px flex-1 ${tone === "aartfc" ? "bg-aartfc" : "bg-mac"}`} />
     <span
-      className={`text-[0.65rem] font-bold uppercase tracking-wide ${
+      className={`text-2xs font-bold uppercase tracking-wide ${
         tone === "aartfc" ? "text-aartfc" : "text-mac"
       }`}
     >

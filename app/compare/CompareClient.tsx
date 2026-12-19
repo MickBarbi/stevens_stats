@@ -157,7 +157,7 @@ function AthleteCombobox({
               >
                 <span className="truncate text-fg">{label(a)}</span>
                 {isFormerAthlete(a) && (
-                  <span className="shrink-0 rounded-full border border-border px-1.5 text-[0.6rem] font-semibold uppercase leading-4 text-fg-subtle">
+                  <span className="shrink-0 rounded-full border border-border px-1.5 text-2xs font-semibold uppercase leading-4 text-fg-subtle">
                     alum
                   </span>
                 )}

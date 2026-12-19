@@ -35,6 +35,10 @@
 
   --radius-card: var(--radius);
 
+  /* the smallest text on the site (badges, places, tags, tab labels): 11px.
+     No line-height of its own, so it sits in its parent's line box. */
+  --text-2xs: 0.6875rem;
+
   --shadow-card: var(--shadow-card);
   --shadow-card-hover: var(--shadow-card-hover);
 }

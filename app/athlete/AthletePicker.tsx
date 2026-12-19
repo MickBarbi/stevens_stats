@@ -45,7 +45,7 @@ const AthletePicker = ({ athletes }: { athletes: PickerAthlete[] }) => {
                   >
                     {label(a)}
                     {isFormerAthlete(a) && (
-                      <span className="shrink-0 rounded-full border border-current px-1.5 text-[0.6rem] font-semibold uppercase text-fg-subtle">
+                      <span className="shrink-0 rounded-full border border-current px-1.5 text-2xs font-semibold uppercase text-fg-subtle">
                         alum
                       </span>
                     )}

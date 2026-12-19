@@ -66,7 +66,7 @@ export default function RecordsStrip() {
         <ul className="divide-y divide-[color-mix(in_srgb,var(--brand)_16%,transparent)]">
           {records.map((r, i) => (
             <li key={i} className="px-4 py-3">
-              <p className="text-[0.7rem] font-semibold uppercase tracking-wide text-fg-subtle">
+              <p className="text-2xs font-semibold uppercase tracking-wide text-fg-subtle">
                 {r.event_name}
                 <span className="text-fg-subtle">
                   {" · "}

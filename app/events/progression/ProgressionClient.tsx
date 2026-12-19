@@ -230,7 +230,7 @@ export default function ProgressionClient({ events }: { events: EventInfo[] }) {
                   ) : r.r != null && r.r <= 10 ? (
                     <span
                       title={`#${r.r} all-time`}
-                      className="shrink-0 rounded-full border border-current px-1.5 text-[0.6rem] font-bold leading-4 text-brand-ink"
+                      className="shrink-0 rounded-full border border-current px-1.5 text-2xs font-bold leading-4 text-brand-ink"
                     >
                       #{r.r}
                     </span>
