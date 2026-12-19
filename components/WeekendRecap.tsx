@@ -42,7 +42,7 @@ function Standout({ s }: { s: RecapStandout }) {
       </span>
       <span className="flex items-baseline gap-2">
         {s.title && (
-          <span className="inline-flex items-center whitespace-nowrap rounded-full border border-[#d9a400] bg-[#f2c230] px-1.5 py-px text-2xs font-bold uppercase leading-none tracking-wide text-[#3b2a00]">
+          <span className="inline-flex items-center whitespace-nowrap rounded-full border border-gold-edge bg-gold px-1.5 py-px text-2xs font-bold uppercase leading-none tracking-wide text-gold-fg">
             {s.title}
           </span>
         )}

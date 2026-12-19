@@ -27,6 +27,17 @@
   --color-brand-wash: var(--brand-wash);
   --color-brand-ink: var(--brand-ink);
 
+  /* medal fills for 1st / 2nd / 3rd (the same in both themes) */
+  --color-gold: #f2c230;
+  --color-gold-edge: #d9a400;
+  --color-gold-fg: #3b2a00;
+  --color-silver: #d4d8de;
+  --color-silver-edge: #aeb4bd;
+  --color-silver-fg: #262a30;
+  --color-bronze: #dc9a68;
+  --color-bronze-edge: #bf7a45;
+  --color-bronze-fg: #3a1d08;
+
   --color-link: var(--link);
   --color-pb: var(--pb);
   --color-sb: var(--sb);
@@ -168,8 +179,9 @@
 }
 
 @utility feed-pb {
-  /* Home feed: a fresh personal best gets a celebratory green accent. */
-  background: color-mix(in srgb, var(--pb) 13%, transparent);
+  /* A fresh personal best gets a green bar on its left edge. No fill: on
+     the home feed half the rows can be PBs, and a tinted half stops
+     meaning anything (and cost the badges their contrast). */
   box-shadow: inset 3px 0 0 var(--pb);
 }
 

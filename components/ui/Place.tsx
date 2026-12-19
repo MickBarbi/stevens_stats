@@ -1,10 +1,11 @@
 import { ordinal } from "@/lib/format";
 
-// Medal fills read on both themes (dark text on a light metal).
+// Medal fills read on both themes (dark text on a light metal); the
+// colours are tokens in globals.css.
 export const MEDAL_FILL: Record<number, string> = {
-  1: "border-[#d9a400] bg-[#f2c230] text-[#3b2a00]",
-  2: "border-[#aeb4bd] bg-[#d4d8de] text-[#262a30]",
-  3: "border-[#bf7a45] bg-[#dc9a68] text-[#3a1d08]",
+  1: "border-gold-edge bg-gold text-gold-fg",
+  2: "border-silver-edge bg-silver text-silver-fg",
+  3: "border-bronze-edge bg-bronze text-bronze-fg",
 };
 
 /** A finishing place: "1st" in gold, "2nd" silver, "3rd" bronze, the rest

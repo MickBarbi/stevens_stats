@@ -250,10 +250,10 @@ const RelayTile = ({ b }: { b: RelayBest }) => {
 };
 
 const AWARD_ICON: Record<Award["kind"], { Icon: typeof Medal; cls: string }> = {
-  national: { Icon: Trophy, cls: "text-[#d9a400]" },
+  national: { Icon: Trophy, cls: "text-gold-edge" },
   record: { Icon: Star, cls: "text-brand-ink" },
   aa: { Icon: AwardIcon, cls: "text-brand-ink" },
-  title: { Icon: Trophy, cls: "text-[#d9a400]" },
+  title: { Icon: Trophy, cls: "text-gold-edge" },
   own: { Icon: Medal, cls: "text-sb" },
 };
 const AWARDS_SHOWN = 6;
