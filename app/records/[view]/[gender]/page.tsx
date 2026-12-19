@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
       description:
         `${WHO[gender]} club records of Castle Point Racing, the Stevens alumni running ` +
         "club — road, track, short track and cross country.",
+      ownImage: true,
     });
   }
   const season = view === "indoor" ? "Indoor" : "Outdoor";
@@ -40,6 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
     description:
       `Stevens track & field ${WHO[gender].toLowerCase()} ${season.toLowerCase()} all-time ` +
       "top-10 lists — the fastest, longest and highest marks in program history.",
+    ownImage: true,
   });
 }
 

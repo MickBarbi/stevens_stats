@@ -13,6 +13,7 @@ export const metadata: Metadata = pageMetadata({
     "reports, school records and championships from the student newspaper, " +
     "transcribed from the original clippings.",
   path: "/history/archives",
+  ownImage: true,
 });
 
 export default function ArchivesPage() {

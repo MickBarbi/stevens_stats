@@ -118,6 +118,7 @@ export async function generateMetadata({
       `track & field results from ${meet.name} on ${longDate(meet.date)} — ` +
       `${meet.athlete_count} athletes across ${meet.event_count} events, ` +
       `with personal bests and school records flagged.`,
+    ownImage: true,
   });
 }
 

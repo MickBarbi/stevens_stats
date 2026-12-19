@@ -34,6 +34,7 @@ function NoteText({ text }: { text: string }) {
 export const metadata = pageMetadata({
   title: "Program History",
   path: "/history",
+  ownImage: true,
   description:
     "Head coaches and notable alumni from Stevens track & field and cross " +
     "country history, drawn from the program's newspaper archive.",

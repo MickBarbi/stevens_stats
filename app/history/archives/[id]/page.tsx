@@ -21,21 +21,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const c = clippingById((await params).id);
   if (!c) return {};
-  const base = pageMetadata({
+  return pageMetadata({
     title: `${c.headline} (${c.year})`,
     ogTitle: `${c.headline}: Stevens Track & Field archives, ${c.year}`,
     description: c.summary,
     path: `/history/archives/${c.id}`,
+    ownImage: true,
   });
-  // og:image comes from ./opengraph-image.tsx; pageMetadata would name the
-  // site-wide card instead, so drop its images and let this segment's win.
-  const without = <T extends { images?: unknown }>(o: T) =>
-    Object.fromEntries(Object.entries(o).filter(([k]) => k !== "images"));
-  return {
-    ...base,
-    openGraph: { ...without(base.openGraph), type: "article" },
-    twitter: without(base.twitter),
-  };
 }
 
 // A transcription paragraph; runs of "- " lines (results summaries) render as a list.

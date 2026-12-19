@@ -40,11 +40,15 @@ type PageMetaInput = {
   description: string;
   path: string; // for canonical + og:url, e.g. "/roster"
   ogTitle?: string; // social card title (defaults to `title`, then site title)
+  // the page's segment has its own opengraph-image.tsx: leave og:image /
+  // twitter:image to it instead of naming the site-wide card
+  ownImage?: boolean;
 };
 
 /** Consistent per-page metadata: title, description, canonical, OG + Twitter. */
-export function pageMetadata({ title, description, path, ogTitle }: PageMetaInput) {
+export function pageMetadata({ title, description, path, ogTitle, ownImage }: PageMetaInput) {
   const social = ogTitle ?? title ?? SITE_TITLE;
+  const images = ownImage ? {} : { images: [OG_IMAGE] };
   return {
     ...(title ? { title } : {}),
     description,
@@ -55,13 +59,13 @@ export function pageMetadata({ title, description, path, ogTitle }: PageMetaInpu
       title: social,
       description,
       url: path,
-      images: [OG_IMAGE],
+      ...images,
     },
     twitter: {
       card: "summary_large_image" as const,
       title: social,
       description,
-      images: [OG_IMAGE],
+      ...images,
     },
   };
 }
