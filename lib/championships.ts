@@ -82,20 +82,6 @@ const awardKey = (t: string) =>
 
 const ts0 = (e: [string, ChampFinish[]]) => e[1][0];
 
-/** "School Record · 1500m (Outdoor)", one line per event: "(Indoor & Outdoor)"
- *  when they hold both. */
-const mergeRecords = (rs: SchoolRecord[]): string[] => {
-  const by = new Map<string, Set<string>>();
-  for (const r of rs) {
-    if (!by.has(r.event)) by.set(r.event, new Set());
-    by.get(r.event)!.add(r.season);
-  }
-  return [...by].map(
-    ([event, seasons]) =>
-      `School Record · ${event} (${seasons.size > 1 ? "Indoor & Outdoor" : [...seasons][0]})`
-  );
-};
-
 const _cache = new Map<number, Honors>();
 
 export const honorsFor = (id: number): Honors => {
@@ -220,13 +206,17 @@ const buildHonors = (id: number): Honors => {
     awards.push(...natTitles.map((t) => ({ text: finishTitle(t), kind: "national" as const })));
   }
 
-  // school records count once per event (indoor and outdoor are one record)
-  const recEvents = [...new Set(schoolRecords.map((r) => r.event))];
-  if (recEvents.length > 0 && recEvents.length <= 2)
-    add("record", `School Record Holder · ${recEvents.join(" & ")}`);
-  else if (recEvents.length > 2) {
-    add("record", `School Record Holder · ${recEvents.length} events`);
-    awards.push(...mergeRecords(schoolRecords).map((text) => ({ text, kind: "record" as const })));
+  // school records: one per all-time list, so an event's indoor and outdoor
+  // records are two
+  if (schoolRecords.length === 1) add("record", `School Record Holder · ${schoolRecords[0].event}`);
+  else if (schoolRecords.length > 1) {
+    add("record", `${schoolRecords.length} School Records`);
+    awards.push(
+      ...schoolRecords.map((r) => ({
+        text: `School Record · ${r.event} (${r.season})`,
+        kind: "record" as const,
+      }))
+    );
   }
 
   // every top-8 NCAA final, titles included; a lone All-American that's
