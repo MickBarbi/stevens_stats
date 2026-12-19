@@ -417,9 +417,15 @@ const AthleteProfile = ({
               <span className="font-mono tabular-nums text-fg-muted">
                 PB {formatMark(headlinePB.mark, markKind(headline.event_id))}
               </span>
-              {/* a school record is already in the honors row */}
-              {headline.rank != null && headline.rank > 1 && (
-                <span className="text-fg-muted"> · #{headline.rank} all-time</span>
+              {headline.rank != null && (
+                <>
+                  {" · "}
+                  {headline.rank === 1 ? (
+                    <span className="font-semibold text-brand">School Record</span>
+                  ) : (
+                    <span className="text-fg-muted">#{headline.rank} all-time</span>
+                  )}
+                </>
               )}
             </p>
           )}
