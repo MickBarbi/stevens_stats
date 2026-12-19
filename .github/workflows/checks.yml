@@ -52,7 +52,7 @@ jobs:
       - name: Type check
         run: npx tsc --noEmit
       - name: Lint
-        run: npx next lint
+        run: npm run lint
       # The RSS feeds are hand-built XML: every one must parse, and an item's
       # guid must be unique within its feed (a repeat shows twice in readers).
       - name: Feeds are valid

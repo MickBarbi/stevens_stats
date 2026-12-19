@@ -58,6 +58,6 @@ what's next. Owner-only settings to change (GitHub page, Vercel domains) are in
 ## Working agreements
 
 - Verify with `npx next build` (static export of all routes) before considering
-  UI work done; `npx tsc --noEmit` and `npx next lint` should be clean.
+  UI work done; `npx tsc --noEmit` and `npm run lint` (ESLint CLI) should be clean.
 - Commit straight to `master` in small, themed commits with detailed messages.
 - Don't reintroduce a database or API routes without the user asking.

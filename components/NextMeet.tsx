@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CalendarDays, MapPin, ExternalLink } from "lucide-react";
 import {
@@ -13,6 +12,7 @@ import {
   type ScheduleMeet,
 } from "@/lib/schedule";
 import Card from "@/components/ui/Card";
+import { useClientValue } from "@/lib/useClientValue";
 
 /** The meet on now or coming up. Rendered at build with the build date, then
  *  re-worked out in the browser, so it rolls to the following meet (and the
@@ -24,8 +24,7 @@ export default function NextMeet({
   meets: ScheduleMeet[];
   builtOn: string;
 }) {
-  const [today, setToday] = useState(builtOn);
-  useEffect(() => setToday(todayIso()), []);
+  const today = useClientValue(todayIso, builtOn);
 
   const m = nextMeet(meets, today);
   const remaining = meets.filter((x) => x.start > today).length;

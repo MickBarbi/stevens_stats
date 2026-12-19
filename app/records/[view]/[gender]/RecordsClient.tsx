@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Trophy } from "lucide-react";
 import { seasonYearOf } from "@/lib/season";
+import { useClientValue } from "@/lib/useClientValue";
 import type { TopTenList, TopTenEntry } from "@/lib/data";
 import PageHeader from "@/components/ui/PageHeader";
 import ShareButton from "@/components/ui/ShareButton";
@@ -94,8 +94,7 @@ export default function RecordsClient({
   // This/last-season row accents. The HTML carries the season of the build;
   // after hydration switch to today's, in case the page was built before a
   // new season started (no new results = no rebuild).
-  const [currentYear, setCurrentYear] = useState(builtSeasonYear);
-  useEffect(() => setCurrentYear(seasonYearOf(new Date())), []);
+  const currentYear = useClientValue(() => seasonYearOf(new Date()), builtSeasonYear);
 
   return (
     <div>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Sun, Moon, Monitor } from "lucide-react";
+import { useClientValue } from "@/lib/useClientValue";
 
 type Mode = "system" | "light" | "dark";
 const CYCLE: Mode[] = ["system", "light", "dark"];
@@ -16,11 +17,15 @@ const applyMode = (mode: Mode) => {
 };
 
 export default function ThemeToggle() {
-  const [mode, setMode] = useState<Mode>("system");
+  // the saved choice, read after hydration; a click overrides it
+  const saved = useClientValue<Mode>(
+    () => (localStorage.getItem("theme") as Mode | null) ?? "system",
+    "system",
+  );
+  const [picked, setMode] = useState<Mode | null>(null);
+  const mode = picked ?? saved;
 
   useEffect(() => {
-    const saved = (localStorage.getItem("theme") as Mode | null) ?? "system";
-    setMode(saved);
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const onSystemChange = () => {
       if (((localStorage.getItem("theme") as Mode | null) ?? "system") === "system") {

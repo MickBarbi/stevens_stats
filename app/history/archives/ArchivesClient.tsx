@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import RandomClipping from "./RandomClipping";
+import { useClientValue } from "@/lib/useClientValue";
 
 export type ArchiveItem = {
   id: string;
@@ -40,27 +41,38 @@ export default function ArchivesClient({ items }: { items: ArchiveItem[] }) {
   const [decade, setDecade] = useState<number | null>(null);
   const [sport, setSport] = useState("all");
   const [highlights, setHighlights] = useState(false);
-  const [q, setQ] = useState("");
+  // ?q= presets the search box (until the reader types)
+  const presetQ = useClientValue(
+    () => new URLSearchParams(window.location.search).get("q") ?? "",
+    "",
+  );
+  const [typed, setQ] = useState<string | null>(null);
+  const q = typed ?? presetQ;
   // ?who=<history card or profile path>&name=<label>: only clippings naming
-  // that person (from a History card's "In the Stute" link)
-  const [who, setWho] = useState<{ ref: string; name: string } | null>(null);
-
-  useEffect(() => {
+  // that person (from a History card's "In the Stute" link). Read as one
+  // string so the snapshot is stable; ✕ drops it.
+  const whoParam = useClientValue(() => {
     const params = new URLSearchParams(window.location.search);
-    const preset = params.get("q");
-    if (preset) setQ(preset);
     const ref = params.get("who");
-    if (ref) setWho({ ref, name: params.get("name") ?? "one person" });
-  }, []);
+    return ref ? `${ref}\n${params.get("name") ?? "one person"}` : "";
+  }, "");
+  const [whoCleared, setWhoCleared] = useState(false);
+  const who = useMemo(() => {
+    if (whoCleared || !whoParam) return null;
+    const [ref, name] = whoParam.split("\n");
+    return { ref, name };
+  }, [whoParam, whoCleared]);
 
   // keep ?q= in step with the box, so a search can be shared or bookmarked
+  // (once they've typed: until then the URL already holds the preset)
   useEffect(() => {
+    if (typed === null) return;
     const params = new URLSearchParams(window.location.search);
     if (q) params.set("q", q);
     else params.delete("q");
     const qs = params.toString();
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
-  }, [q]);
+  }, [q, typed]);
 
   const decades = useMemo(
     () => [...new Set(items.map((i) => decadeOf(i.year)))].sort((a, b) => a - b),
@@ -129,7 +141,7 @@ export default function ArchivesClient({ items }: { items: ArchiveItem[] }) {
             <button
               type="button"
               onClick={() => {
-                setWho(null);
+                setWhoCleared(true);
                 const params = new URLSearchParams(window.location.search);
                 params.delete("who");
                 params.delete("name");

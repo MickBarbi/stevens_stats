@@ -29,7 +29,6 @@ export default function Image() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={LOGO}
             width={128}

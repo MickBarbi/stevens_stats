@@ -103,7 +103,6 @@ export default async function Image({
           }}
         >
           {photo ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img src={photo} width={440} height={630} style={{ objectFit: "cover" }} alt="" />
           ) : (
             <div style={{ display: "flex", fontSize: 180, fontWeight: 800, color: "#ffffff" }}>

@@ -9,6 +9,7 @@ import DesignerLogo from "../public/Designer.jpeg";
 import ThemeToggle from "./ThemeToggle";
 import { openSearch } from "@/lib/search";
 import { isMacPlatform } from "@/lib/platform";
+import { useClientValue } from "@/lib/useClientValue";
 
 const LINKS = [
   { href: "/", label: "Home" },
@@ -22,8 +23,11 @@ const LINKS = [
 ];
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  // the drawer remembers the page it was opened on, so navigating closes it
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn !== null && openOn === pathname;
+  const setOpen = (o: boolean) => setOpenOn(o ? pathname : null);
   // Home ("/") also owns the news posts at /home/<id>.
   const isActive = (href: string) =>
     href === "/"
@@ -36,11 +40,7 @@ export default function Navbar() {
   const everOpened = useRef(false);
 
   // defaults to Mac (matches server-rendered markup) until the client checks
-  const [mac, setMac] = useState(true);
-  useEffect(() => setMac(isMacPlatform()), []);
-
-  // close the drawer on navigation
-  useEffect(() => setOpen(false), [pathname]);
+  const mac = useClientValue(isMacPlatform, true);
 
   // lock body scroll + Escape-to-close while the drawer is open
   useEffect(() => {
