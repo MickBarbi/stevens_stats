@@ -128,6 +128,8 @@ export default async function Image({
             padding: "44px 56px 34px 52px",
           }}
         >
+          {/* everything but the footer, centred in the space above it */}
+          <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "center" }}>
           <div style={{ display: "flex", fontSize: 22, fontWeight: 700, letterSpacing: 3, color: BRAND }}>
             STEVENS TRACK &amp; FIELD
           </div>
@@ -205,7 +207,9 @@ export default async function Image({
             </div>
           ) : null}
 
-          <div style={{ display: "flex", marginTop: "auto" }}>
+          </div>
+
+          <div style={{ display: "flex", marginTop: 16 }}>
             <Brand />
           </div>
         </div>

@@ -75,7 +75,7 @@ export default function Championships({ finishes }: { finishes: ChampFinish[] })
                 ) : (
                   `${f.year} ${f.meet.label}`
                 )}
-                <span className="text-fg-subtle"> · {LEVEL_TAG[f.meet.level]}</span>
+                <span className="hidden text-fg-subtle sm:inline"> · {LEVEL_TAG[f.meet.level]}</span>
               </p>
               {f.teammates.length > 0 && (
                 <p className="truncate text-xs text-fg-subtle">with {f.teammates.join(", ")}</p>
