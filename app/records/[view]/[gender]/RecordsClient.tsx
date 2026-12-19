@@ -20,28 +20,39 @@ const entrySeasonYear = (e: TopTenEntry): number | null => {
   return e.year ?? null;
 };
 
-const fmtDate = (iso: string): string => {
+type MonthStyle = "long" | "short";
+
+const fmtDate = (iso: string, month: MonthStyle = "long"): string => {
   const d = new Date(`${iso}T00:00:00`);
   return Number.isNaN(d.getTime())
     ? iso
     : d.toLocaleDateString("en-US", {
-        month: "long",
+        month,
         day: "numeric",
         year: "numeric",
       });
 };
 
-// "December 4–5, 2026" / "Feb 28–March 1, 2026" for a multi-day entry.
-const fmtDateRange = (start: string, end?: string): string => {
-  if (!end || end === start) return fmtDate(start);
+// "December 4–5, 2026" / "February 28–March 1, 2026" for a multi-day entry
+// ("Dec 4–5, 2026" with month "short").
+const fmtDateRange = (start: string, end?: string, month: MonthStyle = "long"): string => {
+  if (!end || end === start) return fmtDate(start, month);
   const a = new Date(`${start}T00:00:00`);
   const b = new Date(`${end}T00:00:00`);
-  if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return fmtDate(start);
-  const md = (d: Date) => d.toLocaleDateString("en-US", { month: "long", day: "numeric" });
+  if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return fmtDate(start, month);
+  const md = (d: Date) => d.toLocaleDateString("en-US", { month, day: "numeric" });
   return a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()
     ? `${md(a)}–${b.getDate()}, ${b.getFullYear()}`
-    : `${md(a)}–${fmtDate(end)}`;
+    : `${md(a)}–${fmtDate(end, month)}`;
 };
+
+// Phones get "Feb 24, 2024" so the names keep room to sit on one line.
+const EntryDate = ({ start, end }: { start: string; end?: string }) => (
+  <>
+    <span className="sm:hidden">{fmtDateRange(start, end, "short")}</span>
+    <span className="hidden sm:inline">{fmtDateRange(start, end)}</span>
+  </>
+);
 
 // Names in the text colour with a faint underline: every name is a link, so
 // link-blue on all of them only added a third loud colour to the board.
@@ -241,7 +252,7 @@ export default function RecordsClient({
                               )}
                             </td>
                             <td className="whitespace-nowrap text-fg-muted">
-                              {l.relay ? e.year ?? "" : e.date ? fmtDateRange(e.date, e.date_end) : ""}
+                              {l.relay ? e.year ?? "" : e.date ? <EntryDate start={e.date} end={e.date_end} /> : ""}
                             </td>
                           </tr>
                         );
