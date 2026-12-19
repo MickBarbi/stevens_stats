@@ -20,7 +20,7 @@ export default function HistoryJumpNav() {
   return (
     <nav
       aria-label="Jump to section"
-      className="sticky top-[calc(87px+env(safe-area-inset-top))] z-30 -mx-4 mb-6 flex gap-1.5 overflow-x-auto border-y border-border bg-bg px-4 py-2 sm:mx-0 sm:rounded-lg sm:border"
+      className="sticky top-[calc(87px+env(safe-area-inset-top))] z-30 -mx-4 flex gap-1.5 overflow-x-auto border-y border-border bg-bg px-4 py-2 sm:mx-0 sm:rounded-lg sm:border"
     >
       {SECTIONS.map((s) => (
         <button

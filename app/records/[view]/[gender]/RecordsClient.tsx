@@ -43,10 +43,10 @@ const fmtDateRange = (start: string, end?: string): string => {
     : `${md(a)}–${fmtDate(end)}`;
 };
 
-// `!font-sans` beats `.data-table a { font-mono }` (equal specificity, so the
+// `font-sans!` beats `.data-table a { font-mono }` (equal specificity, so the
 // utility needs the bang) — names read as names, not monospaced marks.
 const athleteLink = (id: number, text: string) => (
-  <Link href={`/athlete/${id}`} className="!font-sans text-link hover:underline">
+  <Link href={`/athlete/${id}`} className="font-sans! text-link hover:underline">
     {text}
   </Link>
 );
@@ -134,10 +134,10 @@ export default function RecordsClient({
 
       <p className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-fg-muted">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-1 rounded-sm bg-brand" aria-hidden /> this season
+          <span className="h-3 w-1 rounded-xs bg-brand" aria-hidden /> this season
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-1 rounded-sm bg-fg-subtle" aria-hidden /> last season
+          <span className="h-3 w-1 rounded-xs bg-fg-subtle" aria-hidden /> last season
         </span>
       </p>
 
@@ -194,7 +194,7 @@ export default function RecordsClient({
                                   href={e.link}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="!text-fg hover:!text-brand hover:underline"
+                                  className="text-fg! hover:text-brand! hover:underline"
                                 >
                                   {e.mark}
                                 </a>

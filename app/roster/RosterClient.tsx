@@ -168,7 +168,7 @@ const RosterClient = ({
             return (
               <Link key={a.athlete_id} href={`/athlete/${a.athlete_id}`} className="block">
                 <Card interactive className="h-full overflow-hidden">
-                  <div className="relative aspect-[3/4] bg-surface">
+                  <div className="relative aspect-3/4 bg-surface">
                     <AthletePhoto
                       athlete={a}
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"

@@ -201,14 +201,14 @@ function Meet({ m }: { m: LogMeet }) {
           <span className="font-medium text-fg">{m.name}</span>
         )}
         {m.champ && (
-          <span className="rounded bg-brand px-1.5 py-px text-[0.65rem] font-semibold uppercase tracking-wide text-brand-fg">
+          <span className="rounded-sm bg-brand px-1.5 py-px text-[0.65rem] leading-5 font-semibold uppercase tracking-wide text-brand-fg">
             {m.champ} Championship
           </span>
         )}
         {m.banked && (
           <span
             title="Banked track"
-            className="rounded border border-border px-1 text-[0.65rem] font-semibold text-fg-subtle"
+            className="rounded-sm border border-border px-1 text-[0.65rem] font-semibold text-fg-subtle"
           >
             B
           </span>

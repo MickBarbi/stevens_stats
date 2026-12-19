@@ -137,7 +137,7 @@ const Sparkline = ({ points }: { points: number[] }) => {
       width={w}
       height={h}
       viewBox={`0 0 ${w} ${h}`}
-      className="shrink-0 text-[color:var(--chart-line)]"
+      className="shrink-0 text-(--chart-line)"
       aria-hidden
     >
       <polyline
@@ -339,7 +339,7 @@ const AthleteProfile = ({
             {prev && (
               <Link
                 href={`/athlete/${prev.athlete_id}`}
-                className="inline-flex max-w-[9rem] items-center gap-0.5 rounded-md px-2 py-1 text-fg-muted transition-colors hover:bg-surface hover:text-fg"
+                className="inline-flex max-w-36 items-center gap-0.5 rounded-md px-2 py-1 text-fg-muted transition-colors hover:bg-surface hover:text-fg"
               >
                 <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden />
                 <span className="truncate">{pickerLabel(prev)}</span>
@@ -348,7 +348,7 @@ const AthleteProfile = ({
             {next && (
               <Link
                 href={`/athlete/${next.athlete_id}`}
-                className="inline-flex max-w-[9rem] items-center gap-0.5 rounded-md px-2 py-1 text-fg-muted transition-colors hover:bg-surface hover:text-fg"
+                className="inline-flex max-w-36 items-center gap-0.5 rounded-md px-2 py-1 text-fg-muted transition-colors hover:bg-surface hover:text-fg"
               >
                 <span className="truncate">{pickerLabel(next)}</span>
                 <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
@@ -359,10 +359,10 @@ const AthleteProfile = ({
       </div>
 
       <Card className="flex flex-wrap items-start gap-5 p-5 sm:gap-6 sm:p-6">
-        <div className="relative aspect-[3/4] w-full max-w-[200px] shrink-0 overflow-hidden rounded-card border border-border sm:w-[200px]">
+        <div className="relative aspect-3/4 w-full max-w-[200px] shrink-0 overflow-hidden rounded-card border border-border sm:w-[200px]">
           <AthletePhoto athlete={athlete} sizes="200px" priority />
         </div>
-        <div className="min-w-[15rem] flex-1">
+        <div className="min-w-60 flex-1">
           <div className="flex items-start justify-between gap-3">
             <h1 className="page-title">{fullName}</h1>
             <div className="flex shrink-0 items-center gap-1">

@@ -18,7 +18,7 @@ import { formatMark, markKind } from "@/lib/format";
 
 const SIDE = [
   { key: "a", color: "var(--brand)", dot: "bg-brand" },
-  { key: "b", color: "var(--link)", dot: "bg-[color:var(--link)]" },
+  { key: "b", color: "var(--link)", dot: "bg-(--link)" },
 ] as const;
 
 // rounded [min,max] + tick list that reads cleanly on a T&F axis

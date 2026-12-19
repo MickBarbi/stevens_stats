@@ -90,7 +90,7 @@ export default function Navbar() {
           is transparent, and iOS (which tints the status-bar area from the
           top element's background color) fell back to the off-white page:
           the "fuzz". #992211 = the manifest's theme_color. */}
-      <header className="sticky top-0 z-50 bg-brand bg-gradient-to-b from-brand to-brand-hover pt-[env(safe-area-inset-top)] text-brand-fg shadow-card">
+      <header className="sticky top-0 z-50 bg-brand bg-linear-to-b from-brand to-brand-hover pt-[env(safe-area-inset-top)] text-brand-fg shadow-card">
         <nav className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2">
           <Link href="/" className="shrink-0">
             <Image
@@ -127,7 +127,7 @@ export default function Navbar() {
                 aria-label="Search"
               >
                 <Search className="h-4 w-4" aria-hidden />
-                <kbd className="hidden rounded border border-white/30 px-1.5 py-0.5 whitespace-nowrap text-xs font-medium text-brand-fg/80 lg:block">
+                <kbd className="hidden rounded-sm border border-white/30 px-1.5 py-0.5 whitespace-nowrap text-xs font-medium text-brand-fg/80 lg:block">
                   {mac ? "⌘K" : "Ctrl K"}
                 </kbd>
               </button>
@@ -178,7 +178,7 @@ export default function Navbar() {
         aria-label="Site menu"
         aria-hidden={!open}
         onKeyDown={trapTab}
-        className={`fixed right-0 top-0 z-[60] flex h-full w-72 max-w-[82vw] flex-col bg-surface-raised pt-[env(safe-area-inset-top)] text-fg shadow-card-hover transition-transform duration-200 lg:hidden ${
+        className={`fixed right-0 top-0 z-60 flex h-full w-72 max-w-[82vw] flex-col bg-surface-raised pt-[env(safe-area-inset-top)] text-fg shadow-card-hover transition-transform duration-200 lg:hidden ${
           open ? "translate-x-0" : "pointer-events-none translate-x-full"
         }`}
       >

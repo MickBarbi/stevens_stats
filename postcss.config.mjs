@@ -2,8 +2,7 @@
 
 const config = {
   plugins: {
-    tailwindcss: {},
-    autoprefixer: {}, // Optional, but recommended to handle vendor prefixes
+    '@tailwindcss/postcss': {},
   },
 };
 

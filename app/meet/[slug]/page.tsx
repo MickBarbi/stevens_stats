@@ -152,7 +152,7 @@ export default async function MeetPage({
 
       <p className="-mt-3 mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-muted">
         {champ && (
-          <span className="rounded bg-brand px-1.5 py-px text-[0.7rem] font-semibold uppercase tracking-wide text-brand-fg">
+          <span className="rounded-sm bg-brand px-1.5 py-px text-[0.7rem] font-semibold uppercase tracking-wide text-brand-fg">
             {champ.label} Championship
           </span>
         )}

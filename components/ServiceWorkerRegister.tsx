@@ -61,7 +61,7 @@ export default function ServiceWorkerRegister() {
         type="button"
         aria-label="Dismiss"
         onClick={() => setUpdateReady(false)}
-        className="shrink-0 rounded p-0.5 text-fg-subtle hover:text-fg"
+        className="shrink-0 rounded-sm p-0.5 text-fg-subtle hover:text-fg"
       >
         <X className="h-4 w-4" aria-hidden />
       </button>

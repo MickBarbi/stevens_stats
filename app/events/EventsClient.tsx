@@ -101,7 +101,7 @@ const MarkStat = ({
       <span
         title="Banked track"
         aria-label="banked track"
-        className="absolute left-full top-0 ml-0.5 font-sans text-[0.6rem] font-bold text-fg-subtle"
+        className="absolute left-full top-0 ml-0.5 font-sans text-[0.6rem] leading-5 font-bold text-fg-subtle"
       >
         B
       </span>
@@ -428,7 +428,7 @@ const EventsClient = ({
                               <MarkStat
                                 cell={best}
                                 kind={kind}
-                                className="inline-block w-[4.5rem] shrink-0 text-right"
+                                className="inline-block w-18 shrink-0 text-right"
                               />
                               {showQual && (
                                 <MarkStat

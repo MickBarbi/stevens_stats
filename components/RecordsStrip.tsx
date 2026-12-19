@@ -49,9 +49,9 @@ export default function RecordsStrip() {
 
   return (
     <section aria-labelledby="school-records">
-      <div className="overflow-hidden rounded-card border border-[color:color-mix(in_srgb,var(--brand)_28%,var(--border))] bg-brand-wash shadow-card">
+      <div className="overflow-hidden rounded-card border border-[color-mix(in_srgb,var(--brand)_28%,var(--border))] bg-brand-wash shadow-card">
         {/* header */}
-        <div className="flex items-center gap-2 bg-gradient-to-r from-brand to-brand-hover px-4 py-2.5 text-brand-fg">
+        <div className="flex items-center gap-2 bg-linear-to-r from-brand to-brand-hover px-4 py-2.5 text-brand-fg">
           <Trophy className="h-5 w-5 shrink-0" aria-hidden />
           <h2
             id="school-records"
@@ -63,7 +63,7 @@ export default function RecordsStrip() {
         </div>
 
         {/* rows */}
-        <ul className="divide-y divide-[color:color-mix(in_srgb,var(--brand)_16%,transparent)]">
+        <ul className="divide-y divide-[color-mix(in_srgb,var(--brand)_16%,transparent)]">
           {records.map((r, i) => (
             <li key={i} className="px-4 py-3">
               <p className="text-[0.7rem] font-semibold uppercase tracking-wide text-fg-subtle">

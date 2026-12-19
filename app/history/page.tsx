@@ -103,8 +103,9 @@ export default function HistoryPage() {
   const coaches = sortedCoaches();
   const alumni = sortedAlumni();
 
+  // Tailwind 4's space-y loses to PageHeader's own mb-6, so restore the gap
   return (
-    <div className="space-y-10">
+    <div className="space-y-10 [&>:first-child]:mb-10">
       <PageHeader
         title="Program History"
         share={<ShareButton title="Stevens track & field history — Stevens Stats" />}

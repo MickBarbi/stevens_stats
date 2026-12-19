@@ -13,7 +13,7 @@ replacing all of it with human-made work.
   affiliated with the school.
 - **Brand colour:** maroon `#992211` on light, `#c8402f` on dark. The palette can
   change — if she proposes a full one, it maps to CSS variables in
-  `app/globals.css` (three theme blocks) + `tailwind.config.ts`.
+  `app/globals.css` (three theme blocks + its `@theme` block).
 - **Type:** Geist Sans + Geist Mono today. Open to a change.
 - **UI icons** (nav, buttons, empty states) come from `lucide-react`, an
   open-source set — those stay unless she wants to design a custom set.

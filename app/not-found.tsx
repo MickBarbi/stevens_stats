@@ -34,7 +34,7 @@ export default function NotFound() {
           <Link
             key={l.href}
             href={l.href}
-            className="rounded-md border border-border px-3 py-1.5 text-fg-muted transition-colors hover:border-[color:var(--border-hover)] hover:text-fg"
+            className="rounded-md border border-border px-3 py-1.5 text-fg-muted transition-colors hover:border-(--border-hover) hover:text-fg"
           >
             {l.label}
           </Link>

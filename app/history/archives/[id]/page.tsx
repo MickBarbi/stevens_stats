@@ -103,7 +103,7 @@ export default async function ClippingPage({
         From the Archives
       </Link>
 
-      <article className="[overflow-wrap:anywhere]">
+      <article className="wrap-anywhere">
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-fg-subtle">
             <span>{clippingDate(c)}</span>

@@ -47,7 +47,7 @@ type EventMeta = Record<number, { name: string; hib: boolean }>;
 
 const SIDE = [
   { key: "a", color: "var(--brand)", dot: "bg-brand" },
-  { key: "b", color: "var(--link)", dot: "bg-[color:var(--link)]" },
+  { key: "b", color: "var(--link)", dot: "bg-(--link)" },
 ] as const;
 
 // ---- helpers ---------------------------------------------------------------
@@ -125,7 +125,7 @@ function AthleteCombobox({
         <div className="flex items-center gap-2 rounded-md border border-border bg-surface px-3 focus-within:border-link">
           <Search className="h-4 w-4 shrink-0 text-fg-subtle" aria-hidden />
           <ComboboxInput
-            className="w-full bg-transparent py-2.5 text-sm text-fg placeholder:text-fg-subtle focus:outline-none"
+            className="w-full bg-transparent py-2.5 text-sm text-fg placeholder:text-fg-subtle focus:outline-hidden"
             placeholder={placeholder}
             displayValue={(a: PickerAthlete | null) => (a ? label(a) : "")}
             onChange={(e) => setQuery(e.target.value)}
@@ -135,7 +135,7 @@ function AthleteCombobox({
               type="button"
               aria-label="Clear"
               onClick={() => onChange(null)}
-              className="shrink-0 rounded p-0.5 text-fg-subtle hover:text-fg"
+              className="shrink-0 rounded-sm p-0.5 text-fg-subtle hover:text-fg"
             >
               <X className="h-4 w-4" aria-hidden />
             </button>
@@ -153,7 +153,7 @@ function AthleteCombobox({
               <ComboboxOption
                 key={a.athlete_id}
                 value={a}
-                className="flex cursor-pointer items-center justify-between gap-2 rounded-md px-3 py-2 text-sm data-[focus]:bg-surface"
+                className="flex cursor-pointer items-center justify-between gap-2 rounded-md px-3 py-2 text-sm data-focus:bg-surface"
               >
                 <span className="truncate text-fg">{label(a)}</span>
                 {isFormerAthlete(a) && (
@@ -196,7 +196,7 @@ function AthleteHeader({
 
   return (
     <Card className="flex items-start gap-4 p-4">
-      <div className="relative aspect-[3/4] w-20 shrink-0 overflow-hidden rounded-md border border-border">
+      <div className="relative aspect-3/4 w-20 shrink-0 overflow-hidden rounded-md border border-border">
         <AthletePhoto athlete={picker} sizes="80px" />
       </div>
       <div className="min-w-0 flex-1">
@@ -334,7 +334,7 @@ export default function CompareClient({
             <button
               type="button"
               onClick={() => setPair(bId, aId)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm text-fg-muted transition-colors hover:border-[color:var(--border-hover)] hover:text-fg"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm text-fg-muted transition-colors hover:border-(--border-hover) hover:text-fg"
             >
               <ArrowLeftRight className="h-4 w-4" aria-hidden />
               Swap

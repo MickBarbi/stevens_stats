@@ -66,7 +66,7 @@ export default function NextMeet({
           )}
 
           {after.length > 0 && (
-            <div className="!mt-4 border-t border-border pt-3">
+            <div className="mt-4! border-t border-border pt-3">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-fg-subtle">
                 After that
               </h3>

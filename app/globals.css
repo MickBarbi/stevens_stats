@@ -1,36 +1,202 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --font-sans:
+    var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, Segoe UI,
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+
+  --color-bg: var(--bg);
+
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+
+  --color-border: var(--border);
+
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-fg: var(--brand-fg);
+  --color-brand-wash: var(--brand-wash);
+
+  --color-link: var(--link);
+  --color-pb: var(--pb);
+  --color-sb: var(--sb);
+  --color-mac: var(--mac);
+  --color-aartfc: var(--aartfc);
+
+  --radius-card: var(--radius);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* v4 gives buttons the default cursor; keep v3's pointer */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Shared component classes (Tailwind v4 @utility blocks) — the "few @layer components" from T0.5. Pages use
+   these plus Tailwind utilities; no per-page .css files, no inline style={{}}. */
+
+@utility page-title {
+  @apply text-2xl font-bold tracking-tight text-fg sm:text-3xl;
+  /* short maroon rule under every page title — a small, consistent identity mark */
+  &::after {
+    content: '';
+    @apply mt-2 block h-[3px] w-9 rounded-full bg-brand;
+  }
+}
+
+@utility section-title {
+  @apply text-xl font-semibold text-fg sm:text-2xl;
+}
+
+@utility card {
+  @apply rounded-card border border-border bg-surface-raised shadow-card;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+@utility field-select {
+  @apply rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-fg
+      outline-hidden transition-colors focus:border-link;
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs
+      font-medium text-fg-muted;
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, var(--border));
+  background: var(--brand-wash);
+}
+
+@utility segmented {
+  /* Segmented control — a compact row of mutually-exclusive options.
+     Buttons carry aria-pressed; the pressed one gets the brand fill. */
+  @apply inline-flex items-center gap-0.5 rounded-md border border-border
+      bg-surface p-0.5 text-sm;
+  & > button {
+    @apply rounded-sm px-2.5 py-1 font-medium text-fg-muted transition-[transform,color]
+      active:scale-95;
+  }
+  & > button:hover {
+    @apply text-fg;
+  }
+  & > button[aria-pressed='true'] {
+    @apply bg-brand text-brand-fg;
+  }
+}
+
+@utility data-table {
+  /* Data tables (events leaderboards, athlete bests) */
+  @apply w-full border-collapse text-sm tabular-nums;
+  & th {
+    @apply border border-border bg-brand px-3 py-2 text-left font-medium text-brand-fg;
+  }
+  & td {
+    @apply border border-border px-3 py-2 text-center;
+  }
+  & tbody tr:hover {
+    @apply bg-surface;
+  }
+  /* faint warm zebra — skips the recency-accented rows below */
+  & tbody tr:nth-child(2n):not(.row-current):not(.row-prior) > td {
+    background: color-mix(in srgb, var(--brand) 4%, transparent);
+  }
+  & a {
+    @apply font-mono tabular-nums text-link no-underline hover:underline;
+  }
+  & th.sortable {
+    @apply cursor-pointer select-none transition-colors hover:bg-brand-hover;
+  }
+
+  /* Recency accent on the Top 10 lists — a mark from this season stands out,
+     one from last season is still tinted but quieter. `color-mix` keeps the
+     row opaque so hover still reads. */
+  & tr.row-current > td {
+    background: color-mix(in srgb, var(--brand) 11%, var(--bg));
+  }
+  & tr.row-current > td:first-child {
+    box-shadow: inset 3px 0 0 var(--brand);
+    font-weight: 600;
+  }
+  & tbody tr.row-current:hover > td {
+    background: color-mix(in srgb, var(--brand) 17%, var(--bg));
+  }
+  & tr.row-prior > td {
+    background: color-mix(in srgb, var(--fg) 6%, var(--bg));
+  }
+  & tr.row-prior > td:first-child {
+    box-shadow: inset 3px 0 0 color-mix(in srgb, var(--fg) 35%, transparent);
+  }
+  & tbody tr.row-prior:hover > td {
+    background: color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+}
+
+@utility feed-pb {
+  /* Home feed: a fresh personal best gets a celebratory green accent. */
+  background: color-mix(in srgb, var(--pb) 13%, transparent);
+  box-shadow: inset 3px 0 0 var(--pb);
+}
 
 /* ==========================================================================
-   Design tokens — the single source of truth for colour, radius and shadow.
+ Design tokens — the single source of truth for colour, radius and shadow.
 
-   Components must reference these, never raw hex, via the Tailwind classes
-   wired in tailwind.config.ts:
+ Components must reference these, never raw hex, via the Tailwind classes
+ wired in the @theme block at the top of this file:
 
-     surfaces  bg-bg  bg-surface  bg-surface-raised
-     text      text-fg  text-fg-muted  text-fg-subtle
-     lines     border-border
-     brand     bg-brand  text-brand  hover:bg-brand-hover  text-brand-fg
-     accents   text-link  text-pb  text-sb  text-mac  text-aartfc
-     shape     rounded-card  shadow-card  shadow-card-hover
+   surfaces  bg-bg  bg-surface  bg-surface-raised
+   text      text-fg  text-fg-muted  text-fg-subtle
+   lines     border-border
+   brand     bg-brand  text-brand  hover:bg-brand-hover  text-brand-fg
+   accents   text-link  text-pb  text-sb  text-mac  text-aartfc
+   shape     rounded-card  shadow-card  shadow-card-hover
 
-   Three theme states:
-     :root                          -> light (default)
-     @media dark, not forced light  -> dark  (follows the OS)
-     [data-theme="dark"|"light"]    -> forced by the theme toggle (added in T0.2)
+ Three theme states:
+   :root                          -> light (default)
+   @media dark, not forced light  -> dark  (follows the OS)
+   [data-theme="dark"|"light"]    -> forced by the theme toggle (added in T0.2)
 
-   NOTE: many per-page .css / .module.css files and inline style={{}} objects
-   still hold hard-coded colours. Migrating them onto these tokens is task T0.5
-   in docs/REDESIGN.md.
-   ========================================================================== */
+ NOTE: many per-page .css / .module.css files and inline style={{}} objects
+ still hold hard-coded colours. Migrating them onto these tokens is task T0.5
+ in docs/REDESIGN.md.
+ ========================================================================== */
 
 :root {
   color-scheme: light;
 
   /* Warm neutrals — a cream ground with a whisper of the maroon hue, so the
-     page reads as designed rather than default-white. Cards stay pure white to
-     lift off it. */
+   page reads as designed rather than default-white. Cards stay pure white to
+   lift off it. */
   --bg: #fbfaf8;
   --surface: #f2eee9;
   --surface-raised: #ffffff;
@@ -57,14 +223,16 @@
 
   --radius: 0.75rem;
   /* shadows carry a warm (maroon-black) tint, not neutral black */
-  --shadow-card: 0 1px 2px rgb(48 20 12 / 0.06), 0 6px 16px rgb(48 20 12 / 0.10);
-  --shadow-card-hover: 0 4px 10px rgb(48 20 12 / 0.08), 0 14px 32px rgb(48 20 12 / 0.16);
+  --shadow-card:
+    0 1px 2px rgb(48 20 12 / 0.06), 0 6px 16px rgb(48 20 12 / 0.1);
+  --shadow-card-hover:
+    0 4px 10px rgb(48 20 12 / 0.08), 0 14px 32px rgb(48 20 12 / 0.16);
 }
 
 /* Dark values — kept identical between the media query and the forced-dark
-   attribute selector. Update both together. */
+ attribute selector. Update both together. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme='light']) {
     color-scheme: dark;
 
     /* Warm charcoal — a brown-red undertone reads richer than cold near-black. */
@@ -93,11 +261,12 @@
     --chart-grid: #362c27;
 
     --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.5);
-    --shadow-card-hover: 0 4px 10px rgb(0 0 0 / 0.45), 0 14px 32px rgb(0 0 0 / 0.6);
+    --shadow-card-hover:
+      0 4px 10px rgb(0 0 0 / 0.45), 0 14px 32px rgb(0 0 0 / 0.6);
   }
 }
 
-[data-theme="dark"] {
+[data-theme='dark'] {
   color-scheme: dark;
 
   --bg: #100d0b;
@@ -125,7 +294,8 @@
   --chart-grid: #362c27;
 
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.5);
-  --shadow-card-hover: 0 4px 10px rgb(0 0 0 / 0.45), 0 14px 32px rgb(0 0 0 / 0.6);
+  --shadow-card-hover:
+    0 4px 10px rgb(0 0 0 / 0.45), 0 14px 32px rgb(0 0 0 / 0.6);
 }
 
 @layer base {
@@ -136,7 +306,7 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  /* font-family comes from tailwind.config.ts fontFamily.sans (Geist + fallbacks) */
+  /* font-family comes from --font-sans in the @theme block (Geist + fallbacks) */
   html {
     @apply font-sans;
   }
@@ -191,115 +361,6 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
-  }
-}
-
-/* Shared component classes — the "few @layer components" from T0.5. Pages use
-   these plus Tailwind utilities; no per-page .css files, no inline style={{}}. */
-@layer components {
-  .page-title {
-    @apply text-2xl font-bold tracking-tight text-fg sm:text-3xl;
-  }
-  /* short maroon rule under every page title — a small, consistent identity mark */
-  .page-title::after {
-    content: "";
-    @apply mt-2 block h-[3px] w-9 rounded-full bg-brand;
-  }
-  .section-title {
-    @apply text-xl font-semibold text-fg sm:text-2xl;
-  }
-
-  .card {
-    @apply rounded-card border border-border bg-surface-raised shadow-card;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-  }
-
-  .field-select {
-    @apply rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-fg
-      outline-none transition-colors focus:border-link;
-  }
-
-  .chip {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs
-      font-medium text-fg-muted;
-    border: 1px solid color-mix(in srgb, var(--brand) 22%, var(--border));
-    background: var(--brand-wash);
-  }
-
-  /* Segmented control — a compact row of mutually-exclusive options.
-     Buttons carry aria-pressed; the pressed one gets the brand fill. */
-  .segmented {
-    @apply inline-flex items-center gap-0.5 rounded-md border border-border
-      bg-surface p-0.5 text-sm;
-  }
-  .segmented > button {
-    @apply rounded px-2.5 py-1 font-medium text-fg-muted transition-[transform,color]
-      active:scale-95;
-  }
-  .segmented > button:hover {
-    @apply text-fg;
-  }
-  .segmented > button[aria-pressed="true"] {
-    @apply bg-brand text-brand-fg;
-  }
-
-  /* Data tables (events leaderboards, athlete bests) */
-  .data-table {
-    @apply w-full border-collapse text-sm tabular-nums;
-  }
-  .data-table th {
-    @apply border border-border bg-brand px-3 py-2 text-left font-medium text-brand-fg;
-  }
-  .data-table td {
-    @apply border border-border px-3 py-2 text-center;
-  }
-  .data-table tbody tr:hover {
-    @apply bg-surface;
-  }
-  /* faint warm zebra — skips the recency-accented rows below */
-  .data-table tbody tr:nth-child(2n):not(.row-current):not(.row-prior) > td {
-    background: color-mix(in srgb, var(--brand) 4%, transparent);
-  }
-  .data-table a {
-    @apply font-mono tabular-nums text-link no-underline hover:underline;
-  }
-  .data-table th.sortable {
-    @apply cursor-pointer select-none transition-colors hover:bg-brand-hover;
-  }
-
-  /* Recency accent on the Top 10 lists — a mark from this season stands out,
-     one from last season is still tinted but quieter. `color-mix` keeps the
-     row opaque so hover still reads. */
-  .data-table tr.row-current > td {
-    background: color-mix(in srgb, var(--brand) 11%, var(--bg));
-  }
-  .data-table tr.row-current > td:first-child {
-    box-shadow: inset 3px 0 0 var(--brand);
-    font-weight: 600;
-  }
-  .data-table tbody tr.row-current:hover > td {
-    background: color-mix(in srgb, var(--brand) 17%, var(--bg));
-  }
-  .data-table tr.row-prior > td {
-    background: color-mix(in srgb, var(--fg) 6%, var(--bg));
-  }
-  .data-table tr.row-prior > td:first-child {
-    box-shadow: inset 3px 0 0 color-mix(in srgb, var(--fg) 35%, transparent);
-  }
-  .data-table tbody tr.row-prior:hover > td {
-    background: color-mix(in srgb, var(--fg) 10%, var(--bg));
-  }
-
-  /* Home feed: a fresh personal best gets a celebratory green accent. */
-  .feed-pb {
-    background: color-mix(in srgb, var(--pb) 13%, transparent);
-    box-shadow: inset 3px 0 0 var(--pb);
-  }
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
   }
 }
 

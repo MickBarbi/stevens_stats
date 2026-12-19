@@ -18,18 +18,18 @@ const AthletePicker = ({ athletes }: { athletes: PickerAthlete[] }) => {
 
   return (
     <Menu as="div" className="relative inline-block w-64 text-left">
-      <Menu.Button className="inline-flex w-full items-center justify-between rounded-md bg-brand px-4 py-2 text-sm font-medium text-brand-fg transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-link">
+      <Menu.Button className="inline-flex w-full items-center justify-between rounded-md bg-brand px-4 py-2 text-sm font-medium text-brand-fg transition-colors hover:bg-brand-hover focus:outline-hidden focus-visible:ring-2 focus-visible:ring-link">
         Select an Athlete
         <ChevronDown className="ml-2 h-4 w-4" aria-hidden />
       </Menu.Button>
-      <Menu.Items className="card absolute left-0 z-20 mt-2 w-full origin-top-right overflow-hidden focus:outline-none">
+      <Menu.Items className="card absolute left-0 z-20 mt-2 w-full origin-top-right overflow-hidden focus:outline-hidden">
         <div className="p-2">
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search athlete..."
-            className="w-full rounded-md border border-border bg-surface px-2 py-1 text-sm text-fg outline-none focus:border-link"
+            className="w-full rounded-md border border-border bg-surface px-2 py-1 text-sm text-fg outline-hidden focus:border-link"
           />
         </div>
         <div className="max-h-64 overflow-y-auto">

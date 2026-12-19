@@ -113,7 +113,7 @@ export default function ArchivesClient({ items }: { items: ArchiveItem[] }) {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search names, meets, years"
-            className="w-full rounded-lg border border-border bg-surface-raised py-2 pl-9 pr-3 text-sm text-fg placeholder:text-fg-subtle focus:border-link focus:outline-none"
+            className="w-full rounded-lg border border-border bg-surface-raised py-2 pl-9 pr-3 text-sm text-fg placeholder:text-fg-subtle focus:border-link focus:outline-hidden"
           />
         </label>
         <RandomClipping ids={shown.map((i) => i.id)} className="shrink-0" />
@@ -171,7 +171,7 @@ export default function ArchivesClient({ items }: { items: ArchiveItem[] }) {
               <ol className="relative space-y-3 border-l-2 border-brand-wash pl-4 sm:pl-6">
                 {g.items.map((i) => (
                   <li key={i.id} className="relative">
-                    <span aria-hidden className={`absolute -left-[23px] top-4 h-2.5 w-2.5 rounded-full sm:-left-[31px] ${i.highlight ? "bg-brand" : "bg-border"}`} />
+                    <span aria-hidden className={`absolute left-[-23px] top-4 h-2.5 w-2.5 rounded-full sm:left-[-31px] ${i.highlight ? "bg-brand" : "bg-border"}`} />
                     <Link
                       href={`/history/archives/${i.id}`}
                       className="block rounded-card border border-border bg-surface-raised p-4 transition-colors hover:border-link"

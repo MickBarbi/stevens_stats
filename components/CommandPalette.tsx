@@ -282,7 +282,7 @@ export default function CommandPalette({ clubRecords }: { clubRecords: ClubRecor
         setQuery("");
       }}
       initialFocus={inputRef}
-      className="relative z-[80]"
+      className="relative z-80"
     >
       <div
         className="fixed inset-0 bg-black/50 backdrop-blur-[1px]"
@@ -307,17 +307,17 @@ export default function CommandPalette({ clubRecords }: { clubRecords: ClubRecor
                 aria-label="Search athletes, meets and pages"
                 autoComplete="off"
                 spellCheck={false}
-                className="w-full bg-transparent py-3.5 text-sm text-fg placeholder:text-fg-subtle focus:outline-none"
+                className="w-full bg-transparent py-3.5 text-sm text-fg placeholder:text-fg-subtle focus:outline-hidden"
                 placeholder="Search athletes, meets, pages…"
                 onChange={(e) => setQuery(e.target.value)}
                 displayValue={() => ""}
               />
-              <kbd className="hidden shrink-0 rounded border border-border px-1.5 py-0.5 text-[0.65rem] font-medium text-fg-subtle sm:block">
+              <kbd className="hidden shrink-0 rounded-sm border border-border px-1.5 py-0.5 text-[0.65rem] font-medium text-fg-subtle sm:block">
                 Esc
               </kbd>
             </div>
 
-            <ComboboxOptions static className="max-h-[22rem] overflow-y-auto p-1.5">
+            <ComboboxOptions static className="max-h-88 overflow-y-auto p-1.5">
               {results.length === 0 ? (
                 <p className="px-3 py-8 text-center text-sm text-fg-subtle">
                   {loading ? "Searching…" : `No matches for “${query}”`}
@@ -336,7 +336,7 @@ export default function CommandPalette({ clubRecords }: { clubRecords: ClubRecor
                       )}
                       <ComboboxOption
                         value={hit}
-                        className="group flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm data-[focus]:bg-surface"
+                        className="group flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm data-focus:bg-surface"
                       >
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-brand-wash text-brand">
                           <Icon kind={hit.kind} />

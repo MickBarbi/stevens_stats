@@ -68,9 +68,10 @@ progressions, conference qualifying standards, team news.
 ## Design tokens (T0.1 — shipped)
 
 Defined in `app/globals.css` (light `:root`, dark via `@media` + `[data-theme]`),
-exposed as Tailwind utilities in `tailwind.config.ts`. **Use these, never raw
-hex.** Adding a token = edit `globals.css` (all three theme blocks) then
-`tailwind.config.ts`.
+exposed as Tailwind utilities in the `@theme inline` block at the top of the
+same file (Tailwind 4; this was `tailwind.config.ts` under Tailwind 3).
+**Use these, never raw hex.** Adding a token = edit `globals.css` (all three
+theme blocks) then its `@theme` block.
 
 | Token (CSS var) | Tailwind class | Purpose |
 |---|---|---|

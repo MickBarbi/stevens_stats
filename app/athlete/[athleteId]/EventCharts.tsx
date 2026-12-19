@@ -194,7 +194,7 @@ export default function EventCharts({ data }: { data: Perf[] }) {
           `${fmtMonthYear(tsMax)}.`;
 
         return (
-          <figure key={key} className="text-[color:var(--chart-line)]">
+          <figure key={key} className="text-(--chart-line)">
             <figcaption className="mb-1.5 flex items-baseline justify-between gap-2">
               <span className="text-sm font-medium text-fg">
                 {chartData[0].event_name}
