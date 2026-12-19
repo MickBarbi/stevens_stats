@@ -6,6 +6,7 @@ import { dateRange, recapLinks } from "@/lib/schedule";
 import Badge from "@/components/ui/Badge";
 import AllTimeBadge from "@/components/AllTimeBadge";
 import Card from "@/components/ui/Card";
+import JumpLink from "@/components/ui/JumpLink";
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
@@ -142,9 +143,9 @@ export default function WeekendRecap() {
             {l.label} <ExternalLink className="h-3 w-3" aria-hidden />
           </a>
         ))}
-        <a href="#latest-results" className="text-link hover:underline">
+        <JumpLink to="latest-results" className="text-link hover:underline">
           Every result ↓
-        </a>
+        </JumpLink>
       </div>
     </Card>
   );

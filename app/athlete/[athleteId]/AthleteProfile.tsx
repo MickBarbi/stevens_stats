@@ -30,6 +30,7 @@ import Badge from "@/components/ui/Badge";
 import Card from "@/components/ui/Card";
 import AthletePhoto from "@/components/ui/AthletePhoto";
 import ShareButton from "@/components/ui/ShareButton";
+import JumpLink from "@/components/ui/JumpLink";
 import EmptyState from "@/components/ui/EmptyState";
 import ResultsLog from "./ResultsLog";
 import Championships from "./Championships";
@@ -479,9 +480,9 @@ const AthleteProfile = ({
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h2 className="section-title">Bests</h2>
           {log.seasons.length > 0 && (
-            <a href="#results" className="text-sm text-link hover:underline">
+            <JumpLink to="results" className="text-sm text-link hover:underline">
               Meet-by-meet results ↓
-            </a>
+            </JumpLink>
           )}
         </div>
         {bestsRows.length + relayBests.length > 0 ? (
