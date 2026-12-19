@@ -609,8 +609,8 @@
     "transcription": "The Stevens Cross Country Club took to hill and dale this past weekend in their efforts to overcome back to back races in 40 degree weather.\n\nSaturday Stevens and N.J.I.T. battled out a dual meet which ended in a win/lost margin of only 5 points. Stevens finished up on the short end placing 2,4,6,8,10, and 11 with N.J.I.T. finishing 1,3,5,7,9—very close. Our first three finishers clocked very good times of 23:39 (Al Alonso '83), 24:16 (Ian Howe, '80), and 24:36 (Dave Arbeitel, '83); averaging 5:01, 5:09, 5:14 (per mile) respectfully. The race was 4.7 miles at Branch Brooke Park.\n\nTight and sore from the day before, on Sunday Alonso and Howe braved the weather once more. At the race's end, they completed the 7.5 mile Jersey Journal Mini Marathon along with some 400 other runners. Alonso finished 15 in 44:07 and Howe 17 in 44:55.\n\nThe club will represent Stevens in the Independent Athletic Conference championship cross country race at Garrett Mountain this Saturday (Oct. 20). If anyone is interested in running for the club in future meets contact Al Alonso, Box 42.",
     "summary": "The Stevens Cross Country Club narrowly loses a dual meet to N.J.I.T., with freshman Al Alonso leading Stevens in 23:39, then Alonso and Ian Howe back it up the next day with a 7.5-mile mini marathon.",
     "notability": "notable_alumnus",
-    "notability_note": "Earliest found mention of Al Alonso (coach_id 10 / alumnus_id 3) running for Stevens — fall 1979 as a freshman, a year earlier than previously recorded (1980), and while cross country was still club (not yet varsity, which came in 1981).",
-    "confidence_notes": "Found via full-text search of stevensarchives.contentdm.oclc.org (StevensNP01 item 12665, page 8 of compound object 12666), not the original Slides-deck pass. Source: https://stevensarchives.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmGetItemInfo/StevensNP01/12665/json. Excerpted from a shared sports page; unrelated items (box lacrosse, IM volleyball, ski club) omitted per scope."
+    "notability_note": "The earliest mention found of Al Alonso running for Stevens: fall 1979, as a freshman, while cross country was still a club sport (it became varsity in 1981).",
+    "confidence_notes": "Excerpted from a shared sports page; unrelated items (box lacrosse, IM volleyball, ski club) omitted."
   },
   {
     "deck": "cdm-search:StevensNP01",
@@ -629,7 +629,7 @@
     "summary": "Depleted by injury and illness, the Stevens Cross Country Club takes third at the I.A.C. Championship at Garrett Mountain, then Al Alonso wins the Ramapo College meet outright a few days later in 36:54.",
     "notability": "record",
     "notability_note": "An outright individual win for freshman Al Alonso against a full college field (Ramapo), the earliest found result of that caliber for him.",
-    "confidence_notes": "Found via full-text search of stevensarchives.contentdm.oclc.org (StevensNP01 item 12998, page 12 of compound object 12999), not the original Slides-deck pass. Source: https://stevensarchives.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmGetItemInfo/StevensNP01/12998/json. Excerpted from a shared sports page; unrelated items (soccer, volleyball, sailing, bowling) omitted per scope."
+    "confidence_notes": "Excerpted from a shared sports page; unrelated items (soccer, volleyball, sailing, bowling) omitted."
   },
   {
     "deck": "cdm-search:StevensNP01",
@@ -649,6 +649,6 @@
     "summary": "The Cross Country Club turns a Hoboken Y.M.C.A. fitness run into a campus-wide outing; freshman Al Alonso finishes 6th overall and wins his age division.",
     "notability": "other",
     "notability_note": null,
-    "confidence_notes": "Found via full-text search of stevensarchives.contentdm.oclc.org (StevensNP01 item 13264, page 8 of compound object 13267), not the original Slides-deck pass. Source: https://stevensarchives.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmGetItemInfo/StevensNP01/13264/json."
+    "confidence_notes": null
   }
 ]

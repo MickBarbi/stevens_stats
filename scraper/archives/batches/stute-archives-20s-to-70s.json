@@ -2334,8 +2334,8 @@
     "transcription": "For another possibility, we are indebted to a member of the faculty, Mr. Gingrich. Mr. Gingrich is a graduate of the University of Pennsylvania and, while there, was a member of their cross-country team. He has very kindly offered to coach such a team at Stevens and some feeling seems to exist that cross-country might partly take the place of football. The campus with its new additions would make an ideal course and the support of trackmen is the only other requisite.",
     "summary": "An early notice floats cross country as a possible new fall sport, naming faculty member Mr. Gingrich (a Penn cross country alum) as willing to coach it.",
     "notability": "other",
-    "notability_note": "Earliest found mention of Gingrich and cross country at Stevens — two weeks before the formal organizing meeting (see slide 4492) — and the only clipping giving his athletic/educational background.",
-    "confidence_notes": "Found via full-text search of stevensarchives.contentdm.oclc.org (StevensNP01 item 4676, page 3 of compound object 4678), not the original Slides-deck pass. Source: https://stevensarchives.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmGetItemInfo/StevensNP01/4676/json. Excerpted from a longer multi-topic sports column; unrelated items (soccer, lacrosse, baseball practice notes) omitted per scope."
+    "notability_note": "The earliest mention found of Gingrich and cross country at Stevens, two weeks before the organizing meeting, and the only clipping that gives his athletic and educational background.",
+    "confidence_notes": "Excerpted from a longer multi-topic sports column; unrelated items (soccer, lacrosse, baseball practice notes) omitted."
   },
   {
     "deck": "cdm-search:StevensNP01",
@@ -2351,8 +2351,8 @@
     "transcription": "A short meeting was held last Wednesday at the gym of all those interested in the formation of a cross-country team. Professor Gingrich of the Language Department has had some experience in this sport, and he will act as mentor for the team.\n\nPractice will be held Tuesdays, Thursdays and Saturdays, with Professor Gingrich in charge. If sufficient interest is shown by the student body, this innovation may lead to the establishment of track as a regular varsity sport.",
     "summary": "The founding announcement of Stevens cross country: an organizing meeting names Language Department professor Gingrich as coach and sets a Tue/Thu/Sat practice schedule.",
     "notability": "notable_alumnus",
-    "notability_note": "This is the actual founding-meeting article for the program—establishes the coaches.json start_year of 1928 (previously recorded as approximately 1929 from later clippings only).",
-    "confidence_notes": "Found via full-text search of stevensarchives.contentdm.oclc.org (StevensNP01 item 4492, page 2 of compound object 4495), not the original Slides-deck pass. Source: https://stevensarchives.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmGetItemInfo/StevensNP01/4492/json."
+    "notability_note": "The founding meeting of the cross country program, in October 1928.",
+    "confidence_notes": null
   },
   {
     "deck": "cdm-search:StevensNP01",
@@ -2369,7 +2369,7 @@
     "summary": "A follow-up on the new interclass cross country program: Gingrich is targeting 20 candidates per class, with a path to varsity status and letters if the program proves itself against other colleges.",
     "notability": "other",
     "notability_note": null,
-    "confidence_notes": "This page's OCR interleaves two side-by-side newspaper columns (this article and an unrelated rifle-club item); reconstructed to the best readable order and a short illegible/uncertain bridge marked [...]. A second, cleaner article on the same page about a Nov. 24 interscholastic high-school meet is recorded separately (see the next entry, same source page). Found via full-text search, not the original Slides-deck pass. Source: https://stevensarchives.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmGetItemInfo/StevensNP01/4615/json."
+    "confidence_notes": "This page's OCR interleaves two side-by-side newspaper columns (this article and an unrelated rifle-club item); reconstructed to the best readable order and a short illegible/uncertain bridge marked [...]. A second, cleaner article on the same page about a Nov. 24 interscholastic high-school meet is recorded separately (see the next entry, same source page)."
   },
   {
     "deck": "cdm-search:StevensNP01",
@@ -2408,7 +2408,7 @@
     "transcription": "Chief Specialist Robert T. O'Keefe, well known sporting field figure in New Rochelle, and other Sound Shore areas, is now Director of the Cross Country and Indoor Track Teams, under the Navy's V-12 Program, as well as the baseball team. This latter team had a most successful season, beating Columbia 6 to 0.\n\nUpon graduation from Chief Specialist School, Norfolk, O'Keefe was assigned to Norfolk Training Station as a member of the Physical Training School, where he took part as a Platoon Commander in the Destroyer Escort School. Later he was transferred to the Armed Guard School, where he put out six gun crews a week.\n\nHe also umpired the Norfolk Training and Air Stations baseball teams. The Norfolk Teams were practically all major league, if not Double A ball players, and they opposed such teams as the Washington Senators, Baltimore Orioles, North Carolina, Pre Flight Baseball Club, Richmond, Norfolk and Portsmouth of the Piedmont League.—New Rochelle Std.-Star.",
     "summary": "A Stevens Indicator alumni-news item (reprinted from a New Rochelle paper) profiles Navy Chief Specialist Robert T. O'Keefe, the V-12 program's physical-training director at Stevens, covering his cross country/indoor track/baseball duties and prior Norfolk posting.",
     "notability": "notable_alumnus",
-    "notability_note": "Gives coaches.json's O'Keefe entry (coach_id 5) his full name and confirms he was Navy personnel assigned under the wartime V-12 program, not Stevens faculty — and that he also directed indoor track and baseball, not just cross country.",
-    "confidence_notes": "From the Stevens Indicator (alumni magazine), not the Stute student newspaper — different collection (StevensNP02) than the rest of this deck. Found via full-text search, not the original Slides-deck pass. OCR reads the source credit as 'New Rochelle Sid.-Star', almost certainly the New Rochelle Standard-Star. Source: https://stevensarchives.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmGetItemInfo/StevensNP02/14835/json. Unrelated alumni items sharing the same magazine page (Mallalieu '97, Buensod '07, Lockwood '99) omitted per scope."
+    "notability_note": "Gives Coach O'Keefe's full name, Robert T. O'Keefe, and shows he was Navy staff assigned under the wartime V-12 program rather than Stevens faculty. He also directed indoor track and baseball.",
+    "confidence_notes": "From the Stevens Indicator (alumni magazine), not the Stute student newspaper. OCR reads the source credit as 'New Rochelle Sid.-Star', almost certainly the New Rochelle Standard-Star. Unrelated alumni items sharing the same magazine page (Mallalieu '97, Buensod '07, Lockwood '99) omitted."
   }
 ]
