@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { athletes } from "@/lib/data";
-import { cardHonors, honorsFor, type CardHonor } from "@/lib/championships";
+import { cardHonors, honorsFor, type HonorLine } from "@/lib/championships";
 import { getAthlete, ogBests, ogInitials, ogPhotoUrl, ogYearLabel } from "@/lib/ogCard";
 import { BRAND, Brand, INK, MUTED } from "@/lib/ogParts";
 
@@ -17,7 +17,7 @@ const GOLD = "#e0a800";
 
 /** The honor's emblem: a gold trophy for a title, a red star for a school
  *  record, a medal for an All-American or NCAA qualifier. */
-function Emblem({ kind }: { kind: CardHonor["kind"] }) {
+function Emblem({ kind }: { kind: HonorLine["kind"] }) {
   const title = kind === "national" || kind === "title";
   const bg = title ? GOLD : BRAND;
   return (

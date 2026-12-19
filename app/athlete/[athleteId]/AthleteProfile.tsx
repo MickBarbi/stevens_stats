@@ -393,19 +393,19 @@ const AthleteProfile = ({
             <ul className="mt-3 flex flex-wrap gap-2" aria-label="Honors">
               {honors.summary.map((h, i) => (
                 <li
-                  key={h}
+                  key={h.text}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold ${
                     i === 0
                       ? "bg-brand text-brand-fg"
                       : "bg-brand-wash text-brand"
                   }`}
                 >
-                  {/Record/.test(h) ? (
+                  {h.kind === "record" ? (
                     <Star className="h-3.5 w-3.5 shrink-0" aria-hidden />
                   ) : (
                     <Trophy className="h-3.5 w-3.5 shrink-0" aria-hidden />
                   )}
-                  {h}
+                  {h.text}
                 </li>
               ))}
             </ul>
@@ -417,22 +417,17 @@ const AthleteProfile = ({
               <span className="font-mono tabular-nums text-fg-muted">
                 PB {formatMark(headlinePB.mark, markKind(headline.event_id))}
               </span>
-              {headline.rank != null && (
-                <>
-                  {" · "}
-                  {headline.rank === 1 ? (
-                    <span className="font-semibold text-brand">School Record</span>
-                  ) : (
-                    <span className="text-fg-muted">#{headline.rank} all-time</span>
-                  )}
-                </>
+              {/* a school record is already in the honors row */}
+              {headline.rank != null && headline.rank > 1 && (
+                <span className="text-fg-muted"> · #{headline.rank} all-time</span>
               )}
             </p>
           )}
 
-          {specialties.length > 0 && (
+          {/* the other events they're known for (the headline's is just above) */}
+          {specialties.length > (headlinePB ? 1 : 0) && (
             <div className="mt-3 flex flex-wrap gap-2">
-              {specialties.slice(0, 4).map((s) => (
+              {specialties.slice(headlinePB ? 1 : 0, headlinePB ? 5 : 4).map((s) => (
                 <span key={s.event_id} className="chip">
                   {s.event_name}
                   {s.rank != null && <span className="text-fg-subtle">#{s.rank}</span>}

@@ -42,12 +42,15 @@ export type Honors = {
   allAmericans: ChampFinish[]; // top 8 in an NCAA final
   ncaa: ChampFinish[]; // every NCAA appearance
   schoolRecords: SchoolRecord[];
-  /** One-line honors, most impressive first: "2× MAC Champion", ... */
-  summary: string[];
+  /** The honors row, most impressive first: "School Record Holder · 1500m",
+   *  "2024 MAC Outdoor 1500m Champion", "11× Empire 8 Champion", ... */
+  summary: HonorLine[];
   /** The profile's Awards list: each title, record and All-American spelled
    *  out, then the athlete's own awards (athletes.json) that don't repeat one. */
   awards: Award[];
 };
+
+export type HonorLine = { kind: "national" | "record" | "aa" | "title" | "ncaa"; text: string };
 
 export type AwardKind = "national" | "record" | "aa" | "title" | "own";
 export type Award = { text: string; kind: AwardKind };
@@ -77,7 +80,7 @@ const awardKey = (t: string) =>
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
-const times = (n: number, what: string) => (n > 1 ? `${n}× ${what}` : what);
+const ts0 = (e: [string, ChampFinish[]]) => e[1][0];
 
 /** "School Record · 1500m (Outdoor)", one line per event: "(Indoor & Outdoor)"
  *  when they hold both. */
@@ -201,99 +204,80 @@ const buildHonors = (id: number): Honors => {
           relay: true,
         });
 
-  // The summary: national titles, school records, All-Americans, other titles
-  // by organisation, NCAA appearances.
-  const summary: string[] = [];
+  // The honors row (and the share card, which shows its first lines): one
+  // line per kind, most impressive first. A line spells its honor out when
+  // there are one or two ("2024 MAC Outdoor 1500m Champion") and counts them
+  // when there are more ("11× Empire 8 Champion"); only what a line counts is
+  // spelled out again in Awards, so nothing is said twice.
+  const summary: HonorLine[] = [];
+  const awards: Award[] = [];
+  const add = (kind: HonorLine["kind"], text: string) => summary.push({ kind, text });
+
   const natTitles = titles.filter((t) => t.meet.level === "national");
-  if (natTitles.length) summary.push(times(natTitles.length, "National Champion"));
-  if (schoolRecords.length)
-    summary.push(
-      schoolRecords.length > 1
-        ? `${schoolRecords.length}× School Record Holder`
-        : `School Record Holder · ${schoolRecords[0].event}`
-    );
-  if (allAmericans.length) summary.push(times(allAmericans.length, "All-American"));
-  const byOrg = new Map<string, number>();
-  for (const t of titles)
-    if (t.meet.level !== "national") byOrg.set(t.meet.org, (byOrg.get(t.meet.org) ?? 0) + 1);
-  for (const [org, n] of [...byOrg].sort(
-    (x, y) =>
-      LEVEL_ORDER[ORGS.find((o) => o.org === y[0])!.level] -
-        LEVEL_ORDER[ORGS.find((o) => o.org === x[0])!.level] || y[1] - x[1]
-  ))
-    summary.push(times(n, `${org} Champion`));
-  if (ncaa.length && !allAmericans.length) {
-    const meets = new Set(ncaa.map((f) => `${f.year}${f.meet.label}`)).size;
-    summary.push(times(meets, "NCAA Qualifier"));
+  if (natTitles.length <= 2) natTitles.forEach((t) => add("national", finishTitle(t)));
+  else {
+    add("national", `${natTitles.length}× National Champion`);
+    awards.push(...natTitles.map((t) => ({ text: finishTitle(t), kind: "national" as const })));
   }
 
-  const awards: Award[] = [
-    ...titles.filter((t) => t.meet.level === "national").map((t) => ({ text: finishTitle(t), kind: "national" as const })),
-    ...mergeRecords(schoolRecords).map((text) => ({ text, kind: "record" as const })),
-    ...allAmericans.filter((f) => f.place > 1).map((f) => ({ text: aaTitle(f), kind: "aa" as const })),
-    ...titles.filter((t) => t.meet.level !== "national").map((t) => ({ text: finishTitle(t), kind: "title" as const })),
-  ];
-  const have = new Set(awards.map((x) => awardKey(x.text)));
+  // school records count once per event (indoor and outdoor are one record)
+  const recEvents = [...new Set(schoolRecords.map((r) => r.event))];
+  if (recEvents.length > 0 && recEvents.length <= 2)
+    add("record", `School Record Holder · ${recEvents.join(" & ")}`);
+  else if (recEvents.length > 2) {
+    add("record", `School Record Holder · ${recEvents.length} events`);
+    awards.push(...mergeRecords(schoolRecords).map((text) => ({ text, kind: "record" as const })));
+  }
+
+  // every top-8 NCAA final, titles included; a lone All-American that's
+  // also the title needs no line of its own
+  const aaOnly = allAmericans.filter((f) => f.place > 1);
+  if (allAmericans.length === 1 && aaOnly.length === 1) add("aa", aaTitle(aaOnly[0]));
+  else if (allAmericans.length > 1) {
+    add("aa", `${allAmericans.length}× All-American`);
+    awards.push(...aaOnly.map((f) => ({ text: aaTitle(f), kind: "aa" as const })));
+  }
+
+  const others = titles
+    .filter((t) => t.meet.level !== "national")
+    .sort((x, y) => Number(x.relay) - Number(y.relay) || y.date.localeCompare(x.date));
+  const byOrg = new Map<string, ChampFinish[]>();
+  for (const t of others) byOrg.set(t.meet.org, [...(byOrg.get(t.meet.org) ?? []), t]);
+  if (others.length <= 2) others.forEach((t) => add("title", finishTitle(t)));
+  else
+    for (const [org, ts] of [...byOrg].sort(
+      (x, y) =>
+        LEVEL_ORDER[ts0(x).meet.level] - LEVEL_ORDER[ts0(y).meet.level] || y[1].length - x[1].length
+    )) {
+      if (ts.length === 1) add("title", finishTitle(ts[0]));
+      else {
+        add("title", `${ts.length}× ${org} Champion`);
+        awards.push(...ts.map((t) => ({ text: finishTitle(t), kind: "title" as const })));
+      }
+    }
+
+  if (ncaa.length && !allAmericans.length) {
+    const first = [...ncaa].sort((x, y) => x.date.localeCompare(y.date))[0];
+    const n = new Set(ncaa.map((f) => `${f.year}${f.meet.label}`)).size;
+    add("ncaa", n > 1 ? `${n}× NCAA Qualifier` : `${first.year} NCAA Qualifier · ${first.event}`);
+  }
+
+  // the athlete's own awards, unless the results already say them
+  const said = new Set(
+    [...summary.map((x) => x.text), ...awards.map((x) => x.text), ...titles.map(finishTitle)].map(awardKey)
+  );
   for (const own of a?.awards ?? []) {
-    if (have.has(awardKey(own))) continue;
+    if (said.has(awardKey(own))) continue;
     // "3x MAC Champion": already said by the titles when they add up to it
     const n = own.match(/^(\d+)\s*[x×]\s*(.+?)\s+champ(ion)?s?$/i);
-    if (n && (byOrg.get(ORGS.find((o) => o.re.test(n[2]))?.org ?? "") ?? 0) >= Number(n[1])) continue;
+    const org = ORGS.find((o) => n && o.re.test(n[2]))?.org;
+    if (n && org && (byOrg.get(org)?.length ?? 0) >= Number(n[1])) continue;
     awards.push({ text: own, kind: "own" });
   }
 
   return { finishes, titles, allAmericans, ncaa, schoolRecords, summary, awards };
 };
 
-export type CardHonor = { kind: "national" | "record" | "aa" | "title" | "ncaa"; text: string };
-
-/** The share card's honor lines, best first (at most `max`): a single title
- *  spelled out ("2024 MAC Outdoor 1500m Champion"), several counted
- *  ("3× MAC Champion"). */
-export const cardHonors = (h: Honors, max = 3): CardHonor[] => {
-  const out: CardHonor[] = [];
-  const nat = h.titles.filter((t) => t.meet.level === "national");
-  if (nat.length === 1) out.push({ kind: "national", text: finishTitle(nat[0]) });
-  else if (nat.length > 1) out.push({ kind: "national", text: `${nat.length}× National Champion` });
-
-  const recEvents = [...new Set(h.schoolRecords.map((r) => r.event))];
-  if (recEvents.length === 1) out.push({ kind: "record", text: `School Record · ${recEvents[0]}` });
-  else if (recEvents.length === 2)
-    out.push({ kind: "record", text: `School Records · ${recEvents[0]} & ${recEvents[1]}` });
-  else if (recEvents.length > 2)
-    out.push({ kind: "record", text: `School Records in ${recEvents.length} events` });
-
-  const aa = h.allAmericans.filter((f) => f.place > 1);
-  if (aa.length === 1)
-    out.push({ kind: "aa", text: `${aa[0].year} All-American · ${aa[0].event}` });
-  else if (aa.length > 1) out.push({ kind: "aa", text: `${aa.length}× All-American` });
-
-  const ncaa: CardHonor[] = [];
-  if (h.ncaa.length && !h.allAmericans.length) {
-    const first = [...h.ncaa].sort((x, y) => x.date.localeCompare(y.date))[0];
-    const n = new Set(h.ncaa.map((f) => `${f.year}${f.meet.label}`)).size;
-    ncaa.push({
-      kind: "ncaa",
-      text: n > 1 ? `${n}× NCAA Qualifier` : `${first.year} NCAA Qualifier · ${first.event}`,
-    });
-  }
-
-  // Titles fill the lines left: spelled out when they fit (individual events
-  // first), counted per conference when they don't.
-  const others = h.titles
-    .filter((t) => t.meet.level !== "national")
-    .sort((x, y) => Number(x.relay) - Number(y.relay) || y.date.localeCompare(x.date));
-  const slots = Math.max(1, max - out.length - ncaa.length);
-  if (others.length <= slots) out.push(...others.map((t) => ({ kind: "title" as const, text: finishTitle(t) })));
-  else {
-    const byOrg = new Map<string, ChampFinish[]>();
-    for (const t of others) byOrg.set(t.meet.org, [...(byOrg.get(t.meet.org) ?? []), t]);
-    for (const [org, ts] of [...byOrg].sort((x, y) => y[1].length - x[1].length))
-      out.push({
-        kind: "title",
-        text: ts.length === 1 ? finishTitle(ts[0]) : `${ts.length}× ${org} Champion`,
-      });
-  }
-  out.push(...ncaa);
-  return out.slice(0, max);
-};
+/** The share card's honor lines: the first `max` lines of the profile's
+ *  honors row, word for word. */
+export const cardHonors = (h: Honors, max = 3): HonorLine[] => h.summary.slice(0, max);

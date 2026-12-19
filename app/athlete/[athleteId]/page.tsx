@@ -52,7 +52,7 @@ export async function generateMetadata({
     .filter(Boolean)
     .join(" ");
   // Honors lead (they're what a link preview should say), then the bio.
-  const honors = honorsFor(a.athlete_id).summary.join(" · ");
+  const honors = honorsFor(a.athlete_id).summary.map((x) => x.text).join(" · ");
   const body = a.bio
     ? a.bio
     : `${name} — ${who}. Career bests, all-time team ranks, conference-standard ` +
