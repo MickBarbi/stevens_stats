@@ -5,6 +5,7 @@ import { sortedCoaches, sortedAlumni } from "@/lib/data";
 import { clippingDate, clippings, isHighlight, mentionCount } from "@/lib/archives";
 import { pageMetadata } from "@/lib/site";
 import PageHeader from "@/components/ui/PageHeader";
+import ShareButton from "@/components/ui/ShareButton";
 import Card from "@/components/ui/Card";
 import EmptyState from "@/components/ui/EmptyState";
 import HistoryJumpNav from "./HistoryJumpNav";
@@ -103,7 +104,10 @@ export default function HistoryPage() {
 
   return (
     <div className="space-y-10">
-      <PageHeader title="Program History" />
+      <PageHeader
+        title="Program History"
+        share={<ShareButton title="Stevens track & field history — Stevens Stats" />}
+      />
       <ArchiveCallout />
       <HistoryJumpNav />
 

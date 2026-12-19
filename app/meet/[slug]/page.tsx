@@ -6,6 +6,7 @@ import { allMeets, meetBySlug, relaysForMeet, type MeetResult, type RelayResult 
 import { formatMark, markKind } from "@/lib/format";
 import { SITE_URL, TEAM_NAME, pageMetadata } from "@/lib/site";
 import PageHeader from "@/components/ui/PageHeader";
+import ShareButton from "@/components/ui/ShareButton";
 import Badge from "@/components/ui/Badge";
 import AllTimeBadge from "@/components/AllTimeBadge";
 import JsonLd from "@/components/JsonLd";
@@ -148,7 +149,7 @@ export default async function MeetPage({
     <>
       <JsonLd data={jsonLd} />
 
-      <PageHeader title={meet.name} />
+      <PageHeader title={meet.name} share={<ShareButton title={`${meet.name} — Stevens Stats`} />} />
 
       <p className="-mt-3 mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-muted">
         <span>{longDate(meet.date)}</span>

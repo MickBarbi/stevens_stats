@@ -1,5 +1,6 @@
 "use client";
 
+import ShareButton from "@/components/ui/ShareButton";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
@@ -328,14 +329,17 @@ export default function CompareClient({
       <div className="flex items-center justify-between gap-3">
         <h1 className="page-title">Compare</h1>
         {bothPicked && (
-          <button
-            type="button"
-            onClick={() => setPair(bId, aId)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm text-fg-muted transition-colors hover:border-[color:var(--border-hover)] hover:text-fg"
-          >
-            <ArrowLeftRight className="h-4 w-4" aria-hidden />
-            Swap
-          </button>
+          <div className="flex gap-2">
+            <ShareButton title="Head to head — Stevens Stats" />
+            <button
+              type="button"
+              onClick={() => setPair(bId, aId)}
+              className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm text-fg-muted transition-colors hover:border-[color:var(--border-hover)] hover:text-fg"
+            >
+              <ArrowLeftRight className="h-4 w-4" aria-hidden />
+              Swap
+            </button>
+          </div>
         )}
       </div>
 

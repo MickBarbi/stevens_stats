@@ -8,6 +8,7 @@ import { CalendarOff } from "lucide-react";
 import type { EventInfo, Season } from "@/lib/data";
 import { formatMark, markKind, type MarkKind } from "@/lib/format";
 import PageHeader from "@/components/ui/PageHeader";
+import ShareButton from "@/components/ui/ShareButton";
 import EmptyState from "@/components/ui/EmptyState";
 import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
@@ -135,7 +136,7 @@ export default function ProgressionClient({ events }: { events: EventInfo[] }) {
 
   return (
     <div>
-      <PageHeader title="Team Progression">
+      <PageHeader title="Team Progression" share={<ShareButton title="Team progression — Stevens Stats" />}>
         <select
           value={eventId}
           onChange={(e) => changeEvent(Number(e.target.value))}

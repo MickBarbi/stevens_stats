@@ -3,6 +3,7 @@ import Link from "next/link";
 import { clippingDate, clippings, isHighlight } from "@/lib/archives";
 import { pageMetadata } from "@/lib/site";
 import PageHeader from "@/components/ui/PageHeader";
+import ShareButton from "@/components/ui/ShareButton";
 import ArchivesClient, { type ArchiveItem } from "./ArchivesClient";
 
 export const metadata: Metadata = pageMetadata({
@@ -42,7 +43,7 @@ export default function ArchivesPage() {
 
   return (
     <div>
-      <PageHeader title="From the Archives" />
+      <PageHeader title="From the Archives" share={<ShareButton title="From the Archives — Stevens Stats" />} />
       <p className="-mt-3 mb-6 max-w-2xl text-sm text-fg-muted">
         Stevens cross country and track &amp; field in the <i>Stute</i>, the
         student newspaper: {all.length} clippings from {all[0].year} to{" "}

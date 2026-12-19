@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import ShareButton from "@/components/ui/ShareButton";
 import { blogPosts, getPost } from "@/lib/data";
 import { FEED_TYPES, OG_IMAGE, SITE_NAME } from "@/lib/site";
 import Card from "@/components/ui/Card";
@@ -52,7 +53,10 @@ export default async function PostPage({
 
   return (
     <Card as="article" className="mx-auto max-w-3xl p-6 sm:p-8">
-      <h1 className="page-title">{post.title}</h1>
+      <div className="flex items-start justify-between gap-3">
+        <h1 className="page-title">{post.title}</h1>
+        <ShareButton title={`${post.title} — Stevens Stats`} />
+      </div>
       {post.subheading && <p className="mt-2 text-lg text-fg-muted">{post.subheading}</p>}
       <p className="mt-3 text-sm text-fg-subtle">
         {new Date(post.created_on).toLocaleDateString()}

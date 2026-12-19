@@ -12,8 +12,9 @@ export default function ShareButton({ title }: { title: string }) {
       try {
         await navigator.share({ title, url });
         return;
-      } catch {
-        // user cancelled — fall through to copy
+      } catch (e) {
+        // cancelled: done; anything else (unsupported data, no permission): copy instead
+        if ((e as Error)?.name === "AbortError") return;
       }
     }
     try {

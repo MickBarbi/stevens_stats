@@ -7,6 +7,7 @@ import { Trophy } from "lucide-react";
 import { seasonYearOf } from "@/lib/season";
 import type { TopTenList, TopTenEntry } from "@/lib/data";
 import PageHeader from "@/components/ui/PageHeader";
+import ShareButton from "@/components/ui/ShareButton";
 import EmptyState from "@/components/ui/EmptyState";
 import { clubRecords, CLUB_SURFACES } from "@/lib/clubRecords";
 import { recordsHref, type RecordsGender, type RecordsView } from "@/lib/recordsPath";
@@ -96,7 +97,14 @@ export default function RecordsClient({
 
   return (
     <div>
-      <PageHeader title={season === "club" ? "CPR Club Records" : "Top 10"}>
+      <PageHeader
+        title={season === "club" ? "CPR Club Records" : "Top 10"}
+        share={
+          <ShareButton
+            title={`${season === "club" ? "CPR club records" : `Stevens all-time top 10, ${season}`} (${gender === "f" ? "women" : "men"}) — Stevens Stats`}
+          />
+        }
+      >
         <select
           aria-label="Gender"
           className="field-select"

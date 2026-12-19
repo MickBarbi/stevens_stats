@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Info } from "lucide-react";
 import { SPORT_LABEL, clippingById, clippingDate, clippingSource, clippings } from "@/lib/archives";
 import { SITE_URL, pageMetadata } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
+import ShareButton from "@/components/ui/ShareButton";
 import Card from "@/components/ui/Card";
 
 export function generateStaticParams() {
@@ -110,18 +111,21 @@ export default async function ClippingPage({
         From the Archives
       </Link>
 
-      <article>
-        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-fg-subtle">
-          <span>{clippingDate(c)}</span>
-          {SPORT_LABEL[c.sport] && <span>· {SPORT_LABEL[c.sport]}</span>}
-          <span>
-            · <i>{source.paper}</i>
-          </span>
-          {KIND[c.notability] && (
-            <span className="rounded-full border border-current px-1.5 py-px text-[0.65rem] font-bold uppercase leading-none tracking-wide text-brand">
-              {KIND[c.notability]}
+      <article className="[overflow-wrap:anywhere]">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-fg-subtle">
+            <span>{clippingDate(c)}</span>
+            {SPORT_LABEL[c.sport] && <span>· {SPORT_LABEL[c.sport]}</span>}
+            <span>
+              · <i>{source.paper}</i>
             </span>
-          )}
+            {KIND[c.notability] && (
+              <span className="rounded-full border border-current px-1.5 py-px text-[0.65rem] font-bold uppercase leading-none tracking-wide text-brand">
+                {KIND[c.notability]}
+              </span>
+            )}
+          </div>
+          <ShareButton title={`${c.headline} (${c.year}) — From the Archives`} />
         </div>
         <h1 className={`mt-2 text-2xl font-bold leading-tight text-fg sm:text-3xl ${c.headline_added ? "italic" : ""}`}>
           {c.headline}
