@@ -6,6 +6,11 @@ import Badge from "@/components/ui/Badge";
 import AllTimeBadge from "@/components/AllTimeBadge";
 import Place from "@/components/ui/Place";
 import EmptyState from "@/components/ui/EmptyState";
+import ShowMore from "@/components/ui/ShowMore";
+
+// A day's results show this many rows; the rest wait behind "Show N more"
+// (a big meet is 100+ rows, and the recap card above already sums it up).
+const FIRST_ROWS = 12;
 
 const dateLabel = (iso: string) =>
   new Date(iso + "T00:00:00").toLocaleDateString(undefined, {
@@ -82,8 +87,9 @@ export default function LatestResults() {
             )}
           </h3>
 
+          <ShowMore hidden={Math.max(0, g.items.length - FIRST_ROWS)}>
           <ul className="overflow-hidden rounded-card border border-border bg-surface-raised sm:grid sm:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
-            {g.items.map((r) => {
+            {g.items.map((r, i) => {
               const kind = markKind(r.event_id);
               const name = `${
                 r.athlete.nickname ? r.athlete.nickname : r.athlete.first_name
@@ -133,6 +139,8 @@ export default function LatestResults() {
                   key={r.performance_id}
                   className={`flex flex-col gap-0.5 border-b border-border px-4 py-2.5 last:border-0 sm:col-span-full sm:grid sm:grid-cols-subgrid sm:items-baseline sm:gap-x-4 sm:gap-y-0 ${
                     r.is_personal_best ? "feed-pb" : ""
+                  } ${i >= FIRST_ROWS ? "show-more-extra" : ""} ${
+                    i === FIRST_ROWS - 1 && g.items.length > FIRST_ROWS ? "show-more-last" : ""
                   }`}
                 >
                   {/* line 1 (mobile) / the whole row (desktop, via `contents`) */}
@@ -177,6 +185,7 @@ export default function LatestResults() {
               );
             })}
           </ul>
+          </ShowMore>
 
           {g.relays.length > 0 && (
             <ul className="mt-2 divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised">

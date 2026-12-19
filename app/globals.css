@@ -175,6 +175,14 @@
   }
 }
 
+/* <ShowMore>: rows past the first few wait for "Show N more" */
+.show-more:not([data-open]) .show-more-extra {
+  display: none !important;
+}
+.show-more:not([data-open]) .show-more-last {
+  border-bottom-width: 0;
+}
+
 @utility feed-pb {
   /* A fresh personal best gets a green bar on its left edge. No fill: on
      the home feed half the rows can be PBs, and a tinted half stops

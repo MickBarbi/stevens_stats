@@ -22,6 +22,9 @@ export default function HomePage() {
 
   return (
     <div className="space-y-10">
+      {/* the page's one h1, for screen readers and outlines; the visible
+          sections below are h2s */}
+      <h1 className="sr-only">Stevens Track &amp; Field: results, records and schedule</h1>
       {/* this season's school records lead (hides itself when there are none) */}
       <RecordsStrip />
 
@@ -63,7 +66,7 @@ export default function HomePage() {
       )}
 
       <section id="latest-results" className="scroll-mt-[calc(104px+env(safe-area-inset-top))]">
-        <PageHeader title="Latest Results" />
+        <PageHeader title="Latest Results" as="h2" />
         <LatestResults />
         <p className="mt-4 text-sm">
           <Link href="/meet" className="text-link hover:underline">
