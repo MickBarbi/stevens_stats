@@ -9,8 +9,5 @@ repo-settings writes through its proxy; Vercel settings need the dashboard).
 - [ ] **GitHub → repo "About" → Topics:** remove `prisma`, `sql-server`,
       `full-stack`; add `track-and-field`, `tfrrs`, `web-scraping`,
       `static-site`, `github-actions`, `pwa`.
-- [ ] **Vercel → Project → Settings → Domains:** make `stevens-stats.com` the
-      primary domain and have `www.stevens-stats.com` redirect to it. Today
-      it's the other way round, while the site's canonical URLs, sitemap and
-      share cards all say `stevens-stats.com` (`lib/site.ts`), so every
-      official address points at a redirect.
+- [x] **Vercel → Project → Settings → Domains:** `stevens-stats.com` is the
+      primary domain and `www` redirects to it. Done.

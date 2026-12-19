@@ -32,6 +32,11 @@ knowing the events). See `README.md` for the full picture.
   `data/README.md`.
 - A "career best" is a `performances.json` row with an `is_*_best` flag (no
   separate bests table).
+- Each result carries its finishing `place` and `round` (from the athlete's
+  TFRRS "Meet Results" tab). Championship titles, All-Americans and school
+  records (the profile's honors, Awards and Championships list, and the share
+  card) come from `lib/championships.ts`; which meets are championships is in
+  `lib/champMeet.ts`.
 - Mark display: `lib/format.ts`. Photos: `lib/photo.ts` (Cloudinary,
   public_id = TFRRS id).
 - Old DB/Prisma API routes are parked in `archive/` (excluded from the build);

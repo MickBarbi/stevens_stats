@@ -40,8 +40,8 @@ top-ten lists · results refreshed automatically every weekend.
 - **Home**: this season's school records and top-10 count first, then the
   next meet (dates, place, a countdown that rolls on by itself) and a recap
   of the latest meet weekend (totals, up to five standouts: school records,
-  top-10 marks, first qualifiers, biggest PB jumps, plus Stevens Athletics'
-  write-ups). Then the latest meets
+  championship titles, top-10 marks, first qualifiers, biggest PB jumps, plus
+  Stevens Athletics' write-ups). Then the latest meets
   with every athlete's result and PB / SB / school-record / "#N all-time"
   badges (a new top-10 mark is badged as soon as it's scraped, before it's on
   the hand-kept list), and "on this day" moments from past seasons.
@@ -49,15 +49,20 @@ top-ten lists · results refreshed automatically every weekend.
   class year and gender, with each athlete's specialties and a marker when
   their latest result was a best.
 - **Athlete profiles**: a player card (photo, class year or alumni status,
-  headline event with PB and all-time rank), a tile per event with indoor /
+  honors at a glance, headline event with PB and all-time rank, and Awards:
+  every conference / regional / national title, All-American and school
+  record spelled out, plus the athlete's own awards), a Championships list
+  (every MAC, Empire 8, CTC, ECAC, AARTFC and NCAA finish, with places and
+  medals), a tile per event with indoor /
   outdoor / season bests and all-time ranks (relays too: the fastest team
   they ran on and its all-time place), and time-scaled progression charts
   that show how long each improvement took. A meet-by-meet results log by
-  season (latest open), with PBs and how much they improved, SBs, "#N
+  season (latest open), with places, PBs and how much they improved, SBs, "#N
   all-time" marks, this season's MAC / AARTFC qualifiers, their relays (leg,
   teammates, all-time place), and an event filter.
   Prev / next through the roster, share and compare buttons, and a generated
-  social-share card per athlete. Current athletes have their own RSS feed of
+  social-share card per athlete (photo, honors, top three PBs with all-time
+  ranks). Current athletes have their own RSS feed of
   results (`/athlete/<id>/feed.xml`).
 - **Events**: season and all-time leaderboards for every event, indoor and
   outdoor, with all-time team ranks, banked-track markers, and the MAC / AARTFC
@@ -67,8 +72,9 @@ top-ten lists · results refreshed automatically every weekend.
 - **Meets**: this season's schedule from stevensducks.com (finished meets
   link to their results and write-ups) with a calendar feed to subscribe to
   (`/schedule.ics`), then every meet Stevens has results for on TFRRS, each
-  with results by event, the relays (team, round, place, the four runners)
-  and badges for bests.
+  with results by event and place, the relays (team, round, place, the four
+  runners) and badges for bests; championships are tagged and their share
+  cards lead with the titles.
 - **Relays** (from TFRRS meet pages, `data/relays.json`) also show in the home
   recap and latest results. All-time places follow the lists' rule: one team
   per season (indoor and outdoor apart), the season's fastest, whoever ran.
@@ -257,8 +263,8 @@ Next up, in order (best value for the effort first):
 4. Real brand assets to replace the placeholders
    ([`docs/BRAND_ASSETS.md`](docs/BRAND_ASSETS.md)).
 
-Also possible: places (1st, 3rd in heat) on results, which the scraper
-doesn't save yet.
+Also possible: cross country places and titles (the athlete pages list XC
+results with places too; part of item 1).
 
 ## Author
 
