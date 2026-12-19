@@ -1,6 +1,5 @@
 {
   "_doc": "Hand corrections build_archives.py applies to the batches before building data/archives.json. The batches stay as transcribed; fixes to how clippings are cut up go here. Clippings are addressed by deck + slide (+ headline_starts when a slide holds more than one). Applied in order: split, merge, drop.",
-
   "split": [
     {
       "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -15,24 +14,85 @@
         "notability_note": "Gennert's hammer throw of 134 feet was his third new Stevens record of the season.",
         "confidence_notes": null
       }
+    },
+    {
+      "deck": "Stevens XCTF Stute Archives 1920-1970",
+      "slide": 63,
+      "at": "Rutherford, by virtue",
+      "reason": "The Rutherford paragraphs are the end of a separate interscholastic-run article printed in the column beside 'Rutgers Wins Cross Country Run in Dark'.",
+      "new": {
+        "headline": "Interscholastic cross country cup",
+        "meet_or_event": "Stevens interscholastic cross country run",
+        "summary": "The closing paragraphs of a separate 1929 report on the Stevens interscholastic cross country run: Rutherford High School's win gave it two legs on the cup, one short of keeping it permanently.",
+        "notability": "routine",
+        "notability_note": null,
+        "confidence_notes": "The end of a separate article: the beginning of it is not in the deck's crops. Split from the Rutgers report it had been joined to; the '* * *' divider is printed between its paragraphs."
+      }
     }
   ],
-
   "merge": [
-    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 14, "from": 15 },
-    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 19, "from": 20 },
-    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 21, "from": 22 },
-    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 34, "from": 35 },
-    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 39, "from": 40 },
-    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 47, "from": 48 },
-    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 51, "from": 52 },
-    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 54, "from": 55 },
-    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 58, "from": 59 },
-    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 66, "from": 67 },
-    { "deck": "Stevens XCTF Stute Archives Pre-1920", "into": 78, "from": 79, "from_headline_starts": "TRACK TEAM LOSES" },
-    { "deck": "Stevens XCTF Stute Archives 2000", "into": 18, "from": 19 }
+    {
+      "deck": "Stevens XCTF Stute Archives Pre-1920",
+      "into": 14,
+      "from": 15
+    },
+    {
+      "deck": "Stevens XCTF Stute Archives Pre-1920",
+      "into": 19,
+      "from": 20
+    },
+    {
+      "deck": "Stevens XCTF Stute Archives Pre-1920",
+      "into": 21,
+      "from": 22
+    },
+    {
+      "deck": "Stevens XCTF Stute Archives Pre-1920",
+      "into": 34,
+      "from": 35
+    },
+    {
+      "deck": "Stevens XCTF Stute Archives Pre-1920",
+      "into": 39,
+      "from": 40
+    },
+    {
+      "deck": "Stevens XCTF Stute Archives Pre-1920",
+      "into": 47,
+      "from": 48
+    },
+    {
+      "deck": "Stevens XCTF Stute Archives Pre-1920",
+      "into": 51,
+      "from": 52
+    },
+    {
+      "deck": "Stevens XCTF Stute Archives Pre-1920",
+      "into": 54,
+      "from": 55
+    },
+    {
+      "deck": "Stevens XCTF Stute Archives Pre-1920",
+      "into": 58,
+      "from": 59
+    },
+    {
+      "deck": "Stevens XCTF Stute Archives Pre-1920",
+      "into": 66,
+      "from": 67
+    },
+    {
+      "deck": "Stevens XCTF Stute Archives Pre-1920",
+      "into": 78,
+      "from": 79,
+      "from_headline_starts": "TRACK TEAM LOSES"
+    },
+    {
+      "deck": "Stevens XCTF Stute Archives 2000",
+      "into": 18,
+      "from": 19
+    }
   ],
-
   "drop": [
     {
       "deck": "Stevens XCTF Stute Archives 1920-1970",

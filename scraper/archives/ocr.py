@@ -75,7 +75,7 @@ def locate_one(c: dict) -> dict:
     """Best-matching page for a clipping: share of its word 3-grams found."""
     try:
         pages = issue_pages(c["date"])
-    except SystemExit:
+    except (SystemExit, ValueError):  # no issue that day, or a month-only date
         return {"id": c["id"], "error": "no issue on that date"}
     target = grams([w for w in words(c["transcription"]) if len(w) > 1])
     best = None

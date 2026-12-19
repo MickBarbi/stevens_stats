@@ -2559,7 +2559,12 @@
     "summary": "A brief notice describes R. Brown and Jit Nicoll leading cross-country candidates through a graduated training method.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Short cross-country notice; no headline is present in the supplied crop."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 2852,
+      "page": 2850,
+      "page_no": 5
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -2626,6 +2631,11 @@
     "summary": "An editorial reflects on the abandoned cross-country season, attributing it to young runners, poor facilities, and lack of A.A. support, while expressing hope for a better effort next year and pivoting to a track-practice recruiting pitch.",
     "notability": "other",
     "notability_note": "A retrospective editorial on the discontinued first cross-country season, closing out the pre-1920 archive.",
-    "confidence_notes": "Cross-country editorial excerpt. The final crop continues into an unrelated discussion of cheering; that unrelated material is omitted per the source note."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 2787,
+      "page": 2785,
+      "page_no": 5
+    }
   }
 ]

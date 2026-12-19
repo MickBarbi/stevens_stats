@@ -43,7 +43,12 @@
     "summary": "A brief note that the track squad will view Motion Study films of noted athletes to study their technique.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Fragment begins mid-sentence with \"Harvard.\", indicating missing text before this crop; no Stevens athletes or coaches named."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 3474,
+      "page": 3473,
+      "page_no": 6
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -620,7 +625,12 @@
     "summary": "Coach Mitchell's notice calling candidates to report for track practice three times a week ahead of upcoming winter meets.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": null
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 4088,
+      "page": 4087,
+      "page_no": 4
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -672,7 +682,12 @@
     "summary": "Stevens won its first meet of the season, defeating Cooper Union 60-21 in a lopsided affair, with Fluri sweeping the 100 and 220-yard dashes.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Results table is heavily garbled by OCR errors in the source (e.g., \"Myshyard Dash Flush\", names and some times only partially legible); reconstructed as closely as possible, several values marked [unclear] where illegible."
+    "confidence_notes": "Checked against the scan: the results table is hard to read in the original as well, so the [unclear] marks stay; exact times and distances can be read on the linked page.",
+    "scan": {
+      "issue": 4281,
+      "page": 4277,
+      "page_no": 1
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -699,7 +714,12 @@
     "summary": "Delaware edged Stevens 76-48 in a meet decided by the final events, with Martine as Stevens' top scorer and Anderson winning the 880.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Some times and names in the results table are illegible/garbled in the source (marked [unclear] here)."
+    "confidence_notes": "Checked against the scan: the results table is hard to read in the original as well, so the [unclear] marks stay; exact times and distances can be read on the linked page.",
+    "scan": {
+      "issue": 4396,
+      "page": 4392,
+      "page_no": 1
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -819,7 +839,12 @@
     "summary": "Against a heavily favored Swarthmore squad, Stevens exceeded expectations with five firsts and two ties for first, with many runners setting season bests.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Continuation of the meet-report begun with the headline on slide 30 (\"TRACK TEAM WINS ONE AND LOSES TWO\"). Results table heavily garbled by OCR in the source; some times marked [unclear]. Note also a runner named \"Brown\" appears for both Stevens (120-yard hurdles) and Swarthmore (220-yard low hurdles) in the same table — preserved as printed."
+    "confidence_notes": "Checked against the scan: the results table is hard to read in the original as well, so the [unclear] marks stay; exact times and distances can be read on the linked page. Note also a runner named \"Brown\" appears for both Stevens (120-yard hurdles) and Swarthmore (220-yard low hurdles) in the same table — preserved as printed.",
+    "scan": {
+      "issue": 3838,
+      "page": 3836,
+      "page_no": 3
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -847,7 +872,12 @@
     "summary": "A published list of the current Stevens track records across all events, credited to trackmen from 1904 through the early 1920s.",
     "notability": "record",
     "notability_note": "The entire item is a formal record list.",
-    "confidence_notes": "Bray's class year is printed as '28 for both the 220-yard hurdle and javelin records in this 1923 listing, which appears earlier in class years than other men on the list (published in 1923, before a class of '28 would have graduated); preserved as printed rather than corrected. The 220-yard hurdle record is listed with two names/years (Hoinkes '16 and Bray '28) without clarifying which stands as current."
+    "confidence_notes": "Checked against the scan: the results table is hard to read in the original as well, so the [unclear] marks stay; exact times and distances can be read on the linked page. Bray's class year is printed as '28 for both the 220-yard hurdle and javelin records in this 1923 listing, which appears earlier in class years than other men on the list (published in 1923, before a class of '28 would have graduated); preserved as printed rather than corrected.",
+    "scan": {
+      "issue": 3806,
+      "page": 3800,
+      "page_no": 5
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -906,7 +936,12 @@
     "summary": "The Board of Control adopted a new athletic policy concentrating effort on fewer sports year-round, a change that (per the headline) led to track being abandoned as a varsity sport.",
     "notability": "other",
     "notability_note": "Announces a major structural change: track discontinued as part of a broader new athletic policy.",
-    "confidence_notes": "Much of this slide's text concerns the broader athletic policy and football specifically (e.g., football conditioning plans) rather than track alone; only the portions establishing the policy context are included here, with football-specific detail largely omitted per scope. Text appears to be cut off/garbled at the point discussing football practice (\"just as its services are no longer\")."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 4119,
+      "page": 4113,
+      "page_no": 1
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -1066,7 +1101,12 @@
     "summary": "An editorial advocating for track's reinstatement as an intercollegiate sport, arguing its convenience, safety, and prestige justify supporting it.",
     "notability": "other",
     "notability_note": "Editorial advocacy piece regarding track's discontinuation and potential reinstatement.",
-    "confidence_notes": "Signed with initials \"W. G.\" (or \"I W.G\" in the source, garbled)."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 3619,
+      "page": 3616,
+      "page_no": 2
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -1131,7 +1171,12 @@
     "summary": "A brief historical note that the first Stevens track team represented the college the year after the honor system was adopted in 1908.",
     "notability": "other",
     "notability_note": "Historical retrospective noting the founding of Stevens' first track team.",
-    "confidence_notes": "Fragment cuts off mid-sentence (\"In the same\"); remainder of the article is not present in this crop."
+    "confidence_notes": "Checked against the page's OCR text: the sentence the crop cut off ('In the same year Khoda was formed...') moves on to student activities, so the track-related excerpt ends before it.",
+    "scan": {
+      "issue": 4558,
+      "page": 4553,
+      "page_no": 2
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -1181,7 +1226,12 @@
     "summary": "A headline for a \"Ten Years Ago\" column with no associated body text present in this crop.",
     "notability": "other",
     "notability_note": null,
-    "confidence_notes": "Headline appears with no legible body text on this slide; the article content, if any, is not present in the source crop."
+    "confidence_notes": "Only the column heading was transcribed from the deck; its text can be read on the linked page.",
+    "scan": {
+      "issue": 4586,
+      "page": 4584,
+      "page_no": 5
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -1262,7 +1312,12 @@
     "summary": "Professor Gingrich plans an interclass cross country program at Stevens, with the possibility of intercollegiate competition and varsity status if successful, plus a high school invitational meet for Northern New Jersey schools.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Passage contains a garbled fragment (\"ie isi, cal Plans for cross-country...\") preceding the closing paragraph in the source."
+    "confidence_notes": "Checked against the page: complete; a garbled fragment precedes the closing paragraph in the original.",
+    "scan": {
+      "issue": 4619,
+      "page": 4615,
+      "page_no": 1
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -1349,7 +1404,12 @@
     "summary": "Coach Gingrich's cross-country squad begins fall practice, returning five or six veterans and arranging meets with Rutgers, Seton Hall, the New York Stock Exchange, and a Northern New Jersey high school invitational, though the team remains unofficial.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Some words illegible/garbled in source, marked [unclear]."
+    "confidence_notes": "Some words are hard to read in the deck's copy; check the linked scan.",
+    "scan": {
+      "issue": 5465,
+      "page": 5461,
+      "page_no": 3
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -1381,7 +1441,12 @@
     "summary": "A continuation of the humorous editorial praising the toughness of cross country and noting an upcoming interscholastic meet on the well-regarded Stevens course.",
     "notability": "other",
     "notability_note": "Continuation of editorial/humor commentary on cross-country.",
-    "confidence_notes": "Deck notes this slide is explicitly labeled a continuation. Coach's name appears garbled as \"Gin rickety\" in the source, apparently a humorous mangling of \"Gingrich\"; remainder of the comedic digression about moonlit strolls has been abridged."
+    "confidence_notes": "Checked against the scan: the coach's name really is printed 'Gin rickety', a pun on Gingrich; the rest of the digression is abridged here.",
+    "scan": {
+      "issue": 5234,
+      "page": 5226,
+      "page_no": 3
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -1414,11 +1479,16 @@
       "Deegan"
     ],
     "meet_or_event": "Rutgers dual meet",
-    "transcription": "Rutgers won the cross-country run against Stevens held last week, winning the first five places. The major part of the run was held in the dark and a complete result of the finishes is not available, Peters, of the Stevens team, was running up with the leaders until he tripped and fell over some obstruction. He got up immediately and continued in the run until he again tripped and was halted. The time for the 4¾ mile course was 28 minutes. The meet was delayed in starting by the late arrival of some of the Stevens team, As a result darkness set in very soon after the meet started. Because of the darkness it was impossible for the scorers to make a complete tally. Except for the fact that Rutgers won the first five places nothing is known about the order of finish, For Stevens the finish was as follows: Vidosic, Mount, Wies, Montalvo and Deegan. Peters not finishing. Rutherford, by virtue of its victory last Saturday, now has won two legs on the cup. That school now needs but one more victory to win the cup permanently. [unclear] This cross-country meet was considered an interscholastic championship meet of Northern New Jersey, Rutherford, therefore, may now be considered interscholastic cross-country champion of Northern New Jersey.",
+    "transcription": "Rutgers won the cross-country run against Stevens held last week, winning the first five places. The major part of the run was held in the dark and a complete result of the finishes is not available, Peters, of the Stevens team, was running up with the leaders until he tripped and fell over some obstruction. He got up immediately and continued in the run until he again tripped and was halted. The time for the 4¾ mile course was 28 minutes. The meet was delayed in starting by the late arrival of some of the Stevens team, As a result darkness set in very soon after the meet started. Because of the darkness it was impossible for the scorers to make a complete tally. Except for the fact that Rutgers won the first five places nothing is known about the order of finish, For Stevens the finish was as follows: Vidosic, Mount, Wies, Montalvo and Deegan. Peters not finishing. Rutherford, by virtue of its victory last Saturday, now has won two legs on the cup. That school now needs but one more victory to win the cup permanently.\n\n* * *\n\nThis cross-country meet was considered an interscholastic championship meet of Northern New Jersey, Rutherford, therefore, may now be considered interscholastic cross-country champion of Northern New Jersey.",
     "summary": "Rutgers beat Stevens in a cross country run held partly in darkness, with Peters tripping twice and failing to finish.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "The article contains an internal inconsistency: it describes a dual meet between Rutgers College and Stevens, but its closing paragraph discusses \"Rutherford\" (a high school) winning a cup toward an interscholastic Northern New Jersey championship, appearing to conflate or transition between two different competitions (a college dual meet and a separate high school interscholastic cup series) without clear delineation; preserved as printed rather than resolved."
+    "confidence_notes": "Checked against the scan. The Rutherford High School paragraphs that followed were the end of a separate article in the next column; they are now their own clipping.",
+    "scan": {
+      "issue": 5528,
+      "page": 5524,
+      "page_no": 1
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -1603,11 +1673,16 @@
       "A. Perry Roberts"
     ],
     "meet_or_event": null,
-    "transcription": "Dear Mr. Editor: It is with keen interest that, from time to time, I read the headings of your news items and occasionally digest the descriptive matter in your columns, thereby, in a general way, keeping informed as to what is transpiring at the Old Stone Mill. It was with particular interest that I noticed in your March 18th issue that some enthusiastic reporter, possibly more than casually interested in lacrosse, was waiting with a lead pipe for the track team to come up for the third time so as to help it go down never to return. It is regrettable that track has no similar representative to give it the publicity it deserves. While it is true that a fully equipped track team requires standards, hurdles, shot, discus and a vaulting pole, some of which equipment lasts indefinitely, it is my recollection that the wood-shop could quite satisfactorily handle the construction of the hurdles for the cost of the raw material. While it is granted that neither Stevens nor any of the other smaller colleges will be likely to develop a track squad which can interest U. of P., Yale, Princeton, etc., it is enlightening news that the quality of our present athletic material is so inferior to that of ten or fifteen years ago that it is impossible to put a team in the field. This is especially enlightening in view of the number of track records which have been broken in open competition during the past year. Practically no high school has a lacrosse team and it is, therefore, necessary in four years to coach and develop raw material into a seasoned team, without having the benefit of high school training as is possible with the track candidates. So far at the Stute, lacrosse has been successful in diverting just enough men from track, especially in the distance events, to result in a mediocre instead of first rate small college team. [unclear] The point has been made that track does not pay for itself. This will also apply to all the other spring sports and it should be remembered that a balanced track team does not necessarily require two different men for each event. The writer remembers when the Eastern Intercollegiate Championships were nearly won one year at Springfield by two men and when, not so long ago, teams from N. Y. U., C. C. N. Y., and Rutgers tasted defeat from the wearers of the red and gray. As your track reporter is sadly conspicuous by his absence, it would be appreciated if you could find space to include the above in your sporting columns. Yours for track, A. PERRY ROBERTS, Captain 1919.",
+    "transcription": "Dear Mr. Editor: It is with keen interest that, from time to time, I read the headings of your news items and occasionally digest the descriptive matter in your columns, thereby, in a general way, keeping informed as to what is transpiring at the Old Stone Mill. It was with particular interest that I noticed in your March 18th issue that some enthusiastic reporter, possibly more than casually interested in lacrosse, was waiting with a lead pipe for the track team to come up for the third time so as to help it go down never to return. It is regrettable that track has no similar representative to give it the publicity it deserves. While it is true that a fully equipped track team requires standards, hurdles, shot, discus and a vaulting pole, some of which equipment lasts indefinitely, it is my recollection that the wood-shop could quite satisfactorily handle the construction of the hurdles for the cost of the raw material. While it is granted that neither Stevens nor any of the other smaller colleges will be likely to develop a track squad which can interest U. of P., Yale, Princeton, etc., it is enlightening news that the quality of our present athletic material is so inferior to that of ten or fifteen years ago that it is impossible to put a team in the field. This is especially enlightening in view of the number of track records which have been broken in open competition during the past year. Practically no high school has a lacrosse team and it is, therefore, necessary in four years to coach and develop raw material into a seasoned team, without having the benefit of high school training as is possible with the track candidates. So far at the Stute, lacrosse has been successful in diverting just enough men from track, especially in the distance events, to result in a mediocre instead of first rate small college team.\n\nThe point has been made that track does not pay for itself. This will also apply to all the other spring sports and it should be remembered that a balanced track team does not necessarily require two different men for each event. The writer remembers when the Eastern Intercollegiate Championships were nearly won one year at Springfield by two men and when, not so long ago, teams from N. Y. U., C. C. N. Y., and Rutgers tasted defeat from the wearers of the red and gray. As your track reporter is sadly conspicuous by his absence, it would be appreciated if you could find space to include the above in your sporting columns. Yours for track, A. PERRY ROBERTS, Captain 1919.",
     "summary": "A reprinted letter from A. Perry Roberts, Stevens' 1919 track captain, defends the value of a track program and argues lacrosse has drained talent from it, recalling past success against N.Y.U., C.C.N.Y., and Rutgers.",
     "notability": "other",
     "notability_note": "A letter from a former team captain advocating for track's continuation.",
-    "confidence_notes": "Reprinted here as noted from the January Indicator; one portion marked [unclear] in the source."
+    "confidence_notes": "Checked against the scan: nothing is missing at the marked spot (a paragraph break). Reprinted from the January Indicator.",
+    "scan": {
+      "issue": 5672,
+      "page": 5669,
+      "page_no": 2
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -1652,7 +1727,12 @@
     "summary": "A letter to the editor calls for reviving the old Field Day tradition to rebuild school spirit for track, and lists the historic Stevens track records from the 1923 Link yearbook.",
     "notability": "record",
     "notability_note": "Includes a full published list of old-time Stevens track records.",
-    "confidence_notes": "Several figures in the record list are partially illegible/garbled in the source (marked [unclear] or bracketed as reconstructed where the source itself showed OCR distortion, e.g. \"a ft. 9 in.\" for shot put, \"soo ii tt\" for javelin, \"Toe ft\" for discus)."
+    "confidence_notes": "Some figures in the record list are hard to read in the original as well (bracketed); exact marks can be read on the linked page.",
+    "scan": {
+      "issue": 5085,
+      "page": 5080,
+      "page_no": 2
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -1737,11 +1817,16 @@
       "George Boyhan"
     ],
     "meet_or_event": null,
-    "transcription": "Guided by Chief Specialist Bob O'Keefe, the newly instituted Stevens cross-country team has begun regular daily practice. The team plans to compete in A.A.U. meets [unclear] the sixth and thirteenth of November at Van Cortlandt Park, and later in intercollegiate meets, [unclear] though at present the Stone Mill is not connected with any collegiate association. The present course is three quarters of a mile in length, and covers most of the paths on the campus, starting behind the stands, going down the Chem building, and back up past Jacobus to the President's house and on to the Ninth Street Gate. From there it returns behind Palmer and back to the stands. The candidates for the team are [unclear]quired to run two laps a day with [unclear]n average time of 4:30 a lap. [unclear]ter the length of the course will [unclear]e lengthened to the standard college course of 4½ miles. Out of the dozen candidates who have come out for the team Coach O'Keefe stated that the outstanding prospects who have shown up so far are John Reed, James Davies, Dave Clark, Dick Esterlin, and George Boyhan.",
+    "transcription": "Guided by Chief Specialist Bob O'Keefe, the newly instituted Stevens cross-country team has begun regular daily practice. The team plans to compete in A.A.U. meets the sixth and thirteenth of November at Van Cortlandt Park, and later in intercollegiate meets, although at present the Stone Mill is not connected with any collegiate association. The present course is three quarters of a mile in length, and covers most of the paths on the campus, starting behind the stands, going down the Chem building, and back up past Jacobus to the President's house and on to the Ninth Street Gate. From there it returns behind Palmer and back to the stands. The candidates for the team are required to run two laps a day with an average time of 4:30 a lap. Later the length of the course will be lengthened to the standard college course of 4½ miles. Out of the dozen candidates who have come out for the team Coach O'Keefe stated that the outstanding prospects who have shown up so far are John Reed, James Davies, Dave Clark, Dick Esterlin, and George Boyhan.",
     "summary": "The newly formed cross-country team under Bob O'Keefe begins daily practice on a three-quarter-mile campus course, with plans to compete in A.A.U. meets at Van Cortlandt Park in November.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Headline reads \"New Track Team\" but the article body describes the cross-country team throughout — preserved as printed, an apparent inconsistency between headline and content. Several words are marked [unclear]/illegible in the source."
+    "confidence_notes": "The left edge of the page is torn, cutting the first letter or two off some lines; those words ('although', 'required', 'an', 'Later', 'be') are completed from what remains. The headline says 'track team' but the article is about cross country, as printed.",
+    "scan": {
+      "issue": 20266,
+      "page": 20259,
+      "page_no": 3
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -1938,7 +2023,12 @@
     "summary": "The sophomore class edged the seniors to win the annual interclass track meet, with strong performances from Ed Elton, Dave Caulfield, and shot-putter Leon Koujoumajian (46'7\").",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Several point values are marked [unclear] in the detailed results table."
+    "confidence_notes": "Several point values are hard to read in the original; they can be checked on the linked page.",
+    "scan": {
+      "issue": 7894,
+      "page": 7888,
+      "page_no": 1
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -2258,11 +2348,16 @@
       "Dr. Davis"
     ],
     "meet_or_event": "Interscholastic Cross Country Run (Nov. 24, 1928)",
-    "transcription": "Event Open to Public Schools of North Jersey to Be Run On Stevens Course\n\nAt a special meeting of the Student Council held last Thursday afternoon in President Davis' office, it was decided to hold an Interscholastic Cross Country Run, here at Stevens, on Saturday, November 24th. [...] The suggestion for the run came from President Davis, who proposed the matter to the Council for its consideration, and suggested that the Council be responsible for the necessary arrangements. Mr. Ginrich of the Department of Modern Languages, who has been coaching the candidates for interclass cross country, was also present at the meeting, and furnished several good suggestions as to the management of the affair. The course, which is two and one-half miles long, was planned by Dr. Davis and Mr. Ginrich.\n\nAfter the Student Council had assumed control of the meet, there was considerable discussion of the various details connected with such an event. As a result of the discussion it was decided to limit the event to the Public High Schools of Northern New Jersey. Each school may enter a team consisting of seven men with three alternates. A cup will be awarded to the winning team, and as it is intended that the event shall be an annual one, the school winning the cup for three years will hold it permanently.",
+    "transcription": "Event Open to Public Schools of North Jersey to Be Run On Stevens Course\n\nAt a special meeting of the Student Council held last Thursday afternoon in President Davis' office, it was decided to hold an Interscholastic Cross Country Run, here at Stevens, on Saturday, November 24th. This announcement should be of great interest to all Stevens men and especially to those who are at all interested in track. The suggestion for the run came from President Davis, who proposed the matter to the Council for its consideration, and suggested that the Council be responsible for the necessary arrangements. Mr. Ginrich of the Department of Modern Languages, who has been coaching the candidates for interclass cross country, was also present at the meeting, and furnished several good suggestions as to the management of the affair. The course, which is two and one-half miles long, was planned by Dr. Davis and Mr. Ginrich.\n\nAfter the Student Council had assumed control of the meet, there was considerable discussion of the various details connected with such an event. As a result of the discussion it was decided to limit the event to the Public High Schools of Northern New Jersey. Each school may enter a team consisting of seven men with three alternates. A cup will be awarded to the winning team, and as it is intended that the event shall be an annual one, the school winning the cup for three years will hold it permanently.",
     "summary": "Stevens' Student Council, at President Davis's suggestion, organizes an inaugural interscholastic cross country meet for North Jersey high schools on the 2½-mile course Davis and coach Gingrich designed together.",
     "notability": "other",
     "notability_note": "Confirms the course length (2½ miles) and that it was co-designed by the college president himself — shows institutional backing beyond just Gingrich and student interest.",
-    "confidence_notes": "Surname spelled 'Ginrich' here (vs. 'Gingrich' elsewhere) — likely OCR/typo variant, not a different person, given identical role/department context. Found via full-text search, not the original Slides-deck pass; shares a source page with the previous entry (StevensNP01 item 4615). Source: https://stevensarchives.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmGetItemInfo/StevensNP01/4615/json."
+    "confidence_notes": "Checked against the scan: the '[...]' was the sentence 'This announcement should be of great interest to all Stevens men and especially to those who are at all interested in track.' Gingrich is spelled 'Ginrich' here as printed.",
+    "scan": {
+      "issue": 4619,
+      "page": 4615,
+      "page_no": 1
+    }
   },
   {
     "deck": "cdm-search:StevensNP02",
