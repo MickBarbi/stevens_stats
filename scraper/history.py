@@ -12,6 +12,8 @@ athletes that might have new results and splices them back into the file.
     python history.py --limit 5       # first 5 of the selection (smoke test)
     python history.py --resume        # skip ids already scraped today (resume a run)
 
+Each target's merged TFRRS ids (athlete_aliases.csv) are re-read with it.
+
 Default is active-only because graduated athletes don't compete any more, so
 re-fetching a few hundred alumni every week is wasted work. Run `--all` after a
 season ends (or `--stale`), and `--missing` while backfilling old rosters.
@@ -144,6 +146,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--missing", action="store_true", help="also anyone with no cached rows")
     ap.add_argument("--stale", type=int, metavar="DAYS",
                     help="also anyone not scraped in the last DAYS days")
+    ap.add_argument("--no-aliases", action="store_true",
+                    help="don't also re-read the TFRRS ids merged into each target")
     ap.add_argument("--limit", type=int, help="only the first N of the selection")
     ap.add_argument("--resume", action="store_true", help="skip ids already scraped today")
     ap.add_argument("--flush-every", type=int, default=FLUSH_EVERY,
@@ -162,6 +166,20 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     targets = _select(args, roster, cache, state)
+    # An athlete's results can come from more than one TFRRS id (an old profile
+    # merged into theirs, athlete_aliases.csv). The cache keys rows by the id
+    # they were read from, but seed_cache.py rebuilds it from the site JSON,
+    # where they're all under the canonical id, so re-reading only the
+    # canonical page would drop the merged profile's results. Re-read every
+    # id that folds into a target.
+    if not args.no_aliases:
+        from load import ALIASES_CSV, load_aliases
+        merged: dict[int, list[int]] = defaultdict(list)
+        for alias, canon in load_aliases(ALIASES_CSV).items():
+            merged[canon].append(alias)
+        targets = list(dict.fromkeys(
+            x for t in targets for x in (t, *sorted(merged.get(t, [])))
+        ))
     if args.resume:
         today = date.today().isoformat()
         before = len(targets)
