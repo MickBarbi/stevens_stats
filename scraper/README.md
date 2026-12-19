@@ -340,6 +340,21 @@ meet page once and records `"banked"` / `"flat"` from its header ("200m
 (Banked)") in `../data/meet_tracks.json`. Part of `npm run data` and the GitHub
 Action. The events page uses it to hold banked marks to the banked standard.
 
+## Places
+
+`history.py` also reads each result's finishing place from the athlete page's
+"Meet Results" tab (`tfrrs.parse_places`): "1st (F)", "3rd (P)", "14th". It's
+matched to the event-history row by result link + mark (a prelim and a final
+share a link) and saved as `place` (an integer) and `round` ("F", "P", … or
+blank) in `performances_raw.csv` and `../data/performances.json`. Caches from
+before places were read have blank columns; `history.py --all` fills them.
+
+The site turns places into honors (`lib/championships.ts`): a meet is a
+championship by its name (`lib/champMeet.ts`: MAC, Empire 8, CTC, ECAC DIII,
+AARTFC, NCAA DIII; entry lists and "Challenge Cup" invites aren't), 1st in a
+final there is a title, top 8 in an NCAA final is an All-American. Relay
+places come from `relays.json`.
+
 ## Relays
 
 ```bash

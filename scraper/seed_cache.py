@@ -68,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
                 1 if a.get("active") else 0,
             ])
 
-    cols = ["athlete_id", "event_id", "mark", "season", "date", "result_link"]
+    cols = ["athlete_id", "event_id", "mark", "season", "date", "result_link", "place", "round"]
     with perf_csv.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
@@ -82,6 +82,8 @@ def main(argv: list[str] | None = None) -> int:
                 "season": p["season"],
                 "date": p["date"],
                 "result_link": p.get("result_link") or "",
+                "place": p.get("place") or "",
+                "round": p.get("round") or "",
             })
 
     print(f"seeded {len(athletes)} athletes -> {roster_csv}")

@@ -300,7 +300,8 @@ def load_performances(
                 "season": season,
                 "date": d,
                 "result_link": (r.get("result_link") or "").strip() or None,
-                "ranking": None,
+                "place": int(r["place"]) if (r.get("place") or "").strip() else None,
+                "round": (r.get("round") or "").strip() or None,
             }
             for flag in _FLAGS:
                 row[flag] = False
@@ -414,7 +415,8 @@ def add_list_marks(
             "season": lm["season"],
             "date": lm["date"],
             "result_link": None,
-            "ranking": None,
+            "place": None,
+            "round": None,
             "source": "list",
         }
         for flag in _FLAGS:
@@ -495,7 +497,7 @@ def write_csvs(out_dir: pathlib.Path, athletes, events, performances) -> None:
            [{"event_id": e, "event_name": n, "event_season": s} for e, n, s in events])
     _write(out_dir / "performances.csv",
            ["performance_id", "athlete_id", "event_id", "mark", "season", "date",
-            "result_link", "ranking", *_FLAGS], performances)
+            "result_link", "place", "round", *_FLAGS], performances)
 
 
 # ---------------------------------------------------------------------------
@@ -595,7 +597,8 @@ def write_site_json(site_dir: pathlib.Path, athletes, events, performances, alia
             "season": p["season"],
             "date": p["date"],
             "result_link": p["result_link"],
-            "ranking": p["ranking"],
+            "place": p["place"],
+            "round": p["round"],
             **{flag: bool(p[flag]) for flag in _FLAGS},
             **({"source": p["source"]} if p.get("source") else {}),
         }
@@ -715,7 +718,7 @@ def push_to_sqlserver(athletes, events, performances) -> None:
                        s.ranking, s.is_personal_best, s.is_collegiate_best,
                        s.is_overall_best, s.is_season_best);""",
         [(p["athlete_id"], p["event_id"], p["mark"], p["season"], p["date"],
-          p["result_link"], p["ranking"],
+          p["result_link"], p["place"],
           int(p["is_personal_best"]), int(p["is_collegiate_best"]),
           int(p["is_overall_best"]), int(p["is_season_best"])) for p in performances],
     )

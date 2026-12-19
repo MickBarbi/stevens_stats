@@ -7,6 +7,7 @@ only things that should need touching:
 
     * parse_roster()  - the team page's "NAME / YEAR" table
     * parse_history() - the per-event tables inside <div id="event-history">
+    * parse_places()  - the places in <div id="meet-results">
     * parse_mark() / parse_meet_date() - cell-text clean-up
 
 Nothing here writes to a database; the CLIs (roster.py, history.py) call these
@@ -335,6 +336,54 @@ class Performance:
     season: str                  # "i" / "o"
     date: str                    # ISO YYYY-MM-DD
     result_link: str | None
+    place: int | None = None     # finishing place, from the "Meet Results" tab
+    round: str | None = None     # "F" (final), "P" (prelim), ... or None
+
+
+def _abs_link(href: str | None) -> str | None:
+    if not href or href.startswith("#"):
+        return None
+    return TFRRS_BASE + href if href.startswith("/") else href
+
+
+_PLACE = re.compile(r"^(\d+)\s*(?:st|nd|rd|th)\b\s*(?:\(\s*([A-Za-z]{1,3})\s*\))?", re.I)
+
+
+def parse_place(raw: str) -> tuple[int | None, str | None]:
+    """'3rd (F)' -> (3, 'F');  '14th' -> (14, None);  '' / 'DNF' -> (None, None)."""
+    m = _PLACE.match(" ".join(raw.split()))
+    if not m:
+        return None, None
+    return int(m.group(1)), (m.group(2).upper() if m.group(2) else None)
+
+
+def parse_places(soup: BeautifulSoup) -> dict[tuple[str, Decimal], tuple[int, str | None]]:
+    """(result_link, mark) -> (place, round) from <div id="meet-results">.
+
+    The athlete page's "Meet Results" tab lists every result by meet with its
+    place ("1st (F)", "3rd (P)"); the event-history tables don't. The result
+    link plus the mark picks out the row (a prelim and a final share a link).
+    When one link and mark appear twice, a final beats a prelim.
+    """
+    out: dict[tuple[str, Decimal], tuple[int, str | None]] = {}
+    block = soup.find("div", id="meet-results")
+    if block is None:
+        return out
+    for row in block.find_all("tr"):
+        cells = row.find_all("td")
+        if len(cells) < 3:
+            continue
+        link_tag = cells[1].find("a", href=True)
+        link = _abs_link(link_tag["href"]) if link_tag else None
+        mark = parse_mark(cells[1].get_text(" ", strip=True))
+        place, rnd = parse_place(cells[2].get_text(" ", strip=True))
+        if link is None or mark is None or place is None:
+            continue
+        key = (link, mark)
+        if key in out and out[key][1] == "F" and rnd != "F":
+            continue
+        out[key] = (place, rnd)
+    return out
 
 
 def parse_history(soup: BeautifulSoup, athlete_id: int) -> list[Performance]:
@@ -342,9 +391,11 @@ def parse_history(soup: BeautifulSoup, athlete_id: int) -> list[Performance]:
 
     That block holds one table per event/season, each row a single performance
     with a link to the meet results. Relays and untracked events are skipped,
-    as are DNF/DNS/FOUL/NH rows.
+    as are DNF/DNS/FOUL/NH rows. Places come from the "Meet Results" tab
+    (parse_places).
     """
     out: list[Performance] = []
+    places = parse_places(soup)
     block = soup.find("div", id="event-history")
     if block is None:
         return out
@@ -373,13 +424,9 @@ def parse_history(soup: BeautifulSoup, athlete_id: int) -> list[Performance]:
             if date is None:
                 continue
             link_tag = cells[0].find("a", href=True)
-            link = link_tag["href"] if link_tag else None
-            if link:
-                if link.startswith("/"):
-                    link = TFRRS_BASE + link
-                if link.startswith("#"):
-                    link = None
-            out.append(Performance(athlete_id, event_id, mark, season, date, link))
+            link = _abs_link(link_tag["href"]) if link_tag else None
+            place, rnd = places.get((link, mark), (None, None)) if link else (None, None)
+            out.append(Performance(athlete_id, event_id, mark, season, date, link, place, rnd))
 
     return out
 

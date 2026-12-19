@@ -20,6 +20,8 @@ Fails when:
 - a result has a bad value: unknown athlete or event, mark <= 0, a date that
   isn't YYYY-MM-DD or is in the future, season not i/o
 - a top-10 entry links to an athlete id that doesn't exist
+- more than 25 results lose the place they had (TFRRS's "Meet Results" tab
+  stopped parsing)
 
 A result "disappears" when no new row has the same athlete, event, season,
 date and mark. TFRRS does occasionally fix or remove a result, which shows up
@@ -120,6 +122,12 @@ def main(argv: list[str] | None = None) -> int:
             drops.append(f"{old_name.get(aid, aid)} ({aid}) lost {n} of {old_count[aid]} results")
     if len(lost) > MAX_TOTAL_DROPS:
         drops.append(f"{len(lost)} results disappeared (limit {MAX_TOTAL_DROPS})")
+    # places: a result that had one and now hasn't
+    old_place = {_key(p): p.get("place") for p in old_perfs if p.get("place") is not None}
+    now_placed = {_key(p) for p in perfs if p.get("place") is not None}
+    unplaced = [k for k in old_place if k in new_keys and k not in now_placed]
+    if len(unplaced) > MAX_TOTAL_DROPS:
+        drops.append(f"{len(unplaced)} results lost their place (limit {MAX_TOTAL_DROPS})")
     if old_perfs and len(perfs) < len(old_perfs) * (1 - MAX_SHRINK):
         drops.append(f"result count shrank {len(old_perfs)} -> {len(perfs)} "
                      f"(more than {MAX_SHRINK:.0%})")
@@ -135,6 +143,8 @@ def main(argv: list[str] | None = None) -> int:
                  + (f" (new: {', '.join(name[i] for i in new_athletes[:15])})" if new_athletes else ""))
     lines.append(f"- results: {len(old_perfs)} -> {len(perfs)} "
                  f"(+{len(added)} new, -{len(lost)} gone)")
+    placed = sum(1 for p in perfs if p.get("place") is not None)
+    lines.append(f"- with a place: {len(old_place)} -> {placed}")
     if added_by:
         lines += ["", "### New results", ""]
         for aid, ks in sorted(added_by.items(), key=lambda x: name.get(x[0], "")):

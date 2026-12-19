@@ -17,7 +17,7 @@ at a differently-named upload; leave it `null` otherwise.
 | `photo_rev.json` | `{ "rev": <int> }` — a cache-buster `lib/photo.ts` appends as `?v=`. `scraper/photos_upload.py` bumps it after every Cloudinary batch so replaced photos beat the `next/image` (~30-day) and browser cache. Commit it with the upload. |
 | `events.json` | The 33 events (`event_id`, `event_name`, `event_season`). |
 | `schedule.json` | This season's meets from stevensducks.com (`scraper/schedule.py`): `name`, `start` / `end` (a multi-day meet is one entry), `time` (first day, when listed), `city`, `venue`, `teams` (`"m"` / `"f"`), `info` (the meet's own page), `recaps` (Stevens Athletics stories: `team`, `date`, `url`), `done`. Feeds the home page's next-meet card and recap links, the Meets page schedule and `/schedule.ics`. A failed fetch keeps the last good copy. |
-| `performances.json` | Every result, with `is_personal_best` / `is_collegiate_best` / `is_overall_best` / `is_season_best` flags. `mark` is unit-less (track = seconds, field = metres, multis = points). |
+| `performances.json` | Every result, with its finishing `place` and `round` ("F" final, "P" prelim; null when TFRRS gives none) and `is_personal_best` / `is_collegiate_best` / `is_overall_best` / `is_season_best` flags. `mark` is unit-less (track = seconds, field = metres, multis = points). |
 
 Regenerate:
 

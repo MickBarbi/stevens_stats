@@ -16,7 +16,8 @@ Default is active-only because graduated athletes don't compete any more, so
 re-fetching a few hundred alumni every week is wasted work. Run `--all` after a
 season ends (or `--stale`), and `--missing` while backfilling old rosters.
 
-Output columns: athlete_id, event_id, mark, season, date, result_link
+Output columns: athlete_id, event_id, mark, season, date, result_link, place, round
+(place and round are blank in caches written before places were read).
 Also writes data/scrape_state.json  {athlete_id: {last_scraped, n}}.
 
 `load.py` turns the CSV into the site JSON and recomputes every best-flag from
@@ -36,7 +37,7 @@ from datetime import date, timedelta
 import tfrrs
 
 DATA_DIR = pathlib.Path(__file__).resolve().parent / "data"
-COLUMNS = ["athlete_id", "event_id", "mark", "season", "date", "result_link"]
+COLUMNS = ["athlete_id", "event_id", "mark", "season", "date", "result_link", "place", "round"]
 FLUSH_EVERY = 25
 SITE_ATHLETES = pathlib.Path(__file__).resolve().parent.parent / "data" / "athletes.json"
 
@@ -197,6 +198,8 @@ def main(argv: list[str] | None = None) -> int:
                 "season": p.season,
                 "date": p.date,
                 "result_link": p.result_link or "",
+                "place": p.place or "",
+                "round": p.round or "",
             }
             for p in perfs
         ]
