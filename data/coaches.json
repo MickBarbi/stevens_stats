@@ -170,7 +170,50 @@
     "role": "Head Coach, Cross Country & Track and Field",
     "note": "Wood came to Hoboken from SUNY Delhi, his alma mater, where he'd won four national titles as a runner and then coached the Broncos to two NJCAA national cross country championships. His six seasons were the program's breakthrough on the national stage. [Amy Regan](/athlete/4173561) was the centerpiece: the first Stevens runner ever at the NCAA cross country championships as a freshman in 2012, she went on to win six national titles and the 2016 USTFCCCA National Cross Country Runner of the Year award. [Gladys Njoku](/athlete/4173557) added back-to-back indoor high jump titles, and their \"perfect\" 2016 indoor nationals — three wins, 30 points — put the women fourth in the country, the best team finish in program history. In all his athletes won eight national titles, earned 30 All-America honors and set 65 school records. The women's cross country team reached nationals for the first time in 2016, the men won their first Empire 8 cross country title in 2017, and the women took the program's first Empire 8 indoor crown in 2018. He left for the University of La Verne that year.",
     "research_note": "Stevens bio stevensducks.com coaches.aspx?rc=1950 (same text at rc=1744 and rc=1676; 'begins his sixth season... in 2017-18'): season-by-season detail — Regan 40th at 2012 NCAA XC as first-ever Stevens runner there; Njoku indoor HJ titles 2015 and 2016 ('second-straight'); 2016 indoor 4th place on 30 points; women's indoor 10th (2014) and 9th (2015); women's XC 26th at 2016 NCAAs; Alina Duran 2013 weight throw All-American. Career totals (8 titles, 30 All-Americans, 65 records, 2016 women's XC to NCAAs, 2017 men's Empire 8 XC 'first in 15 years', 2018 women's indoor Empire 8 'first-ever') from Dartmouth's 2020-11-16 hire release. Regan's six titles: 2014 XC, 2016 indoor 3000/5000, 2016 outdoor 5000/10000, 2016 XC. Harden's 2018 hire release calls the 2017-18 men's XC title the program's 'first Empire 8 Conference championship'. Athletes on this site: Regan 4173561, Njoku 4173557, Duran 2249881.",
-    "athlete_id": null
+    "athlete_id": null,
+    "assistants": [
+      {
+        "name": "Ozzie Brown",
+        "years_label": "2013–17",
+        "bio": "Head assistant (sprints, hurdles, jumps) from September 2013, after two seasons at St. Lawrence. He coached Gladys Njoku to back-to-back NCAA Division III indoor high jump titles in 2015 and 2016."
+      },
+      {
+        "name": "Veronica Montrose",
+        "years_label": "2013–18",
+        "bio": "Sprints and hurdles coach hired in November 2013 from her alma mater, SUNY Cortland, where she was a two-year captain and won the 2011 ECAC Division III 4x100. Her first national qualifier was hurdler Shane Chiaravalle, 10th in the 400m hurdles at the 2016 NCAA Outdoor Championships."
+      },
+      {
+        "name": "Alina Duran",
+        "years_label": "2013–15",
+        "bio": "One of Stevens' own: a seven-time Empire 8 champion who, in the 2013 weight throw, became the program's first indoor All-American. She came back as an assistant throws coach while working on a master's in civil engineering.",
+        "athlete_id": 2249881
+      },
+      {
+        "name": "James Luginsland",
+        "years_label": "2014–15",
+        "bio": "Volunteer throws coach for 2014-15, from the Adidas Garden State Track Club, whose throwers set club records across the board as the men won the 2013 USATF club national title. Earlier he coached at Essex County College and Montclair State."
+      },
+      {
+        "name": "Taylor Bernstein",
+        "years_label": "2015–16",
+        "bio": null
+      },
+      {
+        "name": "Marc Peck",
+        "years_label": "2016–17",
+        "bio": null
+      },
+      {
+        "name": "Chris Sandoli",
+        "years_label": "2017–18",
+        "bio": "Pole vault specialist from fall 2017. A Manhattan College captain and MAAC medalist (4.60m best), he earned his master's in information systems at Stevens."
+      },
+      {
+        "name": "Samella Koroma",
+        "years_label": "2017–18",
+        "bio": "The program's first full-time throws coach, hired for 2017-18 from Virginia State, where her throwers won six CIAA titles and she coached All-American Phontavia Sawyer in the shot put."
+      }
+    ]
   },
   {
     "coach_id": 14,
@@ -182,7 +225,55 @@
     "role": "Head Coach, Cross Country & Track and Field",
     "note": "Harden came from Emory, where he'd run the men's distance program, and before that Williams and his alma mater Davidson, where he was a Southern Conference 10,000m champion and graduated with a philosophy degree. Hired in September 2018 as the program's fifth head coach, he got results right away: in 2019 Stevens swept the men's and women's Empire 8 indoor and outdoor titles, the first conference track titles ever for the men. The next winter, in the Ducks' first season in the Middle Atlantic Conference, the men rallied from a big final-day deficit to win the 2020 MAC indoor title, and Harden was named MAC Coach of the Year. His standout was sprinter [Gina Dello Russo](/athlete/6090330), who won the 2021 NCAA Division III outdoor 400m title and was named to the NCAA Woman of the Year top 30. In all, his athletes set 32 school records and produced 12 NCAA qualifiers. He is now the head cross country coach at Bridgewater College.",
     "research_note": "Stevens hire release 2018-09-04 (stevensducks.com/news/2018/9/4/...): hired from Emory by AD Russell Rogers; 'fifth coach in program history'; Davidson 2009 philosophy grad, SoCon outdoor 10,000m champion, eight-time All-SoCon. Stevens bio coaches.aspx?rc=2478: 2019 Empire 8 sweep, 2020 MAC men's indoor title, Dello Russo 2021 outdoor 400m champion ('eighth National Champion in the history of the program'), NCAA Woman of the Year top 30 (2020). 'Meet The Duck Tuesday' feature 2020-11-10: comeback MAC win 'in our first year there', 2019 titles 'first-ever conference titles for the men', Apex, NC native. Totals (32 school records, 12 NCAA qualifiers, 2020 MAC Indoor Coach of the Year) from his Bridgewater College bio (bridgewatereagles.com staff-directory/lance-harden/380, hired there January 2024). Exact month he left Stevens in 2022 not found; Kolibab was named in August 2022. Dello Russo is athlete 6090330.",
-    "athlete_id": null
+    "athlete_id": null,
+    "assistants": [
+      {
+        "name": "Veronica Montrose",
+        "years_label": "2018–21",
+        "bio": "Sprints and hurdles coach hired in November 2013 from her alma mater, SUNY Cortland, where she was a two-year captain and won the 2011 ECAC Division III 4x100. Her first national qualifier was hurdler Shane Chiaravalle, 10th in the 400m hurdles at the 2016 NCAA Outdoor Championships."
+      },
+      {
+        "name": "Samella Koroma",
+        "years_label": "2018–19",
+        "bio": "The program's first full-time throws coach, hired for 2017-18 from Virginia State, where her throwers won six CIAA titles and she coached All-American Phontavia Sawyer in the shot put."
+      },
+      {
+        "name": "Chris Sandoli",
+        "years_label": "2018–19",
+        "bio": "Pole vault specialist from fall 2017. A Manhattan College captain and MAAC medalist (4.60m best), he earned his master's in information systems at Stevens."
+      },
+      {
+        "name": "John Kolibab",
+        "years_label": "2019–22",
+        "bio": "Sprints, jumps, hurdles and multis coach under Harden before succeeding him as head coach in 2022."
+      },
+      {
+        "name": "Tim Wilson",
+        "years_label": "2019–21",
+        "bio": "Throws coach and recruiting coordinator from August 2019, after a year at Utica coaching four national qualifiers. As a thrower at Monmouth he was a three-time NCAA hammer qualifier, won the weight throw at the 100th Millrose Games, and still holds Monmouth's weight-throw record."
+      },
+      {
+        "name": "Alina Duran",
+        "years_label": "2019–21",
+        "bio": "One of Stevens' own: a seven-time Empire 8 champion who, in the 2013 weight throw, became the program's first indoor All-American. She came back as a volunteer throws coach while working on a master's in civil engineering.",
+        "athlete_id": 2249881
+      },
+      {
+        "name": "Ben Scheetz",
+        "years_label": "2019–22",
+        "bio": null
+      },
+      {
+        "name": "Lauren Salisbury",
+        "years_label": "2019–22",
+        "bio": null
+      },
+      {
+        "name": "Phil Longo",
+        "years_label": "2021–22",
+        "bio": "Jumps and sprints coach from winter 2021 and a certified strength and conditioning specialist. A three-year captain and seven-time SUNYAC honoree at SUNY Geneseo, he came back to the sport after several years in engineering."
+      }
+    ]
   },
   {
     "coach_id": 15,
@@ -194,6 +285,34 @@
     "role": "Head Coach, Cross Country & Track and Field",
     "note": "Kolibab joined the staff in 2019 as the sprints, jumps and hurdles coach, after stops at Penn and his alma mater Xavier, where he'd been an All-Big East high jumper and school-record holder. He was named the program's sixth head coach in August 2022 and has since guided [Laura Mathews](/athlete/7498005) through one of the best careers in Stevens history: a four-time MAC Track Athlete of the Year and multi-event All-American who won the 2024 NCAA Division III 100m hurdles title, the program's ninth national champion. The women have finished in the top three at every MAC indoor championship of his tenure (second in 2023 and 2024, third in 2025 and 2026), and the record board keeps moving — in December 2026 [Jonathan Mordi](/athlete/9251004) set a new school record in the triple jump.",
     "research_note": "Stevens bios: stevensducks.com roster/coaches/john-kolibab/3416 (same at coaches.aspx?rc=2995) — 'sixth head coach in program history in August 2022 after serving as an assistant since 2019'; Mathews 2024 100mH champion, 'just the ninth National Champion in program history'; MAC Track Athlete of the Year indoor and outdoor 2023 and 2024; All-American 2023 indoor (60H, 200), 2024 indoor (60H, 200), 2024 outdoor (100H, LJ, heptathlon); MAC results women's indoor 2023 2nd, 2024 2nd, 2025 3rd, 2026 3rd; women's outdoor 2023 3rd, 2024 2nd. Assistant-era bio coaches.aspx?rc=2693 (summer 2019 hire; sprints/jumps/hurdles; Xavier HJ record 2012-17, 2015 economics grad). Mordi 14.19 TJ school record from data/top10.json (2026-12-05). Program numbering (Harden 5th, Kolibab 6th) implies Stevens counts head coaches of the combined XC/T&F program from Al Alonso. Mathews is athlete 7498005.",
-    "athlete_id": null
+    "athlete_id": null,
+    "assistants": [
+      {
+        "name": "Phil Longo",
+        "years_label": "2022–23",
+        "bio": "Jumps and sprints coach from winter 2021 and a certified strength and conditioning specialist. A three-year captain and seven-time SUNYAC honoree at SUNY Geneseo, he came back to the sport after several years in engineering."
+      },
+      {
+        "name": "Andrew Springer",
+        "years_label": "2022–",
+        "bio": "Distance coach since September 2022 after ten years on the staff of his alma mater, Messiah, where he was the MAC's Men's Indoor Assistant Coach of the Year and coached a national champion and 14 conference champions."
+      },
+      {
+        "name": "Josiah Thompson",
+        "years_label": "2024–",
+        "bio": "Sprints, hurdles and multis coach since fall 2024, from UConn, where he ran sprints and relays for five years before coaching there as a volunteer and graduate assistant."
+      },
+      {
+        "name": "Stephanie Wolfer",
+        "years_label": "2024–",
+        "bio": null
+      },
+      {
+        "name": "Ashley Muliawan",
+        "years_label": "2025–",
+        "bio": "Volunteer assistant since 2025, straight off her own Stevens career (class of 2025).",
+        "athlete_id": 7498001
+      }
+    ]
   }
 ]

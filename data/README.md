@@ -268,9 +268,12 @@ Array of:
   `start_year` against the *next-older* entry's `end_year`.
 - `athlete_id` links to `/athlete/<id>` on the rare chance this person is also
   in the scraped roster system; almost always `null`.
-- `assistants` (optional): `[{ "name", "years_label", "bio" }]` — the head
-  coach's assistant coaches, shown under the coach's card as tap-to-expand
-  chips (`bio` may be `null`: "No further info found.").
+- `assistants` (optional): `[{ "name", "years_label", "bio", "athlete_id"? }]`
+  — the head coach's assistant coaches, shown under the coach's card as
+  tap-to-expand chips (`bio` may be `null`: "No further info found.";
+  `athlete_id` links a former Stevens athlete's profile). Wood, Harden and
+  Kolibab's staffs come from the stevensducks.com roster pages (2012-13 on)
+  and coach bios; McGinn and Crawford (2003-12) predate those rosters.
 - A person can appear here *and* in `alumni.json` (e.g. Al Alonso, as both a
   record-setting athlete and later head coach) — that's intentional, not a
   duplicate; the two files answer different questions.

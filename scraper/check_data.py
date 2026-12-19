@@ -196,6 +196,10 @@ def check() -> tuple[list[str], list[str]]:
             aid = row.get("athlete_id")
             if aid is not None and aid not in ids:
                 errors.append(f'{name}: {row.get("name")} links missing athlete {aid}')
+            for asst in row.get("assistants") or []:  # coaches.json assistant chips
+                aid = asst.get("athlete_id")
+                if aid is not None and aid not in ids:
+                    errors.append(f'{name}: assistant {asst.get("name")} links missing athlete {aid}')
 
     for q in _json("qualifying_standards.json"):
         if q["event_id"] not in hib or q["gender"] not in ("m", "f") or q["season"] not in ("indoor", "outdoor"):

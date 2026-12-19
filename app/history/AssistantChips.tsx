@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import type { CoachAssistant } from "@/lib/data";
 
@@ -38,9 +39,17 @@ export default function AssistantChips({ assistants }: { assistants: CoachAssist
         })}
       </div>
       {open && (
-        <p className="mt-2 rounded-md border border-border bg-surface px-3 py-2 text-sm text-fg-muted">
-          {open.bio ?? "No further info found."}
-        </p>
+        <div className="mt-2 rounded-md border border-border bg-surface px-3 py-2 text-sm text-fg-muted">
+          <p>{open.bio ?? "No further info found."}</p>
+          {open.athlete_id != null && (
+            <Link
+              href={`/athlete/${open.athlete_id}`}
+              className="mt-1 inline-block text-link hover:underline"
+            >
+              View athlete profile →
+            </Link>
+          )}
+        </div>
       )}
     </div>
   );

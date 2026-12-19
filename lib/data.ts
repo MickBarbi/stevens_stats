@@ -94,6 +94,7 @@ export type CoachAssistant = {
   name: string;
   years_label: string;
   bio: string | null;
+  athlete_id?: number; // a former Stevens athlete: links to their profile
 };
 
 export type Coach = {
