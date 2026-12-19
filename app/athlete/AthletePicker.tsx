@@ -18,7 +18,9 @@ const AthletePicker = ({ athletes }: { athletes: PickerAthlete[] }) => {
 
   return (
     <Menu as="div" className="relative inline-block w-64 text-left">
-      <Menu.Button className="inline-flex w-full items-center justify-between rounded-md bg-brand px-4 py-2 text-sm font-medium text-brand-fg transition-colors hover:bg-brand-hover focus:outline-hidden focus-visible:ring-2 focus-visible:ring-link">
+      {/* navigation, not the page's main action: a quiet field, not a maroon
+          button competing with the profile below it */}
+      <Menu.Button className="inline-flex w-full items-center justify-between rounded-md border border-border bg-surface-raised px-4 py-2 text-sm text-fg-muted transition-colors hover:border-(--border-hover) hover:text-fg">
         Select an Athlete
         <ChevronDown className="ml-2 h-4 w-4" aria-hidden />
       </Menu.Button>

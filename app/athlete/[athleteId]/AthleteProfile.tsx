@@ -359,7 +359,7 @@ const AthleteProfile = ({
       </div>
 
       <Card className="flex flex-wrap items-start gap-5 p-5 sm:gap-6 sm:p-6">
-        <div className="relative aspect-3/4 w-full max-w-[200px] shrink-0 overflow-hidden rounded-card border border-border sm:w-[200px]">
+        <div className="relative mx-auto aspect-3/4 w-full max-w-[200px] shrink-0 overflow-hidden rounded-card border border-border sm:mx-0 sm:w-[200px]">
           <AthletePhoto athlete={athlete} sizes="200px" priority />
         </div>
         <div className="min-w-60 flex-1">

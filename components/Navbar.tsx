@@ -146,7 +146,6 @@ export default function Navbar() {
             >
               <Search className="h-5 w-5" aria-hidden />
             </button>
-            <ThemeToggle />
             <button
               ref={openBtnRef}
               type="button"
@@ -214,6 +213,9 @@ export default function Navbar() {
               </Link>
             </li>
           ))}
+          <li className="mt-auto border-t border-border pt-2">
+            <ThemeToggle variant="menu" tabIndex={open ? 0 : -1} />
+          </li>
         </ul>
       </aside>
     </>
