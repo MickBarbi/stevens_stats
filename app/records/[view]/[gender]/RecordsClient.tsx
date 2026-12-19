@@ -54,6 +54,36 @@ const athleteLink = (id: number, text: string) => (
   </Link>
 );
 
+// Marks sit centred in their column but line up on the decimal point: the
+// part before it ("1:55", "21") right-aligns and the rest (".08", " pts")
+// left-aligns, each in a box as wide as the list's widest (monospace, so
+// 1ch = one character). Literal classes so Tailwind generates them.
+const CH = ["w-0", "w-[1ch]", "w-[2ch]", "w-[3ch]", "w-[4ch]", "w-[5ch]", "w-[6ch]", "w-[7ch]", "w-[8ch]"];
+const ch = (n: number) => CH[Math.min(n, CH.length - 1)];
+const splitMark = (mark: string): [string, string] => {
+  const m = /^([\d:]*)(.*)$/.exec(mark)!;
+  return [m[1], m[2]];
+};
+const markWidths = (l: TopTenList) => {
+  let whole = 0;
+  let rest = 0;
+  for (const e of l.entries) {
+    const [w, r] = splitMark(e.mark);
+    whole = Math.max(whole, w.length);
+    rest = Math.max(rest, r.length);
+  }
+  return { whole: ch(whole), rest: ch(rest) };
+};
+const AlignedMark = ({ mark, w }: { mark: string; w: { whole: string; rest: string } }) => {
+  const [whole, rest] = splitMark(mark);
+  return (
+    <>
+      <span className={`inline-block text-right ${w.whole}`}>{whole}</span>
+      <span className={`inline-block whitespace-pre text-left ${w.rest}`}>{rest}</span>
+    </>
+  );
+};
+
 const nameCol = (l: TopTenList, e: TopTenList["entries"][number]) => {
   if (l.relay) {
     return (
@@ -149,9 +179,12 @@ export default function RecordsClient({
           Try the other gender or season.
         </EmptyState>
       ) : (
-        <div className="space-y-8">
-          {lists.map((l) => (
-            <section key={`${l.event_name}-${l.gender}-${l.season}`}>
+        // two boards side by side where they fit (a board is ~500px wide)
+        <div className="grid items-start gap-x-10 gap-y-8 lg:grid-cols-2">
+          {lists.map((l) => {
+            const w = markWidths(l);
+            return (
+            <section key={`${l.event_name}-${l.gender}-${l.season}`} className="min-w-0">
               <h2 className="mb-1 text-2xl font-bold text-brand-ink">{l.event_name}</h2>
               <div className="overflow-x-auto">
                 <table className="data-table">
@@ -165,7 +198,7 @@ export default function RecordsClient({
                         #
                       </th>
                       <th scope="col">Athlete</th>
-                      <th scope="col" className="text-right">
+                      <th scope="col" className="text-center">
                         Mark
                       </th>
                       <th scope="col">{l.relay ? "Year" : "Date"}</th>
@@ -193,7 +226,7 @@ export default function RecordsClient({
                               {e.rank}
                             </td>
                             <td>{nameCol(l, e)}</td>
-                            <td className="whitespace-nowrap text-right font-mono tabular-nums">
+                            <td className="whitespace-nowrap text-center font-mono tabular-nums">
                               {e.link ? (
                                 <a
                                   href={e.link}
@@ -201,10 +234,10 @@ export default function RecordsClient({
                                   rel="noopener noreferrer"
                                   className="text-fg hover:text-brand-ink hover:underline"
                                 >
-                                  {e.mark}
+                                  <AlignedMark mark={e.mark} w={w} />
                                 </a>
                               ) : (
-                                e.mark
+                                <AlignedMark mark={e.mark} w={w} />
                               )}
                             </td>
                             <td className="whitespace-nowrap text-fg-muted">
@@ -217,7 +250,8 @@ export default function RecordsClient({
                 </table>
               </div>
             </section>
-          ))}
+            );
+          })}
         </div>
       )}
         </>
@@ -274,7 +308,7 @@ function ClubRecords({ gender, mine }: { gender: "m" | "f"; mine: ClubRecord[] }
                       <th scope="col" className="px-2 text-left sm:px-3">
                         Athlete
                       </th>
-                      <th scope="col" className="w-px px-2 text-right sm:px-3">
+                      <th scope="col" className="w-px px-2 text-center sm:px-3">
                         Mark
                       </th>
                     </tr>
@@ -304,7 +338,7 @@ function ClubRecords({ gender, mine }: { gender: "m" | "f"; mine: ClubRecord[] }
                             {fmtShortDate(r.date)}
                           </span>
                         </td>
-                        <td className="whitespace-nowrap px-2 text-right font-mono tabular-nums sm:px-3">
+                        <td className="whitespace-nowrap px-2 text-center font-mono tabular-nums sm:px-3">
                           {r.mark}
                         </td>
                       </tr>
