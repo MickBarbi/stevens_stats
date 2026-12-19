@@ -244,7 +244,7 @@ export default function EventCharts({ data }: { data: Perf[] }) {
                 />
                 <Tooltip
                   labelFormatter={(ms) => fmtLongDate(Number(ms))}
-                  formatter={(value: number) => [formatMark(value, kind), "Mark"]}
+                  formatter={(value) => [formatMark(Number(value), kind), "Mark"]}
                   contentStyle={{
                     background: "var(--surface-raised)",
                     border: "1px solid var(--border)",

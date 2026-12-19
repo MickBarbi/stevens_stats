@@ -162,8 +162,8 @@ export default function CompareChart({
               year: "numeric",
             })
           }
-          formatter={(v: number, seriesName) => [
-            formatMark(v, kind),
+          formatter={(v, seriesName) => [
+            formatMark(Number(v), kind),
             seriesName,
           ]}
           contentStyle={{
