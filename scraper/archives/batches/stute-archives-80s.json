@@ -102,13 +102,65 @@
     "date": "1980-10-17",
     "date_confidence": "exact",
     "sport": "cross_country",
-    "names": ["Pete Mondani", "Mary Paglione", "Bela Zalan", "Edward John Adams", "Frank Godwin", "Larry Kegeles", "William Grothe", "Steve Teslik", "Suphan Kovenklioglu", "Gina DelCasale", "Katherine Kroner", "Yon-Jae Lee", "Ana Menezas", "Franco Dicroce", "Mark Hrozenchik", "Joe Inteso", "Angelos John", "Marcel Montane", "Craig Stevenson", "John Klein", "Mike Langmaid", "Jim Tallia", "Mark Huestes", "Richard Magee", "Bobby Mahhas", "Rich Morell", "Larry Russ", "Don Sebastian", "Dom Amato", "Jim Teeters", "Sheri Aschettino", "Lori Blumen", "Mariora Vouesku", "Regina Dorian", "Laurie Freeman", "Joan Gherardi", "Anne Rovinski", "Susan Stovhl", "Linda Vollkomer", "Mary Zurlo", "Elizabeth Spychala", "Isabelle Mathiu", "Moira Kaldany", "Lisa Gaines", "Dean Friedman", "Steve Sylvester"],
+    "names": [
+      "Pete Mondani",
+      "Mary Paglione",
+      "Bela Zalan",
+      "Edward John Adams",
+      "Frank Godwin",
+      "Larry Kegeles",
+      "William Grothe",
+      "Steve Teslik",
+      "Suphan Kovenklioglu",
+      "Gina DelCasale",
+      "Katherine Kroner",
+      "Yon-Jae Lee",
+      "Ana Menezas",
+      "Franco Dicroce",
+      "Mark Hrozenchik",
+      "Joe Inteso",
+      "Angelos John",
+      "Marcel Montane",
+      "Craig Stevenson",
+      "John Klein",
+      "Mike Langmaid",
+      "Jim Tallia",
+      "Mark Huestes",
+      "Richard Magee",
+      "Bobby Mahhas",
+      "Rich Morell",
+      "Larry Russ",
+      "Don Sebastian",
+      "Dom Amato",
+      "Jim Teeters",
+      "Sheri Aschettino",
+      "Lori Blumen",
+      "Mariora Vouesku",
+      "Regina Dorian",
+      "Laurie Freeman",
+      "Joan Gherardi",
+      "Anne Rovinski",
+      "Susan Stovhl",
+      "Linda Vollkomer",
+      "Mary Zurlo",
+      "Elizabeth Spychala",
+      "Isabelle Mathiu",
+      "Moira Kaldany",
+      "Lisa Gaines",
+      "Dean Friedman",
+      "Steve Sylvester"
+    ],
     "meet_or_event": "1st Annual Stevens Campus Run",
     "transcription": "[Photo caption:] Stevens runners experienced the thrill of victory and the agony of defeat this past Wednesday at the 1st Annual Stevens Run.\n\nTouring the scenic Stevens campus along the Hudson, the 1st Annual Stevens Campus Run proved to be a smashing success. Participating in 3 categories — undergraduate male, faculty/staff and graduate, and female — our joggers ran on a 2.2 mile women's course and a 3.1 mile course for men.\n\nForty-five runners entered the race, which began in front of the A building and ended by the base of the field house. The overall winner was graduate student Pete Mondani in a time of 17:56 for the 3.1 mile course, and in the women's division the winner was Mary Paglione in a time of 16:52.4 for the 2.2 mile course.\n\nIn the undergraduate male category the winner was Bela Zalan in 19:16, followed by Edward John Adams and Frank Godwin. In the graduate, faculty and staff division, the winner was Pete Mondani, followed by Larry Kegeles, William Grothe, Steve Teslik and Suphan Kovenklioglu. And finally, in the women's division the winner was Mary Paglione, followed by Gina DelCasale, Katherine Kroner, Yon-Jae Lee and Ana Menezas.\n\nThe officials and timekeepers for this road race were cordially provided by the Stevens Tech Cross Country Team, which also organized the race and supplied refreshments. In the future the team will sponsor other events for the faculty and student body to participate in.\n\nThe other entrants in the race were Franco Dicroce, Mark Hrozenchik, Joe Inteso, Angelos John, Marcel Montane, Craig Stevenson, John Klein, Mike Langmaid, Jim Tallia, Mark Huestes, Richard Magee, Bobby Mahhas, Rich Morell, Larry Russ, Don Sebastian, Dom Amato, Jim Teeters, Sheri Aschettino, Lori Blumen, Mariora Vouesku, Regina Dorian, Laurie Freeman, Joan Gherardi, Anne Rovinski, Susan Stovhl, Linda Vollkomer, Mary Zurlo, Elizabeth Spychala, Isabelle Mathiu, Moira Kaldany, Lisa Gaines, and finally finishing in a tie were Dean Friedman and Steve Sylvester, who both came across the line looking strong.",
     "summary": "Recap and full results/participant list for the inaugural Stevens Campus Run, organized by the Cross Country Team, won by Pete Mondani (men) and Mary Paglione (women).",
     "notability": "other",
     "notability_note": "First running of what the flyer on slide 5 advertised as the '1st Annual' Stevens Campus Run.",
-    "confidence_notes": "Article and participant list span slides 7 and 8 (photo caption plus five continuous clipping images). Many entrant-list names (e.g. 'Mariora Vouesku', 'Susan Stovhl', 'Bobby Mahhas', 'Isabelle Mathiu') are low-confidence OCR readings of unfamiliar names and could not be independently verified; a thin masthead strip on slide 7 was skipped per the size threshold."
+    "confidence_notes": "Article and participant list span slides 7 and 8 (photo caption plus five continuous clipping images). Many entrant-list names (e.g. 'Mariora Vouesku', 'Susan Stovhl', 'Bobby Mahhas', 'Isabelle Mathiu') are low-confidence OCR readings of unfamiliar names and could not be independently verified; a thin masthead strip on slide 7 was skipped per the size threshold.",
+    "scan": {
+      "issue": 13313,
+      "page": 13301,
+      "page_no": 1
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 80s",
@@ -509,13 +561,22 @@
     "date": "1981-10-30",
     "date_confidence": "exact",
     "sport": "cross_country",
-    "names": ["Al Alonso", "Dave Arbeitel", "Manny Costa"],
+    "names": [
+      "Al Alonso",
+      "Dave Arbeitel",
+      "Manny Costa"
+    ],
     "meet_or_event": "League meet",
     "transcription": "...Without a doubt, Cross Country in its first season was very successful. Next year looks even more promising with the core of the presently 6-3 squad returning, led by Al Alonso, Dave Arbeitel and the freshmen, [including] Manny Costa, who placed 9th in the league meet — first among Stevens runners. Stevens placed third overall. More on Cross Country next week.",
     "summary": "A brief note in a winter-sports roundup column reporting that cross country's first varsity season finished 6-3, with Manny Costa the team's top finisher (9th) at the league meet.",
     "notability": "other",
     "notability_note": null,
-    "confidence_notes": "This excerpt is the cross-country portion of a broader multi-sport preview column; a sentence introducing an upcoming basketball preview in the same clipping is off-topic and was omitted."
+    "confidence_notes": "This excerpt is the cross-country portion of a broader multi-sport preview column; a sentence introducing an upcoming basketball preview in the same clipping is off-topic and was omitted.",
+    "scan": {
+      "issue": 14499,
+      "page": 14498,
+      "page_no": 8
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 80s",
@@ -524,13 +585,22 @@
     "date": "1981-11-06",
     "date_confidence": "exact",
     "sport": "cross_country",
-    "names": ["Al Alonso", "Bill Grothe", "Dave Arbeitel"],
+    "names": [
+      "Al Alonso",
+      "Bill Grothe",
+      "Dave Arbeitel"
+    ],
     "meet_or_event": "NCAA Division III Mid-East Regionals, Lebanon Valley College",
     "transcription": "Al Alonso is a junior from West New York, and is Stevens' best hope of qualifying for the Nationals in the upcoming NCAA Division III Regionals at Lebanon Valley College in Pennsylvania next weekend. To do well will take an extraordinary effort, an effort that Al is certainly capable of.\n\nIn this very successful first season of varsity competition for the Stevens cross-country team (7 victories, 3 losses), Al has already broken his own Stevens record for the Van Cortlandt Park 5 mile course two times; the present record being 21:15. Al played an instrumental part in the founding of cross-country as a Stevens varsity sport, along with Dave Arbeitel. In addition, Al is President of the Stevens Tech Track and Field Club, while also studying Electrical Engineering. When asked to comment about his number one runner, first year coach Bill Grothe simply responded, \"He loves to run\", and added, \"Al runs because he likes to win, a truly accomplished runner.\"\n\nThe league meet held at Drew showed what a true competitor Al really is. He competed in the race after suffering from a stomach virus and losing eight pounds during the three days preceding the meet. Al finished fourteenth, but with a time three minutes slower than he normally runs. However disappointing his showing might have been overall, the courage and competitive spirit that it took to run, much more to finish well up in the pack, was truly indicative of the exemplary attitude and ability of one of Stevens' finest athletes.",
     "summary": "A feature profile of co-founder and top runner Al Alonso ahead of the NCAA Division III Regionals, covering his repeated course records and his gutsy performance at the league meet while ill.",
     "notability": "notable_alumnus",
     "notability_note": "Al Alonso co-founded the varsity cross country program and repeatedly broke the Van Cortlandt Park course record (21:15 at time of writing); profiled as a standout Stevens athlete.",
-    "confidence_notes": "The '21:15' record figure appears clearly in the OCR text, but the exact time Al ran in the record-breaking races themselves is not restated here beyond this reference."
+    "confidence_notes": "The '21:15' record figure appears clearly in the OCR text, but the exact time Al ran in the record-breaking races themselves is not restated here beyond this reference.",
+    "scan": {
+      "issue": 14415,
+      "page": 14414,
+      "page_no": 12
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 80s",
@@ -672,13 +742,22 @@
     "date": "1982-11-05",
     "date_confidence": "exact",
     "sport": "cross_country",
-    "names": ["Al Alonso", "Dave Arbeitel", "Bill Grothe"],
+    "names": [
+      "Al Alonso",
+      "Dave Arbeitel",
+      "Bill Grothe"
+    ],
     "meet_or_event": null,
     "transcription": "As the fall sports are just about finishing up their season, winter sports are just beginning to get into full swing. The cross country team ended up their highly successful season this weekend. They posted a 7-3 [dual meet] record and were I.A.C. champs for the first time. Accolades must go to captains Al Alonso and Dave Arbeitel for their success, along with coach Bill Grothe. Mr. Grothe, we are sorry for the supposed lack of cross country coverage, but the assigned writers never handed in the articles. The team deserved a fair shake.",
     "summary": "A sports-column note recapping cross country's first IAC championship season (7-3) and acknowledging the paper's own thin coverage of the team.",
     "notability": "other",
     "notability_note": "Second published mention (after slide 34) confirming the team's first IAC title; also an early acknowledgment of the coverage complaint later aired in the letter on slide 36.",
-    "confidence_notes": "This excerpt is the cross-country portion of a broader multi-sport column; surrounding mentions of soccer, basketball, fencing, wrestling and squash are off-topic and were omitted. The opening line naming the column's regular writer ('Dan Belentes...') was also omitted as not sport-relevant."
+    "confidence_notes": "This excerpt is the cross-country portion of a broader multi-sport column; surrounding mentions of soccer, basketball, fencing, wrestling and squash are off-topic and were omitted. The opening line naming the column's regular writer ('Dan Belentes...') was also omitted as not sport-relevant.",
+    "scan": {
+      "issue": 14041,
+      "page": 14040,
+      "page_no": 8
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 80s",
@@ -687,13 +766,20 @@
     "date": "1983-02-18",
     "date_confidence": "exact",
     "sport": "cross_country",
-    "names": ["Jim Roberts"],
+    "names": [
+      "Jim Roberts"
+    ],
     "meet_or_event": null,
     "transcription": "In the February 4th issue of \"The Stute,\" I couldn't help but notice the double page spread of the unimpressive varsity basketball team. Being a member of last semester's I.A.C. Champion Cross Country team, it came to my attention that we had no such publicity, even though our record was 7-3. The basketball team's record as of February 14th was 4-14. This hardly seems fair. As I remember, last semester the varsity soccer team also received a two page spread. Their final record was also unimpressive.\n\nWith that in mind, I think the layout of next week's \"Stute\" should include a two page spread of the I.A.C. Champion Cross-Country team. I'd like to also point out that when we did win the championship, \"The Stute\" only produced a small, two paragraph, uninformative article, which was shoved in the bottom left-hand corner of the back page.\n\nI think it should be realized that Cross Country is a sport too.\n\nJim Roberts, Box 1217\n\n[Editor's response:] We certainly regret that the cross country team feels slighted because they received no special 2-page pull-out. We'll keep you in mind for the next season. However, due to lack of time and space, we cannot feature all the varsity teams.",
     "summary": "Runner Jim Roberts writes a letter to the editor protesting the lack of newspaper coverage given to the IAC-champion cross country team compared to other varsity sports; the editor responds with a brief apology and explanation.",
     "notability": "other",
     "notability_note": "Confirms the cross country team's final record (7-3) and IAC championship status as reported by a team member.",
-    "confidence_notes": "Letter and editor's response span three continuous clipping images and are treated as one combined item."
+    "confidence_notes": "Letter and editor's response span three continuous clipping images and are treated as one combined item.",
+    "scan": {
+      "issue": 14366,
+      "page": 14363,
+      "page_no": 6
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 80s",
@@ -937,13 +1023,21 @@
     "date": "1984-08-26",
     "date_confidence": "exact",
     "sport": "cross_country",
-    "names": ["Bill Grothe", "William L. Grothe"],
+    "names": [
+      "Bill Grothe",
+      "William L. Grothe"
+    ],
     "meet_or_event": null,
     "transcription": "[Fall 1984 Cross Country schedule:] Sat., Sept. 15 — Dominican, Bard, Away, 3:00. Sat., Sept. 22 — Maritime, Staten Island, 11:00. Sat., Sept. 29 — St. Francis, Poly, NYU, Away, 11:00. Sat., Oct. 6 — St. Peters, NJIT, Drew, Away, 11:00. Fri., Oct. 12 / Sat., Oct. 13 — Manhattanville Invitational, Away, 1:00 start. Sat., Oct. 20 — Drew Invitational, 11:00. Wed., Oct. 24 — IAC, Van Cortlandt, 3:30.\n\nBill Grothe's cross country squad may not have been heard from much in the past, but they have quietly amassed one of the best winning percentages amongst Stevens athletics. Over the last three years they are only behind the men's tennis squad to victory. They start off the year on Sept. 15 in a tri meet against Dominican and Bard Colleges.\n\nVarsity Cross Country\n\nThe Varsity Cross-Country team has completed its third season. All three were winning seasons and we have every reason to believe that we can continue that tradition. We are always looking for talent among the entering freshmen and among the upperclassmen. The 1983-84 team had no seniors, so we expect a solid group of runners to return in 84-85. It is expected that membership on the team will be competitive, so keep in shape this summer and come out for the team in the fall.\n\nFall 1984 Varsity Cross-Country Schedule: Sept 22 — Kings College Invitational, at Kings College. Sept 29 — St. Francis, NY Poly, NYU, at Van Cortlandt Park. Oct 6 — St. Peters, NJIT, Drew, at Drew. Oct 13 — Manhattanville Invitational, at Manhattanville. Oct 20 — Drew Invitational, at Drew. Oct 24 — IAC Championship, at Van Cortlandt Park.\n\nIf you have any questions concerning team participation, or are concerned about having time to participate, please contact the coach, William L. Grothe, at 201-420-5207. Mr. Grothe is also the Registrar and Director of Financial Aid.",
     "summary": "A season preview and dual schedule listing for the 1984 varsity cross country team, noting the program's strong winning percentage under coach Bill Grothe.",
     "notability": "other",
     "notability_note": "Notes cross country has one of the best winning percentages of any Stevens varsity sport over its first three seasons.",
-    "confidence_notes": "Article spans slides 47 and 48 (three continuous clipping images); two slightly different versions of the fall schedule appear (a short-form dual-meet schedule and a fuller 'Fall 1984' table) and are both reproduced as printed."
+    "confidence_notes": "Article spans slides 47 and 48 (three continuous clipping images); two slightly different versions of the fall schedule appear (a short-form dual-meet schedule and a fuller 'Fall 1984' table) and are both reproduced as printed.",
+    "scan": {
+      "issue": 13656,
+      "page": 13655,
+      "page_no": 16
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 80s",
@@ -1651,12 +1745,25 @@
     "date": "1989-11-10",
     "date_confidence": "exact",
     "sport": "cross_country",
-    "names": ["Al Alonso", "Mike Tamkutonis", "Greg Moriello", "Chris Houghton", "Lou Coless", "Cliff Smyth", "Angie Roda"],
+    "names": [
+      "Al Alonso",
+      "Mike Tamkutonis",
+      "Greg Moriello",
+      "Chris Houghton",
+      "Lou Coless",
+      "Cliff Smyth",
+      "Angie Roda"
+    ],
     "meet_or_event": "IAC Championship, Garrett Mountain Park",
     "transcription": "Stevens Cross-Country Team — IAC CHAMPS!!!\n\nThe Stevens Cross Country Team finished up a sensational season by winning the IAC Championships at Garrett Mountain Park last Wednesday. Participating in the meet were Yeshiva, Polytechnic, Mount St. Vincent, and Maritime. Coach Al Alonso said of the win, \"I'm very pleased, the entire team put in its best performance of the year for this race and it paid off.\"\n\nStevens claimed three of the five medals awarded to the top five finishers of the race. Senior and co-captain Mike Tamkutonis took the first place medal with a time of 29:23. Co-captain Greg Moriello nabbed the fourth place medal with his time of 30:25, and Chris Houghton won fifth place with a time of 30:42. Fourth [sic] for Tech was Lou Coless, 31:50, and fifth, Cliff Smyth with 33:02.\n\nThe Cross-country team wants to give a big \"Thank You\" to the team manager, Angie Roda, for her devoted efforts. Also a big congratulations to Mike T. for finishing first for the Ducks every meet he ran.\n\nThe team appears to be in great shape for next year, with Sophomores Greg Moriello, Lou Coless, Cliff Smyth, Jack Li and Steve Kostakis in better shape than ever. Freshman Chris Houghton plans to run 27's next year. The Ducks plan on keeping the title next year, and the Stute wishes them every success in doing so.",
     "summary": "Stevens Cross Country capped a sensational season by winning the IAC Championship at Garrett Mountain, led by individual champion Mike Tamkutonis.",
     "notability": "championship",
     "notability_note": "IAC Cross Country Championship win — the program's second title, after 1982 — led by Mike Tamkutonis's individual first-place finish.",
-    "confidence_notes": "The article's internal place numbering is inconsistent (Lou Coless is labeled both a medalist position and 'Fourth' for Tech after three other Stevens finishers are already named ahead of him); reproduced as printed rather than corrected."
+    "confidence_notes": "The article's internal place numbering is inconsistent (Lou Coless is labeled both a medalist position and 'Fourth' for Tech after three other Stevens finishers are already named ahead of him); reproduced as printed rather than corrected.",
+    "scan": {
+      "issue": 16338,
+      "page": 16337,
+      "page_no": 8
+    }
   }
 ]

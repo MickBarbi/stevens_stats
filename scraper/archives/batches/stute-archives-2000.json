@@ -6,13 +6,25 @@
     "date": "2000-02-18",
     "date_confidence": "exact",
     "sport": "track_field",
-    "names": ["Greg Smith", "Ed Palange", "Lance Nanek", "Rob Anderson", "Patrick Bastien", "Monica Johnson"],
+    "names": [
+      "Greg Smith",
+      "Ed Palange",
+      "Lance Nanek",
+      "Rob Anderson",
+      "Patrick Bastien",
+      "Monica Johnson"
+    ],
     "meet_or_event": "CTC Indoor Championships",
     "transcription": "By Lou Villanueva\n\nThis past Friday, the Stevens track team continued its preparations for outdoor season by competing in the CTC Indoor Championships. In total the team set seventeen school records. Key finishes came in the Distance Medley Relay. A group of four freshman, Greg Smith, Ed Palange, Lance Nanek, and Rob Anderson, finished the race in second place with a time of (12:41:39).\n\nPatrick Bastien posted a third place finish in the 500 meters (1:09.51) and sixth in the 200 meters (23.52). Top placing on the women's side was by Monica Johnson in the weight throw (28\", 11.75\")",
     "summary": "Stevens' track team set seventeen school records at the CTC Indoor Championships, with an all-freshman distance medley relay taking second place and Patrick Bastien placing third in the 500 meters.",
     "notability": "record",
     "notability_note": "Team reportedly set seventeen school records at a single meet.",
-    "confidence_notes": "The clipping is cropped at the bottom, so the article may continue beyond what is shown. The DMR time is printed as '(12:41:39)', which is an unusual format for a relay time and may be a typesetting error in the original. The weight throw mark '(28\", 11.75\")' is printed as shown and its meaning is unclear."
+    "confidence_notes": "The clipping is cropped at the bottom, so the article may continue beyond what is shown. The DMR time is printed as '(12:41:39)', which is an unusual format for a relay time and may be a typesetting error in the original. The weight throw mark '(28\", 11.75\")' is printed as shown and its meaning is unclear.",
+    "scan": {
+      "issue": 18530,
+      "page": 18529,
+      "page_no": 12
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 2000",
@@ -36,13 +48,42 @@
     "date": "2000-03-24",
     "date_confidence": "exact",
     "sport": "track_field",
-    "names": ["Al Alonso", "Patrick Bastien", "Fred Mansell", "Ed Palange", "Kevin Frei", "Tom Zapata", "Greg Quinn", "Robert Anderson", "Ted Vallejos", "Sachi Desai", "Lance Nanek", "Andre Deliso", "Wayne Fontaine", "Dario Peynado", "Vincent Lampa", "Anne Krone", "Sunny Kennedy", "Monica Johnson", "Yelena Havryliuk", "Rachel Luch", "Kameelah Majied", "Naomi Chin", "Varuna Sundaram"],
+    "names": [
+      "Al Alonso",
+      "Patrick Bastien",
+      "Fred Mansell",
+      "Ed Palange",
+      "Kevin Frei",
+      "Tom Zapata",
+      "Greg Quinn",
+      "Robert Anderson",
+      "Ted Vallejos",
+      "Sachi Desai",
+      "Lance Nanek",
+      "Andre Deliso",
+      "Wayne Fontaine",
+      "Dario Peynado",
+      "Vincent Lampa",
+      "Anne Krone",
+      "Sunny Kennedy",
+      "Monica Johnson",
+      "Yelena Havryliuk",
+      "Rachel Luch",
+      "Kameelah Majied",
+      "Naomi Chin",
+      "Varuna Sundaram"
+    ],
     "meet_or_event": "Montclair Invitational (Montclair State University)",
     "transcription": "By Lou Villanueva\n\nThe men's and women's track teams compete this Saturday at Montclair State University in the Montclair Invitational. Competition begins at 10:30 a.m. The team for the 2000 spring season consists of a number of talented young members. Coach Al Alonso stated, \"We are lacking in experience, but have some people who have the potential to be very, very good,\" said Alonso. \"I expect us to get progressively better as the season goes along.\"\n\nReturning this year includes Patrick Bastien, who set two individual school records last year, along with running on a total of three relay teams. Focusing on short sprints will be Fred Mansell, Ed Palange, and junior Kevin Frei. On middle distance events, Tom Zapata, Greg Quinn, Robert Anderson, and Ted Vallejos will be taking charge. Longer distance events will be taken care of by the likes of Sachi Desai and Lance Nanek.\n\nOn hurdles and field Events, Coach Alonso hopes to see good results from Andre Deliso, Wayne Fontaine, Dario Peynado, and Vincent Lampa. Alonso stated, \"Both Dario and Vincent have worked hard and had an immediate impact in their respective areas.\"\n\nLeading up the women's team will be Anne Krone, Sunny Kennedy and Monica Johnson. \"Anne has really improved this year and is setting a good example for our younger team members with her work ethic,\" praised Alonso. \"Monica and Sunny have already broken records and have just scratched the surface on what should be two outstanding careers.\"\n\nWorking on distance events will be Yelena Havryliuk and Rachel Luch. Kennedy, Kameelah Majied, Naomi Chin, and Varuna Sundaram will be working on sprints. Chin and Kennedy will handle jumps as well. \"Our women's team is short on depth, but we have several athletes who are capable of excelling in more than one area,\" said Alonso. \"It is important that everyone stay healthy ... We've got dedicated athletes who are committed to making a name for Stevens Track and Field. They are going to gain some very important experience this year and as our numbers increase, we should get better and better in the future.\"",
     "summary": "A season-preview article ahead of the Montclair Invitational, in which coach Al Alonso runs through the young 2000 spring roster event group by event group and assesses the team's prospects.",
     "notability": "other",
     "notability_note": "Detailed roster listing for the 2000 spring season with coach's assessment of each event group; useful as a record of team composition.",
-    "confidence_notes": "The coach is named 'Al Alonso' here but appears as 'Adalberto Alonso' in later cross country articles — presumably the same person. Some names (Havryliuk, Kameelah Majied, Varuna Sundaram) are printed on a slightly faded scan; readings appear correct but are lower confidence than the rest."
+    "confidence_notes": "The coach is named 'Al Alonso' here but appears as 'Adalberto Alonso' in later cross country articles — presumably the same person. Some names (Havryliuk, Kameelah Majied, Varuna Sundaram) are printed on a slightly faded scan; readings appear correct but are lower confidence than the rest.",
+    "scan": {
+      "issue": 19465,
+      "page": 19464,
+      "page_no": 12
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 2000",
@@ -81,13 +122,23 @@
     "date": "2000-04-28",
     "date_confidence": "exact",
     "sport": "track_field",
-    "names": ["Sunny Kennedy", "Vince Lampa", "Greg Quinn", "Lance Nanek"],
+    "names": [
+      "Sunny Kennedy",
+      "Vince Lampa",
+      "Greg Quinn",
+      "Lance Nanek"
+    ],
     "meet_or_event": "Bergen CC Relay Carnival",
     "transcription": "By Lou Villanueva\n\nThe men's and women's track and field teams competed in the Bergen CC Relay Carnival last Saturday. Both teams saw players from each compete individually.\n\nOn the women's side, Sunny Kennedy ended up placing fourth in the shot putt relay and second place in the javelin relay. Kennedy ended up having a combined throw of 15.81 in the shot put and 47.86 m in the javelin. She also placed fourth in the long jump and set another record in the 100-meter hurdle. Overall, the team placed second out of a total of nine teams.\n\n[...]\n\nFor the men, Vince Lampa along with Greg Quinn took a fifth place finish in the shot putt relay. Lampa also teamed with Lance Nanek to take a fifth place finish in the javelin relay. Placing second in the distance medley-relay was Quinn again with a time of 12:05.94. The team ended up finishing in fifth place out of a total of eleven schools total.",
     "summary": "At the Bergen CC Relay Carnival the Stevens women placed second of nine teams, led by Sunny Kennedy, who set another record in the 100-meter hurdles; the men finished fifth of eleven.",
     "notability": "record",
     "notability_note": "Sunny Kennedy set a record in the 100-meter hurdles (the article does not specify school or freshman record).",
-    "confidence_notes": "The clipping is split into two fragments with material apparently missing between the women's and men's sections, so the transcription may not be continuous. Kennedy's shot put mark '15.81' is printed without a unit."
+    "confidence_notes": "The clipping is split into two fragments with material apparently missing between the women's and men's sections, so the transcription may not be continuous. Kennedy's shot put mark '15.81' is printed without a unit.",
+    "scan": {
+      "issue": 19097,
+      "page": 19096,
+      "page_no": 16
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 2000",
@@ -102,7 +153,12 @@
     "summary": "A published schedule table listing all eleven meets on the 2000 Stevens women's cross country calendar, from the William Paterson Invitational in September through the NCAA National Championship in November.",
     "notability": "other",
     "notability_note": "Full published season schedule; useful for dating and locating the season's meets.",
-    "confidence_notes": "No location is printed for the William Paterson Invitational (later coverage places it at Garrett Mountain). Several listed dates do not match the dates in later recaps — e.g. the Skyline Conference Championship is listed for Sun. Oct. 22 but was covered in the Oct. 27 issue as 'this past weekend' — so this is the schedule as announced, not necessarily as run."
+    "confidence_notes": "No location is printed for the William Paterson Invitational (later coverage places it at Garrett Mountain). Several listed dates do not match the dates in later recaps — e.g. the Skyline Conference Championship is listed for Sun. Oct. 22 but was covered in the Oct. 27 issue as 'this past weekend' — so this is the schedule as announced, not necessarily as run.",
+    "scan": {
+      "issue": 18893,
+      "page": 18892,
+      "page_no": 12
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 2000",
@@ -126,13 +182,25 @@
     "date": "2000-09-22",
     "date_confidence": "exact",
     "sport": "cross_country",
-    "names": ["Colin McKinley", "Nick Dunnford", "Alonso", "Steve O'Neill", "Sachi Desai", "Ted Vallejos"],
+    "names": [
+      "Colin McKinley",
+      "Nick Dunnford",
+      "Alonso",
+      "Steve O'Neill",
+      "Sachi Desai",
+      "Ted Vallejos"
+    ],
     "meet_or_event": "Wagner Invitational",
     "transcription": "By Lou Villanueva\n\nMen's cross-country competed with the women this past weekend at the Wagner Invitational. Out of a total of eleven Division III teams, Stevens placed fourth overall.\n\nLeading the team was the strong finishing times of newcomers Colin McKinley and Nick Dunnford. McKinley finished twenty-eighth overall with a (30:14) time, with Dunnford finishing just after at (30:18). Coach Alonso commented on both of their efforts stating, \"I think the two of them will push each other and their personal rivalry will help bring out the best in each of their performances.\"\n\nImproving by a total of three minutes over last week's performance was Stevens O'Neill with a time of (31:37) and a 53 place finish. \"Steve has made a dramatic improvement in only one week of cross country racing,\" Alonso stated. \"Before last week he had not been running. I look forward to [See X-COUNTRY, Page 10]\n\n[From X-COUNTRY, Page 12] a very promising season from him as he continues to improve.\n\nRounding out the top five finishers were Sachi Desai (31:37), and Ted Vallejos (32:19).\n\nCoach Alonso's overall impression of his team so far is a positive one. \"Right now our overall team average is over a minute faster that last year. I've said it before and I'll say it again ... this team has the potential to be one of the best in school history. Of course that statement is contingent upon us working hard, getting better, and staying healthy.\"",
     "summary": "The Stevens men placed fourth of eleven Division III teams at the Wagner Invitational behind freshmen Colin McKinley and Nick Dunnford, with coach Alonso noting the team average was more than a minute faster than the previous year.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "'Stevens O'Neill' is printed as such but is almost certainly Steve O'Neill, as the following sentence refers to 'Steve'. The jump line reads 'See X-COUNTRY, Page 10' while the continuation reads 'From X-COUNTRY, Page 12' — inconsistency is in the original. O'Neill and Desai are both credited with (31:37); printed as shown."
+    "confidence_notes": "'Stevens O'Neill' is printed as such but is almost certainly Steve O'Neill, as the following sentence refers to 'Steve'. The jump line reads 'See X-COUNTRY, Page 10' while the continuation reads 'From X-COUNTRY, Page 12' — inconsistency is in the original. O'Neill and Desai are both credited with (31:37); printed as shown.",
+    "scan": {
+      "issue": 19316,
+      "page": 19315,
+      "page_no": 12
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 2000",
@@ -141,13 +209,26 @@
     "date": "2000-09-22",
     "date_confidence": "exact",
     "sport": "cross_country",
-    "names": ["Alonso", "Rebecca Dougherty", "Melissa McAvoy", "Megan Rzepski", "Maureen Amador", "Louise Firmer", "Tiia Piller"],
+    "names": [
+      "Alonso",
+      "Rebecca Dougherty",
+      "Melissa McAvoy",
+      "Megan Rzepski",
+      "Maureen Amador",
+      "Louise Firmer",
+      "Tiia Piller"
+    ],
     "meet_or_event": "WIAC Championships; Wagner College Invitational",
     "transcription": "By Lou Villanueva\n\nThe women's cross country, along with finishing well at the Wagner College Inviitaional this weekend, finished out the week by placing second in the WIAC Championships on Sunday. Overall in the meet the team palces seventh out of ten division III teams competing.\n\n\"The WIAC Championship came down to a very close race between us and Ramapo, said Coach Alonso, \"It was a tough overall battle against a team that featured some veterans and a new runner we had not seen before.\"\n\nLeading the team was Rebecca Dougherty, who came in overall with a time of (22:43). Melissa McAvoy finished up in sixth with a time of (23:41). \"Both Rebecca and Melissa are coming along nicely,\" continued coach Alonso, \"They're both working extremely hard each day and i expect them to continue to get better each week as the season progresses.\"\n\nThe Ducks individual times were all suprisingly decent, considering the inexperience of some of the team. Newcomer Megan Rzepski ran a (24:28) in her first competition ever. \"Megan ran a very respectable time considering it was her very first race.\", said Alonso, \"Like the rest of our team Megan will continue to improve as she gains experience. Included in the top six finishers for the Lady Ducks were Maureen Amador (23:41), Louise Firmer (24:08) and Tiia Piller (28:14) Stevens continues its season with a dual meet against CCNY this Sunday at Van Cordlandt Park.\"",
     "summary": "The Stevens women followed the Wagner College Invitational with a championship meet in which they narrowly lost out to Ramapo, led by Rebecca Dougherty (22:43) and Melissa McAvoy (23:41); newcomer Megan Rzepski ran her first-ever race.",
     "notability": "championship",
     "notability_note": "Conference/championship meet coverage; also records Megan Rzepski's first competitive race.",
-    "confidence_notes": "The article contradicts itself, saying the team placed second in the championship and also that it 'palces seventh out of ten' — both printed as shown. Misspellings ('Inviitaional', 'palces', 'suprisingly', 'Van Cordlandt') are in the original. 'WIAC' as printed is unusual for an East Coast meet and may be a typo for another conference acronym; the meet is not identified elsewhere in the deck. The closing quotation marks around Alonso's final quote are placed inconsistently in the original, so it is unclear where his quote ends and the reporter's text resumes."
+    "confidence_notes": "The article contradicts itself, saying the team placed second in the championship and also that it 'palces seventh out of ten' — both printed as shown. Misspellings ('Inviitaional', 'palces', 'suprisingly', 'Van Cordlandt') are in the original. 'WIAC' as printed is unusual for an East Coast meet and may be a typo for another conference acronym; the meet is not identified elsewhere in the deck. The closing quotation marks around Alonso's final quote are placed inconsistently in the original, so it is unclear where his quote ends and the reporter's text resumes.",
+    "scan": {
+      "issue": 19316,
+      "page": 19315,
+      "page_no": 12
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 2000",
@@ -171,13 +252,30 @@
     "date": "2000-10-13",
     "date_confidence": "exact",
     "sport": "cross_country",
-    "names": ["Rebecca Dougherty", "Louise Firner", "Maureen Amador", "Megan Rzepski", "Adalberto Alonso", "Sachi Desai", "Nick Dunford", "Colin Mckinley", "Steve O'Neill", "Gabe Miani", "Ted Vallejos"],
+    "names": [
+      "Rebecca Dougherty",
+      "Louise Firner",
+      "Maureen Amador",
+      "Megan Rzepski",
+      "Adalberto Alonso",
+      "Sachi Desai",
+      "Nick Dunford",
+      "Colin Mckinley",
+      "Steve O'Neill",
+      "Gabe Miani",
+      "Ted Vallejos"
+    ],
     "meet_or_event": "Stevens Invitational (Liberty State Park)",
     "transcription": "By Lou Villanueva\n\nBoth men's and women's cross country teams competed at the Stevens Invitational at Liberty State Park this past weekend. The Ducks had a good turnout on both the male and female side as both teams went on to take a second place overall finish is the invitational. The finish saw the women place higher than rival Drew and then the men did better than tough competitor Army Prep.\n\nFor the Lady Ducks, Rebecca Dougherty finished first for the team with an eleventh place time of 22:41. Coming in second was Louise Firner in fourteenth with a 23:05 finish, and in third and fourth were Maureen Amador and Megan Rzepski with times of 23:05 and 23:28 respectively. \"I was very pleased with the performance of our women this weekend,\" said head coach Adalberto Alonso. \"We're continuing to make steady progress and the results are starting to show.\"\n\nCoach Alonso also had good words for this men's team as well, in regards to their second place finish. \"I thought all of our runners ran a very smart race,\" Alonso said. \"Saturday's performance shows that we're continuing to progress and mature as a team.\" First for the team was Sachi Desai taking a third place overall finish in 28:06. In second for Stevens was Nick Dunford, followed closely behind yet again by Colin Mckinley. They both finished 7th and 9th respectively in times of 28:34 and 28:38. Rounding out the top six were Steve O'Neill (29:43), Gabe Miani (30:35) and Ted Vallejos (3[?]:35)",
     "summary": "Both Stevens squads took second overall at their home Stevens Invitational at Liberty State Park, the women beating rival Drew and the men beating Army Prep; Sachi Desai was third overall for the men.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Ted Vallejos's time is degraded in the scan — the minutes digit after '3' is illegible, so it reads roughly '3?:35'; it may duplicate Miani's 30:35. 'Louise Firner' is printed as such but is Louise Firmer elsewhere in the deck. Firner and Amador are both credited with 23:05 while placed second and third; printed as shown."
+    "confidence_notes": "Ted Vallejos's time is degraded in the scan — the minutes digit after '3' is illegible, so it reads roughly '3?:35'; it may duplicate Miani's 30:35. 'Louise Firner' is printed as such but is Louise Firmer elsewhere in the deck. Firner and Amador are both credited with 23:05 while placed second and third; printed as shown.",
+    "scan": {
+      "issue": 19002,
+      "page": 19001,
+      "page_no": 12
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 2000",
@@ -201,13 +299,28 @@
     "date": "2000-10-27",
     "date_confidence": "exact",
     "sport": "cross_country",
-    "names": ["Al Alonso", "Rebecca Dougherty", "Maureen Amador", "Louise Firmer", "Anne Krone", "Megan Rzepski", "Gabe Miani", "Sachi Desai", "Nick Dunford"],
+    "names": [
+      "Al Alonso",
+      "Rebecca Dougherty",
+      "Maureen Amador",
+      "Louise Firmer",
+      "Anne Krone",
+      "Megan Rzepski",
+      "Gabe Miani",
+      "Sachi Desai",
+      "Nick Dunford"
+    ],
     "meet_or_event": "Skyline Conference Championships (Sunken Meadow State Park)",
     "transcription": "By Lou Villanueva\n\nThe men's and women's cross country teams competed in their first ever Skyline Conference Championships this past weekend. Both teams finished in second place overall. The Championships took place at Sunken Meadow State Park in Long Island.\n\nFor the women, Coach Al Alonso thought the team did well, while losing to first place finisher St Joe's Patchogue. \"Everyone ran well for us, but it was a tough loss to one of our rivals in St. Joseph's-Patchogue,\" said head coach Al Alonso. \"This weekend we have another shot at them in our Halloween Classic and we're looking forward to the opportunity to avenge our defeat.\"\n\nFinishing fifth and sixth place overall were Rebecca Dougherty and Maureen Amador, in times of (23:43) and (25:09), respectively. Rounding out the top five for Stevens were Louise Firmer (26:21), Anne Krone (26:37), and Megan Rzepski (26:41).\n\n\"It was a very strange meet because we got caught in the back of the pack at the start,\" Alonso said. \"I'm very proud of the fact that our team kept moving into contention and continued to pick people off as the race progressed.\"\n\nOn the men's side, The Ducks also finished second place overall. Taking first place for Stevens and third place overall was Gabe Miani in a time of (29:31). Taking a fourth place overall finish and second for the Ducks was Sachi Desai in a time of (29:45). \"Gabe ran a very good race, and it's amazing to me that he's progressed as quickly as he has,\" stated Alonso. \"Right now he's just about running at the level that I expect him to.\"\n\nTaking the win this week in the \"Nick vs. Colin\" battle was once again in favor of Nick Dunford, with",
     "summary": "In Stevens' first Skyline Conference Championships, both teams finished second overall, the women losing out to St. Joseph's-Patchogue and the men led by Gabe Miani's third-place overall finish.",
     "notability": "championship",
     "notability_note": "Stevens' first-ever Skyline Conference Championships; both teams placed second.",
-    "confidence_notes": "The clipping is cut off mid-sentence at the end ('...in favor of Nick Dunford, with'), so the remainder of the article, including Colin McKinley's result, is missing."
+    "confidence_notes": "The clipping is cut off mid-sentence at the end ('...in favor of Nick Dunford, with'), so the remainder of the article, including Colin McKinley's result, is missing.",
+    "scan": {
+      "issue": 18543,
+      "page": 18542,
+      "page_no": 12
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 2000",
@@ -231,13 +344,24 @@
     "date": "2000-11-10",
     "date_confidence": "exact",
     "sport": "cross_country",
-    "names": ["Al Alonso", "Rebecca Dougherty", "Maureen Amador", "Megan Rzepski", "Nick Dunford"],
+    "names": [
+      "Al Alonso",
+      "Rebecca Dougherty",
+      "Maureen Amador",
+      "Megan Rzepski",
+      "Nick Dunford"
+    ],
     "meet_or_event": "ECAC Championships (North Grafton, MA)",
     "transcription": "By Lou Villanueva\n\nThis past weekend, both men's and women's Cross Country teams competed in North Grafton, MA in the ECAC Championships. The Men placed eighth overall, while the women placed took a twenty third place finish. \"Our team ran another good race against excellent competition,\" Coach Al Alonso said.\n\nFor the women, Rebecca Dougherty came in first for Stevens. Overall she placed 105 with a time of (22:01). \"Rebecca just missed breaking the (22:00) mark and that's a great accomplishment considering the plethora of talented runners from all over the east coast she was facing,\" said Alonso. Rounding out the top three for the Lady Ducks were Maureen Amador in 131 place (22:56) and Megan Rzepski in 150 place (23:30)\n\nOn the men's side, Nick Dunford took the lead for Stevens and finished 59 with a time of 29:07. \"Nick ran a very strong",
     "summary": "At the ECAC Championships in North Grafton, Massachusetts, the Stevens men placed eighth and the women twenty-third, with Rebecca Dougherty just missing 22:00 and Nick Dunford leading the men in 59th.",
     "notability": "championship",
     "notability_note": "Regional championship meet; Dougherty's 22:01 came within a second of the 22:00 barrier.",
-    "confidence_notes": "The clipping is cut off mid-quote at the end ('Nick ran a very strong'), so the rest of the article is missing. The schedule on slide 8 lists the ECAC Championship at Tufts University, while this article places it in North Grafton, MA."
+    "confidence_notes": "The clipping is cut off mid-quote at the end ('Nick ran a very strong'), so the rest of the article is missing. The schedule on slide 8 lists the ECAC Championship at Tufts University, while this article places it in North Grafton, MA.",
+    "scan": {
+      "issue": 19149,
+      "page": 19148,
+      "page_no": 12
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 2000",

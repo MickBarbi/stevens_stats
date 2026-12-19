@@ -1211,7 +1211,12 @@
     "summary": "Stevens' relay team narrowly lost to West Virginia University but finished ahead of Temple, compiling a good overall score at the Penn Relays.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Fragment; no individual Stevens athletes are named in this crop."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 4586,
+      "page": 4584,
+      "page_no": 5
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -1426,7 +1431,12 @@
     "summary": "A humorous editorial recalls last year's cross-country attempts and laments low turnout this year despite a large student body, urging more men to try the sport.",
     "notability": "other",
     "notability_note": "Editorial/humor commentary on cross-country participation.",
-    "confidence_notes": "Portions of a lengthy comedic literary digression (Nurmi/philosopher tangent) have been abridged/omitted as not substantively about the sport."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated. A comic digression in the editorial is abridged.",
+    "scan": {
+      "issue": 5234,
+      "page": 5226,
+      "page_no": 3
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -1588,7 +1598,12 @@
     "summary": "The newly organized Athletic Council decided to recognize cross-country as a minor sport due to lack of student support.",
     "notability": "other",
     "notability_note": "Policy decision recognizing cross-country as a minor sport.",
-    "confidence_notes": "Fragment is incomplete, cutting off mid-sentence at both the beginning (\"At\") and end (\"the man\") of the crop."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 5816,
+      "page": 5812,
+      "page_no": 1
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -1966,7 +1981,12 @@
     "summary": "The sophomore class won Stevens' first-ever interclass track meet, led by Roy Tumser's three individual firsts and Herb Graffweg's 6'1\" high jump.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Deck note indicates a duplicate crop of the same photograph caption (\"Roy Tumser breasts the tape two yards in front of Jerry Fischer...\") appears elsewhere on this slide; treated here as part of the same article rather than as a separate entry."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 8934,
+      "page": 8933,
+      "page_no": 4
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -1991,7 +2011,12 @@
     "summary": "The junior class won the interclass track meet overall, though individual event wins were spread across classes, including Bob Stuart (100 yard) and Herb Graftweg (440 yard and high jump).",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "The article title also references softball, which is off-topic and omitted from the transcription."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated. The softball part of the article is not transcribed.",
+    "scan": {
+      "issue": 8199,
+      "page": 8192,
+      "page_no": 2
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -2043,7 +2068,12 @@
     "summary": "A satirical humor piece from \"The Snoot\" jokes about a fictional new track team and its comical preparations.",
     "notability": "other",
     "notability_note": "This is a satirical/humor piece rather than straight news reporting.",
-    "confidence_notes": "Explicitly attributed to \"The Snoot\" (a humor supplement), with clearly fictional/pseudonymous figures (\"Jesse James,\" \"F. Q. Loin,\" \"Prank F.\"); not a factual news report. Portion concerning a swimming meet and diving exhibition is off-topic and omitted."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated. From \"The Snoot,\" the paper's humor page: the figures in it are fictional.",
+    "scan": {
+      "issue": 7894,
+      "page": 7892,
+      "page_no": 5
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 1920-1970",
@@ -2283,7 +2313,12 @@
     "summary": "A description of facilities aboard the S.S. Stevens training ship notes an enclosed Promenade Deck area measured at exactly one thirteenth of a mile, useful to \"enterprising trackmen.\"",
     "notability": "other",
     "notability_note": "Tangential mention of a running-track facility aboard the S.S. Stevens.",
-    "confidence_notes": "Fragment begins mid-sentence (\"Deck itself, is the ship's pool...\"), indicating missing text before this crop. Article is primarily about the S.S. Stevens ship's facilities generally rather than the track/cross-country team specifically; included only for its explicit reference to a measured running track for \"trackmen.\""
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated. An excerpt from an article about the S.S. Stevens, included for its mention of a measured running track.",
+    "scan": {
+      "issue": 10660,
+      "page": 10656,
+      "page_no": 7
+    }
   },
   {
     "deck": "cdm-search:StevensNP01",

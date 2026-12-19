@@ -131,7 +131,12 @@
     "summary": "Same Philadelphia Marathon coverage as Slide 7, preserved from a separate crop/slide of the same clipping.",
     "notability": "other",
     "notability_note": "Duplicate coverage of the club's first marathon.",
-    "confidence_notes": "Duplicate of the article on Slide 7, reproduced from a different crop of the same clipping; this slide's caption date is internally consistent with the article text."
+    "confidence_notes": "Duplicate of the article on Slide 7, reproduced from a different crop of the same clipping; this slide's caption date is internally consistent with the article text.",
+    "scan": {
+      "issue": 11116,
+      "page": 11115,
+      "page_no": 8
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 70s",
@@ -213,7 +218,12 @@
     "summary": "A fragment reports that the cross-country club received its first-ever competition funding, $261 for transportation and entry fees.",
     "notability": "other",
     "notability_note": "First year the club received official funding for competition.",
-    "confidence_notes": "Only a fragment of this article is visible in the crop; the beginning of the sentence and surrounding context are missing."
+    "confidence_notes": "Only a fragment of this article is visible in the crop; the beginning of the sentence and surrounding context are missing.",
+    "scan": {
+      "issue": 12638,
+      "page": 12630,
+      "page_no": 1
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 70s",
@@ -228,7 +238,12 @@
     "summary": "An editorial fragment welcomes planned gym improvements and calls for the track surface to be resurfaced.",
     "notability": "other",
     "notability_note": null,
-    "confidence_notes": "Only a fragment of this article/editorial is visible in the crop."
+    "confidence_notes": "Only a fragment of this article/editorial is visible in the crop.",
+    "scan": {
+      "issue": 12431,
+      "page": 12430,
+      "page_no": 8
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 70s",
@@ -396,7 +411,12 @@
     "summary": "The Stevens Track Club competed in its first indoor track and field championship at East Stroudsburg, coming away without medals but with solid individual times.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Ian Howe's reported 440 time of 2:34 appears inconsistent with a typical 440-yard time (closer to a half-mile/880 time); preserved as printed since exact event/time pairing could not be confirmed."
+    "confidence_notes": "Ian Howe's reported 440 time of 2:34 appears inconsistent with a typical 440-yard time (closer to a half-mile/880 time); preserved as printed since exact event/time pairing could not be confirmed.",
+    "scan": {
+      "issue": 13300,
+      "page": 13299,
+      "page_no": 8
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 70s",
@@ -417,7 +437,12 @@
     "summary": "At the New Jersey Federation meet, Howe, Sharkey, Maroney, and Chodnicki placed well in the 4.7 mile race while Phil Kleinlauth won bronze in the 5000 meter championship race.",
     "notability": "championship",
     "notability_note": "Phil Kleinlauth won an individual bronze medal in the 5000 meter championship race.",
-    "confidence_notes": "A separate, partially cropped item ('IDC Sports', about the start of IDC fall sports) appears on the same slide; it is unrelated to XC/track and was not transcribed beyond noting it here. Several times are printed in an unusual minutes:seconds:hundredths-like format (e.g. 28:07:28); reproduced as printed."
+    "confidence_notes": "A separate, partially cropped item ('IDC Sports', about the start of IDC fall sports) appears on the same slide; it is unrelated to XC/track and was not transcribed beyond noting it here. Several times are printed in an unusual minutes:seconds:hundredths-like format (e.g. 28:07:28); reproduced as printed.",
+    "scan": {
+      "issue": 13375,
+      "page": 13373,
+      "page_no": 7
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 70s",
