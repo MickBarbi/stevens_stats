@@ -216,8 +216,8 @@
 
   --link: #1749c4;
   --focus: #1749c4; /* keyboard focus ring */
-  --pb: #15803d; /* personal best   */
-  --sb: #b45309; /* season best     */
+  --pb: #137336; /* personal best (>=4.5:1 on every light surface) */
+  --sb: #a64b07; /* season best     */
   --mac: #c81e1e; /* MAC qualifying   */
   --aartfc: #1749c4; /* AARTFC qualifying */
 

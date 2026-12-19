@@ -20,7 +20,7 @@ export default function Badge({
   kind: BadgeKind;
   label?: string; // override the kind's text, e.g. "#4 all-time"
   title?: string;
-  past?: boolean; // a best that has since been beaten: dashed and faded
+  past?: boolean; // a best that has since been beaten: dashed and grey (not faded: opacity broke contrast)
 }) {
   const c = { ...CONFIG[kind], ...(label && { label }), ...(title && { title }) };
   return (
@@ -28,7 +28,7 @@ export default function Badge({
       title={c.title}
       className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-1.5 py-px text-[0.65rem] font-bold uppercase leading-none tracking-wide ${
         kind === "sr" ? "" : "border-current"
-      } ${past ? "border-dashed opacity-60" : ""} ${c.color}`}
+      } ${past ? "border-dashed text-fg-subtle" : c.color}`}
     >
       {c.label}
     </span>

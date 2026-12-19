@@ -68,7 +68,7 @@ export default function RecordsStrip() {
             <li key={i} className="px-4 py-3">
               <p className="text-[0.7rem] font-semibold uppercase tracking-wide text-fg-subtle">
                 {r.event_name}
-                <span className="text-fg-subtle/70">
+                <span className="text-fg-subtle">
                   {" · "}
                   {r.gender === "m" ? "Men" : "Women"}
                   {" · "}

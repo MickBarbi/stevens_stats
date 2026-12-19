@@ -100,7 +100,7 @@ function Row({ r }: { r: LogRow }) {
           )}
           {r.pb && r.pb_delta != null && (
             <span
-              className={`text-xs font-medium text-pb ${r.pb === "past" ? "opacity-60" : ""}`}
+              className={`text-xs font-medium ${r.pb === "past" ? "text-fg-subtle" : "text-pb"}`}
             >
               {improvementLabel(r.pb_delta, kind)}
             </span>
