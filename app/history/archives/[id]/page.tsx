@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Info } from "lucide-react";
 import { SPORT_LABEL, clippingById, clippingDate, clippingSource, clippings } from "@/lib/archives";
-import { pageMetadata } from "@/lib/site";
+import { SITE_URL, pageMetadata } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
 import Card from "@/components/ui/Card";
 
 export function generateStaticParams() {
@@ -19,12 +20,49 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const c = clippingById((await params).id);
   if (!c) return {};
-  return pageMetadata({
+  const base = pageMetadata({
     title: `${c.headline} (${c.year})`,
     ogTitle: `${c.headline}: Stevens Track & Field archives, ${c.year}`,
     description: c.summary,
     path: `/history/archives/${c.id}`,
   });
+  // og:image comes from ./opengraph-image.tsx; pageMetadata would name the
+  // site-wide card instead, so drop its images and let this segment's win.
+  const without = <T extends { images?: unknown }>(o: T) =>
+    Object.fromEntries(Object.entries(o).filter(([k]) => k !== "images"));
+  return {
+    ...base,
+    openGraph: { ...without(base.openGraph), type: "article" },
+    twitter: without(base.twitter),
+  };
+}
+
+// A transcription paragraph; runs of "- " lines (results summaries) render as a list.
+function Paragraph({ text }: { text: string }) {
+  const runs: { list: boolean; lines: string[] }[] = [];
+  for (const line of text.split("\n")) {
+    const list = /^\s*[-•]\s+/.test(line);
+    const last = runs.at(-1);
+    if (last && last.list === list) last.lines.push(list ? line.replace(/^\s*[-•]\s+/, "") : line);
+    else runs.push({ list, lines: [list ? line.replace(/^\s*[-•]\s+/, "") : line] });
+  }
+  return (
+    <>
+      {runs.map((r, k) =>
+        r.list ? (
+          <ul key={k} className="list-disc space-y-1 pl-5 marker:text-fg-subtle">
+            {r.lines.map((l, j) => (
+              <li key={j}>{l}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={k} className="whitespace-pre-line">
+            {r.lines.join("\n")}
+          </p>
+        )
+      )}
+    </>
+  );
 }
 
 const KIND: Record<string, string> = {
@@ -49,9 +87,24 @@ export default async function ClippingPage({
   const source = clippingSource(c);
   const linked = c.names.filter((n) => n.href);
   const plain = c.names.filter((n) => !n.href);
+  // Search engines: a newspaper article from the paper's archive.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: c.headline.slice(0, 110),
+    description: c.summary,
+    url: `${SITE_URL}/history/archives/${c.id}`,
+    image: `${SITE_URL}/history/archives/${c.id}/opengraph-image`,
+    ...(c.date_confidence === "exact" ? { datePublished: c.date } : {}),
+    isPartOf: { "@type": "Periodical", name: source.paper },
+    about: { "@type": "SportsTeam", name: "Stevens Institute of Technology Track & Field" },
+    ...(c.names.length ? { mentions: c.names.map((n) => ({ "@type": "Person", name: n.name })) } : {}),
+    ...(source.url ? { isBasedOn: source.url } : {}),
+  };
 
   return (
     <div className="mx-auto max-w-3xl">
+      <JsonLd data={jsonLd} />
       <Link href="/history/archives" className="mb-4 inline-flex items-center gap-1 text-sm text-link hover:underline">
         <ChevronLeft className="h-4 w-4" aria-hidden />
         From the Archives
@@ -81,9 +134,7 @@ export default async function ClippingPage({
         <Card className="mt-6 p-5 sm:p-6">
           <div className="space-y-3 font-serif text-[1.02rem] leading-relaxed text-fg">
             {paragraphs.map((p, k) => (
-              <p key={k} className="whitespace-pre-line">
-                {p}
-              </p>
+              <Paragraph key={k} text={p} />
             ))}
           </div>
         </Card>
