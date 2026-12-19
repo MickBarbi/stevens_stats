@@ -7697,9 +7697,8 @@
   "slide": 14
  },
  {
-  "id": "1992-08-28-cross-country-note",
-  "headline": "Cross country note",
-  "headline_added": true,
+  "id": "1992-08-28-athletic-department-undergoes-changes",
+  "headline": "Athletic Department Undergoes Changes",
   "date": "1992-08-28",
   "date_confidence": "exact",
   "sport": "cross_country",
@@ -7707,30 +7706,39 @@
    "Al Alonso"
   ],
   "meet_or_event": null,
-  "summary": "A one-sentence note that Al Alonso would coach the new women's cross country team in addition to the men's.",
-  "transcription": "Al Alonso, men's cross country coach, will also be handling the new women's cross country team.",
+  "summary": "An athletic department roundup reports that men's coach Al Alonso will also coach Stevens' new women's cross country team, a first-year varsity program in fall 1992.",
+  "transcription": "By Todd Shrader\n\n[Excerpt] Al Alonso, men's cross country coach, will also be handling the new women's cross country team. Like the women's soccer team, the women runners are also a first year varsity team.",
   "notability": "other",
   "notability_note": "Documents the establishment of a women's cross country team under Alonso.",
-  "confidence_notes": "Only two full lines of the clipping are legible; the sentence continues off the bottom of the scan ('Like the men...' or similar) and could not be read.",
+  "confidence_notes": "Checked against the scan: the passage is complete and comes from Todd Shrader's 'Athletic Department Undergoes Changes'; only the cross country lines are transcribed (the rest covers soccer, basketball, the athletic trainer and the new athletic center).",
   "deck": "Stevens XCTF Stute Archives 90s",
-  "slide": 15
+  "slide": 15,
+  "scan": {
+   "issue": 15732,
+   "page": 15731,
+   "page_no": 12
+  }
  },
  {
-  "id": "1992-09-11-cross-country-note",
-  "headline": "Cross country note",
-  "headline_added": true,
+  "id": "1992-09-11-sports-editorial",
+  "headline": "Sports Editorial",
   "date": "1992-09-11",
   "date_confidence": "exact",
   "sport": "cross_country",
   "names": [],
   "meet_or_event": null,
   "summary": "A clipping fragment announcing that Stevens added women's varsity soccer and women's varsity cross country, bringing the fall season to six varsity sports.",
-  "transcription": "Also, Stevens now has Women's Varsity Soccer, and Women's Varsity Cross Country teams. This expands the fall season to six varsity sports. The others",
+  "transcription": "[Excerpt] Also, Stevens now has Women's Varsity Soccer, and Women's Varsity Cross Country teams. This expands the fall season to six varsity sports. The others being: Men's Cross Country, Men's Soccer, Women's Volleyball and Women's Tennis. Fall baseball also begins its second season.",
   "notability": "other",
   "notability_note": "Marks women's cross country becoming a varsity sport at Stevens.",
-  "confidence_notes": "Fragment only — the first and last lines are cut off by the scan, so the sentence ending 'The others' is incomplete. No headline, byline or date visible on the clipping itself; date comes from the deck caption.",
+  "confidence_notes": "Checked against the scan: the passage is complete and comes from the 'Sports Editorial' column (byline 'Michael An...', cut off at the page edge) on page 8; the rest of the column is general back-to-school comment.",
   "deck": "Stevens XCTF Stute Archives 90s",
-  "slide": 16
+  "slide": 16,
+  "scan": {
+   "issue": 15826,
+   "page": 15825,
+   "page_no": 8
+  }
  },
  {
   "id": "1992-09-18-iac-championship-nj-9-championship-season-preview",
@@ -7777,9 +7785,14 @@
   "transcription": "Last week the men's and women's cross-country teams started a new campaign at the Wagner Invitational. The men's team, who sported three freshmen, finished in tenth place overall while the women's team placed in fourteenth overall.\n\nThe men's team is shooting for their twelfth consecutive winning season under ninth year coach Al Alonso. Last year, the ducks won the Jersey \"9\" title with seven wins and two losses. The team is anchored by the strong sophomore combination of Derek Cholon and Anton Musto. Cholon finished first in all eight events in 1991 while Musto was in the top three on five different occasions. Both runners were recognized by the IAC for their feats of excellence.\n\nThe women's team, on the other hand, is making its intercollegiate varsity debut. This enthusiastic and hardworking group of runners is led by senior Nancy Wu and junior Tara Master, who holds five Stevens records in her two year career. Sophomore Linda Geoghegan and senior Silvia Pinel are also expected to be competitive. A close eye must also be kept on newcomers Eugenia Kowalski and Janet Smith who could provide some pleasant surprises this fall.\n\nBoth teams are expecting to be competitive this fall utilizing all of the talent that has found its way to the Stevens campus.\n\n[Accompanying schedule box:] MEN & WOMEN'S CROSS COUNTRY — Sept 19 King's NY, Invitational 1:00; Sept 26 Hunter Invitational* TBA; Oct 4 York, CCNY, Mt. St. Vincent* TBA; Oct 10 Drew, Jersey \"9\" Championships 10:00; Oct 24 Bard Invitational 12:00; Oct 25 Yeshiva, Polytechnic* 1:00; Oct 28 IAC Championship @ Garret Mt. Park 4:00. * Denotes Meets Played @ Van Cortland Park",
   "notability": "other",
   "notability_note": "Documents the women's cross country team's intercollegiate varsity debut and notes Tara Master already held five Stevens records in two years.",
-  "confidence_notes": "Byline printed as 'Eddie Alonso '96' — a different Alonso from coach Al Alonso. 'Silvia Pinel' and 'Eugenia Kowalski' are legible but worth verifying. The schedule box lists no Oct 17 date.",
+  "confidence_notes": "Checked against the scan: 'Silvia Pinel' and 'Eugenia Kowalski' are printed as transcribed. The byline is Eddie Alonso '96, a student reporter, not coach Al Alonso. The schedule box lists no Oct 17 date.",
   "deck": "Stevens XCTF Stute Archives 90s",
-  "slide": 17
+  "slide": 17,
+  "scan": {
+   "issue": 15741,
+   "page": 15740,
+   "page_no": 8
+  }
  },
  {
   "id": "1992-09-25-lady-harriers-improve",
@@ -7801,9 +7814,14 @@
   "transcription": "The Stevens women's cross country team placed ninth overall at the King's, NY, invitational last week. \"Three of our ladies knocked two minutes off their previous times this season,\" proclaimed a very pleased Al Alonso, coach of the Lady Ducks. These three outgoing ladies are senior Nancy Wu who placed 42nd with a time of 24:35 while junior Bitia Guerra placed 56th, 28:25, and freshman Janet Smith came in 61st, 28:49.\n\nPosting the best time of all of the thinclads was freshman Eugenia Kowalski with a 22:29 clocking that enabled her to finish eighteenth overall in a very competitive field of eighty.\n\nCoach Alonso also had very high praises for senior Silvia Pinel who ran the course in 28:38 bettering her best 1991 time by three minutes.",
   "notability": "routine",
   "notability_note": null,
-  "confidence_notes": "'Bitia Guerra' is legible but an unusual first name; worth verifying.",
+  "confidence_notes": "Checked against the scan: \"Bitia Guerra\" is printed as transcribed. Byline: Eddie Alonso.",
   "deck": "Stevens XCTF Stute Archives 90s",
-  "slide": 18
+  "slide": 18,
+  "scan": {
+   "issue": 15918,
+   "page": 15916,
+   "page_no": 11
+  }
  },
  {
   "id": "1992-09-25-men-s-cross-country-still-solid",
@@ -8188,19 +8206,25 @@
   "sport": "cross_country",
   "names": [
    "Tracie N. Saunders",
-   "Steve Kropac",
-   "Vic Wynnytsky",
-   "Nirav Patel",
-   "Mark Vido"
+   "Al Alonso",
+   "Leslie Tyrie",
+   "Eugenia Kowalski",
+   "Joanna Welenc",
+   "Sheila Moya"
   ],
   "meet_or_event": "six-way dual meet at Van Cortlandt Park vs. CCNY, John Jay, SUNY-Purchase, Mt. St. Vincent and Polytechnic",
   "summary": "Stevens swept all five opponents in a six-way meet at Van Cortlandt Park to go 5-0, with Steve Kropac winning the race outright in 29:18.",
   "transcription": "Men's Cross Country had their first run at Van Cortlandt Park and came through with flying colors. Stevens had a great day, taking five out of the first ten places in the six-way meet. The team beat CCNY, John Jay, SUNY-Purchase, Mt. St. Vincent, and Polytechnic. With this win the team now has a 5-0 record. As usual, sophomore Steve Kropac was the leader of the pack, placing first for all racers with a 29:18 clocking. Senior Vic Wynnystsky ended second for Stevens and third overall with 31:22. Nirav Patel came in at 32:11, good for fourth place, and Mark Vido finished sixth amongst all participants with a time of 32:49. Vido and Wynnystsky knocked off a half a minute from their last event, making them the Co-Athletes of the Week for men's cross country.",
   "notability": "routine",
   "notability_note": null,
-  "confidence_notes": "The surname appears twice as 'Wynnystsky' in this article but as 'Wynnytsky' and 'Wynnysky' in other clippings in the deck; the correct spelling is uncertain. 'Van Cortlandt' is printed 'Van Cortlandt Park' in the headline area and 'Van Cortlandt' in the text.",
+  "confidence_notes": "Checked against the scan: the article prints 'Wynnystsky' both times, but the Athletes of the Week box on the same page has 'Vic Wynnytsky', the spelling used in the names list. Byline: Tracie N Saunders.",
   "deck": "Stevens XCTF Stute Archives 90s",
-  "slide": 34
+  "slide": 34,
+  "scan": {
+   "issue": 17965,
+   "page": 17964,
+   "page_no": 8
+  }
  },
  {
   "id": "1994-10-07-women-s-cross-country",
@@ -8323,9 +8347,14 @@
   "transcription": "Both the men's and women's cross country teams competed at the NCAA Mid East Regionals at Allentown College, Allentown, PA. The men's team finished 24th out of the 33 teams that took part in the event. Sophomore Steve Kropac led the way for Stevens with a time of 27:09 for the 8,000 meter course, a school record. He placed 30th in the field of approximately 200 runners. Other Stevens notables on the men's side were: Vic Wynnytsky, finishing 153rd; Nirav Patel, finishing 177th; Mark Vido, finishing 180th; Gustavo Brandt, finishing 192nd; and Brian Ribnicky, finishing 194th. This was the first appearance for the men's team at the Mid East Regionals.\n\nThe women's team also made their first appearance at the Mid East Regionals, and placed 29th out of 33 teams. Freshman Leslie Tyrie led the way with a time of 24:20, finishing 163rd. Sheila Moya finished at 31:38, a career best. Other finishers for the women were: Joanna Welene, finishing 181st; Eugenia Kowalski, finishing 188th; and Sanem Erucar, finishing 193rd. Overall, the Ducks proved themselves able to run with the competition and we congratulate them on their accomplishments.",
   "notability": "record",
   "notability_note": "Kropac set a Stevens school record of 27:09 for 8,000 meters; also the first NCAA Regionals appearance for both the men's and women's teams.",
-  "confidence_notes": "'Joanna Welene' is spelled that way here but 'Welenc' on other slides. 'Sanem Erucar' is legible but unusual and worth verifying.",
+  "confidence_notes": "Checked against the scan: \"Joanna Welene\" and \"Sanem Erucar\" are printed as transcribed (other clippings spell the first \"Welenc\").",
   "deck": "Stevens XCTF Stute Archives 90s",
-  "slide": 38
+  "slide": 38,
+  "scan": {
+   "issue": 17223,
+   "page": 17221,
+   "page_no": 7
+  }
  },
  {
   "id": "1995-02-03-men-s-and-women-s-track-club",

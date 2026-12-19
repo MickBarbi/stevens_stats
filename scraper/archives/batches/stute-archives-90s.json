@@ -307,7 +307,7 @@
   {
     "deck": "Stevens XCTF Stute Archives 90s",
     "slide": 15,
-    "headline": null,
+    "headline": "Athletic Department Undergoes Changes",
     "date": "1992-08-28",
     "date_confidence": "exact",
     "sport": "cross_country",
@@ -315,26 +315,36 @@
       "Al Alonso"
     ],
     "meet_or_event": null,
-    "transcription": "Al Alonso, men's cross country coach, will also be handling the new women's cross country team.",
-    "summary": "A one-sentence note that Al Alonso would coach the new women's cross country team in addition to the men's.",
+    "transcription": "By Todd Shrader\n\n[Excerpt] Al Alonso, men's cross country coach, will also be handling the new women's cross country team. Like the women's soccer team, the women runners are also a first year varsity team.",
+    "summary": "An athletic department roundup reports that men's coach Al Alonso will also coach Stevens' new women's cross country team, a first-year varsity program in fall 1992.",
     "notability": "other",
     "notability_note": "Documents the establishment of a women's cross country team under Alonso.",
-    "confidence_notes": "Only two full lines of the clipping are legible; the sentence continues off the bottom of the scan ('Like the men...' or similar) and could not be read."
+    "confidence_notes": "Checked against the scan: the passage is complete and comes from Todd Shrader's 'Athletic Department Undergoes Changes'; only the cross country lines are transcribed (the rest covers soccer, basketball, the athletic trainer and the new athletic center).",
+    "scan": {
+      "issue": 15732,
+      "page": 15731,
+      "page_no": 12
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 90s",
     "slide": 16,
-    "headline": null,
+    "headline": "Sports Editorial",
     "date": "1992-09-11",
     "date_confidence": "exact",
     "sport": "cross_country",
     "names": [],
     "meet_or_event": null,
-    "transcription": "Also, Stevens now has Women's Varsity Soccer, and Women's Varsity Cross Country teams. This expands the fall season to six varsity sports. The others",
+    "transcription": "[Excerpt] Also, Stevens now has Women's Varsity Soccer, and Women's Varsity Cross Country teams. This expands the fall season to six varsity sports. The others being: Men's Cross Country, Men's Soccer, Women's Volleyball and Women's Tennis. Fall baseball also begins its second season.",
     "summary": "A clipping fragment announcing that Stevens added women's varsity soccer and women's varsity cross country, bringing the fall season to six varsity sports.",
     "notability": "other",
     "notability_note": "Marks women's cross country becoming a varsity sport at Stevens.",
-    "confidence_notes": "Fragment only — the first and last lines are cut off by the scan, so the sentence ending 'The others' is incomplete. No headline, byline or date visible on the clipping itself; date comes from the deck caption."
+    "confidence_notes": "Checked against the scan: the passage is complete and comes from the 'Sports Editorial' column (byline 'Michael An...', cut off at the page edge) on page 8; the rest of the column is general back-to-school comment.",
+    "scan": {
+      "issue": 15826,
+      "page": 15825,
+      "page_no": 8
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 90s",
@@ -380,7 +390,12 @@
     "summary": "Season-opening article covering the women's team's intercollegiate varsity debut and the men's pursuit of a twelfth straight winning season, with the full fall schedule.",
     "notability": "other",
     "notability_note": "Documents the women's cross country team's intercollegiate varsity debut and notes Tara Master already held five Stevens records in two years.",
-    "confidence_notes": "Byline printed as 'Eddie Alonso '96' — a different Alonso from coach Al Alonso. 'Silvia Pinel' and 'Eugenia Kowalski' are legible but worth verifying. The schedule box lists no Oct 17 date."
+    "confidence_notes": "Checked against the scan: 'Silvia Pinel' and 'Eugenia Kowalski' are printed as transcribed. The byline is Eddie Alonso '96, a student reporter, not coach Al Alonso. The schedule box lists no Oct 17 date.",
+    "scan": {
+      "issue": 15741,
+      "page": 15740,
+      "page_no": 8
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 90s",
@@ -403,7 +418,12 @@
     "summary": "The Stevens women placed ninth at the King's, NY Invitational, with Eugenia Kowalski 18th overall in 22:29 and three runners cutting two minutes from previous times.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "'Bitia Guerra' is legible but an unusual first name; worth verifying."
+    "confidence_notes": "Checked against the scan: \"Bitia Guerra\" is printed as transcribed. Byline: Eddie Alonso.",
+    "scan": {
+      "issue": 15918,
+      "page": 15916,
+      "page_no": 11
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 90s",
@@ -753,17 +773,23 @@
     "sport": "cross_country",
     "names": [
       "Tracie N. Saunders",
-      "Steve Kropac",
-      "Vic Wynnytsky",
-      "Nirav Patel",
-      "Mark Vido"
+      "Al Alonso",
+      "Leslie Tyrie",
+      "Eugenia Kowalski",
+      "Joanna Welenc",
+      "Sheila Moya"
     ],
     "meet_or_event": "six-way dual meet at Van Cortlandt Park vs. CCNY, John Jay, SUNY-Purchase, Mt. St. Vincent and Polytechnic",
     "transcription": "Men's Cross Country had their first run at Van Cortlandt Park and came through with flying colors. Stevens had a great day, taking five out of the first ten places in the six-way meet. The team beat CCNY, John Jay, SUNY-Purchase, Mt. St. Vincent, and Polytechnic. With this win the team now has a 5-0 record. As usual, sophomore Steve Kropac was the leader of the pack, placing first for all racers with a 29:18 clocking. Senior Vic Wynnystsky ended second for Stevens and third overall with 31:22. Nirav Patel came in at 32:11, good for fourth place, and Mark Vido finished sixth amongst all participants with a time of 32:49. Vido and Wynnystsky knocked off a half a minute from their last event, making them the Co-Athletes of the Week for men's cross country.",
     "summary": "Stevens swept all five opponents in a six-way meet at Van Cortlandt Park to go 5-0, with Steve Kropac winning the race outright in 29:18.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "The surname appears twice as 'Wynnystsky' in this article but as 'Wynnytsky' and 'Wynnysky' in other clippings in the deck; the correct spelling is uncertain. 'Van Cortlandt' is printed 'Van Cortlandt Park' in the headline area and 'Van Cortlandt' in the text."
+    "confidence_notes": "Checked against the scan: the article prints 'Wynnystsky' both times, but the Athletes of the Week box on the same page has 'Vic Wynnytsky', the spelling used in the names list. Byline: Tracie N Saunders.",
+    "scan": {
+      "issue": 17965,
+      "page": 17964,
+      "page_no": 8
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 90s",
@@ -883,7 +909,12 @@
     "summary": "Both Stevens teams made their first NCAA Mid East Regionals appearance, with Steve Kropac setting a school 8,000m record of 27:09 for 30th place.",
     "notability": "record",
     "notability_note": "Kropac set a Stevens school record of 27:09 for 8,000 meters; also the first NCAA Regionals appearance for both the men's and women's teams.",
-    "confidence_notes": "'Joanna Welene' is spelled that way here but 'Welenc' on other slides. 'Sanem Erucar' is legible but unusual and worth verifying."
+    "confidence_notes": "Checked against the scan: \"Joanna Welene\" and \"Sanem Erucar\" are printed as transcribed (other clippings spell the first \"Welenc\").",
+    "scan": {
+      "issue": 17223,
+      "page": 17221,
+      "page_no": 7
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives 90s",
