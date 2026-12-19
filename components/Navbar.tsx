@@ -90,7 +90,7 @@ export default function Navbar() {
           is transparent, and iOS (which tints the status-bar area from the
           top element's background color) fell back to the off-white page:
           the "fuzz". #992211 = the manifest's theme_color. */}
-      <header className="sticky top-0 z-50 bg-brand bg-linear-to-b from-brand to-brand-hover pt-[env(safe-area-inset-top)] text-brand-fg shadow-card">
+      <header className="focus-on-brand sticky top-0 z-50 bg-brand bg-linear-to-b from-brand to-brand-hover pt-[env(safe-area-inset-top)] text-brand-fg shadow-card">
         <nav className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2">
           <Link href="/" className="shrink-0">
             <Image

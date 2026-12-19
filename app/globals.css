@@ -213,6 +213,7 @@
   --brand-wash: #f7ebe8; /* pale maroon tint for accent fills */
 
   --link: #1749c4;
+  --focus: #1749c4; /* keyboard focus ring */
   --pb: #15803d; /* personal best   */
   --sb: #b45309; /* season best     */
   --mac: #c81e1e; /* MAC qualifying   */
@@ -252,6 +253,7 @@
     --brand-wash: #2a1a16;
 
     --link: #7aa2f7;
+    --focus: #7aa2f7;
     --pb: #4ade80;
     --sb: #fbbf24;
     --mac: #f26d6d;
@@ -285,6 +287,7 @@
   --brand-wash: #2a1a16;
 
   --link: #7aa2f7;
+  --focus: #7aa2f7;
   --pb: #4ade80;
   --sb: #fbbf24;
   --mac: #f26d6d;
@@ -345,9 +348,15 @@
      `outline-none` utility on .field-select and friends (mouse focus still has
      no ring — :focus-visible only fires for keyboard / programmatic focus). */
   :focus-visible {
-    outline: 2px solid var(--link) !important;
+    outline: 2px solid var(--focus) !important;
     outline-offset: 2px;
     border-radius: 3px;
+  }
+  /* On the maroon header (and the skip link that sits over it) the blue ring
+     is ~1:1 against the background, so it turns white there (WCAG 2.4.7). */
+  .focus-on-brand :focus-visible,
+  .focus-on-brand:focus-visible {
+    outline-color: var(--brand-fg) !important;
   }
 
   /* Respect a reduced-motion preference: kill transitions, animations and
