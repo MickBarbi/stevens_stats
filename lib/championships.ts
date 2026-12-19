@@ -238,7 +238,7 @@ const buildHonors = (id: number): Honors => {
     if (have.has(awardKey(own))) continue;
     // "3x MAC Champion": already said by the titles when they add up to it
     const n = own.match(/^(\d+)\s*[x×]\s*(.+?)\s+champ(ion)?s?$/i);
-    if (n && byOrg.get(ORGS.find((o) => o.re.test(n[2]))?.org ?? "") === Number(n[1])) continue;
+    if (n && (byOrg.get(ORGS.find((o) => o.re.test(n[2]))?.org ?? "") ?? 0) >= Number(n[1])) continue;
     awards.push({ text: own, kind: "own" });
   }
 
