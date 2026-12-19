@@ -34,7 +34,7 @@ export default function NextMeet({
     <Card className="flex h-full flex-col p-5">
       <div className="flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-fg">
-          <CalendarDays className="h-4 w-4 text-brand" aria-hidden />
+          <CalendarDays className="h-4 w-4 text-brand-ink" aria-hidden />
           Next meet
         </h2>
         {m && <span className="chip">{countdown(m, today)}</span>}

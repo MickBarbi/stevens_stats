@@ -74,7 +74,7 @@ export default function LatestResults() {
                 </span>
                 <Link
                   href={`/meet/${g.soloMeet.slug}`}
-                  className="font-medium normal-case text-fg-muted hover:text-brand hover:underline"
+                  className="font-medium normal-case text-fg-muted hover:text-brand-ink hover:underline"
                 >
                   {g.soloMeet.name}
                 </Link>
@@ -94,7 +94,7 @@ export default function LatestResults() {
                   href={r.result_link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-fg no-underline hover:text-brand hover:underline"
+                  className="text-fg no-underline hover:text-brand-ink hover:underline"
                 >
                   {formatMark(r.mark, kind)}
                 </a>
@@ -122,7 +122,7 @@ export default function LatestResults() {
                 g.perRowMeet && r.meet ? (
                   <Link
                     href={`/meet/${r.meet.slug}`}
-                    className="text-xs text-fg-subtle hover:text-brand hover:underline"
+                    className="text-xs text-fg-subtle hover:text-brand-ink hover:underline"
                   >
                     {r.meet.name}
                   </Link>
@@ -188,7 +188,7 @@ export default function LatestResults() {
                       href={r.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="ml-auto shrink-0 font-mono tabular-nums text-fg no-underline hover:text-brand hover:underline"
+                      className="ml-auto shrink-0 font-mono tabular-nums text-fg no-underline hover:text-brand-ink hover:underline"
                     >
                       {formatMark(r.mark, "time")}
                     </a>

@@ -69,7 +69,7 @@ export default function OnThisDay() {
         id="on-this-day"
         className="flex items-center gap-2 border-b border-border bg-surface px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-fg"
       >
-        <CalendarClock className="h-4 w-4 shrink-0 text-brand" aria-hidden />
+        <CalendarClock className="h-4 w-4 shrink-0 text-brand-ink" aria-hidden />
         On this day
         <span className="font-medium normal-case text-fg-subtle">
           · {heading}
@@ -80,7 +80,7 @@ export default function OnThisDay() {
         {entries.map((r, i) => (
           <li key={i} className="px-4 py-2.5">
             <div className="flex items-baseline gap-x-2">
-              <span className="shrink-0 rounded-full bg-brand-wash px-2 py-0.5 text-xs font-semibold text-brand">
+              <span className="shrink-0 rounded-full bg-brand-wash px-2 py-0.5 text-xs font-semibold text-brand-ink">
                 {agoLabel(thisYear - r.y)}
               </span>
               <Link
@@ -99,7 +99,7 @@ export default function OnThisDay() {
               ) : r.t10 ? (
                 <span
                   title={`#${r.t10} all-time`}
-                  className="shrink-0 rounded-full border border-current px-1.5 text-[0.6rem] font-bold leading-4 text-brand"
+                  className="shrink-0 rounded-full border border-current px-1.5 text-[0.6rem] font-bold leading-4 text-brand-ink"
                 >
                   #{r.t10}
                 </span>
@@ -116,7 +116,7 @@ export default function OnThisDay() {
                   <span aria-hidden>·</span>
                   <Link
                     href={`/meet/${r.meet.slug}`}
-                    className="hover:text-brand hover:underline"
+                    className="hover:text-brand-ink hover:underline"
                   >
                     {r.meet.name}
                   </Link>
@@ -128,7 +128,7 @@ export default function OnThisDay() {
         {clip && (
           <li className="px-4 py-2.5">
             <div className="flex items-baseline gap-x-2">
-              <span className="shrink-0 rounded-full bg-brand-wash px-2 py-0.5 text-xs font-semibold text-brand">
+              <span className="shrink-0 rounded-full bg-brand-wash px-2 py-0.5 text-xs font-semibold text-brand-ink">
                 {agoLabel(thisYear - clip.y)}
               </span>
               <Link
@@ -140,7 +140,7 @@ export default function OnThisDay() {
             </div>
             <div className="mt-0.5 text-xs text-fg-subtle">
               In the <i>Stute</i>, {clip.y} ·{" "}
-              <Link href="/history/archives" className="hover:text-brand hover:underline">
+              <Link href="/history/archives" className="hover:text-brand-ink hover:underline">
                 From the Archives
               </Link>
             </div>

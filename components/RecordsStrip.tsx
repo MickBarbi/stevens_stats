@@ -17,7 +17,7 @@ function Athletes({ r }: { r: SeasonRecord }) {
           <span key={i}>
             {i > 0 && ", "}
             {m.athlete_id ? (
-              <Link href={`/athlete/${m.athlete_id}`} className="hover:text-brand">
+              <Link href={`/athlete/${m.athlete_id}`} className="hover:text-brand-ink">
                 {m.name}
               </Link>
             ) : (
@@ -30,7 +30,7 @@ function Athletes({ r }: { r: SeasonRecord }) {
   }
   if (r.athlete_id) {
     return (
-      <Link href={`/athlete/${r.athlete_id}`} className="hover:text-brand">
+      <Link href={`/athlete/${r.athlete_id}`} className="hover:text-brand-ink">
         {r.name}
       </Link>
     );
@@ -77,7 +77,7 @@ export default function RecordsStrip() {
               </p>
 
               <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                <span className="font-mono text-2xl font-bold leading-none tracking-tight tabular-nums text-brand">
+                <span className="font-mono text-2xl font-bold leading-none tracking-tight tabular-nums text-brand-ink">
                   {r.link ? (
                     <a
                       href={r.link}

@@ -34,7 +34,7 @@ export default function BottomTabs() {
             href={href}
             aria-current={active ? "page" : undefined}
             className={`flex flex-1 flex-col items-center gap-0.5 py-2 text-[0.65rem] font-medium transition-colors active:bg-surface ${
-              active ? "text-brand" : "text-fg-muted hover:text-fg"
+              active ? "text-brand-ink" : "text-fg-muted hover:text-fg"
             }`}
           >
             <Icon className="h-5 w-5" aria-hidden />

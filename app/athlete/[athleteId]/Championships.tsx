@@ -52,12 +52,12 @@ export default function Championships({ finishes }: { finishes: ChampFinish[] })
               <p className="font-semibold text-fg">
                 {f.event}
                 {f.final && f.place === 1 && (
-                  <span className="ml-2 text-xs font-bold uppercase tracking-wide text-brand">
+                  <span className="ml-2 text-xs font-bold uppercase tracking-wide text-brand-ink">
                     {f.meet.level === "national" ? "National Champion" : "Champion"}
                   </span>
                 )}
                 {f.meet.level === "national" && f.final && f.place > 1 && f.place <= 8 && (
-                  <span className="ml-2 text-xs font-bold uppercase tracking-wide text-brand">
+                  <span className="ml-2 text-xs font-bold uppercase tracking-wide text-brand-ink">
                     All-American
                   </span>
                 )}

@@ -48,7 +48,7 @@ export default function ServiceWorkerRegister() {
       role="status"
       className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] inset-x-4 z-50 mx-auto flex max-w-sm items-center gap-3 rounded-card border border-border bg-surface-raised p-3 text-sm shadow-card-hover sm:bottom-4 sm:inset-x-auto sm:right-4"
     >
-      <RefreshCw className="h-4 w-4 shrink-0 text-brand" aria-hidden />
+      <RefreshCw className="h-4 w-4 shrink-0 text-brand-ink" aria-hidden />
       <p className="min-w-0 flex-1 text-fg">A new version is available.</p>
       <button
         type="button"

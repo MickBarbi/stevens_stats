@@ -100,7 +100,7 @@ export default function WeekendRecap() {
     <Card className="flex h-full flex-col p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-fg">
-          <Sparkles className="h-4 w-4 text-brand" aria-hidden />
+          <Sparkles className="h-4 w-4 text-brand-ink" aria-hidden />
           Latest meets
         </h2>
         <span className="text-sm text-fg-subtle">{dateRange(r.start, r.end)}</span>

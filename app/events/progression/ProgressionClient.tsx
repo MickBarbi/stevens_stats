@@ -180,7 +180,7 @@ export default function ProgressionClient({ events }: { events: EventInfo[] }) {
       ) : (
         <Card className="p-4 sm:p-6">
           <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <h2 className="section-title text-brand">{ev!.event_name}</h2>
+            <h2 className="section-title text-brand-ink">{ev!.event_name}</h2>
             {rows.length >= 2 && (
               <span className="font-mono text-sm font-semibold text-pb">
                 {(ev!.higher_is_better
@@ -230,7 +230,7 @@ export default function ProgressionClient({ events }: { events: EventInfo[] }) {
                   ) : r.r != null && r.r <= 10 ? (
                     <span
                       title={`#${r.r} all-time`}
-                      className="shrink-0 rounded-full border border-current px-1.5 text-[0.6rem] font-bold leading-4 text-brand"
+                      className="shrink-0 rounded-full border border-current px-1.5 text-[0.6rem] font-bold leading-4 text-brand-ink"
                     >
                       #{r.r}
                     </span>
@@ -241,7 +241,7 @@ export default function ProgressionClient({ events }: { events: EventInfo[] }) {
                         href={r.l}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-fg no-underline hover:text-brand hover:underline"
+                        className="text-fg no-underline hover:text-brand-ink hover:underline"
                       >
                         {formatMark(r.m, kind)}
                       </a>

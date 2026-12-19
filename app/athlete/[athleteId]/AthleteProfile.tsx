@@ -229,7 +229,7 @@ const RelayTile = ({ b }: { b: RelayBest }) => {
               {time(s.mark, s.link)}
               {s.rank != null && (
                 <span
-                  className={s.rank === 1 ? "font-semibold text-brand" : "text-fg-subtle"}
+                  className={s.rank === 1 ? "font-semibold text-brand-ink" : "text-fg-subtle"}
                   title={`All-time #${s.rank}${s.pending ? " (not on the official list yet)" : ""}`}
                 >
                   #{s.rank}
@@ -251,8 +251,8 @@ const RelayTile = ({ b }: { b: RelayBest }) => {
 
 const AWARD_ICON: Record<Award["kind"], { Icon: typeof Medal; cls: string }> = {
   national: { Icon: Trophy, cls: "text-[#d9a400]" },
-  record: { Icon: Star, cls: "text-brand" },
-  aa: { Icon: AwardIcon, cls: "text-brand" },
+  record: { Icon: Star, cls: "text-brand-ink" },
+  aa: { Icon: AwardIcon, cls: "text-brand-ink" },
   title: { Icon: Trophy, cls: "text-[#d9a400]" },
   own: { Icon: Medal, cls: "text-sb" },
 };
@@ -397,7 +397,7 @@ const AthleteProfile = ({
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold ${
                     i === 0
                       ? "bg-brand text-brand-fg"
-                      : "bg-brand-wash text-brand"
+                      : "bg-brand-wash text-brand-ink"
                   }`}
                 >
                   {h.kind === "record" ? (
@@ -421,7 +421,7 @@ const AthleteProfile = ({
                 <>
                   {" · "}
                   {headline.rank === 1 ? (
-                    <span className="font-semibold text-brand">School Record</span>
+                    <span className="font-semibold text-brand-ink">School Record</span>
                   ) : (
                     <span className="text-fg-muted">#{headline.rank} all-time</span>
                   )}
@@ -463,7 +463,7 @@ const AthleteProfile = ({
                       href={recordsHref("club", genderSlug(r.gender))}
                       className="chip transition-colors hover:border-link hover:text-fg"
                     >
-                      <Trophy className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden />
+                      <Trophy className="h-3.5 w-3.5 shrink-0 text-brand-ink" aria-hidden />
                       {r.event}
                       <span className="text-fg-subtle">{surfaceLabel(r.surface)}</span>
                     </Link>
@@ -590,7 +590,7 @@ const AthleteProfile = ({
                                 <span
                                   className={
                                     r.rank === 1
-                                      ? "font-semibold text-brand"
+                                      ? "font-semibold text-brand-ink"
                                       : "text-fg-subtle"
                                   }
                                 >

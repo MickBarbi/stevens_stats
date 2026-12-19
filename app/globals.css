@@ -25,6 +25,7 @@
   --color-brand-hover: var(--brand-hover);
   --color-brand-fg: var(--brand-fg);
   --color-brand-wash: var(--brand-wash);
+  --color-brand-ink: var(--brand-ink);
 
   --color-link: var(--link);
   --color-pb: var(--pb);
@@ -177,7 +178,7 @@
    surfaces  bg-bg  bg-surface  bg-surface-raised
    text      text-fg  text-fg-muted  text-fg-subtle
    lines     border-border
-   brand     bg-brand  text-brand  hover:bg-brand-hover  text-brand-fg
+   brand     bg-brand  text-brand-ink  hover:bg-brand-hover  text-brand-fg
    accents   text-link  text-pb  text-sb  text-mac  text-aartfc
    shape     rounded-card  shadow-card  shadow-card-hover
 
@@ -211,6 +212,7 @@
   --brand-hover: #7d1c0e;
   --brand-fg: #ffffff;
   --brand-wash: #f7ebe8; /* pale maroon tint for accent fills */
+  --brand-ink: #992211; /* maroon as text (text-brand-ink); fills use --brand */
 
   --link: #1749c4;
   --focus: #1749c4; /* keyboard focus ring */
@@ -251,6 +253,7 @@
     --brand-hover: #d85a49;
     --brand-fg: #ffffff;
     --brand-wash: #2a1a16;
+    --brand-ink: #f07c6b; /* >=4.8:1 on every dark surface; --brand is 3.4:1 */
 
     --link: #7aa2f7;
     --focus: #7aa2f7;
@@ -285,6 +288,7 @@
   --brand-hover: #d85a49;
   --brand-fg: #ffffff;
   --brand-wash: #2a1a16;
+  --brand-ink: #f07c6b;
 
   --link: #7aa2f7;
   --focus: #7aa2f7;

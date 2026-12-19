@@ -76,7 +76,7 @@ function ArchiveCallout() {
   const all = clippings();
   return (
     <Card className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5">
-      <Newspaper className="hidden h-9 w-9 shrink-0 text-brand sm:block" aria-hidden />
+      <Newspaper className="hidden h-9 w-9 shrink-0 text-brand-ink sm:block" aria-hidden />
       <div className="flex-1">
         <h2 className="font-semibold text-fg">From the Archives</h2>
         <p className="mt-1 text-sm text-fg-muted">

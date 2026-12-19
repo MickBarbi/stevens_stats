@@ -338,7 +338,7 @@ export default function CommandPalette({ clubRecords }: { clubRecords: ClubRecor
                         value={hit}
                         className="group flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm data-focus:bg-surface"
                       >
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-brand-wash text-brand">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-brand-wash text-brand-ink">
                           <Icon kind={hit.kind} />
                         </span>
                         <span className="min-w-0 flex-1">

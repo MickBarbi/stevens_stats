@@ -6,7 +6,7 @@ const CONFIG: Record<BadgeKind, { label: string; title: string; color: string }>
   pb: { label: "PB", title: "Personal best", color: "text-pb" },
   sb: { label: "SB", title: "Season best", color: "text-sb" },
   sr: { label: "School record", title: "School record", color: "border-brand bg-brand text-brand-fg" },
-  top10: { label: "Top 10", title: "All-time top-10 mark", color: "text-brand" },
+  top10: { label: "Top 10", title: "All-time top-10 mark", color: "text-brand-ink" },
   mac: { label: "MAC Q", title: "Meets the MAC qualifying standard", color: "text-mac" },
   aartfc: { label: "AARTFC Q", title: "Meets the AARTFC qualifying standard", color: "text-aartfc" },
 };

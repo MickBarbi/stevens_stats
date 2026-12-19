@@ -226,7 +226,7 @@ function AthleteHeader({
               <span
                 className={
                   headline.r === 1
-                    ? " font-semibold text-brand"
+                    ? " font-semibold text-brand-ink"
                     : " text-fg-subtle"
                 }
               >

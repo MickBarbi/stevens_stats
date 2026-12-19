@@ -149,7 +149,7 @@ export default function RecordsClient({
         <div className="space-y-8">
           {lists.map((l) => (
             <section key={`${l.event_name}-${l.gender}-${l.season}`}>
-              <h2 className="mb-1 text-2xl font-bold text-brand">{l.event_name}</h2>
+              <h2 className="mb-1 text-2xl font-bold text-brand-ink">{l.event_name}</h2>
               <div className="overflow-x-auto">
                 <table className="data-table">
                   <caption className="sr-only">
@@ -182,7 +182,7 @@ export default function RecordsClient({
                           <tr key={i} className={rowCls}>
                             <td
                               className={
-                                e.rank === 1 ? "font-semibold text-brand" : undefined
+                                e.rank === 1 ? "font-semibold text-brand-ink" : undefined
                               }
                             >
                               {e.rank}
@@ -194,7 +194,7 @@ export default function RecordsClient({
                                   href={e.link}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-fg! hover:text-brand! hover:underline"
+                                  className="text-fg! hover:text-brand-ink! hover:underline"
                                 >
                                   {e.mark}
                                 </a>
@@ -252,7 +252,7 @@ function ClubRecords({ gender, mine }: { gender: "m" | "f"; mine: ClubRecord[] }
         <div className="space-y-8">
           {sections.map((s) => (
             <section key={s.key}>
-              <h2 className="mb-1 text-2xl font-bold text-brand">{s.label}</h2>
+              <h2 className="mb-1 text-2xl font-bold text-brand-ink">{s.label}</h2>
               <div className="overflow-x-auto">
                 <table className="data-table">
                   <caption className="sr-only">

@@ -112,7 +112,7 @@ export default async function ClippingPage({
               · <i>{source.paper}</i>
             </span>
             {KIND[c.notability] && (
-              <span className="rounded-full border border-current px-1.5 py-px text-[0.65rem] font-bold uppercase leading-none tracking-wide text-brand">
+              <span className="rounded-full border border-current px-1.5 py-px text-[0.65rem] font-bold uppercase leading-none tracking-wide text-brand-ink">
                 {KIND[c.notability]}
               </span>
             )}

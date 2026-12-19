@@ -218,7 +218,7 @@ export default async function MeetPage({
                                 href={r.result_link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-fg no-underline hover:text-brand hover:underline"
+                                className="text-fg no-underline hover:text-brand-ink hover:underline"
                               >
                                 {formatMark(r.mark, kind)}
                               </a>
@@ -269,7 +269,7 @@ export default async function MeetPage({
                             href={r.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="ml-auto font-mono tabular-nums text-fg no-underline hover:text-brand hover:underline"
+                            className="ml-auto font-mono tabular-nums text-fg no-underline hover:text-brand-ink hover:underline"
                           >
                             {formatMark(r.mark, "time")}
                           </a>

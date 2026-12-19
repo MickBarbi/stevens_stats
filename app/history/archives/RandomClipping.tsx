@@ -41,7 +41,7 @@ export default function RandomClipping({
       disabled={busy || ids?.length === 0}
       className={`inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-raised px-3 py-2 text-sm font-medium text-fg transition-colors hover:border-link disabled:opacity-50 ${className}`}
     >
-      <Shuffle className="h-4 w-4 text-brand" aria-hidden />
+      <Shuffle className="h-4 w-4 text-brand-ink" aria-hidden />
       Random clipping
     </button>
   );

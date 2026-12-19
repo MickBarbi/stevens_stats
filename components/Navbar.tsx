@@ -206,7 +206,7 @@ export default function Navbar() {
                 aria-current={isActive(l.href) ? "page" : undefined}
                 className={`block rounded-md px-3 py-2.5 text-base transition-colors hover:bg-surface ${
                   isActive(l.href)
-                    ? "bg-surface font-semibold text-brand"
+                    ? "bg-surface font-semibold text-brand-ink"
                     : "text-fg"
                 }`}
               >

@@ -362,7 +362,7 @@ const EventsClient = ({
             >
               <div className="card p-4 sm:p-5">
                 <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <h2 className="section-title text-brand">{event.event_name}</h2>
+                  <h2 className="section-title text-brand-ink">{event.event_name}</h2>
                   <span className="text-xs uppercase tracking-wide text-fg-subtle">
                     {season === "indoor" ? "Indoor" : "Outdoor"}
                     {" · "}
@@ -453,7 +453,7 @@ const EventsClient = ({
                                 <span
                                   title={`#${tr} on the all-time team list`}
                                   className={`font-mono text-sm ${
-                                    tr === 1 ? "font-semibold text-brand" : "text-fg-subtle"
+                                    tr === 1 ? "font-semibold text-brand-ink" : "text-fg-subtle"
                                   }`}
                                 >
                                   #{tr}
