@@ -61,7 +61,12 @@
     "summary": "An Athletic Association meeting excerpt notes Stevens has no organized track team but is represented at the intercollegiate meet, citing a recent second place in the broad jump.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Source note: the crop ends here; the article may continue beyond what is transcribed."
+    "confidence_notes": "Checked against the page's OCR text: the item goes on to a general proposal about funding all college sports, so the track-related part transcribed here is complete.",
+    "scan": {
+      "issue": 2330,
+      "page": 2322,
+      "page_no": 15
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -75,11 +80,16 @@
       "J. H. O’Neil"
     ],
     "meet_or_event": null,
-    "transcription": "At a class meeting on March 16th, W. Lippincott was elected Captain of the Track Team, and J. H. O’Neil was elected Manager",
+    "transcription": "At a class meeting on March 16th, W. Lippincott was elected Captain of the Track Team, and J. H. O’Neil was elected Manager of next year's football team.",
     "summary": "W. Lippincott was elected class Track Team captain and J. H. O'Neil was elected manager at a March 16th class meeting.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Crop note: the source image ends immediately after “Manager”; any following punctuation or text is not present in the crop."
+    "confidence_notes": "Checked against the scan's OCR: the sentence the crop cut off continues 'was elected Manager of next year's football team', so O'Neil was the football manager, not the track manager.",
+    "scan": {
+      "issue": 1298,
+      "page": 1291,
+      "page_no": 14
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -176,7 +186,12 @@
     "summary": "A detailed description of the planned quarter-mile running track for the new athletic field, including its dimensions, construction materials, and AAU President Sullivan's approval of the work.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Excerpt begins mid-article; the article continues from an unspecified earlier portion not present in the deck. A diagram (“PLAN OF NEW CAMPUS”) with labeled features accompanies this slide but is not itself a distinct XCTF article/photo and is omitted from this extraction."
+    "confidence_notes": "Checked against the page's OCR text: an excerpt from a longer article on the new campus (the earlier part is about fraternity sites along Eighth Street); the track-related part transcribed here is complete.",
+    "scan": {
+      "issue": 1560,
+      "page": 1540,
+      "page_no": 3
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -193,7 +208,12 @@
     "summary": "An Athletic Association meeting report notes motions tabled regarding establishing a track team manager and the design of a varsity track insignia.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Crop note: the first crop ends mid-sentence (“President Norris called”); intervening article text is not present in the slide."
+    "confidence_notes": "Checked against the page's OCR text: an excerpt from the Athletic Association meeting report; only the track-related parts are transcribed.",
+    "scan": {
+      "issue": 215,
+      "page": 205,
+      "page_no": 17
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -273,7 +293,12 @@
     "summary": "Captain Lippincott addresses about forty track candidates on conditioning; the squad will do cross-country training until the field is ready, gradually building to 3-4 mile runs.",
     "notability": "both",
     "notability_note": null,
-    "confidence_notes": "This article is duplicated (in part) by the Slide 25 crop of the same headline/date, which ends earlier in the text; both entries are preserved per the source deck."
+    "confidence_notes": "Checked against the page's OCR text: the article is complete (an advertisement follows it). A shorter crop of the same article appears on a later slide of the deck.",
+    "scan": {
+      "issue": 20232,
+      "page": 20231,
+      "page_no": 4
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -830,11 +855,16 @@
       "J. A. Malone"
     ],
     "meet_or_event": null,
-    "transcription": "The advantages to be gained by cross-country running cannot be overestimated and all track and lacrosse men especially should pay attention to the track notice published in this issue. The plan of holding these runs, when tried in previous years here, has proven very successful in its results, these being shown in the excellent condition of the men in the spring.\n\nTRACK NOTICE\n\nIt is the intention of the track management to inaugurate a series of short cross-country runs, twice a week, if possible; these runs to be held as soon as road and weather conditions permit. This practice will be under the direction of Lacrosse Captain Branch and Track Captain Schwarz and will be for the benefit of both Lacrosse and Track men, although anyone else interested may participate.\n\nThe track schedule for 1912, as far as completed, is as follows:\n\n- April 24—Interclass Meet at Hob.\n- May 4—Interscholastic Meet ”\n- “ 8—Lafayette at Easton.\n- “ 15—[unclear] at Hob.\n- June 1—Rensselaer Polytechnic at Troy.\n- June 8—Rutgers at New Bruns'k.\n\nJ. A. MALONE, '12,\nTrack Manager.",
+    "transcription": "The advantages to be gained by cross-country running cannot be overestimated and all track and lacrosse men especially should pay attention to the track notice published in this issue. The plan of holding these runs, when tried in previous years here, has proven very successful in its results, these being shown in the excellent condition of the men in the spring.\n\nTRACK NOTICE\n\nIt is the intention of the track management to inaugurate a series of short cross-country runs, twice a week, if possible; these runs to be held as soon as road and weather conditions permit. This practice will be under the direction of Lacrosse Captain Branch and Track Captain Schwarz and will be for the benefit of both Lacrosse and Track men, although anyone else interested may participate.\n\nThe track schedule for 1912, as far as completed, is as follows:\n\n- April 24—Interclass Meet at Hob.\n- May 4—Interscholastic Meet ”\n- “ 8—Lafayette at Easton.\n- “ 15— at Hob.\n- June 1—Rensselaer Polytechnic at Troy.\n- June 8—Rutgers at New Bruns'k.\n\nJ. A. MALONE, '12,\nTrack Manager.",
     "summary": "An editorial and notice announce a planned series of twice-weekly cross-country conditioning runs for track and lacrosse men under Captains Branch and Schwarz, plus the 1912 track schedule.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "The May 15 schedule opponent is marked [unclear] in the source transcription."
+    "confidence_notes": "Checked against the scan: the May 15 opponent is left blank in the printed schedule ('15— at Hob.').",
+    "scan": {
+      "issue": 1201,
+      "page": 1198,
+      "page_no": 2
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -869,7 +899,12 @@
     "summary": "Excerpts from Athletic Association constitutional changes name the track manager as a Middle States Intercollegiate Conference delegate and set out varsity-letter requirements for track team members.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "This slide contains several cropped portions of Athletic Association constitutional and by-law changes; only the track-related text visible in the crops is transcribed here per the source note."
+    "confidence_notes": "Checked against the page's OCR text: an excerpt from the Athletic Association meeting minutes; only the track-related changes are transcribed.",
+    "scan": {
+      "issue": 1928,
+      "page": 1927,
+      "page_no": 4
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -997,7 +1032,12 @@
     "summary": "Rutgers routed Stevens 67.5-37.5, with Huber breaking the Stevens mile record and Stretch breaking his own Stevens hammer throw record.",
     "notability": "record",
     "notability_note": "Two records are reported broken: the Stevens mile record (by Rutgers' Huber) and Stretch's own Stevens hammer throw record.",
-    "confidence_notes": "Crop note: the source slide ends here; any remaining event summaries from the article are not present in this slide's crops. The Hoinkis 120-yard hurdle result contradicts the meet score order (listed with Rutgers' Segur first) as printed; preserved as printed."
+    "confidence_notes": "The deck's crop ends partway through the results summary; the remaining events are on the linked scan (not transcribed here, as the page's OCR is unreliable for marks). The Hoinkis 120-yard hurdle result contradicts the order of the score as printed.",
+    "scan": {
+      "issue": 278,
+      "page": 266,
+      "page_no": 7
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -1163,7 +1203,12 @@
     "summary": "Rutgers defeated Stevens 63-49 on a muddy New Brunswick track, though Stevens weight men (Stretch, Grosso, Kent) scored 21 of a possible 24 points.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Crop note: the source slide ends after the 120-yd. hurdles result; any remaining event summaries are not present in this slide's crops."
+    "confidence_notes": "The deck's crop ends partway through the results summary; the remaining events are on the linked scan (not transcribed here, as the page's OCR is unreliable for marks).",
+    "scan": {
+      "issue": 2640,
+      "page": 2636,
+      "page_no": 1
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -1310,7 +1355,12 @@
     "summary": "A council report notes approval of the track schedule, authorization to enter the Penn Relays, and a motion allowing a Freshman track team to compete as “Stevens Freshmen.”",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Short track-related excerpt from a broader council report; no article headline is present in the crop."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 2390,
+      "page": 2386,
+      "page_no": 1
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -1532,7 +1582,12 @@
     "summary": "An excerpt from an article on the new gymnasium's plans describes the second-floor running track's elliptical, corner-free design.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "The body crop begins mid-article; only the track-related excerpt shown in the deck is transcribed per the source note."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 2422,
+      "page": 2418,
+      "page_no": 1
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -1647,7 +1702,12 @@
     "summary": "The Class of 1919 (Freshmen) won the handicap interclass track meet with 53 points; Hoinkis, Oetting, Balko, and Mesloh were selected to represent Stevens at the Penn Relays.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Grymes' class year is printed as “'__” (blank/illegible) in the source."
+    "confidence_notes": "Checked against the page: Grymes' class year is printed blank (\"'__\") in the original.",
+    "scan": {
+      "issue": 3327,
+      "page": 3326,
+      "page_no": 4
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -1713,7 +1773,12 @@
     "summary": "N.Y.U. defeated Stevens 72.5-39.5, though Mesloh equaled a 12-year-old Stevens 220 record, Rogers broke the Stevens mile record, and Gennert broke his own recent hammer throw record with a 132-foot throw.",
     "notability": "record",
     "notability_note": "Two Stevens records broken (mile, hammer) and one equaled (220-yard dash) in a single meet.",
-    "confidence_notes": "The clipping ends here, mid-summary; the remainder is not present on this slide and is not reconstructed."
+    "confidence_notes": "The deck's crop ends partway through the results summary; the remaining events are on the linked scan (not transcribed here, as the page's OCR is unreliable for marks).",
+    "scan": {
+      "issue": 2645,
+      "page": 2643,
+      "page_no": 3
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -1839,7 +1904,12 @@
     "summary": "An update reports the track team and relay squad have begun winter practice under coach Al McGall, who is noted for having coached East Orange High to a perfect 14-0 record.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Track-related excerpt; no headline is present in the supplied crops."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 3188,
+      "page": 3186,
+      "page_no": 3
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -1916,7 +1986,12 @@
     "summary": "An editorial ahead of the season-opening Rutgers meet laments low turnout (about a dozen men) compared to Rutgers' squad of over 50, amid wartime uncertainty about continuing spring sports.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Track-focused excerpt; no headline is present in the supplied crops."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 3081,
+      "page": 3078,
+      "page_no": 2
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -1951,7 +2026,12 @@
     "summary": "Rutgers defeated a shorthanded 11-man Stevens squad 65-47, with Rogers breaking the Stevens mile record despite the loss.",
     "notability": "record",
     "notability_note": "Rogers broke the Stevens mile record.",
-    "confidence_notes": "Source note: the supplied summary crop ends after the high jump; any remaining events from the original article are not present in the deck."
+    "confidence_notes": "The deck's crop ends partway through the results summary; the remaining events are on the linked scan (not transcribed here, as the page's OCR is unreliable for marks).",
+    "scan": {
+      "issue": 2753,
+      "page": 2749,
+      "page_no": 1
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -1986,7 +2066,12 @@
     "summary": "A notice reports the C.C.N.Y. meet was rained out and that remaining dual meets, and possibly the Middle States meet, are likely to be cancelled.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Short track notice; no headline is present in the supplied crop."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 3034,
+      "page": 3031,
+      "page_no": 2
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -1997,11 +2082,16 @@
     "sport": "both",
     "names": [],
     "meet_or_event": "Middlestates Championships",
-    "transcription": "A call for track men will be made about the second week in October. Fall and winter practice should turn out a good team for the Middlestates Championships which will be held at the Stute next spring. Many indoor meets have been arranged with good prizes, and the spring schedule includes some long trips. The track team last year was a bit weak on the weight events, long distance runs and pole vaulting, and there is room for a great deal of material. Candidates are urged to come out. No man knows what he can do until he tries.\n\nA very interesting athletic contest will be held this winter. It will be an all around athletic championship, consisting of four pentathlons of five events each, one pentathalon to be held each month. The twenty events will be announced later. A big prize is offered to the winner. This is the first event of this kind to be held here, and there is sure to be a lively contest. Another winter con-",
+    "transcription": "A call for track men will be made about the second week in October. Fall and winter practice should turn out a good team for the Middlestates Championships which will be held at the Stute next spring. Many indoor meets have been arranged with good prizes, and the spring schedule includes some long trips. The track team last year was a bit weak on the weight events, long distance runs and pole vaulting, and there is room for a great deal of material. Candidates are urged to come out. No man knows what he can do until he tries.\n\nA very interesting athletic contest will be held this winter. It will be an all around athletic championship, consisting of four pentathlons of five events each, one pentathalon to be held each month. The twenty events will be announced later. A big prize is offered to the winner. This is the first event of this kind to be held here, and there is sure to be a lively contest.",
     "summary": "A notice looks ahead to fall/winter track practice building toward the Middle States Championships (to be hosted at Stevens next spring) and announces a new all-around athletic pentathlon competition.",
     "notability": "championship",
     "notability_note": "Announces that Stevens will host the Middle States Championships the following spring.",
-    "confidence_notes": "Track-related excerpt; no headline is present in the supplied crops. The final crop ends mid-sentence/mid-word (“Another winter con-”)."
+    "confidence_notes": "Checked against the page's OCR text: the sentence the crop cut off ('Another winter contest...') turns to swimming and handball, so the track-related excerpt ends before it.",
+    "scan": {
+      "issue": 2630,
+      "page": 2628,
+      "page_no": 3
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -2019,7 +2109,12 @@
     "summary": "Track men are called to report for indoor-season practice under Coach Davis and Balko, with the full four-pentathlon all-around contest schedule detailed, mixing track events with swimming and gymnastics.",
     "notability": "other",
     "notability_note": null,
-    "confidence_notes": "No headline is present in the supplied crops. The Third pentathlon list has only four items printed versus five in the others; preserved as printed."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated. The Third pentathlon list has only four items printed versus five in the others; preserved as printed.",
+    "scan": {
+      "issue": 2427,
+      "page": 2426,
+      "page_no": 4
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -2036,7 +2131,12 @@
     "summary": "An appeal notes poor turnout (two or three men) to a recent call for track candidates and urges greater participation.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Short track appeal; no headline is present in the supplied crop."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 2927,
+      "page": 2923,
+      "page_no": 1
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -2051,7 +2151,12 @@
     "summary": "A brief appeal urges more track men, especially Freshmen, to turn out given few returning veterans.",
     "notability": "routine",
     "notability_note": null,
-    "confidence_notes": "Short track appeal; no headline is present in the supplied crop."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 2586,
+      "page": 2583,
+      "page_no": 2
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -2394,7 +2499,12 @@
     "summary": "A brief notice announces plans for a cross country team, with a forthcoming article by Al McGall promised.",
     "notability": "other",
     "notability_note": "This marks the introduction of cross country as a new sport at Stevens, later formalized in subsequent slides.",
-    "confidence_notes": "Short cross-country notice; no headline is present in the supplied crop."
+    "confidence_notes": "Checked against the page's OCR text: the item is complete as transcribed; the text around it on the page is unrelated.",
+    "scan": {
+      "issue": 3312,
+      "page": 3310,
+      "page_no": 7
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
@@ -2464,7 +2574,12 @@
     "summary": "An Athletic Board of Control meeting report includes a motion, carried by the Board, formally adopting Cross-Country as a minor sport at Stevens.",
     "notability": "other",
     "notability_note": "Documents the formal adoption of Cross-Country as an official minor sport at Stevens.",
-    "confidence_notes": "The supplied crops are excerpts from a broader article; the second crop begins mid-sentence and ends mid-sentence (“be or-”), with only the cross-country-relevant portion retained per the source note."
+    "confidence_notes": "Checked against the page's OCR text: excerpts from the Athletic Board of Control minutes; only the cross country decisions are transcribed (the rest concerns swimming, wrestling, basketball and cheerleading).",
+    "scan": {
+      "issue": 3234,
+      "page": 3231,
+      "page_no": 2
+    }
   },
   {
     "deck": "Stevens XCTF Stute Archives Pre-1920",
