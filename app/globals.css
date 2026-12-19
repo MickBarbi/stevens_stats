@@ -131,49 +131,46 @@
   }
 }
 
-@utility data-table {
-  /* Data tables (events leaderboards, athlete bests) */
-  @apply w-full border-collapse text-sm tabular-nums;
-  & th {
-    @apply border border-border bg-brand px-3 py-2 text-left font-medium text-brand-fg;
+/* Data tables (the Top 10 and CPR boards). In the components layer, so a
+   utility on a cell (text-right, px-2, ...) always wins over these defaults.
+   The header is quiet: maroon belongs to the event title above it. */
+@layer components {
+  .data-table {
+    @apply w-full border-collapse text-sm tabular-nums;
   }
-  & td {
-    @apply border border-border px-3 py-2 text-center;
+  .data-table th {
+    @apply border-b border-border bg-surface px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-fg-muted;
   }
-  & tbody tr:hover {
+  .data-table td {
+    @apply border-b border-border px-3 py-2 text-left;
+  }
+  .data-table tbody tr:hover {
     @apply bg-surface;
   }
-  /* faint warm zebra — skips the recency-accented rows below */
-  & tbody tr:nth-child(2n):not(.row-current):not(.row-prior) > td {
-    background: color-mix(in srgb, var(--brand) 4%, transparent);
-  }
-  & a {
-    @apply font-mono tabular-nums text-link no-underline hover:underline;
-  }
-  & th.sortable {
-    @apply cursor-pointer select-none transition-colors hover:bg-brand-hover;
+  .data-table a {
+    @apply no-underline hover:underline;
   }
 
-  /* Recency accent on the Top 10 lists — a mark from this season stands out,
+  /* Recency accent on the Top 10 lists: a mark from this season stands out,
      one from last season is still tinted but quieter. `color-mix` keeps the
      row opaque so hover still reads. */
-  & tr.row-current > td {
+  .data-table tr.row-current > td {
     background: color-mix(in srgb, var(--brand) 11%, var(--bg));
   }
-  & tr.row-current > td:first-child {
+  .data-table tr.row-current > td:first-child {
     box-shadow: inset 3px 0 0 var(--brand);
     font-weight: 600;
   }
-  & tbody tr.row-current:hover > td {
+  .data-table tbody tr.row-current:hover > td {
     background: color-mix(in srgb, var(--brand) 17%, var(--bg));
   }
-  & tr.row-prior > td {
+  .data-table tr.row-prior > td {
     background: color-mix(in srgb, var(--fg) 6%, var(--bg));
   }
-  & tr.row-prior > td:first-child {
+  .data-table tr.row-prior > td:first-child {
     box-shadow: inset 3px 0 0 color-mix(in srgb, var(--fg) 35%, transparent);
   }
-  & tbody tr.row-prior:hover > td {
+  .data-table tbody tr.row-prior:hover > td {
     background: color-mix(in srgb, var(--fg) 10%, var(--bg));
   }
 }

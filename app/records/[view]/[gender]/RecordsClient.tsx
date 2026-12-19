@@ -43,10 +43,13 @@ const fmtDateRange = (start: string, end?: string): string => {
     : `${md(a)}–${fmtDate(end)}`;
 };
 
-// `font-sans!` beats `.data-table a { font-mono }` (equal specificity, so the
-// utility needs the bang) — names read as names, not monospaced marks.
+// Names in the text colour with a faint underline: every name is a link, so
+// link-blue on all of them only added a third loud colour to the board.
 const athleteLink = (id: number, text: string) => (
-  <Link href={`/athlete/${id}`} className="font-sans! text-link hover:underline">
+  <Link
+    href={`/athlete/${id}`}
+    className="text-fg underline decoration-(--border-hover) underline-offset-2 hover:text-link hover:decoration-current"
+  >
     {text}
   </Link>
 );
@@ -158,11 +161,13 @@ export default function RecordsClient({
                   </caption>
                   <thead>
                     <tr>
-                      <th scope="col">#</th>
-                      <th scope="col" className="text-left">
-                        Athlete
+                      <th scope="col" className="w-px text-center">
+                        #
                       </th>
-                      <th scope="col">Mark</th>
+                      <th scope="col">Athlete</th>
+                      <th scope="col" className="text-right">
+                        Mark
+                      </th>
                       <th scope="col">{l.relay ? "Year" : "Date"}</th>
                     </tr>
                   </thead>
@@ -181,20 +186,20 @@ export default function RecordsClient({
                         return (
                           <tr key={i} className={rowCls}>
                             <td
-                              className={
-                                e.rank === 1 ? "font-semibold text-brand-ink" : undefined
-                              }
+                              className={`text-center ${
+                                e.rank === 1 ? "font-semibold text-brand-ink" : ""
+                              }`}
                             >
                               {e.rank}
                             </td>
-                            <td className="text-left">{nameCol(l, e)}</td>
-                            <td className="font-mono tabular-nums">
+                            <td>{nameCol(l, e)}</td>
+                            <td className="whitespace-nowrap text-right font-mono tabular-nums">
                               {e.link ? (
                                 <a
                                   href={e.link}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-fg! hover:text-brand-ink! hover:underline"
+                                  className="text-fg hover:text-brand-ink hover:underline"
                                 >
                                   {e.mark}
                                 </a>
@@ -269,7 +274,7 @@ function ClubRecords({ gender, mine }: { gender: "m" | "f"; mine: ClubRecord[] }
                       <th scope="col" className="px-2 text-left sm:px-3">
                         Athlete
                       </th>
-                      <th scope="col" className="w-px px-2 sm:px-3">
+                      <th scope="col" className="w-px px-2 text-right sm:px-3">
                         Mark
                       </th>
                     </tr>
@@ -299,7 +304,7 @@ function ClubRecords({ gender, mine }: { gender: "m" | "f"; mine: ClubRecord[] }
                             {fmtShortDate(r.date)}
                           </span>
                         </td>
-                        <td className="whitespace-nowrap px-2 font-mono tabular-nums sm:px-3">
+                        <td className="whitespace-nowrap px-2 text-right font-mono tabular-nums sm:px-3">
                           {r.mark}
                         </td>
                       </tr>
