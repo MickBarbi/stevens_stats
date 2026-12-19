@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
@@ -9,7 +10,10 @@ import {
   LineChart,
   ArrowLeftRight,
   Trophy,
+  Star,
+  Award as AwardIcon,
 } from "lucide-react";
+import type { Award, Honors } from "@/lib/championships";
 import AthletePicker from "../AthletePicker";
 import { alumniLabel, isFormerAthlete, type EventRankMap } from "@/lib/athlete";
 import { clubRecordsFor, surfaceLabel } from "@/lib/clubRecords";
@@ -28,6 +32,7 @@ import AthletePhoto from "@/components/ui/AthletePhoto";
 import ShareButton from "@/components/ui/ShareButton";
 import EmptyState from "@/components/ui/EmptyState";
 import ResultsLog from "./ResultsLog";
+import Championships from "./Championships";
 
 // Recharts is the single biggest chunk of this page's JS and doesn't
 // tree-shake well — load it only once the rest of the profile has rendered,
@@ -243,11 +248,58 @@ const RelayTile = ({ b }: { b: RelayBest }) => {
   );
 };
 
+const AWARD_ICON: Record<Award["kind"], { Icon: typeof Medal; cls: string }> = {
+  national: { Icon: Trophy, cls: "text-[#d9a400]" },
+  record: { Icon: Star, cls: "text-brand" },
+  aa: { Icon: AwardIcon, cls: "text-brand" },
+  title: { Icon: Trophy, cls: "text-[#d9a400]" },
+  own: { Icon: Medal, cls: "text-sb" },
+};
+const AWARDS_SHOWN = 6;
+
+/** Titles, records and All-Americans from the results, then the athlete's own
+ *  awards; a long list folds after the first few. */
+const AwardsList = ({ awards }: { awards: Award[] }) => {
+  const [open, setOpen] = useState(false);
+  if (awards.length === 0) return null;
+  const shown = open ? awards : awards.slice(0, AWARDS_SHOWN);
+  return (
+    <div className="mt-4">
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-fg-muted">
+        Awards
+      </h2>
+      <ul className="flex flex-wrap gap-2">
+        {shown.map((award, i) => {
+          const { Icon, cls } = AWARD_ICON[award.kind];
+          return (
+            <li key={i} className="chip">
+              <Icon className={`h-3.5 w-3.5 shrink-0 ${cls}`} aria-hidden />
+              {award.text}
+            </li>
+          );
+        })}
+        {awards.length > AWARDS_SHOWN && (
+          <li>
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              className="chip text-link hover:border-link"
+            >
+              {open ? "Show fewer" : `+${awards.length - AWARDS_SHOWN} more`}
+            </button>
+          </li>
+        )}
+      </ul>
+    </div>
+  );
+};
+
 const AthleteProfile = ({
   athlete,
   progression,
   log,
   relayBests,
+  honors,
   ranks,
   others,
   prev,
@@ -257,6 +309,7 @@ const AthleteProfile = ({
   progression: Perf[];
   log: Log;
   relayBests: RelayBest[];
+  honors: Honors;
   ranks: EventRankMap;
   others: PickerAthlete[];
   prev: PickerAthlete | null;
@@ -335,6 +388,28 @@ const AthleteProfile = ({
             )}
           </div>
 
+          {honors.summary.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-2" aria-label="Honors">
+              {honors.summary.map((h, i) => (
+                <li
+                  key={h}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold ${
+                    i === 0
+                      ? "bg-brand text-brand-fg"
+                      : "bg-brand-wash text-brand"
+                  }`}
+                >
+                  {/Record/.test(h) ? (
+                    <Star className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                  ) : (
+                    <Trophy className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                  )}
+                  {h}
+                </li>
+              ))}
+            </ul>
+          )}
+
           {headline && headlinePB && (
             <p className="mt-3 text-lg text-fg">
               <span className="font-semibold">{headline.event_name}</span>{" "}
@@ -367,21 +442,7 @@ const AthleteProfile = ({
 
           {athlete.bio && <p className="mt-4 leading-relaxed text-fg">{athlete.bio}</p>}
 
-          {athlete.awards.length > 0 && (
-            <div className="mt-4">
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-fg-muted">
-                Awards
-              </h2>
-              <ul className="flex flex-wrap gap-2">
-                {athlete.awards.map((award, i) => (
-                  <li key={i} className="chip">
-                    <Medal className="h-3.5 w-3.5 shrink-0 text-sb" aria-hidden />
-                    {award}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <AwardsList awards={honors.awards} />
 
           {cprRecords.length > 0 && (
             <div className="mt-4">
@@ -411,6 +472,8 @@ const AthleteProfile = ({
           )}
         </div>
       </Card>
+
+      <Championships finishes={honors.finishes} />
 
       <div>
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">

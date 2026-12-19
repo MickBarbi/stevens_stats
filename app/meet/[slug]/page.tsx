@@ -9,6 +9,8 @@ import PageHeader from "@/components/ui/PageHeader";
 import ShareButton from "@/components/ui/ShareButton";
 import Badge from "@/components/ui/Badge";
 import AllTimeBadge from "@/components/AllTimeBadge";
+import Place from "@/components/ui/Place";
+import { championshipOf } from "@/lib/champMeet";
 import JsonLd from "@/components/JsonLd";
 
 export function generateStaticParams() {
@@ -74,20 +76,15 @@ const groupResults = (results: MeetResult[]): EventGroup[] => {
     });
 };
 
-/** "Team A · Finals · 4th" — whatever applies. */
+/** "Team A · Finals" — whatever applies (the place is its own badge). */
 const relayDetail = (r: RelayResult) =>
   [
     r.team && `Team ${r.team}`,
     r.round,
-    r.place != null && ordinal(r.place),
   ]
     .filter(Boolean)
     .join(" · ");
 
-const ordinal = (n: number) => {
-  const s = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th";
-  return `${n}${s}`;
-};
 
 /** Relays by event, men then women within each (already in that order). */
 const groupRelays = (relays: RelayResult[]) => {
@@ -135,6 +132,7 @@ export default async function MeetPage({
   const relays = groupRelays(relaysForMeet(meet.meet_id));
   const season = seasonWord(meet.results);
   const showSexHeadings = (g: EventGroup) => g.bySex.length > 1;
+  const champ = championshipOf(meet.name, meet.results[0]?.season ?? "o");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -153,6 +151,11 @@ export default async function MeetPage({
       <PageHeader title={meet.name} share={<ShareButton title={`${meet.name} — Stevens Stats`} />} />
 
       <p className="-mt-3 mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-muted">
+        {champ && (
+          <span className="rounded bg-brand px-1.5 py-px text-[0.7rem] font-semibold uppercase tracking-wide text-brand-fg">
+            {champ.label} Championship
+          </span>
+        )}
         <span>{longDate(meet.date)}</span>
         {season && (
           <>
@@ -207,6 +210,7 @@ export default async function MeetPage({
                           >
                             {r.athlete_name}
                           </Link>
+                          <Place place={r.place} prelim={r.prelim} />
 
                           <span className="ml-auto font-mono tabular-nums text-fg">
                             {r.result_link ? (
@@ -260,6 +264,7 @@ export default async function MeetPage({
                       <li key={r.key} className="px-4 py-2.5">
                         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                           <span className="text-sm text-fg-muted">{relayDetail(r) || "Stevens"}</span>
+                          <Place place={r.place} prelim={!!r.round && !/^f/i.test(r.round)} />
                           <a
                             href={r.link}
                             target="_blank"

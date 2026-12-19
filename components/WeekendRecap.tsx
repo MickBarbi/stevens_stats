@@ -40,7 +40,12 @@ function Standout({ s }: { s: RecapStandout }) {
         )}
       </span>
       <span className="flex items-baseline gap-2">
-        {(s.kind === "sr" || s.kind === "top10") && (
+        {s.title && (
+          <span className="inline-flex items-center whitespace-nowrap rounded-full border border-[#d9a400] bg-[#f2c230] px-1.5 py-px text-[0.65rem] font-bold uppercase leading-none tracking-wide text-[#3b2a00]">
+            {s.title}
+          </span>
+        )}
+        {s.rank != null && (
           <AllTimeBadge rank={s.rank} pending={s.pending} />
         )}
         {s.kind === "qual" && s.qualifier && <Badge kind={s.qualifier} />}
@@ -80,6 +85,7 @@ export default function WeekendRecap() {
 
   const stats = [
     plural(r.athletes, "athlete"),
+    r.titles > 0 && plural(r.titles, "title"),
     r.relays > 0 && plural(r.relays, "relay"),
     r.pbs > 0 && plural(r.pbs, "PB"),
     r.sbs > 0 && plural(r.sbs, "SB"),

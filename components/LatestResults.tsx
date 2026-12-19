@@ -4,6 +4,7 @@ import { latestResults, relayResults, type FeedResult, type RelayResult } from "
 import { formatMark, markKind } from "@/lib/format";
 import Badge from "@/components/ui/Badge";
 import AllTimeBadge from "@/components/AllTimeBadge";
+import Place from "@/components/ui/Place";
 import EmptyState from "@/components/ui/EmptyState";
 
 const dateLabel = (iso: string) =>
@@ -103,6 +104,7 @@ export default function LatestResults() {
 
               const badges = (
                 <>
+                  <Place place={r.place} prelim={r.round === "P"} />
                   <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
                   {r.is_personal_best && <Badge kind="pb" />}
                   {!r.is_personal_best && r.is_season_best && <Badge kind="sb" />}
@@ -190,6 +192,7 @@ export default function LatestResults() {
                     >
                       {formatMark(r.mark, "time")}
                     </a>
+                    <Place place={r.place} prelim={!!r.round && !/^f/i.test(r.round)} />
                     <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
                   </div>
                   {r.legs.length > 0 && (

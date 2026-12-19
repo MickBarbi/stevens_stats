@@ -45,3 +45,17 @@ export const improvementLabel = (d: number, kind: MarkKind): string => {
   if (kind === "distance") return d < 1 ? `+${Math.round(d * 100)} cm` : `+${d.toFixed(2)} m`;
   return `−${formatMark(d, "time")}`;
 };
+
+/** "1500 Meters" -> "1500m", "60 Hurdles" -> "60m Hurdles", "4x400 Relay"
+ *  stays; "Mile", "High Jump" etc. are already short. */
+export const shortEventName = (name: string): string =>
+  name
+    .replace(/^([\d,]+) Meters$/, "$1m")
+    .replace(/^(\d+) (Hurdles|Steeplechase)$/, "$1m $2");
+
+/** 1 -> "1st", 2 -> "2nd", 13 -> "13th", 22 -> "22nd". */
+export const ordinal = (n: number): string => {
+  const t = n % 100;
+  const s = t >= 11 && t <= 13 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th");
+  return `${n}${s}`;
+};

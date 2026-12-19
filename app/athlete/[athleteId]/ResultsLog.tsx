@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import type { LogMeet, LogRelay, LogRow, LogSeason, ResultsLog as Log } from "@/lib/data";
+import Place from "@/components/ui/Place";
 
 // "Relays" in the event filter (RELAYS_FILTER in lib/data; not imported, so
 // the client bundle doesn't pull in the data module)
@@ -81,6 +82,7 @@ function Row({ r }: { r: LogRow }) {
           </a>
         )}
       </span>
+      <Place place={r.place} prelim={r.prelim} />
       {hasExtras && (
         <span className="flex w-full flex-wrap items-baseline gap-x-2 gap-y-0.5 lg:w-auto">
           <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
@@ -153,6 +155,7 @@ function RelayRow({ r }: { r: LogRelay }) {
           {formatMark(r.mark, "time")}
         </a>
       </span>
+      <Place place={r.place} prelim={!!r.round && !/^f/i.test(r.round)} />
       <span className="flex w-full flex-wrap items-baseline gap-x-2 gap-y-0.5 lg:w-auto lg:flex-1">
         <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
         <span className="text-xs text-fg-subtle">
@@ -196,6 +199,11 @@ function Meet({ m }: { m: LogMeet }) {
           </Link>
         ) : (
           <span className="font-medium text-fg">{m.name}</span>
+        )}
+        {m.champ && (
+          <span className="rounded bg-brand px-1.5 py-px text-[0.65rem] font-semibold uppercase tracking-wide text-brand-fg">
+            {m.champ} Championship
+          </span>
         )}
         {m.banked && (
           <span

@@ -19,6 +19,7 @@ import type { LinkedMeet, Schedule } from "./schedule";
 import { alumniLabel, isFormerAthlete } from "./athlete";
 import { seasonYearOf, currentSeasonYear } from "./season";
 import { formatMark, listMarkValue, markKind } from "./format";
+import { championshipOf } from "./champMeet";
 
 // Re-exported so existing server-side imports keep working. Client components
 // import these straight from "@/lib/athlete" / "@/lib/season" instead, so they
@@ -58,7 +59,11 @@ export type Performance = {
   season: string; // "i" | "o"
   date: string; // YYYY-MM-DD
   result_link: string | null;
-  ranking: number | null;
+  // finishing place from the athlete's TFRRS "Meet Results" tab, and the
+  // round it was in ("F" final, "P" prelim, ...; null when TFRRS gives none).
+  // null for results scraped before places were read and for list marks.
+  place: number | null;
+  round: string | null;
   is_personal_best: boolean;
   is_collegiate_best: boolean;
   is_overall_best: boolean;
@@ -291,7 +296,6 @@ export type BestCell = {
   mark: number;
   date: string;
   result_link: string | null;
-  ranking: number | null;
   banked?: true; // indoor mark on a banked track (absent = flat or unknown)
 } | null;
 
@@ -343,7 +347,6 @@ const cell = (p: Performance): BestCell => ({
   mark: p.mark,
   date: p.date,
   result_link: p.result_link,
-  ranking: p.ranking,
   ...(isBanked(p) ? { banked: true as const } : {}),
 });
 
@@ -829,6 +832,9 @@ export type MeetResult = {
   all_time_rank: number | null; // this result's place on that list (see allTimeRankOf)
   all_time_pending: boolean; // ...and it's not on the list yet
   result_link: string | null;
+  place: number | null; // see LogRow.place
+  prelim: boolean;
+  round: string | null; // this row's own round ("F" / "P" / null)
 };
 
 export type Meet = {
@@ -896,6 +902,9 @@ export const allMeets = (): Meet[] => {
       ),
       ...allTimeOf(p, a?.sex ?? null),
       result_link: p.result_link,
+      place: p.place,
+      prelim: p.round === "P",
+      round: p.round,
     });
   }
 
@@ -907,6 +916,11 @@ export const allMeets = (): Meet[] => {
       // the athlete's best mark from the meet, not every round. Keep the best
       // mark's row but carry any best-flag that landed on another round.
       const best = new Map<string, MeetResult>();
+      const rounds = new Map<string, MeetResult[]>();
+      for (const r of g.results) {
+        const rk = `${r.athlete_id}|${r.event_id}`;
+        rounds.set(rk, [...(rounds.get(rk) ?? []), r]);
+      }
       for (const r of g.results) {
         const k = `${r.athlete_id}|${r.event_id}`;
         const cur = best.get(k);
@@ -920,6 +934,14 @@ export const allMeets = (): Meet[] => {
           is_season_best: keep.is_season_best || !!drop?.is_season_best,
           is_overall_best: keep.is_overall_best || !!drop?.is_overall_best,
         });
+      }
+      // the place shown is the final's, whichever round had the best mark
+      for (const [k, r] of best) {
+        const placed = rounds.get(k)!.filter((x) => x.place != null);
+        const fin = placed.filter((x) => x.round !== "P").sort((x, y) => x.place! - y.place!)[0];
+        const pre = placed.sort((x, y) => x.place! - y.place!)[0];
+        const use = fin ?? pre;
+        best.set(k, { ...r, place: use?.place ?? null, prelim: !fin && !!pre });
       }
       const results = Array.from(best.values());
       return {
@@ -1204,8 +1226,13 @@ export const latestResults = (meetCount = 2): FeedResult[] => {
   );
 
   // one row per athlete/event/meet — merge the rounds, keep the best mark
+  // the place shown is the final's, whichever round had the best mark
+  const finalFirst = (a: Performance, b: Performance) =>
+    a.place != null && a.round !== "P" ? a : b.place != null && b.round !== "P" ? b : a.place != null ? a : b;
   const keep = (a: Performance, b: Performance): Performance => ({
     ...a,
+    place: finalFirst(a, b).place,
+    round: finalFirst(a, b).round,
     is_personal_best: a.is_personal_best || b.is_personal_best,
     is_season_best: a.is_season_best || b.is_season_best,
     is_overall_best: a.is_overall_best || b.is_overall_best,
@@ -1277,6 +1304,8 @@ export type LogRow = {
   all_time_pending: boolean;
   qualifier: "mac" | "aartfc" | null; // this season's standard met (current season only)
   other_rounds: number[]; // the athlete's other marks in this event at this meet
+  place: number | null; // finishing place: the final's when there were rounds
+  prelim: boolean; // ...and that place was in the prelims (didn't make the final)
 };
 
 export type BestState = "current" | "past" | null;
@@ -1285,6 +1314,7 @@ export type LogMeet = {
   key: string;
   name: string;
   slug: string | null; // meet page, if it's a TFRRS meet
+  champ: string | null; // "MAC Outdoor" at a championship meet
   date: string; // first day
   banked: boolean;
   rows: LogRow[];
@@ -1330,6 +1360,16 @@ export const resultsLogForAthlete = (id: number): ResultsLog => {
   let log = _logs.get(id);
   if (!log) _logs.set(id, (log = buildResultsLog(id)));
   return log;
+};
+
+/** The place to show for an athlete's rounds of one event at one meet: the
+ *  final's when they made it, else the best they got. */
+const placeOf = (rounds: Performance[]): { place: number | null; prelim: boolean } => {
+  const placed = rounds.filter((r) => r.place != null);
+  const final = placed.filter((r) => r.round !== "P").sort((x, y) => x.place! - y.place!)[0];
+  if (final) return { place: final.place, prelim: false };
+  const pre = placed.sort((x, y) => x.place! - y.place!)[0];
+  return pre ? { place: pre.place, prelim: true } : { place: null, prelim: false };
 };
 
 const buildResultsLog = (id: number): ResultsLog => {
@@ -1410,6 +1450,7 @@ const buildResultsLog = (id: number): ResultsLog => {
         key: mk,
         name: meetRef?.name ?? "Meet not on TFRRS",
         slug: meetRef?.slug ?? null,
+        champ: meetRef ? championshipOf(meetRef.name, p.season)?.label ?? null : null,
         date: p.date,
         banked,
         rows: [],
@@ -1434,6 +1475,7 @@ const buildResultsLog = (id: number): ResultsLog => {
       ...allTimeOf(p, a.sex),
       qualifier,
       other_rounds: others.map((o) => o.mark),
+      ...placeOf([p, ...others]),
     };
     m.rows.push(row);
     if (pb) latestPb.set(p.event_id, row);
@@ -1464,6 +1506,7 @@ const buildResultsLog = (id: number): ResultsLog => {
         key: r.meet_id,
         name: r.meet_name,
         slug: r.meet_slug,
+        champ: championshipOf(r.meet_name, r.season)?.label ?? null,
         date: r.date,
         banked: isBanked({ season: r.season, result_link: r.link }),
         rows: [],
@@ -1610,7 +1653,8 @@ export type RecapStandout = {
   event_id: number;
   mark: number;
   result_link: string | null;
-  kind: "sr" | "top10" | "qual" | "pb";
+  kind: "sr" | "top10" | "title" | "qual" | "pb";
+  title: string | null; // "MAC Outdoor Champion": won it at a championship
   rank: number | null; // all-time place for sr/top10
   pending: boolean; // a top-10 mark not on the list yet
   qualifier: "mac" | "aartfc" | null;
@@ -1628,6 +1672,7 @@ export type WeekendRecap = {
   relays: number; // Stevens relay teams that ran
   pbs: number;
   sbs: number;
+  titles: number; // championship wins (a relay counts once)
   records: number;
   top10: number;
   qualifiers: number; // first qualifying mark of the season in an event
@@ -1664,6 +1709,12 @@ export const weeklyRecaps = (
   return [...byWeek].map(([week, ms]) => ({ ...recapOf(ms, limit), week }));
 };
 
+/** "MAC Outdoor Champion" when a final was won at a championship. */
+const won = (champ: string | null, place: number | null, prelim: boolean) =>
+  champ && place === 1 && !prelim ? `${champ} Champion` : null;
+const titleBonus = (title: string | null) =>
+  !title ? 0 : title.startsWith("NCAA") ? 5000 : 3500;
+
 const recapOf = (weekend: Meet[], limit: number): WeekendRecap => {
   const end = weekend[0].date; // newest first
   const meetIds = new Set(weekend.map((m) => m.meet_id));
@@ -1674,6 +1725,7 @@ const recapOf = (weekend: Meet[], limit: number): WeekendRecap => {
     name: string;
     first_qual: boolean;
     date: string;
+    champ: string | null;
   })[] = [];
   for (const id of athleteIds) {
     const a = getAthlete(id);
@@ -1688,7 +1740,7 @@ const recapOf = (weekend: Meet[], limit: number): WeekendRecap => {
           const first = r.qualifier != null && !qualified.has(r.event_id);
           if (r.qualifier) qualified.add(r.event_id);
           if (meetIds.has(m.key))
-            all.push({ ...r, athlete_id: id, name, first_qual: first, date: m.date });
+            all.push({ ...r, athlete_id: id, name, first_qual: first, date: m.date, champ: m.champ });
         }
       }
     }
@@ -1713,10 +1765,14 @@ const recapOf = (weekend: Meet[], limit: number): WeekendRecap => {
       pb_delta: r.pb && r.pb_delta != null ? r.pb_delta : null,
       date: r.date,
       relay: null,
+      title: won(r.champ, r.place, r.prelim),
     };
-    // bigger score = more notable; tiers keep the order SR > top 10 > first
-    // qualifier > PB, and within a tier better rank / bigger % improvement
-    if (r.all_time_rank === 1) return [{ ...base, kind: "sr", score: 4000 }];
+    // bigger score = more notable; tiers keep the order SR > title > top 10 >
+    // first qualifier > PB, and within a tier better rank / bigger %
+    // improvement. A title also lifts whatever else the mark was.
+    const bonus = titleBonus(base.title);
+    if (r.all_time_rank === 1) return [{ ...base, kind: "sr", score: 4000 + bonus }];
+    if (base.title) return [{ ...base, kind: "title", score: bonus + (r.all_time_rank != null ? 100 - r.all_time_rank : 0) }];
     if (r.all_time_rank != null)
       return [{ ...base, kind: "top10", score: 3000 - r.all_time_rank }];
     if (r.first_qual)
@@ -1729,7 +1785,12 @@ const recapOf = (weekend: Meet[], limit: number): WeekendRecap => {
   // events, so event_id 0 just formats the mark as a time)
   const weekRelays = relayResults().filter((r) => meetIds.has(r.meet_id));
   for (const r of weekRelays) {
-    if (r.all_time_rank == null) continue;
+    const title = won(
+      championshipOf(r.meet_name, r.season)?.label ?? null,
+      r.place,
+      !!r.round && !/^f/i.test(r.round)
+    );
+    if (r.all_time_rank == null && !title) continue;
     candidates.push({
       athlete_id: null,
       name: `${r.gender === "m" ? "Men's" : "Women's"} ${r.event}`,
@@ -1738,13 +1799,15 @@ const recapOf = (weekend: Meet[], limit: number): WeekendRecap => {
       event_id: 0,
       mark: r.mark,
       result_link: r.link,
-      kind: r.all_time_rank === 1 ? "sr" : "top10",
+      kind: r.all_time_rank === 1 ? "sr" : title ? "title" : "top10",
+      title,
       rank: r.all_time_rank,
       pending: r.all_time_pending,
       qualifier: null,
       pb_delta: null,
       date: r.date,
-      score: r.all_time_rank === 1 ? 4000 : 3000 - r.all_time_rank,
+      score:
+        (r.all_time_rank === 1 ? 4000 : title ? 0 : 3000 - r.all_time_rank!) + titleBonus(title),
     });
   }
   candidates.sort((x, y) => y.score - x.score);
@@ -1781,6 +1844,7 @@ const recapOf = (weekend: Meet[], limit: number): WeekendRecap => {
     records: candidates.filter((c) => c.kind === "sr").length,
     top10: candidates.filter((c) => c.kind === "sr" || c.kind === "top10").length,
     qualifiers: all.filter((r) => r.first_qual).length,
+    titles: candidates.filter((c) => c.title).length,
     standouts,
     marks: candidates
       .filter((c) => c.kind === "sr" || c.kind === "top10")

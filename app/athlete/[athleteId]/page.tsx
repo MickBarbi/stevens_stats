@@ -12,6 +12,7 @@ import {
 } from "@/lib/data";
 import { alumniLabel, isFormerAthlete, type EventRankMap } from "@/lib/athlete";
 import { FEED_TYPES, SITE_NAME, SITE_URL, TEAM_NAME } from "@/lib/site";
+import { honorsFor } from "@/lib/championships";
 import JsonLd from "@/components/JsonLd";
 import AthleteProfile from "./AthleteProfile";
 
@@ -50,12 +51,14 @@ export async function generateMetadata({
   const who = [standing(a), team, "track & field at Stevens"]
     .filter(Boolean)
     .join(" ");
-  const description = a.bio
-    ? a.bio.length > 200
-      ? `${a.bio.slice(0, 197)}…`
-      : a.bio
+  // Honors lead (they're what a link preview should say), then the bio.
+  const honors = honorsFor(a.athlete_id).summary.join(" · ");
+  const body = a.bio
+    ? a.bio
     : `${name} — ${who}. Career bests, all-time team ranks, conference-standard ` +
       `context and season-by-season progression charts.`;
+  const full = honors ? `${honors}. ${body}` : body;
+  const description = full.length > 200 ? `${full.slice(0, 197).trimEnd()}…` : full;
 
   return {
     title: name,
@@ -104,6 +107,7 @@ export default async function AthletePage({
   const { prev, next } = adjacentActiveAthletes(id);
   const progression = progressionForAthlete(id);
   const log = resultsLogForAthlete(id);
+  const honors = honorsFor(id);
 
   // Precompute team-list ranks here (server) so AthleteProfile never has to
   // import lib/data — that import pulls the whole dataset into the client bundle.
@@ -136,7 +140,7 @@ export default async function AthletePage({
       sameAs: [`https://www.tfrrs.org/athletes/${id}`],
       jobTitle: "Track & field athlete",
       ...(athlete.bio ? { description: athlete.bio } : {}),
-      ...(athlete.awards.length ? { award: athlete.awards } : {}),
+      ...(honors.awards.length ? { award: honors.awards.map((x) => x.text) } : {}),
       memberOf: {
         "@type": "SportsTeam",
         name: TEAM_NAME,
@@ -153,6 +157,7 @@ export default async function AthletePage({
         progression={progression}
         log={log}
         relayBests={relayBestsFor(id)}
+        honors={honors}
         ranks={ranks}
         others={athletePickerList()}
         prev={prev}

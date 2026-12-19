@@ -18,8 +18,8 @@ const allTime = (s: RecapStandout) =>
 
 const standoutLine = (s: RecapStandout) => {
   const why =
-    s.kind === "sr" || s.kind === "top10"
-      ? allTime(s)
+    s.kind === "sr" || s.kind === "top10" || s.kind === "title"
+      ? [s.title, s.rank != null && allTime(s)].filter(Boolean).join(", ")
       : s.kind === "qual"
         ? `${s.qualifier === "aartfc" ? "AARTFC" : "MAC"} qualifier`
         : s.pb_delta != null
@@ -45,6 +45,7 @@ export function GET() {
   for (const w of weeklyRecaps()) {
     const stats = [
       plural(w.athletes, "athlete"),
+      w.titles > 0 && plural(w.titles, "title"),
       w.relays > 0 && plural(w.relays, "relay"),
       w.pbs > 0 && plural(w.pbs, "PB"),
       w.sbs > 0 && plural(w.sbs, "SB"),
