@@ -31,6 +31,8 @@ type Raw = {
   confidence_notes: string | null;
   deck: string;
   slide: number;
+  // the page it was checked against (scraper/archives/iiif.py), when it has been
+  scan?: { issue: number; page: number; page_no: number };
 };
 
 export type NameLink = { name: string; href: string | null; label: string | null };
@@ -189,11 +191,21 @@ const PAPER: Record<string, string> = {
 
 /** Which paper a clipping is from, and a link to the scan when we have one. */
 export const clippingSource = (
-  c: Pick<Clipping, "deck" | "slide">
-): { paper: string; url: string | null } => {
+  c: Pick<Clipping, "deck" | "slide" | "scan">
+): { paper: string; url: string | null; where: string | null } => {
+  if (c.scan)
+    return {
+      paper: "The Stute",
+      url: `${CDM}/StevensNP01/id/${c.scan.page}`,
+      where: `page ${c.scan.page_no}`,
+    };
   const m = /^cdm-search:(\w+)$/.exec(c.deck);
-  if (!m) return { paper: "The Stute", url: null };
-  return { paper: PAPER[m[1]] ?? "Stevens archives", url: `${CDM}/${m[1]}/id/${c.slide}` };
+  if (!m) return { paper: "The Stute", url: null, where: null };
+  return {
+    paper: PAPER[m[1]] ?? "Stevens archives",
+    url: `${CDM}/${m[1]}/id/${c.slide}`,
+    where: `item ${c.slide}`,
+  };
 };
 
 export const SPORT_LABEL: Record<ArchiveSport, string | null> = {

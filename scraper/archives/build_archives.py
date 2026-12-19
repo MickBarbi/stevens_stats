@@ -31,7 +31,7 @@ CORRECTIONS = HERE / "corrections.json"
 
 KEEP = ("date", "date_confidence", "sport", "names", "meet_or_event", "summary",
         "transcription", "notability", "notability_note", "confidence_notes",
-        "deck", "slide")
+        "deck", "slide", "scan")
 
 
 def slug(text: str, words: int = 8) -> str:
@@ -157,6 +157,8 @@ def main() -> int:
         if made_up:
             item["headline_added"] = True  # not printed on the clipping
         item.update({k: r.get(k) for k in KEEP})
+        if not item["scan"]:
+            del item["scan"]  # only clippings checked against the scan have one
         item["transcription"] = text
         item["names"] = [n.strip() for n in (r.get("names") or []) if n and n.strip()]
         out.append(item)
