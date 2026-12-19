@@ -74,6 +74,10 @@ export default async function Image({
   const longName = name.length > 17; // wraps to two lines at the big size
   const honors = a ? cardHonors(honorsFor(id), longName ? 2 : 3) : [];
   const bests = a ? ogBests(id, a.sex, 3) : [];
+  // one line each, all one size: the longest ("2024 MAC Outdoor 3000m
+  // Steeplechase Champion") sets it, smaller instead of wrapping
+  const longest = Math.max(0, ...honors.map((h) => h.text.length));
+  const honorSize = longest > 46 ? 20 : longest > 40 ? 22 : longest > 34 ? 25 : 29;
 
   return new ImageResponse(
     (
@@ -137,6 +141,7 @@ export default async function Image({
             style={{
               display: "flex",
               fontSize: longName ? 60 : 72,
+              flexShrink: 0,
               fontWeight: 800,
               color: INK,
               marginTop: 10,
@@ -145,7 +150,7 @@ export default async function Image({
           >
             {name}
           </div>
-          <div style={{ display: "flex", fontSize: 26, color: MUTED, marginTop: 10 }}>
+          <div style={{ display: "flex", fontSize: 26, color: MUTED, marginTop: 10, flexShrink: 0 }}>
             {[year, team].filter(Boolean).join("  ·  ")}
           </div>
 
@@ -157,7 +162,8 @@ export default async function Image({
                   <div
                     style={{
                       display: "flex",
-                      fontSize: h.text.length > 34 ? 25 : 29,
+                      fontSize: honorSize,
+                      whiteSpace: "nowrap",
                       fontWeight: 700,
                       color: INK,
                     }}
@@ -184,7 +190,15 @@ export default async function Image({
                     padding: "12px 16px",
                   }}
                 >
-                  <div style={{ display: "flex", fontSize: 19, color: MUTED, letterSpacing: 1 }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      fontSize: b.event.length > 12 ? 15 : 19,
+                      color: MUTED,
+                      letterSpacing: 1,
+                      whiteSpace: "nowrap",
+                    }}
+                  >
                     {b.event.toUpperCase()}
                   </div>
                   <div style={{ display: "flex", fontSize: 36, fontWeight: 800, color: INK, marginTop: 2 }}>
