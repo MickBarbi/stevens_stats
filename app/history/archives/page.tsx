@@ -51,7 +51,7 @@ export default function ArchivesPage() {
         {all.at(-1)!.year}. Transcribed from scans of the original pages, so a
         name or time may be misread; each clipping notes anything that was hard
         to make out. Part of the{" "}
-        <Link href="/history" className="text-link hover:underline">
+        <Link href="/history" className="link-inline">
           program history
         </Link>
         .

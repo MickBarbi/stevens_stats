@@ -183,6 +183,20 @@
   border-bottom-width: 0;
 }
 
+@utility link-inline {
+  /* a link inside running text: colour alone isn't enough to tell it from
+     the words around it (WCAG 1.4.1), so it carries a light underline that
+     darkens on hover */
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
 @utility feed-pb {
   /* A fresh personal best gets a green bar on its left edge. No fill: on
      the home feed half the rows can be PBs, and a tinted half stops

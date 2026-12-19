@@ -167,7 +167,7 @@ export default async function ClippingPage({
           {source.url ? (
             <>
               Transcribed from the scanned page in the{" "}
-              <a href={source.url} className="text-link hover:underline" target="_blank" rel="noopener noreferrer">
+              <a href={source.url} className="link-inline" target="_blank" rel="noopener noreferrer">
                 Stevens digital archives
               </a>{" "}
               (<i>{source.paper}</i>, {source.where}).

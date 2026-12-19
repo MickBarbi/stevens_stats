@@ -21,7 +21,7 @@ function NoteText({ text }: { text: string }) {
   for (const m of text.matchAll(NOTE_LINK)) {
     out.push(text.slice(last, m.index));
     out.push(
-      <Link key={m.index} href={m[2]} className="text-link hover:underline">
+      <Link key={m.index} href={m[2]} className="link-inline">
         {m[1]}
       </Link>
     );

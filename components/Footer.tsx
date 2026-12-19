@@ -34,7 +34,7 @@ export default function Footer() {
               href="https://www.tfrrs.org"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-link hover:underline"
+              className="link-inline"
             >
               TFRRS
             </a>
@@ -47,10 +47,14 @@ export default function Footer() {
 
         <nav
           aria-label="Footer"
-          className="flex flex-wrap gap-x-4 gap-y-1 text-xs"
+          className="flex flex-wrap gap-x-4 text-xs"
         >
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className="hover:text-fg hover:underline">
+            <Link
+              key={l.href}
+              href={l.href}
+              className="inline-flex min-h-6 items-center hover:text-fg hover:underline"
+            >
               {l.label}
             </Link>
           ))}
@@ -58,7 +62,7 @@ export default function Footer() {
             href="https://github.com/MickBarbi/stevens_stats"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-fg hover:underline"
+            className="inline-flex min-h-6 items-center hover:text-fg hover:underline"
           >
             Source
           </a>
