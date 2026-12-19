@@ -20,6 +20,7 @@ import { alumniLabel, isFormerAthlete } from "./athlete";
 import { seasonYearOf, currentSeasonYear } from "./season";
 import { formatMark, listMarkValue, markKind } from "./format";
 import { championshipOf } from "./champMeet";
+import { clubRecords as clubRecordsRaw, type ClubRecord } from "./clubRecords";
 
 // Re-exported so existing server-side imports keep working. Client components
 // import these straight from "@/lib/athlete" / "@/lib/season" instead, so they
@@ -134,6 +135,18 @@ export const athletes = (athletesJson as unknown as Athlete[]).map((a) => ({
 }));
 export const events = eventsJson as unknown as EventInfo[];
 export const performances = performancesJson as unknown as Performance[];
+
+// Castle Point Racing records show a linked athlete's profile name (TFRRS name
+// + optional nickname), like the top-10 lists, so a name is managed in one
+// place. The stored `name` is the fallback for unlinked holders. Server-side:
+// the records board and the search palette get this list as a prop.
+export const clubRecords: ClubRecord[] = (() => {
+  const byId = new Map(athletes.map((a) => [a.athlete_id, a]));
+  return clubRecordsRaw.map((r) => {
+    const a = r.athlete_id != null ? byId.get(r.athlete_id) : undefined;
+    return a ? { ...r, name: `${a.nickname || a.first_name} ${a.last_name}` } : r;
+  });
+})();
 export const qualifyingStandards = standardsJson as unknown as QualifyingStandard[];
 export const blogPosts = postsJson as unknown as BlogPost[];
 export const coaches = coachesJson as unknown as Coach[];

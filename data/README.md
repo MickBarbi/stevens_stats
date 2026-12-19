@@ -223,7 +223,9 @@ athlete's profile. Hand-maintained; one row per record:
 - `mark` is free text, shown exactly as written (one record per event, so
   nothing is compared or ranked). `date` is `YYYY-MM-DD`.
 - `athlete_id` links the name to `/athlete/<id>`; `null` for someone not on the
-  site.
+  site. A linked record shows the athlete's profile name (TFRRS name + optional
+  `nickname` in athletes.json), like the top-10 lists, so a name is changed in
+  one place; `name` is only used for unlinked holders.
 - Only rows that exist are shown: no placeholder for an event without a record,
   and a surface with no rows for that gender is left out.
 - Never counted in Team Rank, the "SR" badge or the home records strip — those

@@ -9,7 +9,7 @@ import type { TopTenList, TopTenEntry } from "@/lib/data";
 import PageHeader from "@/components/ui/PageHeader";
 import ShareButton from "@/components/ui/ShareButton";
 import EmptyState from "@/components/ui/EmptyState";
-import { clubRecords, CLUB_SURFACES } from "@/lib/clubRecords";
+import { CLUB_SURFACES, type ClubRecord } from "@/lib/clubRecords";
 import { recordsHref, type RecordsGender, type RecordsView } from "@/lib/recordsPath";
 
 const entrySeasonYear = (e: TopTenEntry): number | null => {
@@ -78,11 +78,13 @@ export default function RecordsClient({
   gender: genderSlug,
   lists,
   builtSeasonYear,
+  club,
 }: {
   view: RecordsView;
   gender: RecordsGender;
   lists: TopTenList[];
   builtSeasonYear: number;
+  club: ClubRecord[]; // this gender's CPR records, holders' profile names applied
 }) {
   const router = useRouter();
   const gender = genderSlug === "women" ? "f" : "m";
@@ -127,7 +129,7 @@ export default function RecordsClient({
       </PageHeader>
 
       {season === "club" ? (
-        <ClubRecords gender={gender} />
+        <ClubRecords gender={gender} mine={club} />
       ) : (
         <>
 
@@ -230,8 +232,7 @@ const fmtShortDate = (iso: string): string => {
 
 // One record per event, grouped by surface. Only what exists is shown: a
 // surface with no records for this gender is left out entirely.
-function ClubRecords({ gender }: { gender: "m" | "f" }) {
-  const mine = clubRecords.filter((r) => r.gender === gender);
+function ClubRecords({ gender, mine }: { gender: "m" | "f"; mine: ClubRecord[] }) {
   const sections = CLUB_SURFACES.map((s) => ({
     ...s,
     rows: mine.filter((r) => r.surface === s.key),

@@ -21,7 +21,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { SEARCH_EVENT } from "@/lib/search";
-import { clubRecords, surfaceLabel } from "@/lib/clubRecords";
+import { surfaceLabel, type ClubRecord } from "@/lib/clubRecords";
 import { genderSlug, recordsHref, RECORDS_DEFAULT } from "@/lib/recordsPath";
 
 // /search-index.json — built at build time by lib/publicData.ts.
@@ -113,10 +113,11 @@ const PAGE_HITS: PageHit[] = PAGES.map((p) => ({
   _words: words(p.name, p.sub),
 }));
 
-// Castle Point Racing club records — a small file bundled with the palette, so
-// these match without waiting for the search index. "ruben", "marathon",
+// Castle Point Racing club records — handed in by the layout (a small list,
+// holders' profile names applied), so these match without waiting for the
+// search index. "ruben", "marathon",
 // "cpr", "castle point" and "women 4 mile" all find them.
-const RECORD_HITS: RecordHit[] = clubRecords.map((r) => ({
+const recordHits = (clubRecords: ClubRecord[]): RecordHit[] => clubRecords.map((r) => ({
   kind: "record" as const,
   name: `${r.event} · ${surfaceLabel(r.surface)}`,
   sub: `${r.name} · ${r.mark} · CPR ${r.gender === "f" ? "women" : "men"}`,
@@ -193,7 +194,7 @@ function Icon({ kind }: { kind: Kind }) {
   return <C className="h-4 w-4" aria-hidden />;
 }
 
-export default function CommandPalette() {
+export default function CommandPalette({ clubRecords }: { clubRecords: ClubRecord[] }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -237,6 +238,7 @@ export default function CommandPalette() {
     return () => window.removeEventListener("keydown", onEsc, true);
   }, [open]);
 
+  const recordHitList = useMemo(() => recordHits(clubRecords), [clubRecords]);
   const results = useMemo<Hit[]>(() => {
     const terms = fold(query).split(" ").filter(Boolean);
     if (terms.length === 0) return PAGE_HITS;
@@ -256,12 +258,12 @@ export default function CommandPalette() {
     return [
       ...rank(PAGE_HITS, 6),
       ...rank(index.athletes, 6),
-      ...rank(RECORD_HITS, 4),
+      ...rank(recordHitList, 4),
       ...rank(index.meets, 6),
       ...rank(index.posts, 4),
       ...rank(index.clips, 4),
     ];
-  }, [query, index]);
+  }, [query, index, recordHitList]);
 
   const loading = !index && fold(query).length > 0;
 

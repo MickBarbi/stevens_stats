@@ -6,7 +6,7 @@ import {
   type RecordsGender,
   type RecordsView,
 } from "@/lib/recordsPath";
-import { topTen } from "@/lib/data";
+import { clubRecords, topTen } from "@/lib/data";
 import { seasonYearOf } from "@/lib/season";
 import RecordsClient from "./RecordsClient";
 
@@ -64,6 +64,7 @@ export default async function RecordsPage({ params }: { params: Promise<Params> 
       gender={gender}
       lists={lists}
       builtSeasonYear={seasonYearOf(new Date())}
+      club={view === "club" ? clubRecords.filter((r) => r.gender === g) : []}
     />
   );
 }

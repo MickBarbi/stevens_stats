@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
-import { topTen } from "@/lib/data";
-import { clubRecords, surfaceLabel } from "@/lib/clubRecords";
+import { clubRecords, topTen } from "@/lib/data";
+import { surfaceLabel } from "@/lib/clubRecords";
 import { RECORDS_GENDERS, RECORDS_VIEWS, type RecordsGender, type RecordsView } from "@/lib/recordsPath";
 import { getAthlete, ogPhotoUrl } from "@/lib/ogCard";
 import { Avatar, BRAND, BRAND_DEEP, Brand, INK, MUTED, OG_SIZE, clip, initialsOf } from "@/lib/ogParts";
