@@ -5,7 +5,35 @@ scanned newspaper clippings (Stevens XC/T&F, pre-1920s–2000s), plus a script
 for searching the source archive site directly. This directory keeps the
 process consistent and the output somewhere durable.
 
-## 0. Searching the source site directly (`search_cdm.py`)
+## Reading the scans now: IIIF + local OCR
+
+Since late 2026 the archive site sits behind a Cloudflare browser check, so
+`search_cdm.py` (section 0) gets 403s from scripts. The site's IIIF image
+service is still open, and these tools work through it:
+
+```sh
+python iiif.py index                       # date -> issue index (iiif_index.json, committed)
+python iiif.py sheet 1980-05-02 out.jpg    # an issue's pages side by side
+python ocr.py locate --flagged -j 4        # find each clipping's page (Tesseract, cached
+                                           #   in data/ocr/, git-ignored) -> data/ocr_locate.json
+python ocr.py report <clipping-id> ...     # OCR text at each [gap] and past a cut-off end
+python ocr.py zoom <page_id> "a few words" out.jpg   # crop the scan around a phrase
+python patch_batch.py fix.json             # edit one clipping in its batch file in place
+python apply_scan_links.py                 # bulk "scan" links from ocr_locate.json
+```
+
+Needs Tesseract (`winget install UB-Mannheim.TesseractOCR`) and Pillow. A
+clipping checked against its page gets `"scan": {issue, page, page_no}` in its
+batch entry; the clipping page then links to that scanned page. The IIIF
+listing omits issues below id ~7000 (1904–1946); `iiif.py index` walks those
+id blocks to fill them in. There is no search or OCR text over IIIF: find the
+issue by date, then read the page.
+
+Fixes to how clippings are cut up (merge two slides, split one, drop a repeat)
+go in `corrections.json`, which `build_archives.py` applies; fixes to the text
+go in the batch file itself.
+
+## 0. Searching the source site directly (`search_cdm.py`, now blocked)
 
 The archive site (stevensarchives.contentdm.oclc.org) is a CONTENTdm instance.
 It doesn't advertise an API on the page, but it has one — see the docstring
