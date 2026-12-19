@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { allMeets, meetBySlug, type MeetResult } from "@/lib/data";
-import { formatMark, markKind } from "@/lib/format";
+import { formatMark, markKind, ordinal, shortEventName } from "@/lib/format";
+import { championshipOf } from "@/lib/champMeet";
 import { getAthlete, ogPhotoUrl } from "@/lib/ogCard";
 import { Avatar, BRAND, BRAND_DEEP, Brand, INK, MUTED, OG_SIZE, clip, initialsOf } from "@/lib/ogParts";
 
@@ -15,10 +16,14 @@ export function generateStaticParams() {
   return allMeets().map((m) => ({ slug: m.slug }));
 }
 
-const standouts = (results: MeetResult[]): MeetResult[] => {
+const won = (r: MeetResult) => r.place === 1 && !r.prelim;
+
+// At a championship a title leads; anywhere else the all-time places do.
+const standouts = (results: MeetResult[], champ: boolean): MeetResult[] => {
   const seen = new Set<number>();
   const ranked = [...results].sort(
     (a, b) =>
+      (champ ? Number(won(b)) - Number(won(a)) : 0) ||
       (a.all_time_rank ?? 99) - (b.all_time_rank ?? 99) ||
       Number(b.is_personal_best) - Number(a.is_personal_best) ||
       (a.team_rank ?? 99) - (b.team_rank ?? 99)
@@ -33,8 +38,10 @@ const standouts = (results: MeetResult[]): MeetResult[] => {
   return out;
 };
 
-const tag = (r: MeetResult) =>
-  r.all_time_rank === 1
+const tag = (r: MeetResult, org: string | null) =>
+  org && won(r)
+    ? `${org.toUpperCase()} CHAMPION`
+    : r.all_time_rank === 1
     ? "SCHOOL RECORD"
     : r.all_time_rank
       ? `#${r.all_time_rank} ALL-TIME`
@@ -56,8 +63,11 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const season = seasons.size === 1 ? (seasons.has("i") ? "INDOOR" : "OUTDOOR") : "";
   const pbs = meet.results.filter((r) => r.is_personal_best).length;
   const top10 = meet.results.filter((r) => r.all_time_rank != null).length;
+  const wins = meet.results.filter(won).length;
+  const champ = championshipOf(meet.name, meet.results[0]?.season ?? "o");
   const stats = [
     `${meet.athlete_count} athletes`,
+    wins ? `${wins} ${wins === 1 ? "win" : "wins"}` : null,
     pbs ? `${pbs} PBs` : null,
     top10 ? `${top10} top-10 ${top10 === 1 ? "mark" : "marks"}` : null,
   ]
@@ -67,14 +77,20 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const title = clip(meet.name, 60);
   const long = title.length > 28; // wraps to two lines: room for two standouts
   const best = await Promise.all(
-    standouts(meet.results)
+    standouts(meet.results, champ != null)
       .slice(0, long ? 2 : 3).map(async (r) => {
       const a = getAthlete(r.athlete_id);
       const name = a ? `${a.nickname ?? a.first_name} ${a.last_name}` : r.athlete_name;
       return {
         name,
-        line: `${r.event_name}  ${formatMark(r.mark, markKind(r.event_id))}`,
-        tag: tag(r),
+        line: [
+          shortEventName(r.event_name),
+          formatMark(r.mark, markKind(r.event_id)),
+          r.place != null && !r.prelim ? ordinal(r.place) : null,
+        ]
+          .filter(Boolean)
+          .join("  ·  "),
+        tag: tag(r, champ?.org ?? null),
         photo: a ? await ogPhotoUrl(a, 96, 96) : null,
         initials: initialsOf(name),
       };

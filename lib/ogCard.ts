@@ -9,7 +9,7 @@ import {
   teamRank,
   type Athlete,
 } from "@/lib/data";
-import { formatMark, markKind } from "@/lib/format";
+import { formatMark, markKind, shortEventName } from "@/lib/format";
 import photoRev from "@/data/photo_rev.json";
 
 const PHOTO_REV = (photoRev as { rev: number }).rev;
@@ -58,6 +58,32 @@ export function ogHeadline(id: number, sex: string | null): string {
     .sort((a, b) => a.rank - b.rank || b.n - a.n)[0].p;
 
   return `${best.event_name} · PB ${formatMark(best.mark, markKind(best.event_id))}`;
+}
+
+export type OgBest = { event: string; mark: string; rank: number | null };
+
+/** The athlete's top PBs for the share card: best all-time rank first, then
+ *  the events they've run most. */
+export function ogBests(id: number, sex: string | null, n = 3): OgBest[] {
+  const prog = progressionForAthlete(id);
+  const count = new Map<number, number>();
+  for (const p of prog) count.set(p.event_id, (count.get(p.event_id) ?? 0) + 1);
+  return prog
+    .filter((p) => p.is_personal_best)
+    .map((p) => {
+      const ranks = [
+        teamRank(id, p.event_id, "indoor", sex),
+        teamRank(id, p.event_id, "outdoor", sex),
+      ].filter((r): r is number => r != null);
+      return { p, rank: ranks.length ? Math.min(...ranks) : null, n: count.get(p.event_id) ?? 0 };
+    })
+    .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || b.n - a.n)
+    .slice(0, n)
+    .map(({ p, rank }) => ({
+      event: shortEventName(p.event_name),
+      mark: formatMark(p.mark, markKind(p.event_id)),
+      rank,
+    }));
 }
 
 /** Face-cropped Cloudinary photo, sized for a share card. Returns null (falls back
