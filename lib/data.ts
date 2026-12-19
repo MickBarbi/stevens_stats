@@ -90,6 +90,12 @@ export type BlogPost = {
 };
 
 // Program history (hand-maintained; see data/README.md) — coaches.json / alumni.json
+export type CoachAssistant = {
+  name: string;
+  years_label: string;
+  bio: string | null;
+};
+
 export type Coach = {
   coach_id: number;
   name: string;
@@ -101,6 +107,7 @@ export type Coach = {
   note: string;
   research_note: string;
   athlete_id: number | null;
+  assistants?: CoachAssistant[];
 };
 
 export type NotableAlumnus = {

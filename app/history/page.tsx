@@ -7,6 +7,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import Card from "@/components/ui/Card";
 import EmptyState from "@/components/ui/EmptyState";
 import HistoryJumpNav from "./HistoryJumpNav";
+import AssistantChips from "./AssistantChips";
 
 // Notes are plain text plus optional in-site links written as
 // [Name](/athlete/123); those render as regular site links.
@@ -116,6 +117,9 @@ export default function HistoryPage() {
                       <p className="mt-2 text-sm text-fg">
                         <NoteText text={c.note} />
                       </p>
+                    )}
+                    {c.assistants && c.assistants.length > 0 && (
+                      <AssistantChips assistants={c.assistants} />
                     )}
                   </Card>
                   {gap > 3 && (
