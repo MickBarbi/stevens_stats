@@ -35,7 +35,7 @@ type Raw = {
   scan?: { issue: number; page: number; page_no: number };
 };
 
-export type NameLink = { name: string; href: string | null; label: string | null };
+type NameLink = { name: string; href: string | null; label: string | null };
 
 export type Clipping = Omit<Raw, "names"> & {
   year: number;

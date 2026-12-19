@@ -25,7 +25,7 @@ import { clubRecords as clubRecordsRaw, type ClubRecord } from "./clubRecords";
 // Re-exported so existing server-side imports keep working. Client components
 // import these straight from "@/lib/athlete" / "@/lib/season" instead, so they
 // don't drag this module's JSON into their bundle.
-export { alumniLabel, isFormerAthlete, seasonYearOf, currentSeasonYear };
+export { alumniLabel, isFormerAthlete, seasonYearOf };
 
 export type Athlete = {
   athlete_id: number;
@@ -253,7 +253,7 @@ export const progressionForAthlete = (id: number): ProgressionPerformance[] =>
 // the events they're known for, their PB in each event (for the "filter by
 // event" mini-leaderboard), and whether their most recent result was a best.
 
-export type RosterMark = { event_id: number; mark: number };
+type RosterMark = { event_id: number; mark: number };
 
 export type RosterEntry = {
   athlete: Athlete;
@@ -314,7 +314,7 @@ export type BestCell = {
 
 // Indoor bests split by track type, for banked/flat qualifying standards.
 // "flat" includes marks whose track TFRRS didn't state.
-export type IndoorSplit = {
+type IndoorSplit = {
   flat: BestCell;
   banked: BestCell;
   season_flat: BestCell;
@@ -350,7 +350,7 @@ const meetTracks = meetTracksJson as unknown as Record<string, MeetTrack>;
 const MEET_ID_RE = /tfrrs\.org\/results\/(\d+)\//;
 
 /** true when this is an indoor mark from a meet TFRRS lists as banked. */
-export const isBanked = (p: Pick<Performance, "season" | "result_link">): boolean => {
+const isBanked = (p: Pick<Performance, "season" | "result_link">): boolean => {
   if (p.season !== "i" || !p.result_link) return false;
   const id = MEET_ID_RE.exec(p.result_link)?.[1];
   return id != null && meetTracks[id]?.track === "banked";
@@ -488,7 +488,7 @@ export const currentSeason = (date: Date = new Date()): Season =>
 // scraped data (alumni, relays), so this — not the scraped performances — is
 // the source of truth for "team rank". See data/README.md.
 
-export type RelayMember = {
+type RelayMember = {
   name: string;
   athlete_id: number | null; // links to /athlete/<id> when the leg is in the system
 };
@@ -603,7 +603,7 @@ type Top10Exclusion = {
   date?: string;
   reason: string;
 };
-export const top10Exclusions = top10ExclusionsJson as unknown as Top10Exclusion[];
+const top10Exclusions = top10ExclusionsJson as unknown as Top10Exclusion[];
 
 const excluded = (p: Performance): boolean =>
   top10Exclusions.some(
@@ -687,7 +687,7 @@ let _pendingById: Map<number, PendingTop10> | null = null;
 /** All-time place of this exact result: its spot on the list if it's the mark
  *  the list has for the athlete, or where it would place if it's a pending
  *  top-10 mark (all_time_pending); otherwise null. */
-export const allTimeOf = (
+const allTimeOf = (
   p: Performance,
   gender: string | null
 ): { all_time_rank: number | null; all_time_pending: boolean } => {
@@ -1179,7 +1179,7 @@ export const relayBestsFor = (id: number): RelayBest[] => {
 
 /** An athlete's places on the all-time relay lists, from the lists themselves
  *  (so relays from before TFRRS count too): best place per relay x season. */
-export const relayListPlaces = (
+const relayListPlaces = (
   id: number
 ): { event: string; season: Season; rank: number; mark: string; year: number | null }[] => {
   const best = new Map<string, { event: string; season: Season; rank: number; mark: string; year: number | null }>();
@@ -1321,7 +1321,7 @@ export type LogRow = {
   prelim: boolean; // ...and that place was in the prelims (didn't make the final)
 };
 
-export type BestState = "current" | "past" | null;
+type BestState = "current" | "past" | null;
 
 export type LogMeet = {
   key: string;
@@ -1350,7 +1350,7 @@ export type LogRelay = {
 };
 
 /** The results log's event filter uses this id for "Relays". */
-export const RELAYS_FILTER = -1;
+const RELAYS_FILTER = -1;
 
 export type LogSeason = {
   key: string; // e.g. "2027-i"

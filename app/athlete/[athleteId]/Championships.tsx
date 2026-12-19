@@ -7,7 +7,7 @@ import { ordinal } from "@/lib/format";
 import Card from "@/components/ui/Card";
 import { MEDAL_FILL as MEDAL } from "@/components/ui/Place";
 
-export const PlaceMark = ({ place, final = true }: { place: number; final?: boolean }) => (
+const PlaceMark = ({ place, final = true }: { place: number; final?: boolean }) => (
   <span
     title={final ? `${ordinal(place)} place` : `${ordinal(place)} in the prelims`}
     className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-sm font-bold tabular-nums ${

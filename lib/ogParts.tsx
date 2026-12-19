@@ -11,7 +11,7 @@ export const MUTED = "#52525b";
 export const NEWSPRINT = "#f6f1e6";
 
 /** The nav logo, inlined so Satori can draw it at build time. */
-export const LOGO = `data:image/jpeg;base64,${readFileSync(
+const LOGO = `data:image/jpeg;base64,${readFileSync(
   join(process.cwd(), "public", "Designer.jpeg")
 ).toString("base64")}`;
 

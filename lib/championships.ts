@@ -17,7 +17,6 @@ import {
 import { formatMark, markKind, ordinal, shortEventName } from "./format";
 import { championshipOf, ORGS, type ChampLevel, type ChampMeet } from "./champMeet";
 
-export { championshipOf, type ChampLevel, type ChampMeet };
 
 export type ChampFinish = {
   key: string;
@@ -34,7 +33,7 @@ export type ChampFinish = {
   teammates: string[]; // relay: the other legs
 };
 
-export type SchoolRecord = { event: string; season: "Indoor" | "Outdoor"; relay: boolean };
+type SchoolRecord = { event: string; season: "Indoor" | "Outdoor"; relay: boolean };
 
 export type Honors = {
   finishes: ChampFinish[]; // every championship result with a place, newest first
@@ -52,7 +51,7 @@ export type Honors = {
 
 export type HonorLine = { kind: "national" | "record" | "aa" | "title" | "ncaa"; text: string };
 
-export type AwardKind = "national" | "record" | "aa" | "title" | "own";
+type AwardKind = "national" | "record" | "aa" | "title" | "own";
 export type Award = { text: string; kind: AwardKind };
 
 const LEVEL_ORDER: Record<ChampLevel, number> = { national: 0, region: 1, conference: 2 };
@@ -61,7 +60,7 @@ const relayShort = (e: string) =>
   e === "Distance Medley Relay" ? "DMR" : e === "Sprint Medley Relay" ? "SMR" : e;
 
 /** "2024 MAC Outdoor 1500m Champion" */
-export const finishTitle = (f: ChampFinish): string =>
+const finishTitle = (f: ChampFinish): string =>
   `${f.year} ${f.meet.label} ${f.event} Champion`;
 
 /** "2025 NCAA DIII Outdoor 1500m All-American (5th)" */

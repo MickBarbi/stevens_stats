@@ -15,7 +15,7 @@ import photoRev from "@/data/photo_rev.json";
 const PHOTO_REV = (photoRev as { rev: number }).rev;
 const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
 
-export const YEAR_LABEL: Record<number, string> = {
+const YEAR_LABEL: Record<number, string> = {
   1: "First-Year",
   2: "Sophomore",
   3: "Junior",
@@ -23,9 +23,6 @@ export const YEAR_LABEL: Record<number, string> = {
   5: "Grad Student",
   6: "Grad Student",
 };
-
-export const ogAthleteName = (a: Athlete): string =>
-  `${a.nickname ?? a.first_name} ${a.last_name}`;
 
 export const ogYearLabel = (a: Athlete): string =>
   isFormerAthlete(a) ? alumniLabel(a) : YEAR_LABEL[a.year] ?? `Year ${a.year}`;
