@@ -1,7 +1,5 @@
 @import 'tailwindcss';
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 @theme inline {
   --font-sans:
     var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, Segoe UI,
@@ -217,10 +215,11 @@
    accents   text-link  text-pb  text-sb  text-mac  text-aartfc
    shape     rounded-card  shadow-card  shadow-card-hover
 
- Three theme states:
-   :root                          -> light (default)
-   @media dark, not forced light  -> dark  (follows the OS)
-   [data-theme="dark"|"light"]    -> forced by the theme toggle (added in T0.2)
+ Two theme states, chosen by data-theme on <html>:
+   :root                -> light (default)
+   [data-theme="dark"]  -> dark
+ The inline script in app/layout.tsx sets data-theme before first paint,
+ from the saved choice or else the OS setting (ThemeToggle changes it).
 
  NOTE: many per-page .css / .module.css files and inline style={{}} objects
  still hold hard-coded colours. Migrating them onto these tokens is task T0.5
@@ -267,45 +266,7 @@
     0 4px 10px rgb(48 20 12 / 0.08), 0 14px 32px rgb(48 20 12 / 0.16);
 }
 
-/* Dark values — kept identical between the media query and the forced-dark
- attribute selector. Update both together. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-
-    /* Warm charcoal — a brown-red undertone reads richer than cold near-black. */
-    --bg: #100d0b;
-    --surface: #1a1512;
-    --surface-raised: #221b17;
-    --border: #362c27;
-    --border-hover: #6b3f36;
-
-    --fg: #ece7e2;
-    --fg-muted: #a79e97;
-    --fg-subtle: #928880; /* WCAG-AA on the dark bg / surfaces */
-
-    --brand: #c8402f;
-    --brand-hover: #d85a49;
-    --brand-fg: #ffffff;
-    --brand-wash: #2a1a16;
-    --brand-ink: #f07c6b; /* >=4.8:1 on every dark surface; --brand is 3.4:1 */
-
-    --link: #7aa2f7;
-    --focus: #7aa2f7;
-    --pb: #4ade80;
-    --sb: #fbbf24;
-    --mac: #f26d6d;
-    --aartfc: #7aa2f7;
-
-    --chart-line: #e07a6a;
-    --chart-grid: #362c27;
-
-    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.5);
-    --shadow-card-hover:
-      0 4px 10px rgb(0 0 0 / 0.45), 0 14px 32px rgb(0 0 0 / 0.6);
-  }
-}
-
+/* Dark values (one copy: the theme script always sets data-theme) */
 [data-theme='dark'] {
   color-scheme: dark;
 
