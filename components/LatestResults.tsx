@@ -7,6 +7,7 @@ import AllTimeBadge from "@/components/AllTimeBadge";
 import Place from "@/components/ui/Place";
 import EmptyState from "@/components/ui/EmptyState";
 import ShowMore from "@/components/ui/ShowMore";
+import RelayName from "@/components/ui/RelayName";
 
 // A day's results show this many rows; the rest wait behind "Show N more"
 // (a big meet is 100+ rows, and the recap card above already sums it up).
@@ -211,10 +212,10 @@ export default function LatestResults() {
                           {i > 0 && ", "}
                           {l.athlete_id ? (
                             <Link href={`/athlete/${l.athlete_id}`} className="hover:text-link">
-                              {l.name}
+                              <RelayName name={l.name} />
                             </Link>
                           ) : (
-                            l.name
+                            <RelayName name={l.name} />
                           )}
                         </span>
                       ))}

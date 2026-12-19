@@ -6,6 +6,7 @@ import type { ChampFinish } from "@/lib/championships";
 import { ordinal } from "@/lib/format";
 import Card from "@/components/ui/Card";
 import { MEDAL_FILL as MEDAL } from "@/components/ui/Place";
+import RelayName from "@/components/ui/RelayName";
 
 const PlaceMark = ({ place, final = true }: { place: number; final?: boolean }) => (
   <span
@@ -78,7 +79,15 @@ export default function Championships({ finishes }: { finishes: ChampFinish[] })
                 <span className="hidden text-fg-subtle sm:inline"> · {LEVEL_TAG[f.meet.level]}</span>
               </p>
               {f.teammates.length > 0 && (
-                <p className="truncate text-xs text-fg-subtle">with {f.teammates.join(", ")}</p>
+                <p className="truncate text-xs text-fg-subtle">
+                  with{" "}
+                  {f.teammates.map((t, i) => (
+                    <span key={i}>
+                      {i > 0 && ", "}
+                      <RelayName name={t} />
+                    </span>
+                  ))}
+                </p>
               )}
             </div>
             {f.link ? (

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Trophy } from "lucide-react";
 import { currentSeason, seasonHighlights, type SeasonRecord } from "@/lib/data";
 import { recordsHref } from "@/lib/recordsPath";
+import RelayName from "@/components/ui/RelayName";
 
 const fmtDate = (iso: string) =>
   new Date(iso + "T00:00:00").toLocaleDateString(undefined, {
@@ -18,10 +19,10 @@ function Athletes({ r }: { r: SeasonRecord }) {
             {i > 0 && ", "}
             {m.athlete_id ? (
               <Link href={`/athlete/${m.athlete_id}`} className="hover:text-brand-ink">
-                {m.name}
+                <RelayName name={m.name} />
               </Link>
             ) : (
-              m.name
+              <RelayName name={m.name} />
             )}
           </span>
         ))}

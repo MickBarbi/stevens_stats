@@ -12,6 +12,7 @@ import AllTimeBadge from "@/components/AllTimeBadge";
 import Place from "@/components/ui/Place";
 import { championshipOf } from "@/lib/champMeet";
 import JsonLd from "@/components/JsonLd";
+import RelayName from "@/components/ui/RelayName";
 
 export function generateStaticParams() {
   return allMeets().map((m) => ({ slug: m.slug }));
@@ -282,10 +283,12 @@ export default async function MeetPage({
                                 {i > 0 && <span className="text-fg-subtle">, </span>}
                                 {l.athlete_id ? (
                                   <Link href={`/athlete/${l.athlete_id}`} className="font-medium text-fg hover:text-link">
-                                    {l.name}
+                                    <RelayName name={l.name} />
                                   </Link>
                                 ) : (
-                                  <span className="text-fg">{l.name}</span>
+                                  <span className="text-fg">
+                                    <RelayName name={l.name} />
+                                  </span>
                                 )}
                               </span>
                             ))}

@@ -17,6 +17,7 @@ import {
 } from "@/lib/format";
 import Badge from "@/components/ui/Badge";
 import AllTimeBadge from "@/components/AllTimeBadge";
+import RelayName from "@/components/ui/RelayName";
 
 const LIST_MARK_NOTE = "From the team records list; this meet isn't on TFRRS";
 
@@ -168,10 +169,10 @@ function RelayRow({ r }: { r: LogRelay }) {
                   {i > 0 && ", "}
                   {t.athlete_id ? (
                     <Link href={`/athlete/${t.athlete_id}`} className="hover:text-link hover:underline">
-                      {t.name}
+                      <RelayName name={t.name} />
                     </Link>
                   ) : (
-                    t.name
+                    <RelayName name={t.name} />
                   )}
                 </span>
               ))}
