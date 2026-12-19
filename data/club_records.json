@@ -2,6 +2,7 @@
   {"gender": "m", "surface": "road", "event": "Marathon", "athlete_id": 7367484, "name": "Ronnie Melao", "mark": "2:29:51", "race": "California International Marathon", "date": "2026-12-06"},
   {"gender": "m", "surface": "road", "event": "Half Marathon", "athlete_id": 9011507, "name": "Joe Ruben", "mark": "1:18:17", "race": "RBC Brooklyn Half", "date": "2026-05-16"},
   {"gender": "m", "surface": "road", "event": "10K", "athlete_id": 9011507, "name": "Joe Ruben", "mark": "34:53.0", "race": "Beach to Beacon 10K", "date": "2026-08-01"},
+  {"gender": "m", "surface": "road", "event": "5 Mile", "athlete_id": 9011507, "name": "Joe Ruben", "mark": "26:41", "race": "PPTC Turkey Trot", "date": "2026-11-26"},
   {"gender": "m", "surface": "road", "event": "4 Mile", "athlete_id": 7367484, "name": "Ronnie Melao", "mark": "21:53.2", "race": "Cranford Firecracker 4 Miler", "date": "2026-07-04"},
   {"gender": "m", "surface": "road", "event": "5K", "athlete_id": 8327859, "name": "Mick Barbi", "mark": "15:36.73", "race": "Empire State 5K", "date": "2026-10-11"},
   {"gender": "m", "surface": "track", "event": "5000m", "athlete_id": 9011507, "name": "Joe Ruben", "mark": "16:48.54", "race": "Tracksmith Twilight 5000", "date": "2026-07-09"},
