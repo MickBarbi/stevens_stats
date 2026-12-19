@@ -5,7 +5,7 @@ const config = [
   ...nextVitals,
   ...nextTs,
   {
-    ignores: [".next/**", "out/**", "node_modules/**", "archive/**", "next-env.d.ts", "scraper/**"],
+    ignores: [".next/**", "out/**", "node_modules/**", "next-env.d.ts", "scraper/**"],
   },
 ];
 

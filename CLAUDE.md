@@ -39,8 +39,9 @@ knowing the events). See `README.md` for the full picture.
   `lib/champMeet.ts`.
 - Mark display: `lib/format.ts`. Photos: `lib/photo.ts` (Cloudinary,
   public_id = TFRRS id).
-- Old DB/Prisma API routes are parked in `archive/` (excluded from the build);
-  `prisma/schema.prisma` is kept as a data-model reference only.
+- `prisma/schema.prisma` is kept as a data-model reference only (the table
+  layout `scraper/load.py --push` writes); the old DB-backed API routes are
+  gone (git history has them).
 - Deploys on Vercel, $0. Data refresh: the "Update data" GitHub Action
   (Sun + Mon, or run by hand) scrapes, runs `scraper/check_refresh.py` (the
   safety net), builds, and commits to `master`. By hand: `npm run data`.
