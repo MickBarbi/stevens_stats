@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { History } from "lucide-react";
+import { History, Newspaper } from "lucide-react";
 import { sortedCoaches, sortedAlumni } from "@/lib/data";
 import { clippingDate, clippings, isHighlight, mentionCount } from "@/lib/archives";
 import { pageMetadata } from "@/lib/site";
@@ -9,6 +9,7 @@ import Card from "@/components/ui/Card";
 import EmptyState from "@/components/ui/EmptyState";
 import HistoryJumpNav from "./HistoryJumpNav";
 import AssistantChips from "./AssistantChips";
+import RandomClipping from "./archives/RandomClipping";
 
 // Notes are plain text plus optional in-site links written as
 // [Name](/athlete/123); those render as regular site links.
@@ -68,6 +69,33 @@ const yearLabel = (year: number, approximate: boolean) =>
 
 const scrollMt = "scroll-mt-[calc(144px+env(safe-area-inset-top))]";
 
+/** Top-of-page way into the Stute archive, so it isn't only at the bottom. */
+function ArchiveCallout() {
+  const all = clippings();
+  return (
+    <Card className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5">
+      <Newspaper className="hidden h-9 w-9 shrink-0 text-brand sm:block" aria-hidden />
+      <div className="flex-1">
+        <h2 className="font-semibold text-fg">From the Archives</h2>
+        <p className="mt-1 text-sm text-fg-muted">
+          {all.length} <i>Stute</i> clippings on Stevens track and cross country,{" "}
+          {all[0].year}–{all.at(-1)!.year}: race reports, records, and the people below
+          as the paper saw them.
+        </p>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <Link
+          href="/history/archives"
+          className="inline-flex items-center rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-brand-fg hover:opacity-90"
+        >
+          Browse all →
+        </Link>
+        <RandomClipping />
+      </div>
+    </Card>
+  );
+}
+
 export default function HistoryPage() {
   // Most recent coach first; gaps are shown against the next (older) entry.
   const coaches = sortedCoaches();
@@ -76,6 +104,7 @@ export default function HistoryPage() {
   return (
     <div className="space-y-10">
       <PageHeader title="Program History" />
+      <ArchiveCallout />
       <HistoryJumpNav />
 
       <section id="alumni" className={scrollMt}>

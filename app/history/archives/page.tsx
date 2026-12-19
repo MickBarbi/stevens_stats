@@ -36,6 +36,7 @@ export default function ArchivesPage() {
               : null,
     highlight: isHighlight(c.notability),
     names: c.names.map((n) => n.name),
+    meet: c.meet_or_event ?? null,
     refs: [...new Set(c.names.flatMap((n) => (n.href ? [n.href] : [])))],
   }));
 

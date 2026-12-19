@@ -86,10 +86,12 @@ top-ten lists · results refreshed automatically every weekend.
   overlaid progression lines and a shareable link and image.
 - **History**: notable alumni and the program's head coaches back to the
   1910s, researched from the Stevens archives and athletics site.
-- **From the Archives**: about 485 *Stute* clippings on Stevens cross country
+- **From the Archives**: about 470 *Stute* clippings on Stevens cross country
   and track, 1905–2000, transcribed from scans: a searchable timeline by
-  decade and sport, a page per clipping with its full text, names linked to
-  the History page, and a clipping in On this day.
+  decade and sport (searches can be shared as `?q=` links), a page per
+  clipping with its full text, a link to the scan and its own share card,
+  names linked to the History page, a random-clipping button, and a clipping
+  in On this day.
 - **Search**: `⌘K` / `Ctrl-K` (or the search button) finds athletes, meets,
   CPR club records, archive clippings and pages.
 - **Installable app**: add it to your home screen; pages you've opened recently

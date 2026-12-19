@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
+import RandomClipping from "./RandomClipping";
 
 export type ArchiveItem = {
   id: string;
@@ -15,6 +16,7 @@ export type ArchiveItem = {
   kind: string | null; // "Record", "Championship", ...
   highlight: boolean;
   names: string[];
+  meet: string | null; // the meet or event it covers
   refs: string[]; // where its linked names go (?who= filters by one)
 };
 
@@ -51,6 +53,15 @@ export default function ArchivesClient({ items }: { items: ArchiveItem[] }) {
     if (ref) setWho({ ref, name: params.get("name") ?? "one person" });
   }, []);
 
+  // keep ?q= in step with the box, so a search can be shared or bookmarked
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (q) params.set("q", q);
+    else params.delete("q");
+    const qs = params.toString();
+    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+  }, [q]);
+
   const decades = useMemo(
     () => [...new Set(items.map((i) => decadeOf(i.year)))].sort((a, b) => a - b),
     [items]
@@ -65,7 +76,7 @@ export default function ArchivesClient({ items }: { items: ArchiveItem[] }) {
         (!highlights || i.highlight) &&
         (!who || i.refs.includes(who.ref)) &&
         words.every((w) =>
-          fold(`${i.headline} ${i.summary} ${i.names.join(" ")}`).includes(w)
+          fold(`${i.headline} ${i.summary} ${i.names.join(" ")} ${i.meet ?? ""} ${i.date}`).includes(w)
         )
     );
   }, [items, decade, sport, highlights, q, who]);
@@ -81,17 +92,20 @@ export default function ArchivesClient({ items }: { items: ArchiveItem[] }) {
   return (
     <div>
       <div className="mb-6 space-y-3">
-        <label className="relative block max-w-md">
+        <div className="flex max-w-xl gap-2">
+        <label className="relative block flex-1">
           <span className="sr-only">Search the archives</span>
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-subtle" aria-hidden />
           <input
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search names, meets, headlines"
+            placeholder="Search names, meets, years"
             className="w-full rounded-lg border border-border bg-surface-raised py-2 pl-9 pr-3 text-sm text-fg placeholder:text-fg-subtle focus:border-link focus:outline-none"
           />
         </label>
+        <RandomClipping ids={shown.map((i) => i.id)} className="shrink-0" />
+        </div>
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Decade">
           <button type="button" aria-pressed={decade == null} onClick={() => setDecade(null)} className={chipCls}>
             Every decade
@@ -116,7 +130,11 @@ export default function ArchivesClient({ items }: { items: ArchiveItem[] }) {
               type="button"
               onClick={() => {
                 setWho(null);
-                window.history.replaceState(null, "", window.location.pathname);
+                const params = new URLSearchParams(window.location.search);
+                params.delete("who");
+                params.delete("name");
+                const qs = params.toString();
+                window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
               }}
               className={chipCls}
               aria-pressed
