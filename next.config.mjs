@@ -10,6 +10,11 @@ const nextConfig = {
   // output-file tracing.
   outputFileTracingRoot: projectRoot,
   images: {
+    // Widths offered in a photo's srcset. Next's default runs to 3840, but no
+    // photo here shows wider than ~300 CSS px (a roster card), so 1200 covers
+    // a 3x phone screen; the longer list only added ~400 bytes of URLs per
+    // photo to every page (77 photos on the roster).
+    deviceSizes: [640, 750, 828, 1080, 1200],
     remotePatterns: [
       {
         protocol: 'https',
