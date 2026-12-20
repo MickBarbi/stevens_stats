@@ -168,7 +168,10 @@ function RelayRow({ r }: { r: LogRelay }) {
                 <span key={i}>
                   {i > 0 && ", "}
                   {t.athlete_id ? (
-                    <Link href={`/athlete/${t.athlete_id}`} className="hover:text-link hover:underline">
+                    <Link
+                      href={`/athlete/${t.athlete_id}`}
+                      className="underline decoration-(--border-hover) underline-offset-2 hover:text-link hover:decoration-current"
+                    >
                       <RelayName name={t.name} />
                     </Link>
                   ) : (
