@@ -189,7 +189,7 @@ function RelayRow({ r }: { r: LogRelay }) {
 
 function Meet({ m }: { m: LogMeet }) {
   return (
-    <div className="md:overflow-hidden md:rounded-lg md:border md:border-border md:bg-bg">
+    <div className="overflow-hidden rounded-lg border border-border bg-bg">
       <div className="flex flex-wrap items-baseline gap-x-2 border-b border-border bg-brand-wash px-4 py-2 text-sm">
         <span className="whitespace-nowrap text-fg-subtle">
           {dateLabel(m.date)}
@@ -254,8 +254,9 @@ function Season({ s, open }: { s: LogSeason; open: boolean }) {
           aria-hidden
         />
       </summary>
-      {/* phone: one list; md+: meet cards two across, newest first left to right */}
-      <div className="divide-y divide-border border-t border-border md:grid md:grid-cols-2 md:items-start md:gap-3 md:divide-y-0 md:bg-surface md:p-3">
+      {/* a card per meet, so one meet's results don't run into the next;
+          phone: stacked, md+: two across, newest first left to right */}
+      <div className="space-y-2 border-t border-border bg-surface p-2 md:grid md:grid-cols-2 md:items-start md:gap-3 md:space-y-0 md:p-3">
         {s.meets.map((m) => (
           <Meet key={m.key} m={m} />
         ))}
