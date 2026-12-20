@@ -23,14 +23,41 @@ const YEAR_LABEL: Record<number, string> = {
   6: "Grad Student",
 };
 
+// Everyone, alumni included (/roster-all.json, a static file), fetched once,
+// the first time someone picks Alumni or Everyone (or points at the menu).
+// The page itself carries only the current team.
+let allPromise: Promise<RosterEntry[]> | null = null;
+const loadAll = () =>
+  (allPromise ??= fetch("/roster-all.json")
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .catch((e) => {
+      allPromise = null; // let a later pick retry
+      throw e;
+    }));
+
 const RosterClient = ({
-  entries,
+  current,
   events,
 }: {
-  entries: RosterEntry[];
+  current: RosterEntry[];
   events: EventOpt[];
 }) => {
   const [scope, setScope] = useState<Scope>("current");
+  const [everyone, setEveryone] = useState<RosterEntry[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const load = () => {
+    if (everyone) return;
+    loadAll().then(
+      (list) => {
+        setEveryone(list);
+        setFailed(false);
+      },
+      () => setFailed(true)
+    );
+  };
+  // the current team needs nothing more; alumni wait for the full list
+  const entries = scope === "current" ? current : everyone;
+  const waiting = entries == null;
   const [eventId, setEventId] = useState("");
   const [year, setYear] = useState("");
   const [sex, setSex] = useState("");
@@ -43,7 +70,7 @@ const RosterClient = ({
   // events someone in the current scope has actually competed in
   const eventOpts = useMemo(() => {
     const ids = new Set<number>();
-    for (const e of entries) if (inScope(e)) for (const id in e.marks) ids.add(Number(id));
+    for (const e of entries ?? []) if (inScope(e)) for (const id in e.marks) ids.add(Number(id));
     return events.filter((e) => ids.has(e.event_id));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [entries, events, scope]);
@@ -55,7 +82,7 @@ const RosterClient = ({
     : null;
 
   const visible = useMemo(() => {
-    const list = entries.filter((e) => {
+    const list = (entries ?? []).filter((e) => {
       if (!inScope(e)) return false;
       const a = e.athlete;
       if (sex !== "" && a.sex !== sex) return false;
@@ -93,7 +120,12 @@ const RosterClient = ({
           aria-label="Which athletes"
           className="field-select"
           value={scope}
-          onChange={(e) => setScope(e.target.value as Scope)}
+          onPointerEnter={load}
+          onFocus={load}
+          onChange={(e) => {
+            setScope(e.target.value as Scope);
+            if (e.target.value !== "current") load();
+          }}
         >
           <option value="current">Current team</option>
           <option value="alumni">Alumni</option>
@@ -139,12 +171,27 @@ const RosterClient = ({
         </select>
       </PageHeader>
 
-      <p className="mb-4 text-sm text-fg-muted">
-        {countLabel(visible.length)}
-        {selectedEvent ? ` · ranked by ${selectedEvent.event_name} PB` : ""}
-      </p>
+      {waiting ? (
+        <p className="mb-4 text-sm text-fg-muted" role="status">
+          {failed ? (
+            <>
+              Couldn&apos;t load the alumni.{" "}
+              <button type="button" onClick={load} className="text-link hover:underline">
+                Try again
+              </button>
+            </>
+          ) : (
+            "Loading alumni…"
+          )}
+        </p>
+      ) : (
+        <p className="mb-4 text-sm text-fg-muted">
+          {countLabel(visible.length)}
+          {selectedEvent ? ` · ranked by ${selectedEvent.event_name} PB` : ""}
+        </p>
+      )}
 
-      {visible.length === 0 ? (
+      {waiting ? null : visible.length === 0 ? (
         <EmptyState icon={SearchX} title="Nobody fits that combo">
           <button
             type="button"

@@ -51,7 +51,8 @@ automatically every weekend.
   the hand-kept list). Then "on this day" moments from past seasons.
 - **Roster**: photo cards for the current team or alumni, filterable by event,
   class year and gender, with each athlete's specialties and a marker when
-  their latest result was a best.
+  their latest result was a best. The page carries the current team; alumni
+  load from `/roster-all.json` when that filter is picked.
 - **Athlete profiles**: a player card (photo, class year or alumni status,
   honors at a glance, headline event with PB and all-time rank, and Awards:
   every conference / regional / national title, All-American and school

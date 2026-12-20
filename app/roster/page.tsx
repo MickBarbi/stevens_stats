@@ -1,4 +1,5 @@
 import { rosterEntries, events } from "@/lib/data";
+import { isFormerAthlete } from "@/lib/athlete";
 import { pageMetadata } from "@/lib/site";
 import RosterClient from "./RosterClient";
 
@@ -15,7 +16,7 @@ export const metadata = pageMetadata({
 export default function RosterPage() {
   return (
     <RosterClient
-      entries={rosterEntries()}
+      current={rosterEntries().filter((e) => !isFormerAthlete(e.athlete))}
       events={events.map((e) => ({
         event_id: e.event_id,
         event_name: e.event_name,
