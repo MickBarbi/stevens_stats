@@ -52,16 +52,16 @@ function Row({ r }: { r: LogRow }) {
     r.other_rounds.length > 0;
   return (
     <li
-      className={`flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-4 py-2 ${
+      className={`log-row ${
         r.pb === "current" ? "feed-pb" : ""
       }`}
     >
       {/* phone (and the narrow md cards): event and mark on one line, badges
           under; lg: one row, with the gap to the PB on the right */}
-      <span className="min-w-0 flex-1 truncate text-sm text-fg-muted lg:w-32 lg:flex-none">
+      <span className="log-event">
         {r.event_name}
       </span>
-      <span className="shrink-0 font-mono tabular-nums text-fg">
+      <span className="log-mark">
         {r.list ? (
           <span title={LIST_MARK_NOTE}>
             {mark}
@@ -77,7 +77,7 @@ function Row({ r }: { r: LogRow }) {
             href={r.result_link ?? undefined}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-fg hover:text-link hover:underline"
+            className="link-mark"
           >
             {mark}
           </a>
@@ -85,7 +85,7 @@ function Row({ r }: { r: LogRow }) {
       </span>
       <Place place={r.place} prelim={r.prelim} />
       {hasExtras && (
-        <span className="flex w-full flex-wrap items-baseline gap-x-2 gap-y-0.5 lg:w-auto">
+        <span className="log-extras">
           <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
           {r.pb && (
             <Badge
@@ -126,7 +126,7 @@ function Row({ r }: { r: LogRow }) {
         </span>
       )}
       {r.off_pb != null && (
-        <span className="ml-auto hidden whitespace-nowrap text-xs tabular-nums text-fg-subtle lg:inline">
+        <span className="log-off">
           {offLabel(r.off_pb, kind)}
         </span>
       )}
@@ -142,22 +142,22 @@ function RelayRow({ r }: { r: LogRelay }) {
     .filter(Boolean)
     .join(" · ");
   return (
-    <li className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-4 py-2">
-      <span className="min-w-0 flex-1 truncate text-sm text-fg-muted lg:w-32 lg:flex-none">
+    <li className="log-row">
+      <span className="log-event">
         {r.event}
       </span>
-      <span className="shrink-0 font-mono tabular-nums text-fg">
+      <span className="log-mark">
         <a
           href={r.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-fg hover:text-link hover:underline"
+          className="link-mark"
         >
           {formatMark(r.mark, "time")}
         </a>
       </span>
       <Place place={r.place} prelim={!!r.round && !/^f/i.test(r.round)} />
-      <span className="flex w-full flex-wrap items-baseline gap-x-2 gap-y-0.5 lg:w-auto lg:flex-1">
+      <span className="log-extras lg:flex-1">
         <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
         <span className="text-xs text-fg-subtle">
           {detail}
@@ -170,7 +170,7 @@ function RelayRow({ r }: { r: LogRelay }) {
                   {t.athlete_id ? (
                     <Link
                       href={`/athlete/${t.athlete_id}`}
-                      className="underline decoration-(--border-hover) underline-offset-2 hover:text-link hover:decoration-current"
+                      className="link-name"
                     >
                       <RelayName name={t.name} />
                     </Link>

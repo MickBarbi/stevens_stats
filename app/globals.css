@@ -184,6 +184,33 @@
   @apply inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-1.5 py-px text-2xs leading-none;
 }
 
+/* Results-log rows (athlete profile): a long career is hundreds of rows,
+   so their parts are named once here instead of spelled out on each row */
+@utility log-row {
+  @apply flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-4 py-2;
+}
+@utility log-event {
+  @apply min-w-0 flex-1 truncate text-sm text-fg-muted lg:w-32 lg:flex-none;
+}
+@utility log-mark {
+  @apply shrink-0 font-mono tabular-nums text-fg;
+}
+@utility log-extras {
+  @apply flex w-full flex-wrap items-baseline gap-x-2 gap-y-0.5 lg:w-auto;
+}
+@utility log-off {
+  @apply ml-auto hidden whitespace-nowrap text-xs tabular-nums text-fg-subtle lg:inline;
+}
+/* a mark linking to its TFRRS result: plain until hovered */
+@utility link-mark {
+  @apply text-fg hover:text-link hover:underline;
+}
+/* a name linking to a profile inside a list (Top 10, relay teammates): a
+   light underline marks it as a link without shouting */
+@utility link-name {
+  @apply underline decoration-(--border-hover) underline-offset-2 hover:text-link hover:decoration-current;
+}
+
 @utility link-inline {
   /* a link inside running text: colour alone isn't enough to tell it from
      the words around it (WCAG 1.4.1), so it carries a light underline that

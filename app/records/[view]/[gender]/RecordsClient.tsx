@@ -59,7 +59,7 @@ const EntryDate = ({ start, end }: { start: string; end?: string }) => (
 const athleteLink = (id: number, text: string) => (
   <Link
     href={`/athlete/${id}`}
-    className="text-fg underline decoration-(--border-hover) underline-offset-2 hover:text-link hover:decoration-current"
+    className="link-name text-fg"
   >
     {text}
   </Link>
