@@ -27,8 +27,8 @@ automatically every weekend.
 | --- | --- |
 | **Home**: the two latest meets side by side, each opening on its highlights | **Roster**: filter by event, class year, gender, current team or alumni |
 | ![Home page: Latest Results for the two latest meets side by side, the top ten athletes at each with places, all-time ranks and PB / SB badges](public/screenshots/home.png) | ![Roster grid of athlete cards with photos, class year and event specialties](public/screenshots/roster.jpg) |
-| **Athlete profile**: bests per event with all-time ranks, sparklines and progression charts | **Top 10**: the all-time board for every event, this and last season highlighted |
-| ![Athlete profile: player card, per-event bests with ranks and sparklines](public/screenshots/athlete.jpg) | ![Top 10: all-time top-ten tables for every women's indoor event](public/screenshots/records.png) |
+| **Athlete profile**: honors, championship finishes, bests per event with all-time ranks, sparklines and progression charts | **Top 10**: the all-time board for every event, this and last season highlighted |
+| ![Athlete profile: player card with a school-record badge, championship finishes with places and relay teammates, then per-event bests with all-time ranks and sparklines](public/screenshots/athlete.jpg) | ![Top 10: all-time top-ten tables for every women's indoor event](public/screenshots/records.png) |
 | **Events**: season and all-time leaderboards with conference standards | **Meets**: every meet's results with PB / SB badges |
 | ![Events page: per-event leaderboards with ranks, PBs and banked-track markers](public/screenshots/events.png) | ![Meet page: results by event with PB and SB badges](public/screenshots/meet.png) |
 | **Compare**: two athletes head to head, event by event | **History**: notable alumni and head coaches |
