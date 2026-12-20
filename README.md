@@ -61,7 +61,7 @@ automatically every weekend.
   outdoor / season bests and all-time ranks (relays too: the fastest team
   they ran on and its all-time place), and time-scaled progression charts
   that show how long each improvement took. A meet-by-meet results log by
-  season (latest open), with places, PBs and how much they improved, SBs, "#N
+  season (latest open; older seasons are drawn when opened), with places, PBs and how much they improved, SBs, "#N
   all-time" marks, this season's MAC / AARTFC qualifiers, their relays (leg,
   teammates, all-time place), and an event filter.
   Prev / next through the roster, share and compare buttons, and a generated

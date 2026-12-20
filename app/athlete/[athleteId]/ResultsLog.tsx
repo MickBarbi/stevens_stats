@@ -231,6 +231,10 @@ function Meet({ m }: { m: LogMeet }) {
 }
 
 function Season({ s, open }: { s: LogSeason; open: boolean }) {
+  // A closed season's meets aren't drawn until it's first opened: a long
+  // career's older seasons were most of the page's HTML, sent on every visit
+  // to be hidden. The data is already on the page, so opening is instant.
+  const [drawn, setDrawn] = useState(open);
   const summary = [
     plural(s.meets.length, "meet"),
     s.pb_count > 0 && plural(s.pb_count, "PB"),
@@ -240,6 +244,9 @@ function Season({ s, open }: { s: LogSeason; open: boolean }) {
   return (
     <details
       open={open}
+      onToggle={(e) => {
+        if (e.currentTarget.open) setDrawn(true);
+      }}
       className="group overflow-hidden rounded-card border border-border bg-bg"
     >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 hover:bg-surface [&::-webkit-details-marker]:hidden">
@@ -256,12 +263,14 @@ function Season({ s, open }: { s: LogSeason; open: boolean }) {
       </summary>
       {/* a card per meet, so one meet's results don't run into the next;
           phone: stacked, md+: two across, newest first left to right */}
-      <div className="space-y-2 border-t border-border bg-surface p-2 md:grid md:grid-cols-2 md:items-start md:gap-3 md:space-y-0 md:p-3">
-        {s.meets.map((m) => (
-          <Meet key={m.key} m={m} />
-        ))}
-      </div>
-      {hasList && (
+      {drawn && (
+        <div className="space-y-2 border-t border-border bg-surface p-2 md:grid md:grid-cols-2 md:items-start md:gap-3 md:space-y-0 md:p-3">
+          {s.meets.map((m) => (
+            <Meet key={m.key} m={m} />
+          ))}
+        </div>
+      )}
+      {drawn && hasList && (
         <p className="border-t border-border px-4 py-2 text-xs text-fg-subtle">
           <span aria-hidden>*</span> {LIST_MARK_NOTE}.
         </p>
