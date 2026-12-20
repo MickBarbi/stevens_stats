@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "@/components/ui/Link";
 import {
@@ -13,7 +13,7 @@ import {
   Star,
   Award as AwardIcon,
 } from "lucide-react";
-import type { Award, Honors } from "@/lib/championships";
+import type { Award } from "@/lib/championships";
 import AthletePicker from "../AthletePicker";
 import { alumniLabel, isFormerAthlete, type EventRankMap } from "@/lib/athlete";
 import { clubRecordsFor, surfaceLabel } from "@/lib/clubRecords";
@@ -23,8 +23,8 @@ import type {
   PickerAthlete,
   ProgressionPerformance,
   RelayBest,
-  ResultsLog as Log,
 } from "@/lib/data";
+import { unpackAthletePage, type AthletePageData } from "@/lib/athletePageData";
 import { formatMark, markKind, shortEventName } from "@/lib/format";
 import Badge from "@/components/ui/Badge";
 import Card from "@/components/ui/Card";
@@ -297,23 +297,23 @@ const AwardsList = ({ awards }: { awards: Award[] }) => {
 
 const AthleteProfile = ({
   athlete,
-  progression,
-  log,
+  data,
   relayBests,
-  honors,
   ranks,
   prev,
   next,
 }: {
   athlete: Athlete;
-  progression: Perf[];
-  log: Log;
+  data: AthletePageData; // progression, results log, honors: packed (lib/athletePageData)
   relayBests: RelayBest[];
-  honors: Honors;
   ranks: EventRankMap;
   prev: PickerAthlete | null;
   next: PickerAthlete | null;
 }) => {
+  const { progression, log, honors } = useMemo(
+    () => unpackAthletePage(data, athlete.athlete_id),
+    [data, athlete.athlete_id]
+  );
   const bestsRows = buildBests(progression);
   const displayName = athlete.nickname ? athlete.nickname : athlete.first_name;
   const fullName = `${displayName} ${athlete.last_name}`;

@@ -14,6 +14,7 @@ import { FEED_TYPES, SITE_NAME, SITE_URL, TEAM_NAME } from "@/lib/site";
 import { honorsFor } from "@/lib/championships";
 import JsonLd from "@/components/JsonLd";
 import AthleteProfile from "./AthleteProfile";
+import { packAthletePage } from "@/lib/athletePageData";
 
 export function generateStaticParams() {
   return athletes.map((a) => ({ athleteId: String(a.athlete_id) }));
@@ -153,10 +154,8 @@ export default async function AthletePage({
       <JsonLd data={jsonLd} />
       <AthleteProfile
         athlete={athlete}
-        progression={progression}
-        log={log}
+        data={packAthletePage(progression, log, honors)}
         relayBests={relayBestsFor(id)}
-        honors={honors}
         ranks={ranks}
         prev={prev}
         next={next}

@@ -31,6 +31,7 @@ export type ChampFinish = {
   mark: string; // formatted
   link: string | null;
   teammates: string[]; // relay: the other legs
+  performance_id?: number; // an individual finish's result (not relays)
 };
 
 type SchoolRecord = { event: string; season: "Indoor" | "Outdoor"; relay: boolean };
@@ -122,6 +123,7 @@ const buildHonors = (id: number): Honors => {
       mark: formatMark(p.mark, markKind(p.event_id)),
       link: p.result_link,
       teammates: [],
+      performance_id: p.performance_id,
     });
   }
 
