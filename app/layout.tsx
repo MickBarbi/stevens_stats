@@ -9,6 +9,7 @@ import Footer from "../components/Footer";
 import ServiceWorkerRegister from "../components/ServiceWorkerRegister";
 import JsonLd from "../components/JsonLd";
 import { clubRecords } from "@/lib/data";
+import { themeScript } from "@/lib/theme";
 import {
   SITE_URL,
   SITE_NAME,
@@ -140,11 +141,6 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-// Runs before first paint so the saved theme is applied with no flash. It is
-// the only thing that turns dark mode on (globals.css has no @media copy of
-// the dark tokens), so it always sets data-theme, even if storage throws.
-const themeScript = `(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var m=window.matchMedia('(prefers-color-scheme: dark)').matches;var d=s==='dark'||((!s||s==='system')&&m);document.documentElement.setAttribute('data-theme',d?'dark':'light');})();`;
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
@@ -153,6 +149,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <head>
+        {/* applies the saved theme before first paint (lib/theme.ts) */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <JsonLd data={siteJsonLd} />
       </head>

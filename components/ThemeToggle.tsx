@@ -3,21 +3,12 @@
 import { useEffect } from "react";
 import { Sun, Moon, Monitor } from "lucide-react";
 import { useClientValue } from "@/lib/useClientValue";
+import { savedTheme, saveTheme, type ThemeMode as Mode } from "@/lib/theme";
 
-type Mode = "system" | "light" | "dark";
 const CYCLE: Mode[] = ["system", "light", "dark"];
 const LABEL: Record<Mode, string> = { system: "System", light: "Light", dark: "Dark" };
 
-const resolve = (mode: Mode): "light" | "dark" => {
-  if (mode !== "system") return mode;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-};
-
-const applyMode = (mode: Mode) => {
-  document.documentElement.setAttribute("data-theme", resolve(mode));
-};
-
-const readMode = (): Mode => (localStorage.getItem("theme") as Mode | null) ?? "system";
+const readMode = () => savedTheme(false);
 
 // Every toggle on the page (header and menu) follows the saved choice.
 const CHANGE = "themechange";
@@ -41,7 +32,7 @@ export default function ThemeToggle({
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const onSystemChange = () => {
-      if (readMode() === "system") applyMode("system");
+      if (readMode() === "system") savedTheme(true);
     };
     mq.addEventListener("change", onSystemChange);
     return () => mq.removeEventListener("change", onSystemChange);
@@ -49,9 +40,7 @@ export default function ThemeToggle({
 
   const cycle = () => {
     const next = CYCLE[(CYCLE.indexOf(mode) + 1) % CYCLE.length];
-    if (next === "system") localStorage.removeItem("theme");
-    else localStorage.setItem("theme", next);
-    applyMode(next);
+    saveTheme(next);
     window.dispatchEvent(new Event(CHANGE));
   };
 
