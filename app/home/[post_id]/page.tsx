@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ShareButton from "@/components/ui/ShareButton";
 import { blogPosts, getPost } from "@/lib/data";
-import { FEED_TYPES, OG_IMAGE, SITE_NAME } from "@/lib/site";
+import { OG_IMAGE, SITE_NAME } from "@/lib/site";
 import Card from "@/components/ui/Card";
 
 export function generateStaticParams() {
@@ -22,7 +22,7 @@ export async function generateMetadata({
   return {
     title: post.title,
     description,
-    alternates: { canonical: `/home/${post.post_id}`, types: FEED_TYPES },
+    alternates: { canonical: `/home/${post.post_id}` },
     openGraph: {
       type: "article",
       siteName: SITE_NAME,

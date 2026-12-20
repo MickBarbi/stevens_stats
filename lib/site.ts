@@ -18,13 +18,6 @@ export const SITE_DESCRIPTION =
 
 export const TEAM_NAME = "Stevens Institute of Technology Track & Field";
 
-// The results feed (app/feed.xml), advertised in every page's <head> so feed
-// readers find it from any URL. Next replaces a layout's `alternates` with a
-// page's, so each page that sets a canonical spreads this in too.
-export const FEED_TYPES = {
-  "application/rss+xml": [{ url: "/feed.xml", title: "Stevens Track & Field results" }],
-};
-
 // The site-wide social card lives at app/opengraph-image.tsx. Next only attaches
 // a file-convention image to its own segment, and a page that sets `openGraph`
 // shallow-overrides the layout's — so every page has to name the image itself.
@@ -52,7 +45,7 @@ export function pageMetadata({ title, description, path, ogTitle, ownImage }: Pa
   return {
     ...(title ? { title } : {}),
     description,
-    alternates: { canonical: path, types: FEED_TYPES },
+    alternates: { canonical: path },
     openGraph: {
       type: "website" as const,
       siteName: SITE_NAME,

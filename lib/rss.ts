@@ -1,5 +1,5 @@
-// RSS 2.0 for the static feeds (app/feed.xml, app/athlete/[id]/feed.xml).
-// Server-only: built into files at build time like the other *.json routes.
+// RSS 2.0 for the feeds in lib/feeds.ts (not served for now; see there).
+// Server-only: meant to be built into files at build time like the *.json routes.
 
 import { SITE_NAME, SITE_URL } from "./site";
 import { formatMark, improvementLabel, markKind } from "./format";

@@ -10,7 +10,7 @@ import {
   teamRank,
 } from "@/lib/data";
 import { alumniLabel, isFormerAthlete, type EventRankMap } from "@/lib/athlete";
-import { FEED_TYPES, SITE_NAME, SITE_URL, TEAM_NAME } from "@/lib/site";
+import { SITE_NAME, SITE_URL, TEAM_NAME } from "@/lib/site";
 import { honorsFor } from "@/lib/championships";
 import JsonLd from "@/components/JsonLd";
 import AthleteProfile from "./AthleteProfile";
@@ -64,18 +64,7 @@ export async function generateMetadata({
     title: name,
     description,
     keywords: [name, `${name} Stevens`, `${name} track and field`, `${name} TFRRS`],
-    alternates: {
-      canonical: `/athlete/${a.athlete_id}`,
-      // current athletes have their own results feed (graduates don't: no new results)
-      types: isFormerAthlete(a)
-        ? FEED_TYPES
-        : {
-            "application/rss+xml": [
-              { url: `/athlete/${a.athlete_id}/feed.xml`, title: `${name}'s results` },
-              ...FEED_TYPES["application/rss+xml"],
-            ],
-          },
-    },
+    alternates: { canonical: `/athlete/${a.athlete_id}` },
     openGraph: {
       type: "profile",
       siteName: SITE_NAME,

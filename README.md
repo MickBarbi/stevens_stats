@@ -66,8 +66,7 @@ automatically every weekend.
   teammates, all-time place), and an event filter.
   Prev / next through the roster, share and compare buttons, and a generated
   social-share card per athlete (photo, honors, top three PBs with all-time
-  ranks). Current athletes have their own RSS feed of
-  results (`/athlete/<id>/feed.xml`).
+  ranks).
 - **Events**: season and all-time leaderboards for every event, indoor and
   outdoor, with all-time team ranks, banked-track markers, and the MAC / AARTFC
   qualifying standards (banked and flat) marked on the list.
@@ -82,11 +81,6 @@ automatically every weekend.
 - **Relays** (from TFRRS meet pages, `data/relays.json`) also show in the home
   recap and latest results. All-time places follow the lists' rule: one team
   per season (indoor and outdoor apart), the season's fastest, whoever ran.
-- **RSS feed** (`/feed.xml`): an item per week of meets (the home recap's
-  totals and standouts) and one per new school-record or all-time top-10
-  mark. There are no visible links (most fans don't use feed readers), but
-  feed readers find it from any page's `<head>`, as they do an athlete's own
-  feed on their profile. They're also the source for a future email digest.
 - **Top 10**: the official all-time top-ten board for every event, gender and
   season, relays included; one page each at `/records/<indoor|outdoor>/<men|women>`,
   two boards across on a wide screen, marks lined up on the decimal point.
@@ -262,7 +256,9 @@ Next up, in order (best value for the effort first):
 1. Cross country results (XC meets, course bests, team scores, XC all-time
    lists).
 2. More Castle Point Racing: roster, race results, links to alumni profiles.
-3. Email digest (needs a sending service; the RSS feeds are its source).
+3. Email digest (needs a sending service). Its source is ready: RSS feeds
+   for the team and each current athlete, built by `lib/feeds.ts` but not
+   served for now (no subscribers); that file says how to put them back.
 4. Real brand assets to replace the placeholders
    ([`docs/BRAND_ASSETS.md`](docs/BRAND_ASSETS.md)).
 

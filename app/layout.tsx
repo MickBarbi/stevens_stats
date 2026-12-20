@@ -16,7 +16,6 @@ import {
   SITE_DESCRIPTION,
   TEAM_NAME,
   OG_IMAGE,
-  FEED_TYPES,
 } from "@/lib/site";
 
 const geistSans = localFont({
@@ -57,7 +56,6 @@ export const metadata: Metadata = {
   category: "sports",
   manifest: "/manifest.webmanifest",
   // canonical is set per-page (a root relative value resolves to "/" everywhere)
-  alternates: { types: FEED_TYPES },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,

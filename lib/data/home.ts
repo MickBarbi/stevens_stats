@@ -1,5 +1,5 @@
-// The home page's latest-results feed and the weekend recap (also the RSS
-// feed's weekly items).
+// The home page's latest-results feed and the weekend recap (also the team
+// feed's weekly items, lib/feeds.ts).
 // Part of lib/data: read at build time, server only (see index.ts).
 
 import { type LinkedMeet } from "../schedule";
@@ -164,7 +164,7 @@ export const weekendRecap = (limit = 5): WeekendRecap | null => {
 };
 
 /** One recap per week (Monday-Sunday) the team competed, newest first — the
- *  RSS feed's items. Keyed by the week's Sunday, so a week's item keeps its
+ *  team feed's items (lib/feeds.ts). Keyed by the week's Sunday, so a week's item keeps its
  *  id when a late meet is added to it. */
 export const weeklyRecaps = (
   weeks = 15,
