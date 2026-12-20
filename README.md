@@ -25,8 +25,8 @@ automatically every weekend.
 
 | | |
 | --- | --- |
-| **Home**: the season's school records and the latest meets, with PB / SB badges | **Roster**: filter by event, class year, gender, current team or alumni |
-| ![Home page: school records this season and the latest results grouped by meet](public/screenshots/home.png) | ![Roster grid of athlete cards with photos, class year and event specialties](public/screenshots/roster.jpg) |
+| **Home**: the two latest meets side by side, each opening on its highlights | **Roster**: filter by event, class year, gender, current team or alumni |
+| ![Home page: Latest Results for the two latest meets side by side, the top ten athletes at each with places, all-time ranks and PB / SB badges](public/screenshots/home.png) | ![Roster grid of athlete cards with photos, class year and event specialties](public/screenshots/roster.jpg) |
 | **Athlete profile**: bests per event with all-time ranks, sparklines and progression charts | **Top 10**: the all-time board for every event, this and last season highlighted |
 | ![Athlete profile: player card, per-event bests with ranks and sparklines](public/screenshots/athlete.jpg) | ![Top 10: all-time top-ten tables for every women's indoor event](public/screenshots/records.png) |
 | **Events**: season and all-time leaderboards with conference standards | **Meets**: every meet's results with PB / SB badges |
