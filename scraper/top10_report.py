@@ -6,7 +6,7 @@
 
 The lists (data/top10.json) are kept by hand, so a new top-10 mark shows up in
 the results before anyone adds it. The site works these out at build time
-(pendingTop10() in lib/data.ts) and writes them to /top10-pending.json; this
+(pendingTop10() in lib/data/topTen.ts) and writes them to /top10-pending.json; this
 reads that file, so run it after `npm run build`.
 
 Relays come the same way, from /top10-pending-relays.json: a season's fastest

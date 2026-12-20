@@ -9,7 +9,7 @@ track & field team's results, for fans following teammates (often without
 knowing the events). See `README.md` for the full picture.
 
 - **Static.** No database. Every route is prerendered at build from
-  `data/*.json`, imported via `lib/data.ts`, except Compare and its share image
+  `data/*.json`, imported via `lib/data` (`lib/data/index.ts`, split by area: core, meets, relays, topTen, resultsLog, home, lists, content), except Compare and its share image
   (`/api/og/compare`), which read the athletes from the URL.
   `app/*.json/route.ts` are `force-static` route handlers: build-time files
   (search index, compare data, calendar, progression) from `lib/publicData.ts`,
@@ -21,7 +21,7 @@ knowing the events). See `README.md` for the full picture.
   the Python scraper — `scraper/README.md`.
 - `data/relays.json` is every Stevens relay, read from TFRRS meet pages
   (`scraper/relays.py`, cached per meet). Relays count one team per season
-  on the all-time lists (`relayResults()` in `lib/data.ts`).
+  on the all-time lists (`relayResults()` in `lib/data/relays.ts`).
 - `data/archives.json` is the *Stute* newspaper clippings (`/history/archives`),
   built by `scraper/archives/build_archives.py` from the transcribed batches;
   name links in `lib/archives.ts`.

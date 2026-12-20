@@ -1,4 +1,4 @@
-// The client-fetched datasets, built from lib/data.ts so they share its logic
+// The client-fetched datasets, built from lib/data so they share its logic
 // (ranks, meet identity, names, mark formatting) instead of copying it.
 //
 // Each is served by a static route handler (app/<name>.json/route.ts,

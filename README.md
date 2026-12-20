@@ -148,7 +148,7 @@ alumni and qualifying standards are maintained by hand in `data/`. See
 | Area | Choice |
 | --- | --- |
 | Framework | Next.js 16 (App Router, React 19, TypeScript 6) |
-| Data | JSON in [`data/`](data/README.md), read at build time by `lib/data.ts` |
+| Data | JSON in [`data/`](data/README.md), read at build time by `lib/data/` |
 | Ingestion | Python scraper ([`scraper/`](scraper/README.md)): TFRRS → JSON, run by GitHub Actions |
 | Styling | Tailwind CSS 4 with CSS-variable design tokens (light / dark, WCAG AA contrast) |
 | Type | Geist Sans + Geist Mono via `next/font` |
@@ -159,8 +159,8 @@ alumni and qualifying standards are maintained by hand in `data/`. See
 ## Architecture
 
 ```text
-TFRRS ──► scraper/ (Python) ──► data/*.json ──► lib/data.ts ──► app/** (prerendered pages)
-          GitHub Action,          committed       build time
+TFRRS ──► scraper/ (Python) ──► data/*.json ──► lib/data/ ──► app/** (prerendered pages)
+          GitHub Action,          committed      build time
           Sun + Mon
 
 Athlete photos come from Cloudinary.
@@ -168,10 +168,10 @@ Athlete photos come from Cloudinary.
 
 - About 1,500 pages are prerendered at build (every athlete, meet and top-10
   board), plus a share image per athlete. Pages are Server Components that
-  read `lib/data.ts`; the interactive parts (filters, charts, search, compare)
+  read `lib/data`; the interactive parts (filters, charts, search, compare)
   are small Client Components given only the data they need.
 - Large client-only datasets (search index, compare data, the "on this day"
-  calendar, team progression) are built from the same `lib/data.ts` by
+  calendar, team progression) are built from the same `lib/data` by
   `lib/publicData.ts` and written out at build as static files
   (`/search-index.json`, ...; see `app/*.json/route.ts`), fetched when needed.
 - The only server-rendered routes are Compare (it reads its two athletes from
@@ -195,7 +195,7 @@ app/
   history/        Notable alumni and head coaches
   home/[post_id]/ News posts (when there are any)
 components/       Navbar, bottom tabs, search, home-page sections, shared UI
-lib/              data.ts (typed loaders and derived data), format.ts, photo.ts, ...
+lib/              data/ (typed loaders and derived data, split by area), format.ts, photo.ts, ...
 data/             The dataset (see data/README.md)
 scraper/          Python data collection and fixes (see scraper/README.md)
 scripts/          gen-favicon.mjs (raster icons from app/icon.svg)

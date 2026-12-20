@@ -1,6 +1,6 @@
 // Pure date helper — no data imports, so client components can use this
 // without pulling athletes/performances/top10 JSON into their bundle. Keep
-// this module dependency-free (mirrors lib/athlete.ts). lib/data.ts
+// this module dependency-free (mirrors lib/athlete.ts). lib/data
 // re-exports it for server callers.
 
 // The competitive year a mark counts for: anything from September on rolls

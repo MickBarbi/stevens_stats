@@ -1,6 +1,6 @@
 # data/
 
-The site's entire dataset. `lib/data.ts` imports these at build time; there is
+The site's entire dataset. `lib/data/` imports these at build time; there is
 no database. Files are small enough to keep in git — the history *is* the backup.
 
 ## Scraper-generated (do not hand-edit)
@@ -47,7 +47,7 @@ to be added. An array of:
   event and season (e.g. they competed unattached). `name` is just for reading.
 - What it's for: the lists in `top10.json` are kept by hand, so a new top-10
   mark is in the results before it's on a list. The build works these out
-  (`pendingTop10()` in `lib/data.ts`): the home feed and meet pages badge them
+  (`pendingTop10()` in `lib/data/topTen.ts`): the home feed and meet pages badge them
   ("#4 all-time", or SR for a new #1), and the data refresh opens a GitHub
   issue for new ones (`scraper/top10_report.py`). Once a mark is on the list,
   the badge stays; it just comes from the list.
@@ -140,7 +140,7 @@ is fetched once.
   the next runs (three tries in all).
 
 The events page opens on the current season (indoor Sept–Feb, outdoor otherwise);
-`lib/data.ts` `currentSeason()` sets the boundary.
+`currentSeason()` in `lib/data/core.ts` sets the boundary.
 
 **`blog_posts.json`** — array of:
 

@@ -1,6 +1,6 @@
 // Pure athlete helpers — no data imports, so client components can use these
 // without pulling athletes/performances/top10 JSON into their bundle. Keep this
-// module dependency-free. lib/data.ts re-exports both for server callers.
+// module dependency-free. lib/data re-exports both for server callers.
 
 export const isFormerAthlete = (a: {
   active: boolean;
