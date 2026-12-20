@@ -17,6 +17,10 @@ import { allTimeOf } from "./topTen";
 // still the best (the athlete's PB now / that season's best) or "past" if it
 // was later beaten, so an old PB still reads as one, but differently.
 
+/** Marks are in hundredths (or whole points), so a gap between two is too;
+ *  rounding drops float noise (0.10999999999999943) from the page data. */
+const hundredths = (x: number) => Math.round(x * 100) / 100;
+
 export type LogRow = {
   performance_id: number;
   event_id: number;
@@ -200,7 +204,7 @@ const buildResultsLog = (id: number): ResultsLog => {
       result_link: p.result_link,
       list: p.source === "list",
       pb: pb ? "past" : null,
-      pb_delta: pb && prev != null ? Math.abs(p.mark - prev) : null,
+      pb_delta: pb && prev != null ? hundredths(Math.abs(p.mark - prev)) : null,
       sb: sb ? "past" : null,
       off_pb: null, // filled in once the current PB is known
       ...allTimeOf(p, a.sex),
@@ -217,7 +221,7 @@ const buildResultsLog = (id: number): ResultsLog => {
   for (const m of meets.values()) {
     for (const r of m.rows) {
       const gap = Math.abs(r.mark - bestSoFar.get(r.event_id)!);
-      r.off_pb = r.pb === "current" || gap < 0.005 ? null : gap;
+      r.off_pb = r.pb === "current" || gap < 0.005 ? null : hundredths(gap);
     }
   }
   for (const r of latestSb.values()) r.sb = "current";
