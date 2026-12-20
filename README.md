@@ -14,8 +14,9 @@ whether or not they know the events.
 > which the site reads at build time. There's no database: the site is static
 > pages, rebuilt whenever the data changes.
 
-**At a glance:** 558 athletes · 15,700+ results · 423 meets · 93 all-time
-top-ten lists · results refreshed automatically every weekend.
+**At a glance:** 558 athletes · 15,700+ results · 423 meets · 769 relays ·
+93 all-time top-ten lists · 473 *Stute* clippings · results refreshed
+automatically every weekend.
 
 ## Screenshots
 
@@ -41,10 +42,13 @@ top-ten lists · results refreshed automatically every weekend.
   next meet (dates, place, a countdown that rolls on by itself) and a recap
   of the latest meet weekend (totals, up to five standouts: school records,
   championship titles, top-10 marks, first qualifiers, biggest PB jumps, plus
-  Stevens Athletics' write-ups). Then the latest meets
-  with every athlete's result and PB / SB / school-record / "#N all-time"
+  Stevens Athletics' write-ups). Then the two latest meets (side by side on
+  a wide screen, newest on the left), each opening on its highlights: up to
+  ten athletes, ranked by the recap's scoring rather than event order, so
+  jumps, throws and distance get seen too. "Show all" swaps in every result
+  in event order, with places and PB / SB / school-record / "#N all-time"
   badges (a new top-10 mark is badged as soon as it's scraped, before it's on
-  the hand-kept list), and "on this day" moments from past seasons.
+  the hand-kept list). Then "on this day" moments from past seasons.
 - **Roster**: photo cards for the current team or alumni, filterable by event,
   class year and gender, with each athlete's specialties and a marker when
   their latest result was a best.
@@ -84,7 +88,8 @@ top-ten lists · results refreshed automatically every weekend.
   feed readers find it from any page's `<head>`, as they do an athlete's own
   feed on their profile. They're also the source for a future email digest.
 - **Top 10**: the official all-time top-ten board for every event, gender and
-  season, relays included; one page each at `/records/<indoor|outdoor>/<men|women>`.
+  season, relays included; one page each at `/records/<indoor|outdoor>/<men|women>`,
+  two boards across on a wide screen, marks lined up on the decimal point.
   Names link to profiles, marks to the TFRRS result.
 - **CPR club records**: Castle Point Racing, the Stevens alumni running club
   (`/records/club/<men|women>`).
@@ -142,12 +147,12 @@ alumni and qualifying standards are maintained by hand in `data/`. See
 
 | Area | Choice |
 | --- | --- |
-| Framework | Next.js 15 (App Router, React 18, TypeScript) |
+| Framework | Next.js 16 (App Router, React 19, TypeScript 6) |
 | Data | JSON in [`data/`](data/README.md), read at build time by `lib/data.ts` |
 | Ingestion | Python scraper ([`scraper/`](scraper/README.md)): TFRRS → JSON, run by GitHub Actions |
-| Styling | Tailwind CSS with CSS-variable design tokens (light / dark) |
+| Styling | Tailwind CSS 4 with CSS-variable design tokens (light / dark, WCAG AA contrast) |
 | Type | Geist Sans + Geist Mono via `next/font` |
-| Charts | Recharts |
+| Charts | Recharts 3 |
 | Images | Cloudinary, keyed by TFRRS athlete id, resized by Cloudinary |
 | Hosting | Vercel (free tier) |
 
@@ -161,7 +166,7 @@ TFRRS ──► scraper/ (Python) ──► data/*.json ──► lib/data.ts �
 Athlete photos come from Cloudinary.
 ```
 
-- About 1,000 pages are prerendered at build (every athlete, meet and top-10
+- About 1,500 pages are prerendered at build (every athlete, meet and top-10
   board), plus a share image per athlete. Pages are Server Components that
   read `lib/data.ts`; the interactive parts (filters, charts, search, compare)
   are small Client Components given only the data they need.
@@ -203,7 +208,7 @@ prisma/           Data-model reference
 
 ### Prerequisites
 
-- Node.js 22
+- Node.js 24
 - Python 3.10+ (only to refresh the data)
 
 ### Setup
