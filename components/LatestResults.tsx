@@ -57,7 +57,7 @@ const relayLabel = (r: RelayResult) =>
     .join(" · ");
 
 // One line per result once the meet's column is wide enough (a container
-// query, so it fits a half-width column side by side too); two lines below.
+// query, so a half-width column side by side gets two); see ResultRow.
 const LIST =
   "overflow-hidden rounded-card border border-border bg-surface-raised @xl:grid @xl:grid-cols-[minmax(0,1fr)_auto_auto_auto]";
 
@@ -92,39 +92,33 @@ function ResultRow({ r }: { r: FeedResult }) {
       <span className="whitespace-nowrap text-xs text-fg-subtle">PB {formatMark(r.pb_mark, kind)}</span>
     ) : null;
 
+  // Narrow (phones, the side-by-side columns): two lines on a 3-column grid,
+  //   name · event · mark
+  //   place + chips         PB <- under the mark, from its left edge
+  // Wide: one line on the list's 4-column subgrid (the PB with the chips).
   return (
     <li
-      className={`flex flex-col gap-0.5 border-b border-border px-4 py-2.5 last:border-0 @xl:col-span-full @xl:grid @xl:grid-cols-subgrid @xl:items-baseline @xl:gap-x-4 @xl:gap-y-0 ${
+      className={`grid grid-cols-[minmax(0,1fr)_auto_auto] items-baseline gap-x-3 gap-y-0.5 border-b border-border px-4 py-2.5 last:border-0 @xl:col-span-full @xl:grid-cols-subgrid @xl:gap-x-4 @xl:gap-y-0 ${
         r.is_personal_best ? "feed-pb" : ""
       }`}
     >
-      {/* line 1 (narrow) / the whole row (wide, via `contents`) */}
-      <div className="flex items-baseline justify-between gap-3 @xl:contents">
-        <Link
-          href={`/athlete/${r.athlete.athlete_id}`}
-          className="min-w-0 truncate font-medium text-fg hover:text-link"
-        >
-          {name}
-        </Link>
+      <Link
+        href={`/athlete/${r.athlete.athlete_id}`}
+        className="min-w-0 truncate font-medium text-fg hover:text-link"
+      >
+        {name}
+      </Link>
 
-        <span className="hidden whitespace-nowrap text-right text-sm text-fg-muted @xl:block">
-          {r.event_name}
-        </span>
+      <span className="whitespace-nowrap text-sm text-fg-muted @xl:text-right">{r.event_name}</span>
 
-        <span className="shrink-0 font-mono tabular-nums text-fg @xl:text-right">{markEl}</span>
+      <span className="font-mono tabular-nums text-fg @xl:text-right">{markEl}</span>
 
-        <span className="hidden items-baseline gap-2 @xl:flex">
-          {badges}
-          {pbCtx}
-        </span>
-      </div>
-
-      {/* line 2 (narrow only): event · badges · PB */}
-      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm text-fg-muted @xl:hidden">
-        <span>{r.event_name}</span>
+      <span className="col-span-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 @xl:col-span-1 @xl:flex-nowrap">
         {badges}
-        {pbCtx}
-      </div>
+        <span className="hidden @xl:inline">{pbCtx}</span>
+      </span>
+
+      <span className="text-xs @xl:hidden">{pbCtx}</span>
     </li>
   );
 }
