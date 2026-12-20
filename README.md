@@ -45,8 +45,8 @@ automatically every weekend.
   Stevens Athletics' write-ups). Then the two latest meets (side by side on
   a wide screen, newest on the left), each opening on its highlights: up to
   ten athletes, ranked by the recap's scoring rather than event order, so
-  jumps, throws and distance get seen too. "Show all" swaps in every result
-  in event order, with places and PB / SB / school-record / "#N all-time"
+  jumps, throws and distance get seen too. "Show all" goes to the meet's page
+  for every result. Rows carry places and PB / SB / school-record / "#N all-time"
   badges (a new top-10 mark is badged as soon as it's scraped, before it's on
   the hand-kept list). Then "on this day" moments from past seasons.
 - **Roster**: photo cards for the current team or alumni, filterable by event,

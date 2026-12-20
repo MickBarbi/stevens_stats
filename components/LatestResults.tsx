@@ -6,13 +6,14 @@ import Badge from "@/components/ui/Badge";
 import AllTimeBadge from "@/components/AllTimeBadge";
 import Place from "@/components/ui/Place";
 import EmptyState from "@/components/ui/EmptyState";
-import ShowMore from "@/components/ui/ShowMore";
 import RelayName from "@/components/ui/RelayName";
 
 // Each meet opens on its highlights: up to this many athletes, the most
 // notable first (the weekend recap's scoring: records, titles, top-10 marks,
 // qualifiers, PBs), so a big meet doesn't open on its sprinters just because
-// they come first in event order. "Show all" swaps in the full list.
+// they come first in event order. "Show all" goes to the meet page, which
+// lists every result; the home page carries only the preview (the full lists
+// were most of its size, and Vercel bills reads by the 8 KB).
 const PREVIEW = 10;
 
 const dateLabel = (iso: string, withYear = true) =>
@@ -177,29 +178,18 @@ export default function LatestResults() {
             </Link>
           </h3>
 
-          {g.items.length > g.preview.length ? (
-            <ShowMore
-              hidden={g.items.length - g.preview.length}
-              more={`Show all ${g.items.length} results`}
-              less="Show highlights"
+          <ul className={LIST}>
+            {g.preview.map((r) => (
+              <ResultRow key={r.performance_id} r={r} />
+            ))}
+          </ul>
+          {g.items.length > g.preview.length && (
+            <Link
+              href={`/meet/${g.meet.slug}`}
+              className="mt-2 inline-flex min-h-6 items-center text-sm text-link hover:underline"
             >
-              <ul className={`show-more-preview ${LIST}`}>
-                {g.preview.map((r) => (
-                  <ResultRow key={r.performance_id} r={r} />
-                ))}
-              </ul>
-              <ul className={`show-more-full ${LIST}`}>
-                {g.items.map((r) => (
-                  <ResultRow key={r.performance_id} r={r} />
-                ))}
-              </ul>
-            </ShowMore>
-          ) : (
-            <ul className={LIST}>
-              {g.items.map((r) => (
-                <ResultRow key={r.performance_id} r={r} />
-              ))}
-            </ul>
+              Show all {g.items.length} results →
+            </Link>
           )}
 
           {g.relays.length > 0 && (
