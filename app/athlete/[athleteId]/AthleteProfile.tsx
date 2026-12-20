@@ -25,7 +25,7 @@ import type {
   RelayBest,
   ResultsLog as Log,
 } from "@/lib/data";
-import { formatMark, markKind } from "@/lib/format";
+import { formatMark, markKind, shortEventName } from "@/lib/format";
 import Badge from "@/components/ui/Badge";
 import Card from "@/components/ui/Card";
 import AthletePhoto from "@/components/ui/AthletePhoto";
@@ -413,7 +413,7 @@ const AthleteProfile = ({
 
           {headline && headlinePB && (
             <p className="mt-3 text-lg text-fg">
-              <span className="font-semibold">{headline.event_name}</span>{" "}
+              <span className="font-semibold">{shortEventName(headline.event_name)}</span>{" "}
               <span className="font-mono tabular-nums text-fg-muted">
                 PB {formatMark(headlinePB.mark, markKind(headline.event_id))}
               </span>
@@ -435,7 +435,7 @@ const AthleteProfile = ({
             <div className="mt-3 flex flex-wrap gap-2">
               {specialties.slice(headlinePB ? 1 : 0, headlinePB ? 5 : 4).map((s) => (
                 <span key={s.event_id} className="chip">
-                  {s.event_name}
+                  {shortEventName(s.event_name)}
                   {s.rank != null && <span className="text-fg-subtle">#{s.rank}</span>}
                 </span>
               ))}
@@ -547,7 +547,7 @@ const AthleteProfile = ({
                 return (
                   <Card key={row.event_id} className="p-4">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-semibold text-fg">{row.event_name}</h3>
+                      <h3 className="font-semibold text-fg">{shortEventName(row.event_name)}</h3>
                       {(ri === 1 || ro === 1) && <Badge kind="sr" />}
                     </div>
 
