@@ -92,8 +92,12 @@ automatically every weekend.
 - **History**: notable alumni and the program's head coaches back to the
   1910s, researched from the Stevens archives and athletics site.
 - **From the Archives**: about 470 *Stute* clippings on Stevens cross country
-  and track, 1905–2000, transcribed from scans: a searchable timeline by
-  decade and sport (searches can be shared as `?q=` links), a page per
+  and track, 1905–2000, transcribed from scans. The front page has a card per
+  decade with a short caption (`DECADE_CAPTIONS` in `lib/archives.ts`) and a
+  search across every clipping, loaded from `/archives-index.json` only once
+  someone searches or filters (searches can be shared as `?q=` links). Each
+  decade has its own timeline page (`/history/archives/decades/1920s`), and
+  there's a page per
   clipping with its full text, a link to the scan and its own share card,
   names linked to the History page, a random-clipping button, and a clipping
   in On this day.

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "@/components/ui/Link";
-import { clippingDate, clippings, isHighlight } from "@/lib/archives";
+import { archiveDecades, clippings } from "@/lib/archives";
 import { pageMetadata } from "@/lib/site";
 import PageHeader from "@/components/ui/PageHeader";
 import ShareButton from "@/components/ui/ShareButton";
-import ArchivesClient, { type ArchiveItem } from "./ArchivesClient";
+import ArchivesClient from "./ArchivesClient";
 
 export const metadata: Metadata = pageMetadata({
   title: "From the Archives",
@@ -18,30 +18,6 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ArchivesPage() {
   const all = clippings();
-  const items: ArchiveItem[] = all.map((c) => ({
-    id: c.id,
-    date: clippingDate(c, false),
-    year: c.year,
-    headline: c.headline,
-    headline_added: c.headline_added ?? false,
-    summary: c.summary,
-    sport: c.sport,
-    kind:
-      c.notability === "record"
-        ? "Record"
-        : c.notability === "championship"
-          ? "Championship"
-          : c.notability === "both"
-            ? "Record · Championship"
-            : c.notability === "notable_alumnus"
-              ? "Notable alum"
-              : null,
-    highlight: isHighlight(c.notability),
-    names: c.names.map((n) => n.name),
-    meet: c.meet_or_event ?? null,
-    refs: [...new Set(c.names.flatMap((n) => (n.href ? [n.href] : [])))],
-  }));
-
   return (
     <div>
       <PageHeader title="From the Archives" share={<ShareButton title="From the Archives — Stevens Stats" />} />
@@ -56,7 +32,7 @@ export default function ArchivesPage() {
         </Link>
         .
       </p>
-      <ArchivesClient items={items} />
+      <ArchivesClient decades={archiveDecades()} />
     </div>
   );
 }

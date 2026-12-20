@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/ui/Link";
 import { ChevronLeft, ChevronRight, Info } from "lucide-react";
-import { SPORT_LABEL, clippingById, clippingDate, clippingSource, clippings } from "@/lib/archives";
+import { SPORT_LABEL, clippingById, clippingDate, clippingSource, clippings, decadeHref, decadeOf } from "@/lib/archives";
 import { SITE_URL, pageMetadata } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import ShareButton from "@/components/ui/ShareButton";
@@ -98,9 +98,9 @@ export default async function ClippingPage({
   return (
     <div className="mx-auto max-w-3xl">
       <JsonLd data={jsonLd} />
-      <Link href="/history/archives" className="mb-4 inline-flex items-center gap-1 text-sm text-link hover:underline">
+      <Link href={decadeHref(decadeOf(c.year))} className="mb-4 inline-flex items-center gap-1 text-sm text-link hover:underline">
         <ChevronLeft className="h-4 w-4" aria-hidden />
-        From the Archives
+        From the Archives: the {decadeOf(c.year)}s
       </Link>
 
       <article className="wrap-anywhere">

@@ -217,3 +217,75 @@ export const SPORT_LABEL: Record<ArchiveSport, string | null> = {
 
 export const isHighlight = (n: ArchiveNotability) =>
   n === "record" || n === "championship" || n === "both";
+
+// ---- The archive list (/history/archives) ---------------------------------
+
+/** A clipping as the archive list shows it (a card in the timeline). */
+export type ArchiveItem = {
+  id: string;
+  date: string; // "Feb 18, 2000"
+  year: number;
+  headline: string;
+  headline_added: boolean;
+  summary: string;
+  sport: string;
+  kind: string | null; // "Record", "Championship", ...
+  highlight: boolean;
+  names: string[];
+  meet: string | null; // the meet or event it covers
+  refs: string[]; // where its linked names go (?who= filters by one)
+};
+
+const KIND: Partial<Record<ArchiveNotability, string>> = {
+  record: "Record",
+  championship: "Championship",
+  both: "Record · Championship",
+  notable_alumnus: "Notable alum",
+};
+
+export const archiveItem = (c: Clipping): ArchiveItem => ({
+  id: c.id,
+  date: clippingDate(c, false),
+  year: c.year,
+  headline: c.headline,
+  headline_added: c.headline_added ?? false,
+  summary: c.summary,
+  sport: c.sport,
+  kind: KIND[c.notability] ?? null,
+  highlight: isHighlight(c.notability),
+  names: c.names.map((n) => n.name),
+  meet: c.meet_or_event ?? null,
+  refs: [...new Set(c.names.flatMap((n) => (n.href ? [n.href] : [])))],
+});
+
+export const decadeOf = (year: number) => Math.floor(year / 10) * 10;
+
+// What each decade's clippings cover, for its card on the archive's front
+// page. Hand-written from the clippings: revisit when a batch adds a decade or
+// changes what one is about.
+const DECADE_CAPTIONS: Record<number, string> = {
+  1900: "Notices and dual meets from 1905 on, then the first organized Stevens track team's season in 1908–09, ending with a close loss to Rutgers.",
+  1910: "Dual meets with Rutgers, N.Y.U. and C.C.N.Y., a steady run of school records, a first Penn Relays in 1915 and an Olympian as coach. Cross country starts in 1919 and is dropped after one season.",
+  1920: "Records keep falling until track is dropped as a varsity sport in 1924. Students argue for its return, and cross country comes back as an interclass and high school race.",
+  1930: "A student-run track team the Athletic Council won't recognize, and cross country abolished in 1931, while editorials ask whether a school this small can field a team.",
+  1940: "A wartime Field Day and a cross-country team revived in 1943 under Navy Chief Bob O'Keefe, racing at Van Cortlandt Park. After the war, an informal track club.",
+  1950: "No varsity team, but a yearly interclass track meet from 1953 on, with the classes trading wins.",
+  1960: "The interclass meet carries on, and freshmen try each year to start a track team, held back by the lack of a track.",
+  1970: "Students start a cross-country club in 1974 and win its first dual meet. Club runners take on marathons and road races, and in 1976 Mary Doddy races against the men, the first woman to compete for Stevens.",
+  1980: "Cross country becomes a varsity sport in 1981 and wins the IAC title in 1982 and 1989, led by Al Alonso and later Mike Tamkutonis, while a track club sets school records alongside.",
+  1990: "Steve Kropac's records and IAC titles, a women's varsity team from 1992 and years of unbeaten dual meets. Track returns as a varsity sport, indoors in 1997 and outdoors in 1998 for the first time since 1923.",
+  2000: "The 2000 season: seventeen school records at the indoor conference meet, the MAC Championships, and Stevens' first Skyline Conference cross country championships.",
+};
+
+export type ArchiveDecade = { decade: number; count: number; caption: string | null };
+
+/** Every decade with clippings, oldest first. */
+export const archiveDecades = (): ArchiveDecade[] => {
+  const count = new Map<number, number>();
+  for (const c of clippings()) count.set(decadeOf(c.year), (count.get(decadeOf(c.year)) ?? 0) + 1);
+  return [...count]
+    .sort(([a], [b]) => a - b)
+    .map(([decade, n]) => ({ decade, count: n, caption: DECADE_CAPTIONS[decade] ?? null }));
+};
+
+export const decadeHref = (decade: number) => `/history/archives/decades/${decade}s`;

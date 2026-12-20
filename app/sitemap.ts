@@ -1,4 +1,4 @@
-import { clippings } from "@/lib/archives";
+import { archiveDecades, clippings, decadeHref } from "@/lib/archives";
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { allMeets, athletes, blogPosts, latestMarkDate, performances } from "@/lib/data";
@@ -51,5 +51,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_URL}/history/archives/${c.id}`,
   }));
 
-  return [...staticRoutes, ...meetRoutes, ...athleteRoutes, ...postRoutes, ...clipRoutes];
+  const decadeRoutes: MetadataRoute.Sitemap = archiveDecades().map((d) => ({
+    url: `${SITE_URL}${decadeHref(d.decade)}`,
+  }));
+
+  return [...staticRoutes, ...decadeRoutes, ...meetRoutes, ...athleteRoutes, ...postRoutes, ...clipRoutes];
 }
