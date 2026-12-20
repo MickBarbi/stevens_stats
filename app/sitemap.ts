@@ -1,68 +1,54 @@
 import { clippings } from "@/lib/archives";
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { allMeets, athletes, blogPosts, performances } from "@/lib/data";
+import { allMeets, athletes, blogPosts, latestMarkDate, performances } from "@/lib/data";
 import { RECORDS_GENDERS, RECORDS_VIEWS, recordsHref } from "@/lib/recordsPath";
 
+// Kept lean: crawlers fetch this file often, and Vercel bills reads by size.
+// Only <loc> and <lastmod>: Google ignores <changefreq> and <priority>, and
+// a date is all <lastmod> needs. Pages that change with the data say so by
+// the newest result's date, not the build time, so a deploy that changes no
+// results doesn't tell crawlers every page changed.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   // last time each athlete's page would have changed = their most recent mark
   const lastMark = new Map<number, string>();
   for (const p of performances) {
     const cur = lastMark.get(p.athlete_id);
     if (!cur || p.date > cur) lastMark.set(p.athlete_id, p.date);
   }
+  const latest = latestMarkDate() ?? undefined;
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "daily", priority: 1 },
-    { url: `${SITE_URL}/roster`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE_URL}/events`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE_URL}/events/progression`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
-    { url: `${SITE_URL}/meet`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    ...RECORDS_VIEWS.flatMap((v) =>
-      RECORDS_GENDERS.map((g) => ({
-        url: `${SITE_URL}${recordsHref(v, g)}`,
-        lastModified: now,
-        changeFrequency: "monthly" as const,
-        priority: v === "club" ? 0.5 : 0.8,
-      }))
-    ),
-    { url: `${SITE_URL}/athlete`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE_URL}/compare`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${SITE_URL}/history`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${SITE_URL}/history/archives`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
-  ];
+    "/",
+    "/roster",
+    "/events",
+    "/events/progression",
+    "/meet",
+    ...RECORDS_VIEWS.flatMap((v) => RECORDS_GENDERS.map((g) => recordsHref(v, g))),
+    "/athlete",
+    "/compare",
+    "/history",
+    "/history/archives",
+  ].map((path) => ({ url: `${SITE_URL}${path}`, lastModified: latest }));
 
   const meetRoutes: MetadataRoute.Sitemap = allMeets().map((m) => ({
     url: `${SITE_URL}/meet/${m.slug}`,
-    lastModified: new Date(`${m.date}T00:00:00Z`),
-    changeFrequency: "yearly",
-    priority: 0.5,
+    lastModified: m.date,
   }));
 
-  const athleteRoutes: MetadataRoute.Sitemap = athletes.map((a) => {
-    const d = lastMark.get(a.athlete_id);
-    return {
-      url: `${SITE_URL}/athlete/${a.athlete_id}`,
-      lastModified: d ? new Date(`${d}T00:00:00Z`) : now,
-      changeFrequency: a.active ? "weekly" : "yearly",
-      priority: a.active ? 0.7 : 0.4,
-    };
-  });
+  const athleteRoutes: MetadataRoute.Sitemap = athletes.map((a) => ({
+    url: `${SITE_URL}/athlete/${a.athlete_id}`,
+    lastModified: lastMark.get(a.athlete_id) ?? latest,
+  }));
 
   const postRoutes: MetadataRoute.Sitemap = blogPosts.map((p) => ({
     url: `${SITE_URL}/home/${p.post_id}`,
-    lastModified: new Date(p.created_on),
-    changeFrequency: "yearly",
-    priority: 0.5,
+    lastModified: p.created_on.slice(0, 10),
   }));
 
   // Stute clippings: they don't change once transcribed
   const clipRoutes: MetadataRoute.Sitemap = clippings().map((c) => ({
     url: `${SITE_URL}/history/archives/${c.id}`,
-    changeFrequency: "yearly",
-    priority: 0.3,
   }));
 
   return [...staticRoutes, ...meetRoutes, ...athleteRoutes, ...postRoutes, ...clipRoutes];
