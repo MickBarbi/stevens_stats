@@ -34,6 +34,7 @@ type IndexPayload = {
   meets: MeetRow[];
   posts: PostRow[];
   clips: ClipRow[];
+  records: ClubRecord[]; // CPR club records
 };
 
 type Kind = "page" | "record" | "athlete" | "meet" | "post" | "clip";
@@ -136,6 +137,7 @@ let cache: {
   meets: MeetHit[];
   posts: PostHit[];
   clips: ClipHit[];
+  records: RecordHit[];
 } | null = null;
 
 async function loadIndex() {
@@ -174,6 +176,7 @@ async function loadIndex() {
       href: `/history/archives/${r.id}`,
       _words: words(r.name, r.sub, r.w),
     })),
+    records: recordHits(data.records ?? []),
   };
   return cache;
 }
@@ -194,7 +197,7 @@ function Icon({ kind }: { kind: Kind }) {
   return <C className="h-4 w-4" aria-hidden />;
 }
 
-export default function CommandPalette({ clubRecords }: { clubRecords: ClubRecord[] }) {
+export default function CommandPalette() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -238,7 +241,6 @@ export default function CommandPalette({ clubRecords }: { clubRecords: ClubRecor
     return () => window.removeEventListener("keydown", onEsc, true);
   }, [open]);
 
-  const recordHitList = useMemo(() => recordHits(clubRecords), [clubRecords]);
   const results = useMemo<Hit[]>(() => {
     const terms = fold(query).split(" ").filter(Boolean);
     if (terms.length === 0) return PAGE_HITS;
@@ -258,12 +260,12 @@ export default function CommandPalette({ clubRecords }: { clubRecords: ClubRecor
     return [
       ...rank(PAGE_HITS, 6),
       ...rank(index.athletes, 6),
-      ...rank(recordHitList, 4),
+      ...rank(index.records, 4),
       ...rank(index.meets, 6),
       ...rank(index.posts, 4),
       ...rank(index.clips, 4),
     ];
-  }, [query, index, recordHitList]);
+  }, [query, index]);
 
   const loading = !index && fold(query).length > 0;
 

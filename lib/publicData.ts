@@ -6,7 +6,8 @@
 // next to the pages: same URL as before (/search-index.json, ...), no runtime
 // code, nothing extra in any page's JS bundle.
 //
-//   /search-index.json   ⌘K palette: athletes, meets, news posts
+//   /search-index.json   ⌘K palette: athletes, meets, news posts, clippings,
+//                        CPR club records
 //   /compare-data.json   /compare: per-athlete best-mark lines + PBs + ranks
 //   /calendar.json       home "on this day": one headline per year per MM-DD
 //                        (plus a Stute clipping from that date, if any)
@@ -16,6 +17,7 @@
 import {
   allMeets,
   athletePickerList,
+  clubRecords,
   athletes,
   events,
   parseMeetLink,
@@ -124,7 +126,8 @@ export const buildSearchIndex = () => {
     w: c.names.map((n) => n.name).join(" "),
   }));
 
-  return { athletes: athleteRows, meets: meetRows, posts: postRows, clips: clipRows };
+  // CPR club records: in here rather than passed to the palette on every page
+  return { athletes: athleteRows, meets: meetRows, posts: postRows, clips: clipRows, records: clubRecords };
 };
 
 // ---- /compare-data.json ---------------------------------------------------

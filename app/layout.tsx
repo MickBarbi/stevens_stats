@@ -8,7 +8,6 @@ import CommandPalette from "../components/CommandPalette";
 import Footer from "../components/Footer";
 import ServiceWorkerRegister from "../components/ServiceWorkerRegister";
 import JsonLd from "../components/JsonLd";
-import { clubRecords } from "@/lib/data";
 import { themeScript } from "@/lib/theme";
 import {
   SITE_URL,
@@ -161,7 +160,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <Navbar />
-        <CommandPalette clubRecords={clubRecords} />
+        <CommandPalette />
         <main
           id="main"
           className="mx-auto max-w-6xl px-4 pt-6 pb-8 sm:pt-8"
