@@ -146,13 +146,12 @@ export default function MeetsIndexPage() {
         {groups.map((g) => (
           <section key={g.year}>
             <h2 className="section-title mb-3">{seasonLabel(g.year)} Season</h2>
-            <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised">
+            {/* row styles live in .meet-rows (globals.css): written once,
+                not on each of the 423 links */}
+            <ul className="meet-rows divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised">
               {g.meets.map((m) => (
                 <li key={m.slug}>
-                  <Link
-                    href={`/meet/${m.slug}`}
-                    className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-4 py-2.5 transition-colors hover:bg-surface"
-                  >
+                  <Link href={`/meet/${m.slug}`}>
                     <span className="font-medium text-fg">{m.name}</span>
                     <span className="text-xs text-fg-subtle">
                       {longDate(m.date)} · {m.athlete_count}{" "}

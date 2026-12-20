@@ -26,7 +26,7 @@ export default function Badge({
   return (
     <span
       title={c.title}
-      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-1.5 py-px text-2xs font-bold uppercase leading-none tracking-wide ${
+      className={`pill font-bold uppercase tracking-wide ${
         kind === "sr" ? "" : "border-current"
       } ${past ? "border-dashed text-fg-subtle" : c.color}`}
     >
