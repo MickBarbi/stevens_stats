@@ -8,17 +8,31 @@ import { isBanked } from "./meets";
 import { teamRank } from "./topTen";
 
 // ---- Roster cards -----------------------------------------------------------
-// One entry per active athlete, carrying just what the roster card needs:
-// the events they're known for, their PB in each event (for the "filter by
-// event" mini-leaderboard), and whether their most recent result was a best.
+// One entry per athlete, carrying just what the roster card needs: the
+// athlete fields it shows, the events they're known for, their PB in each
+// event (for the "filter by event" mini-leaderboard), and whether their most
+// recent result was a best. Kept lean: the page embeds all 558, and Vercel
+// bills page reads by size.
 
-type RosterMark = { event_id: number; mark: number };
+export type RosterAthlete = Pick<
+  Athlete,
+  | "athlete_id"
+  | "first_name"
+  | "last_name"
+  | "nickname"
+  | "image_path"
+  | "sex"
+  | "year"
+  | "active"
+  | "status"
+  | "graduation_year"
+>;
 
 export type RosterEntry = {
-  athlete: Athlete;
-  specialties: { event_id: number; event_name: string }[];
+  athlete: RosterAthlete;
+  specialties: number[]; // event ids, most-contested first (the card shows two)
   recentBest: boolean;
-  marks: RosterMark[];
+  marks: Record<number, number>; // event id -> PB
 };
 
 export const rosterEntries = (): RosterEntry[] => {
@@ -37,15 +51,11 @@ export const rosterEntries = (): RosterEntry[] => {
     for (const p of ps) count.set(p.event_id, (count.get(p.event_id) ?? 0) + 1);
     const specialties = Array.from(count.entries())
       .sort((a, b) => b[1] - a[1] || a[0] - b[0])
-      .slice(0, 3)
-      .map(([event_id]) => ({
-        event_id,
-        event_name: eventNameById.get(event_id) ?? String(event_id),
-      }));
+      .slice(0, 2)
+      .map(([event_id]) => event_id);
 
-    const marks: RosterMark[] = ps
-      .filter((p) => p.is_personal_best)
-      .map((p) => ({ event_id: p.event_id, mark: p.mark }));
+    const marks: Record<number, number> = {};
+    for (const p of ps) if (p.is_personal_best) marks[p.event_id] = p.mark;
 
     // "on a high note" — a current athlete whose most recent result was a
     // lifetime PB. Not meaningful for alumni (their career already ended).
@@ -55,7 +65,13 @@ export const rosterEntries = (): RosterEntry[] => {
       recentBest = latest.is_personal_best;
     }
 
-    return { athlete, specialties, recentBest, marks };
+    const { athlete_id, first_name, last_name, nickname, image_path, sex, year, active, status, graduation_year } = athlete;
+    return {
+      athlete: { athlete_id, first_name, last_name, nickname, image_path, sex, year, active, status, graduation_year },
+      specialties,
+      recentBest,
+      marks,
+    };
   });
 };
 
@@ -90,7 +106,6 @@ export type LeaderboardRow = {
   outdoor_best: BestCell;
   indoor_season_best: BestCell;
   outdoor_season_best: BestCell;
-  collegiate_best: BestCell;
   personal_best: BestCell;
   // all-time team-list place for this event, precomputed so the client page
   // doesn't need teamRank() (and this module's data) in its bundle
@@ -101,12 +116,23 @@ export type LeaderboardRow = {
 
 export type LeaderboardEvent = EventInfo & { rows: LeaderboardRow[] };
 
-const cell = (p: Performance): BestCell => ({
-  mark: p.mark,
-  date: p.date,
-  result_link: p.result_link,
-  ...(isBanked(p) ? { banked: true as const } : {}),
-});
+// One object per performance: a row's PB is often also its indoor / outdoor
+// / season best, and React sends an object it has already sent as a reference
+// rather than again, so sharing the object keeps the page small.
+const cells = new Map<number, BestCell>();
+const cell = (p: Performance): BestCell => {
+  let c = cells.get(p.performance_id);
+  if (!c) {
+    c = {
+      mark: p.mark,
+      date: p.date,
+      result_link: p.result_link,
+      ...(isBanked(p) ? { banked: true as const } : {}),
+    };
+    cells.set(p.performance_id, c);
+  }
+  return c;
+};
 
 export const eventLeaderboard = (): LeaderboardEvent[] => {
   const activeIds = new Set(activeAthletes().map((a) => a.athlete_id));
@@ -151,7 +177,6 @@ export const eventLeaderboard = (): LeaderboardEvent[] => {
         outdoor_best: null,
         indoor_season_best: null,
         outdoor_season_best: null,
-        collegiate_best: null,
         personal_best: null,
         rank_indoor: null,
         rank_outdoor: null,
@@ -163,7 +188,6 @@ export const eventLeaderboard = (): LeaderboardEvent[] => {
     const indoor = p.season === "i";
     if (p.is_overall_best) row[indoor ? "indoor_best" : "outdoor_best"] = cell(p);
     if (p.is_season_best) row[indoor ? "indoor_season_best" : "outdoor_season_best"] = cell(p);
-    if (p.is_collegiate_best) row.collegiate_best = cell(p);
     if (p.is_personal_best) row.personal_best = cell(p);
   }
 

@@ -43,10 +43,12 @@ const RosterClient = ({
   // events someone in the current scope has actually competed in
   const eventOpts = useMemo(() => {
     const ids = new Set<number>();
-    for (const e of entries) if (inScope(e)) for (const m of e.marks) ids.add(m.event_id);
+    for (const e of entries) if (inScope(e)) for (const id in e.marks) ids.add(Number(id));
     return events.filter((e) => ids.has(e.event_id));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [entries, events, scope]);
+
+  const eventName = useMemo(() => new Map(events.map((e) => [e.event_id, e.event_name])), [events]);
 
   const selectedEvent = eventId
     ? events.find((e) => e.event_id === Number(eventId)) ?? null
@@ -63,15 +65,14 @@ const RosterClient = ({
       }
       if (
         selectedEvent &&
-        !e.marks.some((m) => m.event_id === selectedEvent.event_id)
+        e.marks[selectedEvent.event_id] == null
       )
         return false;
       return true;
     });
 
     if (selectedEvent) {
-      const markOf = (e: RosterEntry) =>
-        e.marks.find((m) => m.event_id === selectedEvent.event_id)!.mark;
+      const markOf = (e: RosterEntry) => e.marks[selectedEvent.event_id];
       list.sort((a, b) =>
         selectedEvent.higher_is_better ? markOf(b) - markOf(a) : markOf(a) - markOf(b)
       );
@@ -163,7 +164,7 @@ const RosterClient = ({
             const a = e.athlete;
             const name = `${a.nickname ? a.nickname : a.first_name} ${a.last_name}`;
             const mark = selectedEvent
-              ? e.marks.find((m) => m.event_id === selectedEvent.event_id)!.mark
+              ? e.marks[selectedEvent.event_id]
               : null;
             return (
               <Link key={a.athlete_id} href={`/athlete/${a.athlete_id}`} className="block">
@@ -197,12 +198,12 @@ const RosterClient = ({
                       </p>
                     ) : e.specialties.length > 0 ? (
                       <div className="mt-2 flex flex-wrap gap-1">
-                        {e.specialties.slice(0, 2).map((s) => (
+                        {e.specialties.map((id) => (
                           <span
-                            key={s.event_id}
+                            key={id}
                             className="rounded-full border border-border bg-surface px-1.5 py-0.5 text-2xs font-medium text-fg-muted"
                           >
-                            {s.event_name}
+                            {eventName.get(id) ?? id}
                           </span>
                         ))}
                       </div>
