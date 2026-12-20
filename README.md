@@ -261,16 +261,13 @@ Settings only the owner can change (GitHub page, Vercel domains) are tracked in
 Next up, in order (best value for the effort first):
 
 1. Cross country results (XC meets, course bests, team scores, XC all-time
-   lists).
+   lists). In progress: the plan is [`docs/XC_PLAN.md`](docs/XC_PLAN.md).
 2. More Castle Point Racing: roster, race results, links to alumni profiles.
 3. Email digest (needs a sending service). Its source is ready: RSS feeds
    for the team and each current athlete, built by `lib/feeds.ts` but not
    served for now (no subscribers); that file says how to put them back.
 4. Real brand assets to replace the placeholders
    ([`docs/BRAND_ASSETS.md`](docs/BRAND_ASSETS.md)).
-
-Also possible: cross country places and titles (the athlete pages list XC
-results with places too; part of item 1).
 
 ## Author
 
