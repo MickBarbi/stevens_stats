@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ExternalLink } from "lucide-react";
 import { allMeets, meetBySlug, relaysForMeet, type MeetResult, type RelayResult } from "@/lib/data";
 import { formatMark, markKind } from "@/lib/format";

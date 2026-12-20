@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ChevronDown } from "lucide-react";
 import type { LogMeet, LogRelay, LogRow, LogSeason, ResultsLog as Log } from "@/lib/data";
 import Place from "@/components/ui/Place";

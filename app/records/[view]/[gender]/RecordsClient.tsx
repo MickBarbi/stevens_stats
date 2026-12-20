@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useRouter } from "next/navigation";
 import { Trophy } from "lucide-react";
 import { seasonYearOf } from "@/lib/season";

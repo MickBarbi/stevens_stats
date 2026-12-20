@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { clippingDate, clippings, isHighlight } from "@/lib/archives";
 import { pageMetadata } from "@/lib/site";
 import PageHeader from "@/components/ui/PageHeader";

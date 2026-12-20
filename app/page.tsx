@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { allMeets, schedule, sortedPosts } from "@/lib/data";
 import { todayIso } from "@/lib/schedule";
 import { SITE_DESCRIPTION, pageMetadata } from "@/lib/site";

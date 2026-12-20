@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ExternalLink, Sparkles } from "lucide-react";
 import { weekendRecap, type RecapStandout } from "@/lib/data";
 import { formatMark, improvementLabel, markKind } from "@/lib/format";

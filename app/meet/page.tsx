@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { CalendarPlus, ExternalLink } from "lucide-react";
 import { allMeets, linkedSchedule, schedule, seasonYearOf } from "@/lib/data";
 import { SITE_URL, pageMetadata } from "@/lib/site";

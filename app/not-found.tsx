@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import Image from "next/image";
 import DesignerLogo from "../public/Designer.jpeg";
 import { RECORDS_DEFAULT } from "@/lib/recordsPath";

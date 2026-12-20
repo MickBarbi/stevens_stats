@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { CalendarClock } from "lucide-react";
 import { latestResults, relayResults, type FeedResult, type RelayResult } from "@/lib/data";
 import { formatMark, markKind } from "@/lib/format";

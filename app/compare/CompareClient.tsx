@@ -4,7 +4,7 @@ import ShareButton from "@/components/ui/ShareButton";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import {
   Combobox,
   ComboboxInput,

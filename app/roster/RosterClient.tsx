@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { SearchX } from "lucide-react";
 import { alumniLabel, isFormerAthlete } from "@/lib/athlete";
 import type { RosterEntry } from "@/lib/data";
