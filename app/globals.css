@@ -180,6 +180,12 @@
 .show-more:not([data-open]) .show-more-last {
   border-bottom-width: 0;
 }
+/* ...or a whole list swaps for another: a preview until opened, the full
+   list after */
+.show-more[data-open] .show-more-preview,
+.show-more:not([data-open]) .show-more-full {
+  display: none !important;
+}
 
 @utility link-inline {
   /* a link inside running text: colour alone isn't enough to tell it from

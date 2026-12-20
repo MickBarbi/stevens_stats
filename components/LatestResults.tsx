@@ -9,28 +9,45 @@ import EmptyState from "@/components/ui/EmptyState";
 import ShowMore from "@/components/ui/ShowMore";
 import RelayName from "@/components/ui/RelayName";
 
-// A day's results show this many rows; the rest wait behind "Show N more"
-// (a big meet is 100+ rows, and the recap card above already sums it up).
-const FIRST_ROWS = 12;
+// Each meet opens on its highlights: up to this many athletes, the most
+// notable first (the weekend recap's scoring: records, titles, top-10 marks,
+// qualifiers, PBs), so a big meet doesn't open on its sprinters just because
+// they come first in event order. "Show all" swaps in the full list.
+const PREVIEW = 10;
 
-const dateLabel = (iso: string) =>
+const dateLabel = (iso: string, withYear = true) =>
   new Date(iso + "T00:00:00").toLocaleDateString(undefined, {
     weekday: "short",
     month: "short",
     day: "numeric",
-    year: "numeric",
+    ...(withYear ? { year: "numeric" } : {}),
   });
 
-type MeetRef = { name: string; slug: string };
+/** "Sat, Dec 13, 2026", or "Fri, Dec 12 – Sat, Dec 13, 2026" over two days */
+const datesLabel = (first: string, last: string) =>
+  first === last ? dateLabel(first) : `${dateLabel(first, false)} – ${dateLabel(last)}`;
 
 type Group = {
-  date: string;
-  items: FeedResult[];
-  // when every result that day is from one meet, name it once at the date
-  // header; when the day spans two or more, name it on each row instead
-  soloMeet: MeetRef | null;
-  perRowMeet: boolean;
+  meet: { name: string; slug: string };
+  first: string;
+  last: string;
+  items: FeedResult[]; // event order
+  preview: FeedResult[]; // each athlete's most notable result, best first
   relays: RelayResult[];
+};
+
+/** Up to `PREVIEW` athletes, one row each (their most notable result). */
+const previewOf = (items: FeedResult[]): FeedResult[] => {
+  const order = new Map(items.map((r, i) => [r, i]));
+  const byAthlete = new Map<number, FeedResult>();
+  // items are in event order, so a tie keeps the earlier event
+  for (const r of items) {
+    const cur = byAthlete.get(r.athlete.athlete_id);
+    if (!cur || r.highlight > cur.highlight) byAthlete.set(r.athlete.athlete_id, r);
+  }
+  return [...byAthlete.values()]
+    .sort((a, b) => b.highlight - a.highlight || order.get(a)! - order.get(b)!)
+    .slice(0, PREVIEW);
 };
 
 /** "Men's 4x400 Relay · B · Finals" */
@@ -38,6 +55,79 @@ const relayLabel = (r: RelayResult) =>
   [`${r.gender === "m" ? "Men's" : "Women's"} ${r.event}`, r.team, r.round]
     .filter(Boolean)
     .join(" · ");
+
+// One line per result once the meet's column is wide enough (a container
+// query, so it fits a half-width column side by side too); two lines below.
+const LIST =
+  "overflow-hidden rounded-card border border-border bg-surface-raised @xl:grid @xl:grid-cols-[minmax(0,1fr)_auto_auto_auto]";
+
+function ResultRow({ r }: { r: FeedResult }) {
+  const kind = markKind(r.event_id);
+  const name = `${r.athlete.nickname ? r.athlete.nickname : r.athlete.first_name} ${r.athlete.last_name}`;
+
+  const markEl = r.result_link ? (
+    <a
+      href={r.result_link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-fg no-underline hover:text-brand-ink hover:underline"
+    >
+      {formatMark(r.mark, kind)}
+    </a>
+  ) : (
+    formatMark(r.mark, kind)
+  );
+
+  const badges = (
+    <>
+      <Place place={r.place} prelim={r.round === "P"} />
+      <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
+      {r.is_personal_best && <Badge kind="pb" />}
+      {!r.is_personal_best && r.is_season_best && <Badge kind="sb" />}
+    </>
+  );
+
+  const pbCtx =
+    !r.is_personal_best && r.pb_mark != null ? (
+      <span className="whitespace-nowrap text-xs text-fg-subtle">PB {formatMark(r.pb_mark, kind)}</span>
+    ) : null;
+
+  return (
+    <li
+      className={`flex flex-col gap-0.5 border-b border-border px-4 py-2.5 last:border-0 @xl:col-span-full @xl:grid @xl:grid-cols-subgrid @xl:items-baseline @xl:gap-x-4 @xl:gap-y-0 ${
+        r.is_personal_best ? "feed-pb" : ""
+      }`}
+    >
+      {/* line 1 (narrow) / the whole row (wide, via `contents`) */}
+      <div className="flex items-baseline justify-between gap-3 @xl:contents">
+        <Link
+          href={`/athlete/${r.athlete.athlete_id}`}
+          className="min-w-0 truncate font-medium text-fg hover:text-link"
+        >
+          {name}
+        </Link>
+
+        <span className="hidden whitespace-nowrap text-right text-sm text-fg-muted @xl:block">
+          {r.event_name}
+        </span>
+
+        <span className="shrink-0 font-mono tabular-nums text-fg @xl:text-right">{markEl}</span>
+
+        <span className="hidden items-baseline gap-2 @xl:flex">
+          {badges}
+          {pbCtx}
+        </span>
+      </div>
+
+      {/* line 2 (narrow only): event · badges · PB */}
+      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm text-fg-muted @xl:hidden">
+        <span>{r.event_name}</span>
+        {badges}
+        {pbCtx}
+      </div>
+    </li>
+  );
+}
 
 export default function LatestResults() {
   const results = latestResults();
@@ -51,142 +141,72 @@ export default function LatestResults() {
     );
   }
 
-  const groups: Group[] = [];
+  const byMeet = new Map<string, Group>();
   for (const r of results) {
-    const last = groups[groups.length - 1];
-    if (last && last.date === r.date) last.items.push(r);
-    else groups.push({ date: r.date, items: [r], soloMeet: null, perRowMeet: false, relays: [] });
+    if (!r.meet) continue;
+    const g = byMeet.get(r.meet.slug);
+    if (!g) {
+      byMeet.set(r.meet.slug, { meet: r.meet, first: r.date, last: r.date, items: [r], preview: [], relays: [] });
+      continue;
+    }
+    g.items.push(r);
+    if (r.date < g.first) g.first = r.date;
+    if (r.date > g.last) g.last = r.date;
   }
-  // the same meets' relays, under each day's individual results
+  // most recent first: on the left when they sit side by side
+  const groups = [...byMeet.values()].sort(
+    (a, b) => b.last.localeCompare(a.last) || b.first.localeCompare(a.first)
+  );
   const relays = relayResults();
   for (const g of groups) {
-    const bySlug = new Map<string, MeetRef>();
-    for (const it of g.items) if (it.meet) bySlug.set(it.meet.slug, it.meet);
-    if (bySlug.size === 1) g.soloMeet = [...bySlug.values()][0];
-    else if (bySlug.size >= 2) g.perRowMeet = true;
-    g.relays = relays.filter((r) => r.date === g.date && r.meet_slug && bySlug.has(r.meet_slug));
+    // the feed is newest day first; within a meet, read the days in order
+    // (a stable sort keeps each day's event order)
+    g.items.sort((a, b) => a.date.localeCompare(b.date));
+    g.preview = previewOf(g.items);
+    g.relays = relays.filter((r) => r.meet_slug === g.meet.slug);
   }
 
   return (
-    <div className="space-y-6">
+    <div className={groups.length > 1 ? "grid gap-x-6 gap-y-8 lg:grid-cols-2" : ""}>
       {groups.map((g) => (
-        <div key={g.date}>
+        <div key={g.meet.slug} className="@container min-w-0">
           <h3 className="mb-2 flex flex-wrap items-baseline gap-x-2 text-xs font-semibold uppercase tracking-wide text-fg-subtle">
-            <span>{dateLabel(g.date)}</span>
-            {g.soloMeet && (
-              <>
-                <span aria-hidden className="opacity-60">
-                  ·
-                </span>
-                <Link
-                  href={`/meet/${g.soloMeet.slug}`}
-                  className="font-medium normal-case text-fg-muted hover:text-brand-ink hover:underline"
-                >
-                  {g.soloMeet.name}
-                </Link>
-              </>
-            )}
+            <span>{datesLabel(g.first, g.last)}</span>
+            <span aria-hidden className="opacity-60">
+              ·
+            </span>
+            <Link
+              href={`/meet/${g.meet.slug}`}
+              className="font-medium normal-case text-fg-muted hover:text-brand-ink hover:underline"
+            >
+              {g.meet.name}
+            </Link>
           </h3>
 
-          <ShowMore hidden={Math.max(0, g.items.length - FIRST_ROWS)}>
-          <ul className="overflow-hidden rounded-card border border-border bg-surface-raised sm:grid sm:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
-            {g.items.map((r, i) => {
-              const kind = markKind(r.event_id);
-              const name = `${
-                r.athlete.nickname ? r.athlete.nickname : r.athlete.first_name
-              } ${r.athlete.last_name}`;
-
-              const markEl = r.result_link ? (
-                <a
-                  href={r.result_link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-fg no-underline hover:text-brand-ink hover:underline"
-                >
-                  {formatMark(r.mark, kind)}
-                </a>
-              ) : (
-                formatMark(r.mark, kind)
-              );
-
-              const badges = (
-                <>
-                  <Place place={r.place} prelim={r.round === "P"} />
-                  <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
-                  {r.is_personal_best && <Badge kind="pb" />}
-                  {!r.is_personal_best && r.is_season_best && <Badge kind="sb" />}
-                </>
-              );
-
-              const pbCtx =
-                !r.is_personal_best && r.pb_mark != null ? (
-                  <span className="text-xs text-fg-subtle">
-                    PB {formatMark(r.pb_mark, kind)}
-                  </span>
-                ) : null;
-
-              const meetEl =
-                g.perRowMeet && r.meet ? (
-                  <Link
-                    href={`/meet/${r.meet.slug}`}
-                    className="text-xs text-fg-subtle hover:text-brand-ink hover:underline"
-                  >
-                    {r.meet.name}
-                  </Link>
-                ) : null;
-
-              return (
-                <li
-                  key={r.performance_id}
-                  className={`flex flex-col gap-0.5 border-b border-border px-4 py-2.5 last:border-0 sm:col-span-full sm:grid sm:grid-cols-subgrid sm:items-baseline sm:gap-x-4 sm:gap-y-0 ${
-                    r.is_personal_best ? "feed-pb" : ""
-                  } ${i >= FIRST_ROWS ? "show-more-extra" : ""} ${
-                    i === FIRST_ROWS - 1 && g.items.length > FIRST_ROWS ? "show-more-last" : ""
-                  }`}
-                >
-                  {/* line 1 (mobile) / the whole row (desktop, via `contents`) */}
-                  <div className="flex items-baseline justify-between gap-3 sm:contents">
-                    <Link
-                      href={`/athlete/${r.athlete.athlete_id}`}
-                      className="min-w-0 truncate font-medium text-fg hover:text-link"
-                    >
-                      {name}
-                    </Link>
-
-                    <span className="hidden whitespace-nowrap text-right text-sm text-fg-muted sm:block">
-                      {r.event_name}
-                    </span>
-
-                    <span className="shrink-0 font-mono tabular-nums text-fg sm:text-right">
-                      {markEl}
-                    </span>
-
-                    <span className="hidden items-baseline gap-2 sm:flex">
-                      {badges}
-                      {pbCtx}
-                      {meetEl}
-                    </span>
-                  </div>
-
-                  {/* line 2 (mobile only): event · meet · badges · PB */}
-                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm text-fg-muted sm:hidden">
-                    <span>{r.event_name}</span>
-                    {meetEl && (
-                      <>
-                        <span aria-hidden className="opacity-60">
-                          ·
-                        </span>
-                        {meetEl}
-                      </>
-                    )}
-                    {badges}
-                    {pbCtx}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          </ShowMore>
+          {g.items.length > g.preview.length ? (
+            <ShowMore
+              hidden={g.items.length - g.preview.length}
+              more={`Show all ${g.items.length} results`}
+              less="Show highlights"
+            >
+              <ul className={`show-more-preview ${LIST}`}>
+                {g.preview.map((r) => (
+                  <ResultRow key={r.performance_id} r={r} />
+                ))}
+              </ul>
+              <ul className={`show-more-full ${LIST}`}>
+                {g.items.map((r) => (
+                  <ResultRow key={r.performance_id} r={r} />
+                ))}
+              </ul>
+            </ShowMore>
+          ) : (
+            <ul className={LIST}>
+              {g.items.map((r) => (
+                <ResultRow key={r.performance_id} r={r} />
+              ))}
+            </ul>
+          )}
 
           {g.relays.length > 0 && (
             <ul className="mt-2 divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised">

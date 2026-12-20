@@ -1206,6 +1206,7 @@ export type FeedResult = Performance & {
   all_time_rank: number | null;
   all_time_pending: boolean;
   meet: { name: string; slug: string } | null;
+  highlight: number; // how notable, for the home preview (highlightScore)
 };
 
 /** The home feed: every active-athlete mark from the last `meetCount` meets the
@@ -1265,6 +1266,13 @@ export const latestResults = (meetCount = 2): FeedResult[] => {
     best.set(k, better ? keep(p, cur) : keep(cur, p));
   }
 
+  const scoreOf = new Map(
+    rowsAt(allMeets().filter((m) => recent.has(m.meet_id))).map((r) => [
+      `${r.athlete_id}|${r.event_id}|${r.meet_id}`,
+      highlightScore(r),
+    ])
+  );
+
   return [...best.values()]
     // newest day first, then the usual meet event order, best mark first
     .sort(
@@ -1286,6 +1294,7 @@ export const latestResults = (meetCount = 2): FeedResult[] => {
         team_rank: teamRank(p.athlete_id, p.event_id, seasonName(p.season), a.sex),
         ...allTimeOf(p, a.sex),
         meet: meet ? { name: meet.name, slug: meet.slug } : null,
+        highlight: (meet && scoreOf.get(`${p.athlete_id}|${p.event_id}|${meet.meetId}`)) || 0,
       };
     });
 };
@@ -1728,18 +1737,22 @@ const won = (champ: string | null, place: number | null, prelim: boolean) =>
 const titleBonus = (title: string | null) =>
   !title ? 0 : title.startsWith("NCAA") ? 5000 : 3500;
 
-const recapOf = (weekend: Meet[], limit: number): WeekendRecap => {
-  const end = weekend[0].date; // newest first
-  const meetIds = new Set(weekend.map((m) => m.meet_id));
-  const athleteIds = new Set(weekend.flatMap((m) => m.results.map((r) => r.athlete_id)));
-
-  const all: (LogRow & {
-    athlete_id: number;
-    name: string;
-    first_qual: boolean;
-    date: string;
-    champ: string | null;
-  })[] = [];
+/** Every athlete's logged row at these meets (rounds merged, as on the
+ *  profile), with what the recap and the home preview score it on: whether
+ *  it was the season's first qualifying mark in the event, and the meet's
+ *  championship, if any. */
+type MeetRow = LogRow & {
+  athlete_id: number;
+  name: string;
+  first_qual: boolean;
+  date: string;
+  champ: string | null;
+  meet_id: string;
+};
+const rowsAt = (meets: Meet[]): MeetRow[] => {
+  const meetIds = new Set(meets.map((m) => m.meet_id));
+  const athleteIds = new Set(meets.flatMap((m) => m.results.map((r) => r.athlete_id)));
+  const rows: MeetRow[] = [];
   for (const id of athleteIds) {
     const a = getAthlete(id);
     if (!a) continue;
@@ -1753,46 +1766,77 @@ const recapOf = (weekend: Meet[], limit: number): WeekendRecap => {
           const first = r.qualifier != null && !qualified.has(r.event_id);
           if (r.qualifier) qualified.add(r.event_id);
           if (meetIds.has(m.key))
-            all.push({ ...r, athlete_id: id, name, first_qual: first, date: m.date, champ: m.champ });
+            rows.push({ ...r, athlete_id: id, name, first_qual: first, date: m.date, champ: m.champ, meet_id: m.key });
         }
       }
     }
   }
+  return rows;
+};
 
-  const prevMark = (r: LogRow) => {
+/** How notable a result is: bigger = more. Tiers keep the order SR > title >
+ *  top 10 > first qualifier > PB, and within a tier better rank / bigger %
+ *  improvement. A title also lifts whatever else the mark was. Null when the
+ *  result isn't a standout. */
+const standoutScore = (
+  r: MeetRow
+): { kind: RecapStandout["kind"]; title: string | null; score: number } | null => {
+  const title = won(r.champ, r.place, r.prelim);
+  const bonus = titleBonus(title);
+  if (r.all_time_rank === 1) return { kind: "sr", title, score: 4000 + bonus };
+  if (title)
+    return { kind: "title", title, score: bonus + (r.all_time_rank != null ? 100 - r.all_time_rank : 0) };
+  if (r.all_time_rank != null) return { kind: "top10", title, score: 3000 - r.all_time_rank };
+  if (r.first_qual) return { kind: "qual", title, score: r.qualifier === "aartfc" ? 2001 : 2000 };
+  if (r.pb && r.pb_delta != null && r.pb_delta > 0) {
     const hib = higherIsBetterById.get(r.event_id) ?? false;
-    return hib ? r.mark - r.pb_delta! : r.mark + r.pb_delta!;
-  };
+    const prev = hib ? r.mark - r.pb_delta : r.mark + r.pb_delta;
+    return { kind: "pb", title, score: 1000 + (r.pb_delta / prev) * 100 };
+  }
+  return null;
+};
+
+/** The home preview's order: the recap's standouts first, then any other PB
+ *  (a first-time mark), a season best, and a scoring place, so a quiet meet
+ *  still fills its preview with its best days rather than event order. */
+const highlightScore = (r: MeetRow): number => {
+  const s = standoutScore(r);
+  if (s) return s.score;
+  if (r.pb) return 900;
+  if (r.sb === "current" || r.sb === "past") return 500 + (r.place != null && r.place <= 8 ? 9 - r.place : 0);
+  if (r.place != null && r.place <= 8 && !r.prelim) return 100 + (9 - r.place) * 10;
+  return 0;
+};
+
+const recapOf = (weekend: Meet[], limit: number): WeekendRecap => {
+  const end = weekend[0].date; // newest first
+  const meetIds = new Set(weekend.map((m) => m.meet_id));
+  const athleteIds = new Set(weekend.flatMap((m) => m.results.map((r) => r.athlete_id)));
+  const all = rowsAt(weekend);
+
   type Scored = RecapStandout & { score: number };
   const candidates: Scored[] = all.flatMap((r): Scored[] => {
-    const base = {
-      athlete_id: r.athlete_id,
-      name: r.name,
-      event_name: r.event_name,
-      event_id: r.event_id,
-      mark: r.mark,
-      result_link: r.result_link,
-      rank: r.all_time_rank,
-      pending: r.all_time_pending,
-      qualifier: r.qualifier,
-      pb_delta: r.pb && r.pb_delta != null ? r.pb_delta : null,
-      date: r.date,
-      relay: null,
-      title: won(r.champ, r.place, r.prelim),
-    };
-    // bigger score = more notable; tiers keep the order SR > title > top 10 >
-    // first qualifier > PB, and within a tier better rank / bigger %
-    // improvement. A title also lifts whatever else the mark was.
-    const bonus = titleBonus(base.title);
-    if (r.all_time_rank === 1) return [{ ...base, kind: "sr", score: 4000 + bonus }];
-    if (base.title) return [{ ...base, kind: "title", score: bonus + (r.all_time_rank != null ? 100 - r.all_time_rank : 0) }];
-    if (r.all_time_rank != null)
-      return [{ ...base, kind: "top10", score: 3000 - r.all_time_rank }];
-    if (r.first_qual)
-      return [{ ...base, kind: "qual", score: r.qualifier === "aartfc" ? 2001 : 2000 }];
-    if (r.pb && r.pb_delta != null && r.pb_delta > 0)
-      return [{ ...base, kind: "pb", score: 1000 + (r.pb_delta / prevMark(r)) * 100 }];
-    return [];
+    const s = standoutScore(r);
+    if (!s) return [];
+    return [
+      {
+        athlete_id: r.athlete_id,
+        name: r.name,
+        event_name: r.event_name,
+        event_id: r.event_id,
+        mark: r.mark,
+        result_link: r.result_link,
+        rank: r.all_time_rank,
+        pending: r.all_time_pending,
+        qualifier: r.qualifier,
+        pb_delta: r.pb && r.pb_delta != null ? r.pb_delta : null,
+        date: r.date,
+        relay: null,
+        title: s.title,
+        kind: s.kind,
+        score: s.score,
+      },
+    ];
   });
   // relays: a top-10 time is a standout like any other (relays are timed
   // events, so event_id 0 just formats the mark as a time)
