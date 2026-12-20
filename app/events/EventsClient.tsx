@@ -4,7 +4,6 @@ import Link from "@/components/ui/Link";
 import React, { useEffect, useMemo, useState } from "react";
 import type {
   BestCell,
-  LeaderboardEvent,
   LeaderboardRow,
   QualifyingStandard,
   Season,
@@ -13,6 +12,7 @@ import { CalendarOff, TrendingUp } from "lucide-react";
 import { formatMark, markKind, type MarkKind } from "@/lib/format";
 import PageHeader from "@/components/ui/PageHeader";
 import EmptyState from "@/components/ui/EmptyState";
+import { unpackEventsPage, type EventsPageData } from "@/lib/eventsPageData";
 
 type SexFilter = "" | "m" | "f";
 type SortKey = "rank" | "name";
@@ -126,14 +126,15 @@ const CutLine = ({ label, tone }: { label: string; tone: "mac" | "aartfc" }) => 
 // --- page -----------------------------------------------------------------
 
 const EventsClient = ({
-  events,
+  data,
   standards,
   defaultSeason,
 }: {
-  events: LeaderboardEvent[];
+  data: EventsPageData;
   standards: QualifyingStandard[];
   defaultSeason: Season;
 }) => {
+  const events = useMemo(() => unpackEventsPage(data), [data]);
   const [season, setSeason] = useState<Season>(defaultSeason);
   const [scope, setScope] = useState<Scope>("season");
   const [sex, setSex] = useState<SexFilter>("");

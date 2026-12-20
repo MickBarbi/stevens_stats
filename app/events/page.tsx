@@ -1,5 +1,6 @@
 import { currentSeason, eventLeaderboard, qualifyingStandards } from "@/lib/data";
 import { pageMetadata } from "@/lib/site";
+import { packEventsPage } from "@/lib/eventsPageData";
 import EventsClient from "./EventsClient";
 
 export const metadata = pageMetadata({
@@ -15,7 +16,7 @@ export const metadata = pageMetadata({
 export default function EventsPage() {
   return (
     <EventsClient
-      events={eventLeaderboard()}
+      data={packEventsPage(eventLeaderboard(), qualifyingStandards)}
       standards={qualifyingStandards}
       defaultSeason={currentSeason()}
     />
