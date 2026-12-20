@@ -1,6 +1,6 @@
 import Link from "@/components/ui/Link";
 import { CalendarPlus, ExternalLink } from "lucide-react";
-import { allMeets, linkedSchedule, schedule, seasonYearOf } from "@/lib/data";
+import { allMeets, linkedSchedule, schedule } from "@/lib/data";
 import { SITE_URL, pageMetadata } from "@/lib/site";
 import {
   dateRange,
@@ -11,6 +11,7 @@ import {
   type LinkedMeet,
 } from "@/lib/schedule";
 import PageHeader from "@/components/ui/PageHeader";
+import { MeetRows, SeasonCards, meetSeasons, seasonHref, seasonLabel } from "./seasons";
 
 export const metadata = pageMetadata({
   title: "Meets",
@@ -21,15 +22,6 @@ export const metadata = pageMetadata({
     "outdoor, back through the program's history — with the team's results " +
     "from each one.",
 });
-
-const longDate = (iso: string) =>
-  new Date(iso + "T00:00:00").toLocaleDateString(undefined, {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-
-const seasonLabel = (yr: number) => `${yr - 1}–${String(yr).slice(-2)}`;
 
 // webcal:// makes phones offer "subscribe" instead of a one-time import
 const CALENDAR = `webcal://${SITE_URL.replace(/^https?:\/\//, "")}/schedule.ics`;
@@ -87,25 +79,17 @@ function ScheduleRow({ m, today }: { m: LinkedMeet; today: string }) {
 }
 
 export default function MeetsIndexPage() {
-  const meets = allMeets(); // already newest-first
+  const total = allMeets().length;
+  const [latest, ...earlier] = meetSeasons();
   const upcoming = linkedSchedule();
   const today = todayIso();
-
-  // group into competitive years (Dec rolls forward, like the rest of the site)
-  const groups: { year: number; meets: typeof meets }[] = [];
-  for (const m of meets) {
-    const y = seasonYearOf(new Date(`${m.date}T00:00:00`));
-    const last = groups[groups.length - 1];
-    if (last && last.year === y) last.meets.push(m);
-    else groups.push({ year: y, meets: [m] });
-  }
 
   return (
     <div>
       <PageHeader title="Meets" />
       <p className="-mt-3 mb-8 text-sm text-fg-muted">
-        This season&apos;s schedule, then every meet Stevens has competed at,
-        newest first — {meets.length} in all.
+        This season&apos;s schedule and results, then every earlier season
+        Stevens has results for: {total} meets in all.
       </p>
 
       {upcoming.length > 0 && (
@@ -142,29 +126,21 @@ export default function MeetsIndexPage() {
         </section>
       )}
 
-      <div className="space-y-8">
-        {groups.map((g) => (
-          <section key={g.year}>
-            <h2 className="section-title mb-3">{seasonLabel(g.year)} Season</h2>
-            {/* row styles live in .meet-rows (globals.css): written once,
-                not on each of the 423 links */}
-            <ul className="meet-rows divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised">
-              {g.meets.map((m) => (
-                <li key={m.slug}>
-                  <Link href={`/meet/${m.slug}`}>
-                    <span className="font-medium text-fg">{m.name}</span>
-                    <span className="text-xs text-fg-subtle">
-                      {longDate(m.date)} · {m.athlete_count}{" "}
-                      {m.athlete_count === 1 ? "athlete" : "athletes"} ·{" "}
-                      {m.event_count} {m.event_count === 1 ? "event" : "events"}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
+      <section className="mb-10">
+        <h2 className="section-title mb-3">
+          <Link href={seasonHref(latest.year)} className="hover:text-link">
+            {seasonLabel(latest.year)} Season
+          </Link>
+        </h2>
+        <MeetRows meets={latest.meets} />
+      </section>
+
+      {earlier.length > 0 && (
+        <section>
+          <h2 className="section-title mb-3">Earlier seasons</h2>
+          <SeasonCards seasons={earlier} />
+        </section>
+      )}
     </div>
   );
 }

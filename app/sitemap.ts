@@ -1,3 +1,4 @@
+import { meetSeasons, seasonHref } from "./meet/seasons";
 import { archiveDecades, clippings, decadeHref } from "@/lib/archives";
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
@@ -51,9 +52,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_URL}/history/archives/${c.id}`,
   }));
 
+  const meetSeasonRoutes: MetadataRoute.Sitemap = meetSeasons().map((s) => ({
+    url: `${SITE_URL}${seasonHref(s.year)}`,
+    lastModified: s.meets[0].date,
+  }));
+
   const decadeRoutes: MetadataRoute.Sitemap = archiveDecades().map((d) => ({
     url: `${SITE_URL}${decadeHref(d.decade)}`,
   }));
 
-  return [...staticRoutes, ...decadeRoutes, ...meetRoutes, ...athleteRoutes, ...postRoutes, ...clipRoutes];
+  return [...staticRoutes, ...meetSeasonRoutes, ...decadeRoutes, ...meetRoutes, ...athleteRoutes, ...postRoutes, ...clipRoutes];
 }

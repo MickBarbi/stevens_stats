@@ -75,8 +75,10 @@ automatically every weekend.
   back to 2005.
 - **Meets**: this season's schedule from stevensducks.com (finished meets
   link to their results and write-ups) with a calendar feed to subscribe to
-  (`/schedule.ics`), then every meet Stevens has results for on TFRRS, each
-  with results by event and place, the relays (team, round, place, the four
+  (`/schedule.ics`), then this season's meets and a card per earlier season,
+  each with its own page (`/meet/season/2024-25`, indoor and outdoor
+  together) listing every meet Stevens has results for on TFRRS. Each meet has
+  results by event and place, the relays (team, round, place, the four
   runners) and badges for bests; championships are tagged and their share
   cards lead with the titles.
 - **Relays** (from TFRRS meet pages, `data/relays.json`) also show in the home
