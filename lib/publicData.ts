@@ -11,9 +11,11 @@
 //   /calendar.json       home "on this day": one headline per year per MM-DD
 //                        (plus a Stute clipping from that date, if any)
 //   /progression.json    /events/progression: the team's best per season
+//   /athlete-list.json   the athlete picker (profile pages, /athlete)
 
 import {
   allMeets,
+  athletePickerList,
   athletes,
   events,
   parseMeetLink,
@@ -358,3 +360,16 @@ export const buildProgression = () => {
   }
   return out;
 };
+
+// ---- /athlete-list.json ---------------------------------------------------
+// The picker's list, loaded when it's opened rather than embedded in all 558
+// profile pages (it was ~80 KB of each). Same order as athletePickerList().
+
+export type AthleteListItem = { id: number; name: string; alum: boolean };
+
+export const buildAthleteList = (): AthleteListItem[] =>
+  athletePickerList().map((a) => ({
+    id: a.athlete_id,
+    name: displayName(a),
+    alum: isFormerAthlete(a),
+  }));

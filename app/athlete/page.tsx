@@ -1,4 +1,3 @@
-import { athletePickerList } from "@/lib/data";
 import { pageMetadata } from "@/lib/site";
 import AthletePicker from "./AthletePicker";
 
@@ -14,7 +13,7 @@ export const metadata = pageMetadata({
 export default function AthleteIndexPage() {
   return (
     <div>
-      <AthletePicker athletes={athletePickerList()} />
+      <AthletePicker />
       <p className="mt-6 text-fg-muted">
         Pick an athlete to see their bests and progression.
       </p>

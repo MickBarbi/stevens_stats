@@ -302,7 +302,6 @@ const AthleteProfile = ({
   relayBests,
   honors,
   ranks,
-  others,
   prev,
   next,
 }: {
@@ -312,7 +311,6 @@ const AthleteProfile = ({
   relayBests: RelayBest[];
   honors: Honors;
   ranks: EventRankMap;
-  others: PickerAthlete[];
   prev: PickerAthlete | null;
   next: PickerAthlete | null;
 }) => {
@@ -333,7 +331,7 @@ const AthleteProfile = ({
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <AthletePicker athletes={others} />
+        <AthletePicker />
         {(prev || next) && (
           <nav className="ml-auto flex items-center gap-1 text-sm">
             {prev && (

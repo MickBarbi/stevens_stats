@@ -6,7 +6,6 @@ import {
   athletes,
   getAthlete,
   progressionForAthlete,
-  athletePickerList,
   adjacentActiveAthletes,
   teamRank,
 } from "@/lib/data";
@@ -159,7 +158,6 @@ export default async function AthletePage({
         relayBests={relayBestsFor(id)}
         honors={honors}
         ranks={ranks}
-        others={athletePickerList()}
         prev={prev}
         next={next}
       />
