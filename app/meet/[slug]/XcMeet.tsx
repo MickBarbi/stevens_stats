@@ -14,6 +14,7 @@ import { athletes, xcOnlyAthletes, xcResultRows, type XcMeet, type XcRace, type 
 import { xcRunsByResult, type XcRun } from "@/lib/xcHome";
 import { ordinal } from "@/lib/format";
 import { SITE_URL, TEAM_NAME } from "@/lib/site";
+import MeetWeather from "@/components/MeetWeather";
 import { formatXcTime, xcDistanceName, xcGap, xcKm, xcRaceName } from "@/lib/xc";
 
 const longDate = (iso: string) =>
@@ -252,6 +253,7 @@ export default function XcMeetView({ meet }: { meet: XcMeet }) {
           <ExternalLink className="h-3.5 w-3.5" aria-hidden />
         </a>
       </p>
+      <MeetWeather meetId={meet.meet_id} sport="xc" />
       {/* the badges, for fans who don't know them */}
       <p className="-mt-5 mb-8 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-fg-muted">
         <span className="inline-flex items-center gap-1.5">

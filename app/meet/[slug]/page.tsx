@@ -23,6 +23,7 @@ import { championshipOf } from "@/lib/champMeet";
 import JsonLd from "@/components/JsonLd";
 import RelayName from "@/components/ui/RelayName";
 import XcMeetView from "./XcMeet";
+import MeetWeather from "@/components/MeetWeather";
 
 export function generateStaticParams() {
   // cross country meets share the route; their slugs start "xc-<id>-"
@@ -213,6 +214,7 @@ export default async function MeetPage({
         </a>
       </p>
 
+      <MeetWeather meetId={meet.meet_id} sport="track" />
       {/* the badges, for fans who don't know them */}
       <p className="-mt-5 mb-8 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-fg-muted">
         <span className="inline-flex items-center gap-1.5">
