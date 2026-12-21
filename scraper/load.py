@@ -215,10 +215,14 @@ def load_athletes(roster_csv: pathlib.Path, aliases: dict[int, int]) -> list[dic
             if cur is None:
                 merged[cid] = rec
             else:
-                # fold a duplicate profile in: keep the senior-most row, OR active
+                # fold a duplicate profile in: keep the senior-most row, OR active.
+                # A track profile always beats an XC-only one (its name and
+                # class year stay what the track pages say), whatever the years.
                 cur["active"] = cur["active"] or rec["active"]
+                track_beats_xc = cur["xc_roster_only"] and not rec["xc_roster_only"]
+                xc_loses = rec["xc_roster_only"] and not cur["xc_roster_only"]
                 cur["xc_roster_only"] = cur["xc_roster_only"] and rec["xc_roster_only"]
-                if rec["year"] > cur["year"]:
+                if track_beats_xc or (not xc_loses and rec["year"] > cur["year"]):
                     rec["active"] = cur["active"]
                     rec["xc_roster_only"] = cur["xc_roster_only"]
                     merged[cid] = rec

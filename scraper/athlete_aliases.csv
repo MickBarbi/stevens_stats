@@ -134,17 +134,17 @@
 # (SR-4): the usual 2012 split. "Jr" hid it from dedupe_scan. Kept the Jr profile.
 2249780,4173492,Sebastian Luna
 
-# --- track/XC pairs (dedupe_scan.py --xc) -- REVIEW: uncomment the ones
-# --- that are one person; the XC id folds into the track id
-# 8262357,8327881,Gianna Adamo (XC id; REVIEW)
-# 8262358,8327886,Christina Alexandrov (XC id; REVIEW)
-# 8262353,8327859,Mick Barbi (XC id; REVIEW)
-# 8262354,8327856,Mark Bigsby (XC id; REVIEW)
-# 8262359,8327884,Taylor Enes (XC id; REVIEW)
-# 8262352,7974760,Tim Griffin (XC id; REVIEW)
-# 8262355,8327853,Daniel Jutras (XC id; REVIEW)
-# 8262360,8327888,Samantha Rozek (XC id; REVIEW)
-# 6877582,6987523,Vincent Schlenker (XC id; REVIEW)
-# 8262361,8327880,Sophie Schrader (XC id; REVIEW)
-# 8262356,8327855,Caleb Stephen (XC id; REVIEW)
-# 8262362,8327885,Isabel Vogel (XC id; REVIEW)
+# --- track/XC pairs (dedupe_scan.py --xc): the XC id folds into the track id.
+# --- All 12 confirmed by the owner, Dec 2026.
+8262357,8327881,Gianna Adamo (XC id)
+8262358,8327886,Christina Alexandrov (XC id)
+8262353,8327859,Mick Barbi (XC id)
+8262354,8327856,Mark Bigsby (XC id)
+8262359,8327884,Taylor Enes (XC id)
+8262352,7974760,Tim Griffin (XC id)
+8262355,8327853,Daniel Jutras (XC id)
+8262360,8327888,Samantha Rozek (XC id)
+6877582,6987523,Vincent Schlenker (XC id)
+8262361,8327880,Sophie Schrader (XC id)
+8262356,8327855,Caleb Stephen (XC id)
+8262362,8327885,Isabel Vogel (XC id)

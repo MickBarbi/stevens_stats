@@ -12502,60 +12502,6 @@
   },
   {
     "result_id": 1390,
-    "athlete_id": 6877582,
-    "meet_id": 13754,
-    "distance": "8k",
-    "mark": 1802.8,
-    "date": "2018-09-22",
-    "place": 99
-  },
-  {
-    "result_id": 1391,
-    "athlete_id": 6877582,
-    "meet_id": 15160,
-    "distance": "5k",
-    "mark": 1180.9,
-    "date": "2019-08-30",
-    "place": 61
-  },
-  {
-    "result_id": 1392,
-    "athlete_id": 6877582,
-    "meet_id": 15472,
-    "distance": "6k",
-    "mark": 1322.2,
-    "date": "2019-09-07",
-    "place": 54
-  },
-  {
-    "result_id": 1393,
-    "athlete_id": 6877582,
-    "meet_id": 15179,
-    "distance": "8k",
-    "mark": 1802.8,
-    "date": "2019-09-21",
-    "place": 99
-  },
-  {
-    "result_id": 1394,
-    "athlete_id": 6877582,
-    "meet_id": 15874,
-    "distance": "8k",
-    "mark": 1721.0,
-    "date": "2019-10-05",
-    "place": 432
-  },
-  {
-    "result_id": 1395,
-    "athlete_id": 6877582,
-    "meet_id": 15984,
-    "distance": "8k",
-    "mark": 1805.7,
-    "date": "2019-10-19",
-    "place": 109
-  },
-  {
-    "result_id": 1396,
     "athlete_id": 6877583,
     "meet_id": 11374,
     "distance": "6k",
@@ -12564,7 +12510,7 @@
     "place": 83
   },
   {
-    "result_id": 1397,
+    "result_id": 1391,
     "athlete_id": 6877583,
     "meet_id": 14201,
     "distance": "3k",
@@ -12573,7 +12519,7 @@
     "place": 34
   },
   {
-    "result_id": 1398,
+    "result_id": 1392,
     "athlete_id": 6877583,
     "meet_id": 14129,
     "distance": "5k",
@@ -12582,7 +12528,7 @@
     "place": 44
   },
   {
-    "result_id": 1399,
+    "result_id": 1393,
     "athlete_id": 6877583,
     "meet_id": 13612,
     "distance": "6k",
@@ -12591,7 +12537,7 @@
     "place": 83
   },
   {
-    "result_id": 1400,
+    "result_id": 1394,
     "athlete_id": 6877583,
     "meet_id": 13754,
     "distance": "6k",
@@ -12600,7 +12546,7 @@
     "place": 51
   },
   {
-    "result_id": 1401,
+    "result_id": 1395,
     "athlete_id": 6877583,
     "meet_id": 14479,
     "distance": "5k",
@@ -12609,7 +12555,7 @@
     "place": 141
   },
   {
-    "result_id": 1402,
+    "result_id": 1396,
     "athlete_id": 6877583,
     "meet_id": 14153,
     "distance": "6k",
@@ -12618,7 +12564,7 @@
     "place": 256
   },
   {
-    "result_id": 1403,
+    "result_id": 1397,
     "athlete_id": 6877583,
     "meet_id": 14952,
     "distance": "6k",
@@ -12627,7 +12573,7 @@
     "place": 63
   },
   {
-    "result_id": 1404,
+    "result_id": 1398,
     "athlete_id": 6877583,
     "meet_id": 15160,
     "distance": "5k",
@@ -12636,7 +12582,7 @@
     "place": 17
   },
   {
-    "result_id": 1405,
+    "result_id": 1399,
     "athlete_id": 6877583,
     "meet_id": 15179,
     "distance": "6k",
@@ -12645,7 +12591,7 @@
     "place": 51
   },
   {
-    "result_id": 1406,
+    "result_id": 1400,
     "athlete_id": 6877583,
     "meet_id": 15874,
     "distance": "6k",
@@ -12654,7 +12600,7 @@
     "place": 278
   },
   {
-    "result_id": 1407,
+    "result_id": 1401,
     "athlete_id": 6877583,
     "meet_id": 15984,
     "distance": "5k",
@@ -12663,7 +12609,7 @@
     "place": 43
   },
   {
-    "result_id": 1408,
+    "result_id": 1402,
     "athlete_id": 6877583,
     "meet_id": 15041,
     "distance": "6k",
@@ -12672,7 +12618,7 @@
     "place": 67
   },
   {
-    "result_id": 1409,
+    "result_id": 1403,
     "athlete_id": 6877583,
     "meet_id": 16561,
     "distance": "6k",
@@ -12681,7 +12627,7 @@
     "place": 167
   },
   {
-    "result_id": 1410,
+    "result_id": 1404,
     "athlete_id": 6877583,
     "meet_id": 17790,
     "distance": "5k",
@@ -12690,7 +12636,7 @@
     "place": 59
   },
   {
-    "result_id": 1411,
+    "result_id": 1405,
     "athlete_id": 6877583,
     "meet_id": 18765,
     "distance": "6k",
@@ -12699,7 +12645,7 @@
     "place": 84
   },
   {
-    "result_id": 1412,
+    "result_id": 1406,
     "athlete_id": 6877583,
     "meet_id": 17795,
     "distance": "6k",
@@ -12708,7 +12654,7 @@
     "place": 210
   },
   {
-    "result_id": 1413,
+    "result_id": 1407,
     "athlete_id": 6877583,
     "meet_id": 18761,
     "distance": "6k",
@@ -12717,7 +12663,7 @@
     "place": 87
   },
   {
-    "result_id": 1414,
+    "result_id": 1408,
     "athlete_id": 6877583,
     "meet_id": 19000,
     "distance": "6k",
@@ -12726,7 +12672,7 @@
     "place": 112
   },
   {
-    "result_id": 1415,
+    "result_id": 1409,
     "athlete_id": 6877583,
     "meet_id": 20338,
     "distance": "3k",
@@ -12735,7 +12681,7 @@
     "place": 36
   },
   {
-    "result_id": 1416,
+    "result_id": 1410,
     "athlete_id": 6877583,
     "meet_id": 19328,
     "distance": "5k",
@@ -12744,7 +12690,7 @@
     "place": 87
   },
   {
-    "result_id": 1417,
+    "result_id": 1411,
     "athlete_id": 6877583,
     "meet_id": 20782,
     "distance": "6k",
@@ -12753,7 +12699,7 @@
     "place": 83
   },
   {
-    "result_id": 1418,
+    "result_id": 1412,
     "athlete_id": 6877583,
     "meet_id": 19969,
     "distance": "6k",
@@ -12762,7 +12708,7 @@
     "place": 76
   },
   {
-    "result_id": 1419,
+    "result_id": 1413,
     "athlete_id": 6877583,
     "meet_id": 21072,
     "distance": "6k",
@@ -12771,7 +12717,7 @@
     "place": 58
   },
   {
-    "result_id": 1420,
+    "result_id": 1414,
     "athlete_id": 6877583,
     "meet_id": 21227,
     "distance": "6k",
@@ -12780,7 +12726,7 @@
     "place": 104
   },
   {
-    "result_id": 1421,
+    "result_id": 1415,
     "athlete_id": 6877585,
     "meet_id": 11374,
     "distance": "6k",
@@ -12789,7 +12735,7 @@
     "place": 130
   },
   {
-    "result_id": 1422,
+    "result_id": 1416,
     "athlete_id": 6877585,
     "meet_id": 14201,
     "distance": "3k",
@@ -12798,7 +12744,7 @@
     "place": 42
   },
   {
-    "result_id": 1423,
+    "result_id": 1417,
     "athlete_id": 6877585,
     "meet_id": 14129,
     "distance": "5k",
@@ -12807,7 +12753,7 @@
     "place": 62
   },
   {
-    "result_id": 1424,
+    "result_id": 1418,
     "athlete_id": 6877585,
     "meet_id": 13612,
     "distance": "6k",
@@ -12816,7 +12762,7 @@
     "place": 130
   },
   {
-    "result_id": 1425,
+    "result_id": 1419,
     "athlete_id": 6877585,
     "meet_id": 13754,
     "distance": "6k",
@@ -12825,7 +12771,7 @@
     "place": 121
   },
   {
-    "result_id": 1426,
+    "result_id": 1420,
     "athlete_id": 6877585,
     "meet_id": 14479,
     "distance": "5k",
@@ -12834,7 +12780,7 @@
     "place": 178
   },
   {
-    "result_id": 1427,
+    "result_id": 1421,
     "athlete_id": 6877585,
     "meet_id": 14153,
     "distance": "6k",
@@ -12843,7 +12789,7 @@
     "place": 281
   },
   {
-    "result_id": 1428,
+    "result_id": 1422,
     "athlete_id": 6877585,
     "meet_id": 14952,
     "distance": "6k",
@@ -12852,7 +12798,7 @@
     "place": 71
   },
   {
-    "result_id": 1429,
+    "result_id": 1423,
     "athlete_id": 6877585,
     "meet_id": 15160,
     "distance": "5k",
@@ -12861,7 +12807,7 @@
     "place": 43
   },
   {
-    "result_id": 1430,
+    "result_id": 1424,
     "athlete_id": 6877585,
     "meet_id": 15472,
     "distance": "5k",
@@ -12870,7 +12816,7 @@
     "place": 42
   },
   {
-    "result_id": 1431,
+    "result_id": 1425,
     "athlete_id": 6877585,
     "meet_id": 15179,
     "distance": "6k",
@@ -12879,7 +12825,7 @@
     "place": 121
   },
   {
-    "result_id": 1432,
+    "result_id": 1426,
     "athlete_id": 6877585,
     "meet_id": 15874,
     "distance": "6k",
@@ -12888,7 +12834,7 @@
     "place": 369
   },
   {
-    "result_id": 1433,
+    "result_id": 1427,
     "athlete_id": 6877585,
     "meet_id": 15984,
     "distance": "5k",
@@ -12897,7 +12843,7 @@
     "place": 107
   },
   {
-    "result_id": 1434,
+    "result_id": 1428,
     "athlete_id": 6877585,
     "meet_id": 15041,
     "distance": "6k",
@@ -12906,7 +12852,7 @@
     "place": 89
   },
   {
-    "result_id": 1435,
+    "result_id": 1429,
     "athlete_id": 6877586,
     "meet_id": 11374,
     "distance": "6k",
@@ -12915,7 +12861,7 @@
     "place": 60
   },
   {
-    "result_id": 1436,
+    "result_id": 1430,
     "athlete_id": 6877586,
     "meet_id": 14201,
     "distance": "3k",
@@ -12924,7 +12870,7 @@
     "place": 17
   },
   {
-    "result_id": 1437,
+    "result_id": 1431,
     "athlete_id": 6877586,
     "meet_id": 14129,
     "distance": "5k",
@@ -12933,7 +12879,7 @@
     "place": 24
   },
   {
-    "result_id": 1438,
+    "result_id": 1432,
     "athlete_id": 6877586,
     "meet_id": 13612,
     "distance": "6k",
@@ -12942,7 +12888,7 @@
     "place": 60
   },
   {
-    "result_id": 1439,
+    "result_id": 1433,
     "athlete_id": 6877586,
     "meet_id": 13754,
     "distance": "6k",
@@ -12951,7 +12897,7 @@
     "place": 5
   },
   {
-    "result_id": 1440,
+    "result_id": 1434,
     "athlete_id": 6877586,
     "meet_id": 14479,
     "distance": "5k",
@@ -12960,7 +12906,7 @@
     "place": 83
   },
   {
-    "result_id": 1441,
+    "result_id": 1435,
     "athlete_id": 6877586,
     "meet_id": 14153,
     "distance": "6k",
@@ -12969,7 +12915,7 @@
     "place": 143
   },
   {
-    "result_id": 1442,
+    "result_id": 1436,
     "athlete_id": 6877586,
     "meet_id": 14952,
     "distance": "6k",
@@ -12978,7 +12924,7 @@
     "place": 13
   },
   {
-    "result_id": 1443,
+    "result_id": 1437,
     "athlete_id": 6877586,
     "meet_id": 14516,
     "distance": "6k",
@@ -12987,7 +12933,7 @@
     "place": 190
   },
   {
-    "result_id": 1444,
+    "result_id": 1438,
     "athlete_id": 6877586,
     "meet_id": 15160,
     "distance": "5k",
@@ -12996,7 +12942,7 @@
     "place": 5
   },
   {
-    "result_id": 1445,
+    "result_id": 1439,
     "athlete_id": 6877586,
     "meet_id": 15472,
     "distance": "5k",
@@ -13005,7 +12951,7 @@
     "place": 18
   },
   {
-    "result_id": 1446,
+    "result_id": 1440,
     "athlete_id": 6877586,
     "meet_id": 15179,
     "distance": "6k",
@@ -13014,7 +12960,7 @@
     "place": 5
   },
   {
-    "result_id": 1447,
+    "result_id": 1441,
     "athlete_id": 6877586,
     "meet_id": 15874,
     "distance": "6k",
@@ -13023,7 +12969,7 @@
     "place": 175
   },
   {
-    "result_id": 1448,
+    "result_id": 1442,
     "athlete_id": 6877586,
     "meet_id": 15984,
     "distance": "5k",
@@ -13032,7 +12978,7 @@
     "place": 6
   },
   {
-    "result_id": 1449,
+    "result_id": 1443,
     "athlete_id": 6877586,
     "meet_id": 15041,
     "distance": "6k",
@@ -13041,7 +12987,7 @@
     "place": 21
   },
   {
-    "result_id": 1450,
+    "result_id": 1444,
     "athlete_id": 6877586,
     "meet_id": 16561,
     "distance": "6k",
@@ -13050,7 +12996,7 @@
     "place": 59
   },
   {
-    "result_id": 1451,
+    "result_id": 1445,
     "athlete_id": 6877586,
     "meet_id": 18314,
     "distance": "6k",
@@ -13059,7 +13005,7 @@
     "place": 81
   },
   {
-    "result_id": 1452,
+    "result_id": 1446,
     "athlete_id": 6877586,
     "meet_id": 18765,
     "distance": "6k",
@@ -13068,7 +13014,7 @@
     "place": 31
   },
   {
-    "result_id": 1453,
+    "result_id": 1447,
     "athlete_id": 6877586,
     "meet_id": 17795,
     "distance": "6k",
@@ -13077,7 +13023,7 @@
     "place": 107
   },
   {
-    "result_id": 1454,
+    "result_id": 1448,
     "athlete_id": 6877586,
     "meet_id": 18761,
     "distance": "6k",
@@ -13086,7 +13032,7 @@
     "place": 25
   },
   {
-    "result_id": 1455,
+    "result_id": 1449,
     "athlete_id": 6877587,
     "meet_id": 11374,
     "distance": "6k",
@@ -13095,7 +13041,7 @@
     "place": 39
   },
   {
-    "result_id": 1456,
+    "result_id": 1450,
     "athlete_id": 6877587,
     "meet_id": 14201,
     "distance": "3k",
@@ -13104,7 +13050,7 @@
     "place": 14
   },
   {
-    "result_id": 1457,
+    "result_id": 1451,
     "athlete_id": 6877587,
     "meet_id": 14129,
     "distance": "5k",
@@ -13113,7 +13059,7 @@
     "place": 18
   },
   {
-    "result_id": 1458,
+    "result_id": 1452,
     "athlete_id": 6877587,
     "meet_id": 13612,
     "distance": "6k",
@@ -13122,7 +13068,7 @@
     "place": 39
   },
   {
-    "result_id": 1459,
+    "result_id": 1453,
     "athlete_id": 6877587,
     "meet_id": 13754,
     "distance": "6k",
@@ -13131,7 +13077,7 @@
     "place": 20
   },
   {
-    "result_id": 1460,
+    "result_id": 1454,
     "athlete_id": 6877587,
     "meet_id": 14479,
     "distance": "5k",
@@ -13140,7 +13086,7 @@
     "place": 74
   },
   {
-    "result_id": 1461,
+    "result_id": 1455,
     "athlete_id": 6877587,
     "meet_id": 14153,
     "distance": "6k",
@@ -13149,7 +13095,7 @@
     "place": 99
   },
   {
-    "result_id": 1462,
+    "result_id": 1456,
     "athlete_id": 6877587,
     "meet_id": 14952,
     "distance": "6k",
@@ -13158,7 +13104,7 @@
     "place": 9
   },
   {
-    "result_id": 1463,
+    "result_id": 1457,
     "athlete_id": 6877587,
     "meet_id": 14516,
     "distance": "6k",
@@ -13167,7 +13113,7 @@
     "place": 139
   },
   {
-    "result_id": 1464,
+    "result_id": 1458,
     "athlete_id": 6877587,
     "meet_id": 15179,
     "distance": "6k",
@@ -13176,7 +13122,7 @@
     "place": 20
   },
   {
-    "result_id": 1465,
+    "result_id": 1459,
     "athlete_id": 6877587,
     "meet_id": 15874,
     "distance": "6k",
@@ -13185,7 +13131,7 @@
     "place": 216
   },
   {
-    "result_id": 1466,
+    "result_id": 1460,
     "athlete_id": 6877587,
     "meet_id": 15984,
     "distance": "5k",
@@ -13194,7 +13140,7 @@
     "place": 22
   },
   {
-    "result_id": 1467,
+    "result_id": 1461,
     "athlete_id": 6877587,
     "meet_id": 15041,
     "distance": "6k",
@@ -13203,7 +13149,7 @@
     "place": 33
   },
   {
-    "result_id": 1468,
+    "result_id": 1462,
     "athlete_id": 6877587,
     "meet_id": 16561,
     "distance": "6k",
@@ -13212,7 +13158,7 @@
     "place": 108
   },
   {
-    "result_id": 1469,
+    "result_id": 1463,
     "athlete_id": 6877587,
     "meet_id": 17790,
     "distance": "5k",
@@ -13221,7 +13167,7 @@
     "place": 31
   },
   {
-    "result_id": 1470,
+    "result_id": 1464,
     "athlete_id": 6877587,
     "meet_id": 18314,
     "distance": "6k",
@@ -13230,7 +13176,7 @@
     "place": 45
   },
   {
-    "result_id": 1471,
+    "result_id": 1465,
     "athlete_id": 6877587,
     "meet_id": 18765,
     "distance": "6k",
@@ -13239,7 +13185,7 @@
     "place": 28
   },
   {
-    "result_id": 1472,
+    "result_id": 1466,
     "athlete_id": 6877587,
     "meet_id": 17795,
     "distance": "6k",
@@ -13248,7 +13194,7 @@
     "place": 71
   },
   {
-    "result_id": 1473,
+    "result_id": 1467,
     "athlete_id": 6877587,
     "meet_id": 18761,
     "distance": "6k",
@@ -13257,7 +13203,7 @@
     "place": 21
   },
   {
-    "result_id": 1474,
+    "result_id": 1468,
     "athlete_id": 6877587,
     "meet_id": 19000,
     "distance": "6k",
@@ -13266,7 +13212,7 @@
     "place": 44
   },
   {
-    "result_id": 1475,
+    "result_id": 1469,
     "athlete_id": 6882637,
     "meet_id": 14129,
     "distance": "6k",
@@ -13275,7 +13221,7 @@
     "place": 23
   },
   {
-    "result_id": 1476,
+    "result_id": 1470,
     "athlete_id": 6882637,
     "meet_id": 13754,
     "distance": "8k",
@@ -13284,7 +13230,7 @@
     "place": 52
   },
   {
-    "result_id": 1477,
+    "result_id": 1471,
     "athlete_id": 6882637,
     "meet_id": 14479,
     "distance": "8k",
@@ -13293,7 +13239,7 @@
     "place": 118
   },
   {
-    "result_id": 1478,
+    "result_id": 1472,
     "athlete_id": 6882637,
     "meet_id": 14153,
     "distance": "8k",
@@ -13302,7 +13248,7 @@
     "place": 206
   },
   {
-    "result_id": 1479,
+    "result_id": 1473,
     "athlete_id": 6882637,
     "meet_id": 14952,
     "distance": "8k",
@@ -13311,7 +13257,7 @@
     "place": 16
   },
   {
-    "result_id": 1480,
+    "result_id": 1474,
     "athlete_id": 6882637,
     "meet_id": 14516,
     "distance": "8k",
@@ -13320,7 +13266,7 @@
     "place": 184
   },
   {
-    "result_id": 1481,
+    "result_id": 1475,
     "athlete_id": 6882637,
     "meet_id": 15160,
     "distance": "5k",
@@ -13329,7 +13275,7 @@
     "place": 35
   },
   {
-    "result_id": 1482,
+    "result_id": 1476,
     "athlete_id": 6882637,
     "meet_id": 15472,
     "distance": "6k",
@@ -13338,7 +13284,7 @@
     "place": 36
   },
   {
-    "result_id": 1483,
+    "result_id": 1477,
     "athlete_id": 6882637,
     "meet_id": 15179,
     "distance": "8k",
@@ -13347,7 +13293,7 @@
     "place": 52
   },
   {
-    "result_id": 1484,
+    "result_id": 1478,
     "athlete_id": 6882637,
     "meet_id": 15874,
     "distance": "8k",
@@ -13356,7 +13302,7 @@
     "place": 303
   },
   {
-    "result_id": 1485,
+    "result_id": 1479,
     "athlete_id": 6882637,
     "meet_id": 15984,
     "distance": "8k",
@@ -13365,13 +13311,67 @@
     "place": 33
   },
   {
-    "result_id": 1486,
+    "result_id": 1480,
     "athlete_id": 6882637,
     "meet_id": 15041,
     "distance": "8k",
     "mark": 1671.9,
     "date": "2019-11-02",
     "place": 65
+  },
+  {
+    "result_id": 1481,
+    "athlete_id": 6987523,
+    "meet_id": 13754,
+    "distance": "8k",
+    "mark": 1802.8,
+    "date": "2018-09-22",
+    "place": 99
+  },
+  {
+    "result_id": 1482,
+    "athlete_id": 6987523,
+    "meet_id": 15160,
+    "distance": "5k",
+    "mark": 1180.9,
+    "date": "2019-08-30",
+    "place": 61
+  },
+  {
+    "result_id": 1483,
+    "athlete_id": 6987523,
+    "meet_id": 15472,
+    "distance": "6k",
+    "mark": 1322.2,
+    "date": "2019-09-07",
+    "place": 54
+  },
+  {
+    "result_id": 1484,
+    "athlete_id": 6987523,
+    "meet_id": 15179,
+    "distance": "8k",
+    "mark": 1802.8,
+    "date": "2019-09-21",
+    "place": 99
+  },
+  {
+    "result_id": 1485,
+    "athlete_id": 6987523,
+    "meet_id": 15874,
+    "distance": "8k",
+    "mark": 1721.0,
+    "date": "2019-10-05",
+    "place": 432
+  },
+  {
+    "result_id": 1486,
+    "athlete_id": 6987523,
+    "meet_id": 15984,
+    "distance": "8k",
+    "mark": 1805.7,
+    "date": "2019-10-19",
+    "place": 109
   },
   {
     "result_id": 1487,
@@ -16219,6 +16219,51 @@
   },
   {
     "result_id": 1803,
+    "athlete_id": 7974760,
+    "meet_id": 19328,
+    "distance": "8k",
+    "mark": 1634.1,
+    "date": "2022-09-10",
+    "place": 25
+  },
+  {
+    "result_id": 1804,
+    "athlete_id": 7974760,
+    "meet_id": 20782,
+    "distance": "8k",
+    "mark": 1643.4,
+    "date": "2022-10-01",
+    "place": 33
+  },
+  {
+    "result_id": 1805,
+    "athlete_id": 7974760,
+    "meet_id": 20321,
+    "distance": "8k",
+    "mark": 1611.2,
+    "date": "2022-10-15",
+    "place": 184
+  },
+  {
+    "result_id": 1806,
+    "athlete_id": 7974760,
+    "meet_id": 21072,
+    "distance": "8k",
+    "mark": 1596.1,
+    "date": "2022-10-29",
+    "place": 26
+  },
+  {
+    "result_id": 1807,
+    "athlete_id": 7974760,
+    "meet_id": 21227,
+    "distance": "8k",
+    "mark": 1604.9,
+    "date": "2022-11-12",
+    "place": 27
+  },
+  {
+    "result_id": 1808,
     "athlete_id": 8019483,
     "meet_id": 24071,
     "distance": "3k",
@@ -16227,7 +16272,7 @@
     "place": 17
   },
   {
-    "result_id": 1804,
+    "result_id": 1809,
     "athlete_id": 8019483,
     "meet_id": 23702,
     "distance": "6k",
@@ -16236,7 +16281,7 @@
     "place": 31
   },
   {
-    "result_id": 1805,
+    "result_id": 1810,
     "athlete_id": 8019483,
     "meet_id": 24420,
     "distance": "6k",
@@ -16245,7 +16290,7 @@
     "place": 7
   },
   {
-    "result_id": 1806,
+    "result_id": 1811,
     "athlete_id": 8019483,
     "meet_id": 24390,
     "distance": "6k",
@@ -16254,7 +16299,7 @@
     "place": 266
   },
   {
-    "result_id": 1807,
+    "result_id": 1812,
     "athlete_id": 8019483,
     "meet_id": 23963,
     "distance": "6k",
@@ -16263,7 +16308,7 @@
     "place": 53
   },
   {
-    "result_id": 1808,
+    "result_id": 1813,
     "athlete_id": 8019483,
     "meet_id": 24628,
     "distance": "6k",
@@ -16272,7 +16317,7 @@
     "place": 37
   },
   {
-    "result_id": 1809,
+    "result_id": 1814,
     "athlete_id": 8019483,
     "meet_id": 25059,
     "distance": "6k",
@@ -16281,287 +16326,8 @@
     "place": 86
   },
   {
-    "result_id": 1810,
-    "athlete_id": 8262352,
-    "meet_id": 19328,
-    "distance": "8k",
-    "mark": 1634.1,
-    "date": "2022-09-10",
-    "place": 25
-  },
-  {
-    "result_id": 1811,
-    "athlete_id": 8262352,
-    "meet_id": 20782,
-    "distance": "8k",
-    "mark": 1643.4,
-    "date": "2022-10-01",
-    "place": 33
-  },
-  {
-    "result_id": 1812,
-    "athlete_id": 8262352,
-    "meet_id": 20321,
-    "distance": "8k",
-    "mark": 1611.2,
-    "date": "2022-10-15",
-    "place": 184
-  },
-  {
-    "result_id": 1813,
-    "athlete_id": 8262352,
-    "meet_id": 21072,
-    "distance": "8k",
-    "mark": 1596.1,
-    "date": "2022-10-29",
-    "place": 26
-  },
-  {
-    "result_id": 1814,
-    "athlete_id": 8262352,
-    "meet_id": 21227,
-    "distance": "8k",
-    "mark": 1604.9,
-    "date": "2022-11-12",
-    "place": 27
-  },
-  {
     "result_id": 1815,
-    "athlete_id": 8262353,
-    "meet_id": 20338,
-    "distance": "4k",
-    "mark": 831.8,
-    "date": "2022-09-01",
-    "place": 44
-  },
-  {
-    "result_id": 1816,
-    "athlete_id": 8262353,
-    "meet_id": 19328,
-    "distance": "8k",
-    "mark": 1722.7,
-    "date": "2022-09-10",
-    "place": 65
-  },
-  {
-    "result_id": 1817,
-    "athlete_id": 8262353,
-    "meet_id": 20782,
-    "distance": "8k",
-    "mark": 1717.7,
-    "date": "2022-10-01",
-    "place": 68
-  },
-  {
-    "result_id": 1818,
-    "athlete_id": 8262353,
-    "meet_id": 20321,
-    "distance": "8k",
-    "mark": 1697.0,
-    "date": "2022-10-15",
-    "place": 311
-  },
-  {
-    "result_id": 1819,
-    "athlete_id": 8262353,
-    "meet_id": 21072,
-    "distance": "8k",
-    "mark": 1678.0,
-    "date": "2022-10-29",
-    "place": 62
-  },
-  {
-    "result_id": 1820,
-    "athlete_id": 8262353,
-    "meet_id": 22407,
-    "distance": "4k",
-    "mark": 806.5,
-    "date": "2023-09-01",
-    "place": 32
-  },
-  {
-    "result_id": 1821,
-    "athlete_id": 8262353,
-    "meet_id": 21431,
-    "distance": "8k",
-    "mark": 1783.0,
-    "date": "2023-09-16",
-    "place": 31
-  },
-  {
-    "result_id": 1822,
-    "athlete_id": 8262353,
-    "meet_id": 21612,
-    "distance": "8k",
-    "mark": 1720.2,
-    "date": "2023-10-07",
-    "place": 277
-  },
-  {
-    "result_id": 1823,
-    "athlete_id": 8262353,
-    "meet_id": 22199,
-    "distance": "8k",
-    "mark": 1647.3,
-    "date": "2023-10-14",
-    "place": 177
-  },
-  {
-    "result_id": 1824,
-    "athlete_id": 8262353,
-    "meet_id": 23047,
-    "distance": "8k",
-    "mark": 1818.3,
-    "date": "2023-10-28",
-    "place": 73
-  },
-  {
-    "result_id": 1825,
-    "athlete_id": 8262353,
-    "meet_id": 24071,
-    "distance": "4k",
-    "mark": 795.9,
-    "date": "2024-08-30",
-    "place": 27
-  },
-  {
-    "result_id": 1826,
-    "athlete_id": 8262353,
-    "meet_id": 23702,
-    "distance": "8k",
-    "mark": 1615.2,
-    "date": "2024-09-14",
-    "place": 35
-  },
-  {
-    "result_id": 1827,
-    "athlete_id": 8262353,
-    "meet_id": 23963,
-    "distance": "8k",
-    "mark": 1679.9,
-    "date": "2024-10-19",
-    "place": 178
-  },
-  {
-    "result_id": 1828,
-    "athlete_id": 8262353,
-    "meet_id": 24628,
-    "distance": "8k",
-    "mark": 1747.4,
-    "date": "2024-11-02",
-    "place": 67
-  },
-  {
-    "result_id": 1829,
-    "athlete_id": 8262353,
-    "meet_id": 25788,
-    "distance": "5k",
-    "mark": 1027.9,
-    "date": "2025-09-06",
-    "place": 6
-  },
-  {
-    "result_id": 1830,
-    "athlete_id": 8262353,
-    "meet_id": 25420,
-    "distance": "8k",
-    "mark": 1689.1,
-    "date": "2025-09-20",
-    "place": 22
-  },
-  {
-    "result_id": 1831,
-    "athlete_id": 8262353,
-    "meet_id": 25839,
-    "distance": "8k",
-    "mark": 1574.1,
-    "date": "2025-09-27",
-    "place": 66
-  },
-  {
-    "result_id": 1832,
-    "athlete_id": 8262353,
-    "meet_id": 25809,
-    "distance": "8k",
-    "mark": 1620.2,
-    "date": "2025-10-11",
-    "place": 15
-  },
-  {
-    "result_id": 1833,
-    "athlete_id": 8262353,
-    "meet_id": 26353,
-    "distance": "8k",
-    "mark": 1577.9,
-    "date": "2025-10-18",
-    "place": 83
-  },
-  {
-    "result_id": 1834,
-    "athlete_id": 8262353,
-    "meet_id": 26485,
-    "distance": "8k",
-    "mark": 1611.5,
-    "date": "2025-11-01",
-    "place": 19
-  },
-  {
-    "result_id": 1835,
-    "athlete_id": 8262353,
-    "meet_id": 27041,
-    "distance": "8k",
-    "mark": 1550.4,
-    "date": "2025-11-15",
-    "place": 28
-  },
-  {
-    "result_id": 1836,
-    "athlete_id": 8262354,
-    "meet_id": 22407,
-    "distance": "4k",
-    "mark": 800.9,
-    "date": "2023-09-01",
-    "place": 29
-  },
-  {
-    "result_id": 1837,
-    "athlete_id": 8262354,
-    "meet_id": 21431,
-    "distance": "8k",
-    "mark": 1869.3,
-    "date": "2023-09-16",
-    "place": 60
-  },
-  {
-    "result_id": 1838,
-    "athlete_id": 8262354,
-    "meet_id": 21612,
-    "distance": "8k",
-    "mark": 1892.6,
-    "date": "2023-10-07",
-    "place": 356
-  },
-  {
-    "result_id": 1839,
-    "athlete_id": 8262354,
-    "meet_id": 22199,
-    "distance": "8k",
-    "mark": 1728.6,
-    "date": "2023-10-14",
-    "place": 229
-  },
-  {
-    "result_id": 1840,
-    "athlete_id": 8262354,
-    "meet_id": 24071,
-    "distance": "4k",
-    "mark": 827.6,
-    "date": "2024-08-30",
-    "place": 39
-  },
-  {
-    "result_id": 1841,
-    "athlete_id": 8262355,
+    "athlete_id": 8327853,
     "meet_id": 20338,
     "distance": "4k",
     "mark": 806.4,
@@ -16569,8 +16335,8 @@
     "place": 33
   },
   {
-    "result_id": 1842,
-    "athlete_id": 8262355,
+    "result_id": 1816,
+    "athlete_id": 8327853,
     "meet_id": 19328,
     "distance": "8k",
     "mark": 1667.1,
@@ -16578,8 +16344,8 @@
     "place": 36
   },
   {
-    "result_id": 1843,
-    "athlete_id": 8262355,
+    "result_id": 1817,
+    "athlete_id": 8327853,
     "meet_id": 20782,
     "distance": "8k",
     "mark": 1725.4,
@@ -16587,8 +16353,8 @@
     "place": 72
   },
   {
-    "result_id": 1844,
-    "athlete_id": 8262355,
+    "result_id": 1818,
+    "athlete_id": 8327853,
     "meet_id": 19969,
     "distance": "8k",
     "mark": 1655.8,
@@ -16596,8 +16362,8 @@
     "place": 43
   },
   {
-    "result_id": 1845,
-    "athlete_id": 8262355,
+    "result_id": 1819,
+    "athlete_id": 8327853,
     "meet_id": 20321,
     "distance": "8k",
     "mark": 1671.7,
@@ -16605,8 +16371,8 @@
     "place": 274
   },
   {
-    "result_id": 1846,
-    "athlete_id": 8262355,
+    "result_id": 1820,
+    "athlete_id": 8327853,
     "meet_id": 21072,
     "distance": "8k",
     "mark": 1634.7,
@@ -16614,8 +16380,8 @@
     "place": 39
   },
   {
-    "result_id": 1847,
-    "athlete_id": 8262355,
+    "result_id": 1821,
+    "athlete_id": 8327853,
     "meet_id": 21227,
     "distance": "8k",
     "mark": 1696.9,
@@ -16623,8 +16389,8 @@
     "place": 72
   },
   {
-    "result_id": 1848,
-    "athlete_id": 8262355,
+    "result_id": 1822,
+    "athlete_id": 8327853,
     "meet_id": 22407,
     "distance": "4k",
     "mark": 783.9,
@@ -16632,8 +16398,8 @@
     "place": 20
   },
   {
-    "result_id": 1849,
-    "athlete_id": 8262355,
+    "result_id": 1823,
+    "athlete_id": 8327853,
     "meet_id": 21431,
     "distance": "8k",
     "mark": 1716.2,
@@ -16641,8 +16407,8 @@
     "place": 12
   },
   {
-    "result_id": 1850,
-    "athlete_id": 8262355,
+    "result_id": 1824,
+    "athlete_id": 8327853,
     "meet_id": 21612,
     "distance": "8k",
     "mark": 1657.6,
@@ -16650,8 +16416,8 @@
     "place": 217
   },
   {
-    "result_id": 1851,
-    "athlete_id": 8262355,
+    "result_id": 1825,
+    "athlete_id": 8327853,
     "meet_id": 22199,
     "distance": "8k",
     "mark": 1579.1,
@@ -16659,8 +16425,8 @@
     "place": 72
   },
   {
-    "result_id": 1852,
-    "athlete_id": 8262355,
+    "result_id": 1826,
+    "athlete_id": 8327853,
     "meet_id": 23047,
     "distance": "8k",
     "mark": 1743.8,
@@ -16668,8 +16434,8 @@
     "place": 42
   },
   {
-    "result_id": 1853,
-    "athlete_id": 8262355,
+    "result_id": 1827,
+    "athlete_id": 8327853,
     "meet_id": 22992,
     "distance": "8k",
     "mark": 1608.2,
@@ -16677,8 +16443,8 @@
     "place": 61
   },
   {
-    "result_id": 1854,
-    "athlete_id": 8262355,
+    "result_id": 1828,
+    "athlete_id": 8327853,
     "meet_id": 24071,
     "distance": "4k",
     "mark": 802.8,
@@ -16686,8 +16452,8 @@
     "place": 30
   },
   {
-    "result_id": 1855,
-    "athlete_id": 8262355,
+    "result_id": 1829,
+    "athlete_id": 8327853,
     "meet_id": 24420,
     "distance": "8k",
     "mark": 1758.9,
@@ -16695,8 +16461,8 @@
     "place": 38
   },
   {
-    "result_id": 1856,
-    "athlete_id": 8262355,
+    "result_id": 1830,
+    "athlete_id": 8327853,
     "meet_id": 24390,
     "distance": "8k",
     "mark": 1651.9,
@@ -16704,8 +16470,8 @@
     "place": 248
   },
   {
-    "result_id": 1857,
-    "athlete_id": 8262355,
+    "result_id": 1831,
+    "athlete_id": 8327853,
     "meet_id": 23963,
     "distance": "8k",
     "mark": 1630.1,
@@ -16713,8 +16479,8 @@
     "place": 135
   },
   {
-    "result_id": 1858,
-    "athlete_id": 8262355,
+    "result_id": 1832,
+    "athlete_id": 8327853,
     "meet_id": 24628,
     "distance": "8k",
     "mark": 1710.8,
@@ -16722,8 +16488,8 @@
     "place": 47
   },
   {
-    "result_id": 1859,
-    "athlete_id": 8262355,
+    "result_id": 1833,
+    "athlete_id": 8327853,
     "meet_id": 25059,
     "distance": "8k",
     "mark": 1643.3,
@@ -16731,8 +16497,8 @@
     "place": 75
   },
   {
-    "result_id": 1860,
-    "athlete_id": 8262355,
+    "result_id": 1834,
+    "athlete_id": 8327853,
     "meet_id": 25420,
     "distance": "8k",
     "mark": 1643.4,
@@ -16740,8 +16506,8 @@
     "place": 13
   },
   {
-    "result_id": 1861,
-    "athlete_id": 8262355,
+    "result_id": 1835,
+    "athlete_id": 8327853,
     "meet_id": 25839,
     "distance": "8k",
     "mark": 1602.0,
@@ -16749,8 +16515,8 @@
     "place": 89
   },
   {
-    "result_id": 1862,
-    "athlete_id": 8262355,
+    "result_id": 1836,
+    "athlete_id": 8327853,
     "meet_id": 25809,
     "distance": "8k",
     "mark": 1599.4,
@@ -16758,8 +16524,8 @@
     "place": 8
   },
   {
-    "result_id": 1863,
-    "athlete_id": 8262355,
+    "result_id": 1837,
+    "athlete_id": 8327853,
     "meet_id": 26353,
     "distance": "8k",
     "mark": 1578.4,
@@ -16767,8 +16533,8 @@
     "place": 85
   },
   {
-    "result_id": 1864,
-    "athlete_id": 8262355,
+    "result_id": 1838,
+    "athlete_id": 8327853,
     "meet_id": 26485,
     "distance": "8k",
     "mark": 1640.0,
@@ -16776,8 +16542,8 @@
     "place": 33
   },
   {
-    "result_id": 1865,
-    "athlete_id": 8262355,
+    "result_id": 1839,
+    "athlete_id": 8327853,
     "meet_id": 27041,
     "distance": "8k",
     "mark": 1613.2,
@@ -16785,8 +16551,8 @@
     "place": 69
   },
   {
-    "result_id": 1866,
-    "athlete_id": 8262356,
+    "result_id": 1840,
+    "athlete_id": 8327855,
     "meet_id": 20782,
     "distance": "8k",
     "mark": 1788.6,
@@ -16794,8 +16560,8 @@
     "place": 96
   },
   {
-    "result_id": 1867,
-    "athlete_id": 8262356,
+    "result_id": 1841,
+    "athlete_id": 8327855,
     "meet_id": 19969,
     "distance": "8k",
     "mark": 1832.6,
@@ -16803,8 +16569,8 @@
     "place": 148
   },
   {
-    "result_id": 1868,
-    "athlete_id": 8262356,
+    "result_id": 1842,
+    "athlete_id": 8327855,
     "meet_id": 20321,
     "distance": "8k",
     "mark": 1725.5,
@@ -16812,8 +16578,8 @@
     "place": 328
   },
   {
-    "result_id": 1869,
-    "athlete_id": 8262356,
+    "result_id": 1843,
+    "athlete_id": 8327855,
     "meet_id": 22407,
     "distance": "4k",
     "mark": 813.9,
@@ -16821,8 +16587,8 @@
     "place": 37
   },
   {
-    "result_id": 1870,
-    "athlete_id": 8262356,
+    "result_id": 1844,
+    "athlete_id": 8327855,
     "meet_id": 21431,
     "distance": "8k",
     "mark": 1761.7,
@@ -16830,8 +16596,8 @@
     "place": 23
   },
   {
-    "result_id": 1871,
-    "athlete_id": 8262356,
+    "result_id": 1845,
+    "athlete_id": 8327855,
     "meet_id": 21612,
     "distance": "8k",
     "mark": 1701.6,
@@ -16839,8 +16605,8 @@
     "place": 260
   },
   {
-    "result_id": 1872,
-    "athlete_id": 8262356,
+    "result_id": 1846,
+    "athlete_id": 8327855,
     "meet_id": 22199,
     "distance": "8k",
     "mark": 1634.9,
@@ -16848,8 +16614,8 @@
     "place": 157
   },
   {
-    "result_id": 1873,
-    "athlete_id": 8262356,
+    "result_id": 1847,
+    "athlete_id": 8327855,
     "meet_id": 23047,
     "distance": "8k",
     "mark": 1852.9,
@@ -16857,8 +16623,8 @@
     "place": 84
   },
   {
-    "result_id": 1874,
-    "athlete_id": 8262356,
+    "result_id": 1848,
+    "athlete_id": 8327855,
     "meet_id": 22992,
     "distance": "8k",
     "mark": 1646.9,
@@ -16866,8 +16632,8 @@
     "place": 80
   },
   {
-    "result_id": 1875,
-    "athlete_id": 8262356,
+    "result_id": 1849,
+    "athlete_id": 8327855,
     "meet_id": 24071,
     "distance": "4k",
     "mark": 787.7,
@@ -16875,8 +16641,8 @@
     "place": 21
   },
   {
-    "result_id": 1876,
-    "athlete_id": 8262356,
+    "result_id": 1850,
+    "athlete_id": 8327855,
     "meet_id": 23702,
     "distance": "8k",
     "mark": 1613.9,
@@ -16884,8 +16650,8 @@
     "place": 34
   },
   {
-    "result_id": 1877,
-    "athlete_id": 8262356,
+    "result_id": 1851,
+    "athlete_id": 8327855,
     "meet_id": 24420,
     "distance": "8k",
     "mark": 1700.2,
@@ -16893,8 +16659,8 @@
     "place": 13
   },
   {
-    "result_id": 1878,
-    "athlete_id": 8262356,
+    "result_id": 1852,
+    "athlete_id": 8327855,
     "meet_id": 24390,
     "distance": "8k",
     "mark": 1642.6,
@@ -16902,8 +16668,8 @@
     "place": 234
   },
   {
-    "result_id": 1879,
-    "athlete_id": 8262356,
+    "result_id": 1853,
+    "athlete_id": 8327855,
     "meet_id": 23963,
     "distance": "8k",
     "mark": 1608.4,
@@ -16911,8 +16677,8 @@
     "place": 104
   },
   {
-    "result_id": 1880,
-    "athlete_id": 8262356,
+    "result_id": 1854,
+    "athlete_id": 8327855,
     "meet_id": 24628,
     "distance": "8k",
     "mark": 1734.5,
@@ -16920,8 +16686,8 @@
     "place": 62
   },
   {
-    "result_id": 1881,
-    "athlete_id": 8262356,
+    "result_id": 1855,
+    "athlete_id": 8327855,
     "meet_id": 25059,
     "distance": "8k",
     "mark": 1621.5,
@@ -16929,8 +16695,8 @@
     "place": 63
   },
   {
-    "result_id": 1882,
-    "athlete_id": 8262356,
+    "result_id": 1856,
+    "athlete_id": 8327855,
     "meet_id": 25788,
     "distance": "5k",
     "mark": 1079.0,
@@ -16938,8 +16704,8 @@
     "place": 17
   },
   {
-    "result_id": 1883,
-    "athlete_id": 8262356,
+    "result_id": 1857,
+    "athlete_id": 8327855,
     "meet_id": 25420,
     "distance": "8k",
     "mark": 1670.0,
@@ -16947,8 +16713,8 @@
     "place": 19
   },
   {
-    "result_id": 1884,
-    "athlete_id": 8262356,
+    "result_id": 1858,
+    "athlete_id": 8327855,
     "meet_id": 25839,
     "distance": "8k",
     "mark": 1617.3,
@@ -16956,8 +16722,8 @@
     "place": 107
   },
   {
-    "result_id": 1885,
-    "athlete_id": 8262356,
+    "result_id": 1859,
+    "athlete_id": 8327855,
     "meet_id": 25809,
     "distance": "8k",
     "mark": 1613.2,
@@ -16965,8 +16731,8 @@
     "place": 13
   },
   {
-    "result_id": 1886,
-    "athlete_id": 8262356,
+    "result_id": 1860,
+    "athlete_id": 8327855,
     "meet_id": 26353,
     "distance": "8k",
     "mark": 1606.8,
@@ -16974,8 +16740,8 @@
     "place": 124
   },
   {
-    "result_id": 1887,
-    "athlete_id": 8262356,
+    "result_id": 1861,
+    "athlete_id": 8327855,
     "meet_id": 26485,
     "distance": "8k",
     "mark": 1624.2,
@@ -16983,8 +16749,8 @@
     "place": 26
   },
   {
-    "result_id": 1888,
-    "athlete_id": 8262356,
+    "result_id": 1862,
+    "athlete_id": 8327855,
     "meet_id": 27041,
     "distance": "8k",
     "mark": 1643.4,
@@ -16992,458 +16758,242 @@
     "place": 84
   },
   {
-    "result_id": 1889,
-    "athlete_id": 8262357,
-    "meet_id": 24390,
-    "distance": "6k",
-    "mark": 1727.0,
-    "date": "2024-10-05",
-    "place": 444
-  },
-  {
-    "result_id": 1890,
-    "athlete_id": 8262357,
-    "meet_id": 23963,
-    "distance": "6k",
-    "mark": 1711.7,
-    "date": "2024-10-19",
-    "place": 236
-  },
-  {
-    "result_id": 1891,
-    "athlete_id": 8262357,
-    "meet_id": 24628,
-    "distance": "6k",
-    "mark": 1748.9,
-    "date": "2024-11-02",
-    "place": 106
-  },
-  {
-    "result_id": 1892,
-    "athlete_id": 8262358,
-    "meet_id": 20338,
-    "distance": "3k",
-    "mark": 826.5,
-    "date": "2022-09-01",
-    "place": 47
-  },
-  {
-    "result_id": 1893,
-    "athlete_id": 8262358,
-    "meet_id": 19969,
-    "distance": "6k",
-    "mark": 1700.6,
-    "date": "2022-10-08",
-    "place": 124
-  },
-  {
-    "result_id": 1894,
-    "athlete_id": 8262358,
-    "meet_id": 21072,
-    "distance": "6k",
-    "mark": 1715.1,
-    "date": "2022-10-29",
-    "place": 107
-  },
-  {
-    "result_id": 1895,
-    "athlete_id": 8262358,
-    "meet_id": 21227,
-    "distance": "6k",
-    "mark": 1741.5,
-    "date": "2022-11-12",
-    "place": 118
-  },
-  {
-    "result_id": 1896,
-    "athlete_id": 8262358,
+    "result_id": 1863,
+    "athlete_id": 8327856,
     "meet_id": 22407,
-    "distance": "3k",
-    "mark": 838.8,
+    "distance": "4k",
+    "mark": 800.9,
     "date": "2023-09-01",
-    "place": 51
+    "place": 29
   },
   {
-    "result_id": 1897,
-    "athlete_id": 8262358,
+    "result_id": 1864,
+    "athlete_id": 8327856,
     "meet_id": 21431,
-    "distance": "6k",
-    "mark": 2024.0,
+    "distance": "8k",
+    "mark": 1869.3,
     "date": "2023-09-16",
-    "place": 70
+    "place": 60
   },
   {
-    "result_id": 1898,
-    "athlete_id": 8262358,
+    "result_id": 1865,
+    "athlete_id": 8327856,
     "meet_id": 21612,
-    "distance": "6k",
-    "mark": 1837.7,
+    "distance": "8k",
+    "mark": 1892.6,
     "date": "2023-10-07",
-    "place": 350
+    "place": 356
   },
   {
-    "result_id": 1899,
-    "athlete_id": 8262358,
+    "result_id": 1866,
+    "athlete_id": 8327856,
     "meet_id": 22199,
-    "distance": "6k",
-    "mark": 1733.5,
+    "distance": "8k",
+    "mark": 1728.6,
     "date": "2023-10-14",
-    "place": 233
+    "place": 229
   },
   {
-    "result_id": 1900,
-    "athlete_id": 8262358,
-    "meet_id": 23047,
-    "distance": "6k",
-    "mark": 1935.9,
-    "date": "2023-10-28",
-    "place": 106
-  },
-  {
-    "result_id": 1901,
-    "athlete_id": 8262359,
-    "meet_id": 20338,
-    "distance": "3k",
-    "mark": 774.5,
-    "date": "2022-09-01",
-    "place": 32
-  },
-  {
-    "result_id": 1902,
-    "athlete_id": 8262359,
-    "meet_id": 19328,
-    "distance": "5k",
-    "mark": 1292.9,
-    "date": "2022-09-10",
-    "place": 70
-  },
-  {
-    "result_id": 1903,
-    "athlete_id": 8262359,
-    "meet_id": 20782,
-    "distance": "6k",
-    "mark": 1627.0,
-    "date": "2022-10-01",
-    "place": 79
-  },
-  {
-    "result_id": 1904,
-    "athlete_id": 8262359,
-    "meet_id": 19969,
-    "distance": "6k",
-    "mark": 1557.5,
-    "date": "2022-10-08",
-    "place": 72
-  },
-  {
-    "result_id": 1905,
-    "athlete_id": 8262359,
-    "meet_id": 21072,
-    "distance": "6k",
-    "mark": 1521.5,
-    "date": "2022-10-29",
-    "place": 53
-  },
-  {
-    "result_id": 1906,
-    "athlete_id": 8262359,
-    "meet_id": 21227,
-    "distance": "6k",
-    "mark": 1570.0,
-    "date": "2022-11-12",
-    "place": 72
-  },
-  {
-    "result_id": 1907,
-    "athlete_id": 8262359,
-    "meet_id": 22407,
-    "distance": "3k",
-    "mark": 785.4,
-    "date": "2023-09-01",
-    "place": 40
-  },
-  {
-    "result_id": 1908,
-    "athlete_id": 8262359,
-    "meet_id": 21612,
-    "distance": "6k",
-    "mark": 1625.8,
-    "date": "2023-10-07",
-    "place": 303
-  },
-  {
-    "result_id": 1909,
-    "athlete_id": 8262359,
-    "meet_id": 22199,
-    "distance": "6k",
-    "mark": 1519.0,
-    "date": "2023-10-14",
-    "place": 159
-  },
-  {
-    "result_id": 1910,
-    "athlete_id": 8262359,
-    "meet_id": 23047,
-    "distance": "6k",
-    "mark": 1786.3,
-    "date": "2023-10-28",
-    "place": 89
-  },
-  {
-    "result_id": 1911,
-    "athlete_id": 8262359,
-    "meet_id": 22992,
-    "distance": "6k",
-    "mark": 1524.0,
-    "date": "2023-11-11",
-    "place": 87
-  },
-  {
-    "result_id": 1912,
-    "athlete_id": 8262359,
+    "result_id": 1867,
+    "athlete_id": 8327856,
     "meet_id": 24071,
-    "distance": "3k",
-    "mark": 796.7,
+    "distance": "4k",
+    "mark": 827.6,
     "date": "2024-08-30",
-    "place": 53
+    "place": 39
   },
   {
-    "result_id": 1913,
-    "athlete_id": 8262359,
-    "meet_id": 24420,
-    "distance": "6k",
-    "mark": 1684.5,
-    "date": "2024-09-28",
-    "place": 48
-  },
-  {
-    "result_id": 1914,
-    "athlete_id": 8262359,
-    "meet_id": 23963,
-    "distance": "6k",
-    "mark": 1590.7,
-    "date": "2024-10-19",
-    "place": 202
-  },
-  {
-    "result_id": 1915,
-    "athlete_id": 8262359,
-    "meet_id": 24628,
-    "distance": "6k",
-    "mark": 1584.4,
-    "date": "2024-11-02",
-    "place": 56
-  },
-  {
-    "result_id": 1916,
-    "athlete_id": 8262359,
-    "meet_id": 25788,
-    "distance": "5k",
-    "mark": 1426.1,
-    "date": "2025-09-06",
-    "place": 26
-  },
-  {
-    "result_id": 1917,
-    "athlete_id": 8262359,
-    "meet_id": 25420,
-    "distance": "6k",
-    "mark": 1655.2,
-    "date": "2025-09-20",
+    "result_id": 1868,
+    "athlete_id": 8327859,
+    "meet_id": 20338,
+    "distance": "4k",
+    "mark": 831.8,
+    "date": "2022-09-01",
     "place": 44
   },
   {
-    "result_id": 1918,
-    "athlete_id": 8262359,
-    "meet_id": 25839,
-    "distance": "6k",
-    "mark": 1537.2,
-    "date": "2025-09-27",
-    "place": 149
+    "result_id": 1869,
+    "athlete_id": 8327859,
+    "meet_id": 19328,
+    "distance": "8k",
+    "mark": 1722.7,
+    "date": "2022-09-10",
+    "place": 65
   },
   {
-    "result_id": 1919,
-    "athlete_id": 8262359,
-    "meet_id": 26353,
-    "distance": "6k",
-    "mark": 1531.7,
-    "date": "2025-10-18",
-    "place": 209
+    "result_id": 1870,
+    "athlete_id": 8327859,
+    "meet_id": 20782,
+    "distance": "8k",
+    "mark": 1717.7,
+    "date": "2022-10-01",
+    "place": 68
   },
   {
-    "result_id": 1920,
-    "athlete_id": 8262359,
-    "meet_id": 26485,
-    "distance": "6k",
-    "mark": 1561.1,
-    "date": "2025-11-01",
-    "place": 57
+    "result_id": 1871,
+    "athlete_id": 8327859,
+    "meet_id": 20321,
+    "distance": "8k",
+    "mark": 1697.0,
+    "date": "2022-10-15",
+    "place": 311
   },
   {
-    "result_id": 1921,
-    "athlete_id": 8262359,
-    "meet_id": 27041,
-    "distance": "6k",
-    "mark": 1463.4,
-    "date": "2025-11-15",
-    "place": 71
+    "result_id": 1872,
+    "athlete_id": 8327859,
+    "meet_id": 21072,
+    "distance": "8k",
+    "mark": 1678.0,
+    "date": "2022-10-29",
+    "place": 62
   },
   {
-    "result_id": 1922,
-    "athlete_id": 8262360,
-    "meet_id": 20338,
-    "distance": "3k",
-    "mark": 765.4,
-    "date": "2022-09-01",
+    "result_id": 1873,
+    "athlete_id": 8327859,
+    "meet_id": 22407,
+    "distance": "4k",
+    "mark": 806.5,
+    "date": "2023-09-01",
+    "place": 32
+  },
+  {
+    "result_id": 1874,
+    "athlete_id": 8327859,
+    "meet_id": 21431,
+    "distance": "8k",
+    "mark": 1783.0,
+    "date": "2023-09-16",
     "place": 31
   },
   {
-    "result_id": 1923,
-    "athlete_id": 8262360,
-    "meet_id": 19328,
-    "distance": "5k",
-    "mark": 1283.3,
-    "date": "2022-09-10",
-    "place": 63
-  },
-  {
-    "result_id": 1924,
-    "athlete_id": 8262360,
-    "meet_id": 20782,
-    "distance": "6k",
-    "mark": 1658.3,
-    "date": "2022-10-01",
-    "place": 88
-  },
-  {
-    "result_id": 1925,
-    "athlete_id": 8262360,
-    "meet_id": 19969,
-    "distance": "6k",
-    "mark": 1564.0,
-    "date": "2022-10-08",
-    "place": 75
-  },
-  {
-    "result_id": 1926,
-    "athlete_id": 8262360,
-    "meet_id": 22407,
-    "distance": "3k",
-    "mark": 751.6,
-    "date": "2023-09-01",
-    "place": 37
-  },
-  {
-    "result_id": 1927,
-    "athlete_id": 8262360,
-    "meet_id": 21431,
-    "distance": "6k",
-    "mark": 1659.5,
-    "date": "2023-09-16",
-    "place": 21
-  },
-  {
-    "result_id": 1928,
-    "athlete_id": 8262360,
+    "result_id": 1875,
+    "athlete_id": 8327859,
     "meet_id": 21612,
-    "distance": "6k",
-    "mark": 1547.2,
+    "distance": "8k",
+    "mark": 1720.2,
     "date": "2023-10-07",
-    "place": 245
+    "place": 277
   },
   {
-    "result_id": 1929,
-    "athlete_id": 8262360,
+    "result_id": 1876,
+    "athlete_id": 8327859,
     "meet_id": 22199,
-    "distance": "6k",
-    "mark": 1491.8,
+    "distance": "8k",
+    "mark": 1647.3,
     "date": "2023-10-14",
-    "place": 135
+    "place": 177
   },
   {
-    "result_id": 1930,
-    "athlete_id": 8262360,
+    "result_id": 1877,
+    "athlete_id": 8327859,
     "meet_id": 23047,
-    "distance": "6k",
-    "mark": 1592.0,
+    "distance": "8k",
+    "mark": 1818.3,
     "date": "2023-10-28",
-    "place": 34
+    "place": 73
   },
   {
-    "result_id": 1931,
-    "athlete_id": 8262360,
-    "meet_id": 22992,
-    "distance": "6k",
-    "mark": 1479.3,
-    "date": "2023-11-11",
+    "result_id": 1878,
+    "athlete_id": 8327859,
+    "meet_id": 24071,
+    "distance": "4k",
+    "mark": 795.9,
+    "date": "2024-08-30",
+    "place": 27
+  },
+  {
+    "result_id": 1879,
+    "athlete_id": 8327859,
+    "meet_id": 23702,
+    "distance": "8k",
+    "mark": 1615.2,
+    "date": "2024-09-14",
+    "place": 35
+  },
+  {
+    "result_id": 1880,
+    "athlete_id": 8327859,
+    "meet_id": 23963,
+    "distance": "8k",
+    "mark": 1679.9,
+    "date": "2024-10-19",
+    "place": 178
+  },
+  {
+    "result_id": 1881,
+    "athlete_id": 8327859,
+    "meet_id": 24628,
+    "distance": "8k",
+    "mark": 1747.4,
+    "date": "2024-11-02",
+    "place": 67
+  },
+  {
+    "result_id": 1882,
+    "athlete_id": 8327859,
+    "meet_id": 25788,
+    "distance": "5k",
+    "mark": 1027.9,
+    "date": "2025-09-06",
+    "place": 6
+  },
+  {
+    "result_id": 1883,
+    "athlete_id": 8327859,
+    "meet_id": 25420,
+    "distance": "8k",
+    "mark": 1689.1,
+    "date": "2025-09-20",
+    "place": 22
+  },
+  {
+    "result_id": 1884,
+    "athlete_id": 8327859,
+    "meet_id": 25839,
+    "distance": "8k",
+    "mark": 1574.1,
+    "date": "2025-09-27",
     "place": 66
   },
   {
-    "result_id": 1932,
-    "athlete_id": 8262360,
-    "meet_id": 24071,
-    "distance": "3k",
-    "mark": 754.4,
-    "date": "2024-08-30",
-    "place": 41
+    "result_id": 1885,
+    "athlete_id": 8327859,
+    "meet_id": 25809,
+    "distance": "8k",
+    "mark": 1620.2,
+    "date": "2025-10-11",
+    "place": 15
   },
   {
-    "result_id": 1933,
-    "athlete_id": 8262360,
-    "meet_id": 23702,
-    "distance": "6k",
-    "mark": 1577.2,
-    "date": "2024-09-14",
-    "place": 76
+    "result_id": 1886,
+    "athlete_id": 8327859,
+    "meet_id": 26353,
+    "distance": "8k",
+    "mark": 1577.9,
+    "date": "2025-10-18",
+    "place": 83
   },
   {
-    "result_id": 1934,
-    "athlete_id": 8262360,
-    "meet_id": 24420,
-    "distance": "6k",
-    "mark": 1609.6,
-    "date": "2024-09-28",
-    "place": 25
+    "result_id": 1887,
+    "athlete_id": 8327859,
+    "meet_id": 26485,
+    "distance": "8k",
+    "mark": 1611.5,
+    "date": "2025-11-01",
+    "place": 19
   },
   {
-    "result_id": 1935,
-    "athlete_id": 8262360,
-    "meet_id": 24390,
-    "distance": "6k",
-    "mark": 1581.5,
-    "date": "2024-10-05",
-    "place": 349
+    "result_id": 1888,
+    "athlete_id": 8327859,
+    "meet_id": 27041,
+    "distance": "8k",
+    "mark": 1550.4,
+    "date": "2025-11-15",
+    "place": 28
   },
   {
-    "result_id": 1936,
-    "athlete_id": 8262360,
-    "meet_id": 23963,
-    "distance": "6k",
-    "mark": 1506.3,
-    "date": "2024-10-19",
-    "place": 148
-  },
-  {
-    "result_id": 1937,
-    "athlete_id": 8262360,
-    "meet_id": 24628,
-    "distance": "6k",
-    "mark": 1549.0,
-    "date": "2024-11-02",
-    "place": 46
-  },
-  {
-    "result_id": 1938,
-    "athlete_id": 8262360,
-    "meet_id": 25059,
-    "distance": "6k",
-    "mark": 1525.3,
-    "date": "2024-11-16",
-    "place": 91
-  },
-  {
-    "result_id": 1939,
-    "athlete_id": 8262361,
+    "result_id": 1889,
+    "athlete_id": 8327880,
     "meet_id": 22407,
     "distance": "3k",
     "mark": 840.8,
@@ -17451,8 +17001,8 @@
     "place": 52
   },
   {
-    "result_id": 1940,
-    "athlete_id": 8262361,
+    "result_id": 1890,
+    "athlete_id": 8327880,
     "meet_id": 21431,
     "distance": "6k",
     "mark": 1817.4,
@@ -17460,8 +17010,8 @@
     "place": 48
   },
   {
-    "result_id": 1941,
-    "athlete_id": 8262361,
+    "result_id": 1891,
+    "athlete_id": 8327880,
     "meet_id": 21612,
     "distance": "6k",
     "mark": 1740.9,
@@ -17469,8 +17019,8 @@
     "place": 337
   },
   {
-    "result_id": 1942,
-    "athlete_id": 8262361,
+    "result_id": 1892,
+    "athlete_id": 8327880,
     "meet_id": 22199,
     "distance": "6k",
     "mark": 1656.5,
@@ -17478,8 +17028,224 @@
     "place": 215
   },
   {
-    "result_id": 1943,
-    "athlete_id": 8262362,
+    "result_id": 1893,
+    "athlete_id": 8327881,
+    "meet_id": 24390,
+    "distance": "6k",
+    "mark": 1727.0,
+    "date": "2024-10-05",
+    "place": 444
+  },
+  {
+    "result_id": 1894,
+    "athlete_id": 8327881,
+    "meet_id": 23963,
+    "distance": "6k",
+    "mark": 1711.7,
+    "date": "2024-10-19",
+    "place": 236
+  },
+  {
+    "result_id": 1895,
+    "athlete_id": 8327881,
+    "meet_id": 24628,
+    "distance": "6k",
+    "mark": 1748.9,
+    "date": "2024-11-02",
+    "place": 106
+  },
+  {
+    "result_id": 1896,
+    "athlete_id": 8327884,
+    "meet_id": 20338,
+    "distance": "3k",
+    "mark": 774.5,
+    "date": "2022-09-01",
+    "place": 32
+  },
+  {
+    "result_id": 1897,
+    "athlete_id": 8327884,
+    "meet_id": 19328,
+    "distance": "5k",
+    "mark": 1292.9,
+    "date": "2022-09-10",
+    "place": 70
+  },
+  {
+    "result_id": 1898,
+    "athlete_id": 8327884,
+    "meet_id": 20782,
+    "distance": "6k",
+    "mark": 1627.0,
+    "date": "2022-10-01",
+    "place": 79
+  },
+  {
+    "result_id": 1899,
+    "athlete_id": 8327884,
+    "meet_id": 19969,
+    "distance": "6k",
+    "mark": 1557.5,
+    "date": "2022-10-08",
+    "place": 72
+  },
+  {
+    "result_id": 1900,
+    "athlete_id": 8327884,
+    "meet_id": 21072,
+    "distance": "6k",
+    "mark": 1521.5,
+    "date": "2022-10-29",
+    "place": 53
+  },
+  {
+    "result_id": 1901,
+    "athlete_id": 8327884,
+    "meet_id": 21227,
+    "distance": "6k",
+    "mark": 1570.0,
+    "date": "2022-11-12",
+    "place": 72
+  },
+  {
+    "result_id": 1902,
+    "athlete_id": 8327884,
+    "meet_id": 22407,
+    "distance": "3k",
+    "mark": 785.4,
+    "date": "2023-09-01",
+    "place": 40
+  },
+  {
+    "result_id": 1903,
+    "athlete_id": 8327884,
+    "meet_id": 21612,
+    "distance": "6k",
+    "mark": 1625.8,
+    "date": "2023-10-07",
+    "place": 303
+  },
+  {
+    "result_id": 1904,
+    "athlete_id": 8327884,
+    "meet_id": 22199,
+    "distance": "6k",
+    "mark": 1519.0,
+    "date": "2023-10-14",
+    "place": 159
+  },
+  {
+    "result_id": 1905,
+    "athlete_id": 8327884,
+    "meet_id": 23047,
+    "distance": "6k",
+    "mark": 1786.3,
+    "date": "2023-10-28",
+    "place": 89
+  },
+  {
+    "result_id": 1906,
+    "athlete_id": 8327884,
+    "meet_id": 22992,
+    "distance": "6k",
+    "mark": 1524.0,
+    "date": "2023-11-11",
+    "place": 87
+  },
+  {
+    "result_id": 1907,
+    "athlete_id": 8327884,
+    "meet_id": 24071,
+    "distance": "3k",
+    "mark": 796.7,
+    "date": "2024-08-30",
+    "place": 53
+  },
+  {
+    "result_id": 1908,
+    "athlete_id": 8327884,
+    "meet_id": 24420,
+    "distance": "6k",
+    "mark": 1684.5,
+    "date": "2024-09-28",
+    "place": 48
+  },
+  {
+    "result_id": 1909,
+    "athlete_id": 8327884,
+    "meet_id": 23963,
+    "distance": "6k",
+    "mark": 1590.7,
+    "date": "2024-10-19",
+    "place": 202
+  },
+  {
+    "result_id": 1910,
+    "athlete_id": 8327884,
+    "meet_id": 24628,
+    "distance": "6k",
+    "mark": 1584.4,
+    "date": "2024-11-02",
+    "place": 56
+  },
+  {
+    "result_id": 1911,
+    "athlete_id": 8327884,
+    "meet_id": 25788,
+    "distance": "5k",
+    "mark": 1426.1,
+    "date": "2025-09-06",
+    "place": 26
+  },
+  {
+    "result_id": 1912,
+    "athlete_id": 8327884,
+    "meet_id": 25420,
+    "distance": "6k",
+    "mark": 1655.2,
+    "date": "2025-09-20",
+    "place": 44
+  },
+  {
+    "result_id": 1913,
+    "athlete_id": 8327884,
+    "meet_id": 25839,
+    "distance": "6k",
+    "mark": 1537.2,
+    "date": "2025-09-27",
+    "place": 149
+  },
+  {
+    "result_id": 1914,
+    "athlete_id": 8327884,
+    "meet_id": 26353,
+    "distance": "6k",
+    "mark": 1531.7,
+    "date": "2025-10-18",
+    "place": 209
+  },
+  {
+    "result_id": 1915,
+    "athlete_id": 8327884,
+    "meet_id": 26485,
+    "distance": "6k",
+    "mark": 1561.1,
+    "date": "2025-11-01",
+    "place": 57
+  },
+  {
+    "result_id": 1916,
+    "athlete_id": 8327884,
+    "meet_id": 27041,
+    "distance": "6k",
+    "mark": 1463.4,
+    "date": "2025-11-15",
+    "place": 71
+  },
+  {
+    "result_id": 1917,
+    "athlete_id": 8327885,
     "meet_id": 25839,
     "distance": "6k",
     "mark": 1561.8,
@@ -17487,8 +17253,8 @@
     "place": 153
   },
   {
-    "result_id": 1944,
-    "athlete_id": 8262362,
+    "result_id": 1918,
+    "athlete_id": 8327885,
     "meet_id": 26353,
     "distance": "6k",
     "mark": 1531.1,
@@ -17496,8 +17262,8 @@
     "place": 208
   },
   {
-    "result_id": 1945,
-    "athlete_id": 8262362,
+    "result_id": 1919,
+    "athlete_id": 8327885,
     "meet_id": 26485,
     "distance": "6k",
     "mark": 1553.5,
@@ -17505,13 +17271,247 @@
     "place": 50
   },
   {
-    "result_id": 1946,
-    "athlete_id": 8262362,
+    "result_id": 1920,
+    "athlete_id": 8327885,
     "meet_id": 27041,
     "distance": "6k",
     "mark": 1491.2,
     "date": "2025-11-15",
     "place": 86
+  },
+  {
+    "result_id": 1921,
+    "athlete_id": 8327886,
+    "meet_id": 20338,
+    "distance": "3k",
+    "mark": 826.5,
+    "date": "2022-09-01",
+    "place": 47
+  },
+  {
+    "result_id": 1922,
+    "athlete_id": 8327886,
+    "meet_id": 19969,
+    "distance": "6k",
+    "mark": 1700.6,
+    "date": "2022-10-08",
+    "place": 124
+  },
+  {
+    "result_id": 1923,
+    "athlete_id": 8327886,
+    "meet_id": 21072,
+    "distance": "6k",
+    "mark": 1715.1,
+    "date": "2022-10-29",
+    "place": 107
+  },
+  {
+    "result_id": 1924,
+    "athlete_id": 8327886,
+    "meet_id": 21227,
+    "distance": "6k",
+    "mark": 1741.5,
+    "date": "2022-11-12",
+    "place": 118
+  },
+  {
+    "result_id": 1925,
+    "athlete_id": 8327886,
+    "meet_id": 22407,
+    "distance": "3k",
+    "mark": 838.8,
+    "date": "2023-09-01",
+    "place": 51
+  },
+  {
+    "result_id": 1926,
+    "athlete_id": 8327886,
+    "meet_id": 21431,
+    "distance": "6k",
+    "mark": 2024.0,
+    "date": "2023-09-16",
+    "place": 70
+  },
+  {
+    "result_id": 1927,
+    "athlete_id": 8327886,
+    "meet_id": 21612,
+    "distance": "6k",
+    "mark": 1837.7,
+    "date": "2023-10-07",
+    "place": 350
+  },
+  {
+    "result_id": 1928,
+    "athlete_id": 8327886,
+    "meet_id": 22199,
+    "distance": "6k",
+    "mark": 1733.5,
+    "date": "2023-10-14",
+    "place": 233
+  },
+  {
+    "result_id": 1929,
+    "athlete_id": 8327886,
+    "meet_id": 23047,
+    "distance": "6k",
+    "mark": 1935.9,
+    "date": "2023-10-28",
+    "place": 106
+  },
+  {
+    "result_id": 1930,
+    "athlete_id": 8327888,
+    "meet_id": 20338,
+    "distance": "3k",
+    "mark": 765.4,
+    "date": "2022-09-01",
+    "place": 31
+  },
+  {
+    "result_id": 1931,
+    "athlete_id": 8327888,
+    "meet_id": 19328,
+    "distance": "5k",
+    "mark": 1283.3,
+    "date": "2022-09-10",
+    "place": 63
+  },
+  {
+    "result_id": 1932,
+    "athlete_id": 8327888,
+    "meet_id": 20782,
+    "distance": "6k",
+    "mark": 1658.3,
+    "date": "2022-10-01",
+    "place": 88
+  },
+  {
+    "result_id": 1933,
+    "athlete_id": 8327888,
+    "meet_id": 19969,
+    "distance": "6k",
+    "mark": 1564.0,
+    "date": "2022-10-08",
+    "place": 75
+  },
+  {
+    "result_id": 1934,
+    "athlete_id": 8327888,
+    "meet_id": 22407,
+    "distance": "3k",
+    "mark": 751.6,
+    "date": "2023-09-01",
+    "place": 37
+  },
+  {
+    "result_id": 1935,
+    "athlete_id": 8327888,
+    "meet_id": 21431,
+    "distance": "6k",
+    "mark": 1659.5,
+    "date": "2023-09-16",
+    "place": 21
+  },
+  {
+    "result_id": 1936,
+    "athlete_id": 8327888,
+    "meet_id": 21612,
+    "distance": "6k",
+    "mark": 1547.2,
+    "date": "2023-10-07",
+    "place": 245
+  },
+  {
+    "result_id": 1937,
+    "athlete_id": 8327888,
+    "meet_id": 22199,
+    "distance": "6k",
+    "mark": 1491.8,
+    "date": "2023-10-14",
+    "place": 135
+  },
+  {
+    "result_id": 1938,
+    "athlete_id": 8327888,
+    "meet_id": 23047,
+    "distance": "6k",
+    "mark": 1592.0,
+    "date": "2023-10-28",
+    "place": 34
+  },
+  {
+    "result_id": 1939,
+    "athlete_id": 8327888,
+    "meet_id": 22992,
+    "distance": "6k",
+    "mark": 1479.3,
+    "date": "2023-11-11",
+    "place": 66
+  },
+  {
+    "result_id": 1940,
+    "athlete_id": 8327888,
+    "meet_id": 24071,
+    "distance": "3k",
+    "mark": 754.4,
+    "date": "2024-08-30",
+    "place": 41
+  },
+  {
+    "result_id": 1941,
+    "athlete_id": 8327888,
+    "meet_id": 23702,
+    "distance": "6k",
+    "mark": 1577.2,
+    "date": "2024-09-14",
+    "place": 76
+  },
+  {
+    "result_id": 1942,
+    "athlete_id": 8327888,
+    "meet_id": 24420,
+    "distance": "6k",
+    "mark": 1609.6,
+    "date": "2024-09-28",
+    "place": 25
+  },
+  {
+    "result_id": 1943,
+    "athlete_id": 8327888,
+    "meet_id": 24390,
+    "distance": "6k",
+    "mark": 1581.5,
+    "date": "2024-10-05",
+    "place": 349
+  },
+  {
+    "result_id": 1944,
+    "athlete_id": 8327888,
+    "meet_id": 23963,
+    "distance": "6k",
+    "mark": 1506.3,
+    "date": "2024-10-19",
+    "place": 148
+  },
+  {
+    "result_id": 1945,
+    "athlete_id": 8327888,
+    "meet_id": 24628,
+    "distance": "6k",
+    "mark": 1549.0,
+    "date": "2024-11-02",
+    "place": 46
+  },
+  {
+    "result_id": 1946,
+    "athlete_id": 8327888,
+    "meet_id": 25059,
+    "distance": "6k",
+    "mark": 1525.3,
+    "date": "2024-11-16",
+    "place": 91
   },
   {
     "result_id": 1947,
