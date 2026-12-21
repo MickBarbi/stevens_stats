@@ -8,10 +8,13 @@ import Place from "@/components/ui/Place";
 import PageHeader from "@/components/ui/PageHeader";
 import ShareButton from "@/components/ui/ShareButton";
 import JsonLd from "@/components/JsonLd";
+import AllTimeBadge from "@/components/AllTimeBadge";
+import XcHonorChip from "@/components/XcHonorChip";
 import { athletes, xcOnlyAthletes, xcResultRows, type XcMeet, type XcRace, type XcRunner } from "@/lib/data";
+import { xcRunsByResult, type XcRun } from "@/lib/xcHome";
 import { ordinal } from "@/lib/format";
 import { SITE_URL, TEAM_NAME } from "@/lib/site";
-import { formatXcTime, xcDistanceName, xcKm, xcRaceName } from "@/lib/xc";
+import { formatXcTime, xcDistanceName, xcGap, xcKm, xcRaceName } from "@/lib/xc";
 
 const longDate = (iso: string) =>
   new Date(iso + "T00:00:00").toLocaleDateString(undefined, {
@@ -106,7 +109,7 @@ const withArticle = (name: string) => `${/^(8|11|18)/.test(name) ? "an" : "a"} $
 /** A race is shown if Stevens was scored in it or someone finished it. */
 const ranIn = (race: XcRace) => race.stevens?.place != null || race.runners.some((u) => u.time != null);
 
-function Race({ race, meet }: { race: XcRace; meet: XcMeet }) {
+function Race({ race, meet, runs }: { race: XcRace; meet: XcMeet; runs: Map<number, XcRun> }) {
   const meetId = meet.meet_id;
   const name = raceName(race, meet);
   const st = race.stevens;
@@ -157,10 +160,11 @@ function Race({ race, meet }: { race: XcRace; meet: XcMeet }) {
                 ? rows.find((r) => r.athlete_id === u.athlete_id && Math.abs(r.mark - u.time!) < 0.05)
                 : undefined;
             const note = scoringNote(i, u, scored);
+            const run = res ? runs.get(res.result_id) : undefined;
             return (
               <li
                 key={`${u.tfrrs_id ?? u.name}-${i}`}
-                className={`flex flex-wrap items-baseline gap-x-2.5 gap-y-1 px-4 py-2.5 ${res?.is_pb ? "feed-pb" : ""}`}
+                className={`flex flex-wrap items-baseline gap-x-2.5 gap-y-1 px-4 py-2.5 ${run?.pb ? "feed-pb" : ""}`}
               >
                 {u.athlete_id != null && withPage.has(u.athlete_id) ? (
                   <Link href={`/athlete/${u.athlete_id}`} className="font-medium text-fg hover:text-link">
@@ -170,12 +174,25 @@ function Race({ race, meet }: { race: XcRace; meet: XcMeet }) {
                   <span className="font-medium text-fg">{u.name}</span>
                 )}
                 <Place place={u.place} />
+                {run?.honor && <XcHonorChip honor={run.honor} />}
                 {note && <span className="text-xs text-fg-subtle">{note}</span>}
                 <span className="ml-auto font-mono tabular-nums text-fg">
                   {u.time != null ? formatXcTime(u.time) : "DNF"}
                 </span>
-                {res?.is_pb && <Badge kind="pb" />}
-                {res && !res.is_pb && res.is_sb && <Badge kind="sb" />}
+                {run && (
+                  <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <AllTimeBadge rank={run.rank} pending={false} />
+                    {run.pb && <Badge kind="pb" />}
+                    {run.pb && run.pb_delta != null && run.pb_delta > 0 && (
+                      <span className="text-xs font-medium text-pb">−{xcGap(run.pb_delta)}</span>
+                    )}
+                    {!run.pb && run.sb && <Badge kind="sb" />}
+                    {!run.pb && run.cb && <Badge kind="cb" />}
+                    {!run.pb && run.cb_delta != null && (
+                      <span className="text-xs font-medium text-cb">−{xcGap(run.cb_delta)}</span>
+                    )}
+                  </span>
+                )}
               </li>
             );
           })}
@@ -187,6 +204,7 @@ function Race({ race, meet }: { race: XcRace; meet: XcMeet }) {
 }
 
 export default function XcMeetView({ meet }: { meet: XcMeet }) {
+  const runs = xcRunsByResult(meet);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SportsEvent",
@@ -226,9 +244,22 @@ export default function XcMeetView({ meet }: { meet: XcMeet }) {
           <ExternalLink className="h-3.5 w-3.5" aria-hidden />
         </a>
       </p>
+      {/* the badges, for fans who don't know them */}
+      <p className="-mt-5 mb-8 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-fg-muted">
+        <span className="inline-flex items-center gap-1.5">
+          <Badge kind="pb" /> Personal best at the distance
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <Badge kind="sb" /> Season best
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <Badge kind="cb" /> Course best: faster than their earlier runs here
+        </span>
+        <span className="text-fg-subtle">As of this race</span>
+      </p>
       <div className="space-y-10">
         {menFirst(meet.races.filter(ranIn)).map((r) => (
-          <Race key={`${r.sex}-${r.title}`} race={r} meet={meet} />
+          <Race key={`${r.sex}-${r.title}`} race={r} meet={meet} runs={runs} />
         ))}
       </div>
     </>

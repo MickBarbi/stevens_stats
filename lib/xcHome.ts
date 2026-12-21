@@ -50,7 +50,7 @@ const honorAt = (athleteId: number, meetId: number, place: number | null): strin
 };
 
 /** One Stevens runner's race, with its "at the time" PB/SB from the log. */
-type Run = XcLogRow & {
+export type XcRun = XcLogRow & {
   athlete_id: number;
   name: string;
   rank: number | null;
@@ -74,12 +74,12 @@ const courseBest = (id: number, r: XcLogRow): { cb: boolean; cb_delta: number | 
   };
 };
 
-const runsAt = (meets: XcMeet[]): Run[] => {
+const runsAt = (meets: XcMeet[]): XcRun[] => {
   const ids = new Set(meets.map((m) => m.meet_id));
   const athletes = new Set(
     meets.flatMap((m) => m.races.flatMap((r) => r.runners.map((u) => u.athlete_id))).filter((x) => x != null)
   ) as Set<number>;
-  const out: Run[] = [];
+  const out: XcRun[] = [];
   for (const id of athletes)
     for (const s of xcLogForAthlete(id))
       for (const r of s.rows)
@@ -94,6 +94,11 @@ const runsAt = (meets: XcMeet[]): Run[] => {
           });
   return out;
 };
+
+/** A meet's Stevens runs by result id, with the same "at the time" PB, SB,
+ *  CB, honor and all-time rank as the home page (the XC meet page). */
+export const xcRunsByResult = (meet: XcMeet): Map<number, XcRun> =>
+  new Map(runsAt([meet]).map((r) => [r.result_id, r]));
 
 // ---- Weekend recap -------------------------------------------------------------
 
@@ -143,7 +148,7 @@ const HONOR_SCORE: Record<string, number> = {
   "Third Team All-Conference": 2530,
 };
 
-const score = (r: Run): { kind: XcRecapStandout["kind"]; score: number } | null => {
+const score = (r: XcRun): { kind: XcRecapStandout["kind"]; score: number } | null => {
   const won = r.place === 1 && r.honor != null;
   const bonus = won ? (r.honor!.startsWith("NCAA") ? 5000 : 3500) : 0;
   if (r.rank === 1) return { kind: "sr", score: 4000 + bonus };

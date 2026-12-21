@@ -324,9 +324,12 @@ Left for you, not blocking Phase 2:
     plus SB and CB (course best: beat their earlier times on that course,
     with the gain; a first run there isn't one); under the time, their
     course best, or the PB when this run is the course best (owner);
-  - honor chips (`components/XcHonorChip.tsx`): gold fill for titles,
-    All-American, All-Region and 1st Team All-Conf, gold outline for 2nd
-    Team, plain for 3rd (silver/bronze already mean places);
+  - honor chips (`components/XcHonorChip.tsx`), all gold (owner: 3rd team
+    is an honor too): fill for titles, All-American, All-Region and 1st
+    Team All-Conf, a pale gold wash for 2nd Team, a gold outline for 3rd
+    (silver/bronze already mean places);
+  - the XC meet page uses the same chips, "at the time" (`xcRunsByResult`),
+    under a PB / SB / CB key;
   - next meet and the /meet schedule merge the XC schedule
     (`fullSchedule()`), tagged "Cross country"; the calendar feed
     (schedule.ics) is unchanged for now;

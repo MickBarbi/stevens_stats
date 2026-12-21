@@ -1,12 +1,13 @@
-/** A cross country honor as a chip. Titles, All-American, All-Region and
- *  First Team All-Conference are gold-filled; Second Team is gold-outlined;
- *  Third Team plain, so the three teams read apart without medal colours
- *  (silver and bronze already mean 2nd and 3rd place). */
+/** A cross country honor as a chip, all in gold so every one reads as an
+ *  honor: titles, All-American, All-Region and First Team All-Conference
+ *  filled; Second Team a pale gold wash; Third Team gold-outlined. The three
+ *  teams read apart without medal colours (silver and bronze already mean
+ *  2nd and 3rd place). */
 export default function XcHonorChip({ honor }: { honor: string }) {
   const tier = /^Second Team/.test(honor)
-    ? "border-gold-edge text-fg"
+    ? "border-gold-edge bg-gold/30 text-fg"
     : /^Third Team/.test(honor)
-      ? "border-border text-fg-muted"
+      ? "border-gold-edge text-fg"
       : "border-gold-edge bg-gold text-gold-fg";
   // "First Team All-Conference" -> "1st Team All-Conf" (the full name on hover)
   const short = honor
