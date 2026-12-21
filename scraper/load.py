@@ -8,7 +8,8 @@ Reads   data/roster_raw.csv        (from roster.py)
 
 Writes  ../data/athletes.json       what the static site imports at build time
         ../data/events.json
-        ../data/performances.json
+        ../data/performances.json   (track)
+        ../data/xc_results.json     (cross country: season "x" rows of the cache)
         (../data/qualifying_standards.json and ../data/blog_posts.json are
          hand-maintained; created empty here only if missing)
 
@@ -195,6 +196,8 @@ def load_athletes(roster_csv: pathlib.Path, aliases: dict[int, int]) -> list[dic
                 "year": class_year_to_int(row.get("class_year")),
                 "sex": (row.get("sex") or "").strip()[:1] or None,
                 "active": active,
+                # only ever on an XC roster (roster.py); see mark_xc_only()
+                "xc_roster_only": (row.get("sport") or "").strip() == "xc",
             }
             cur = merged.get(cid)
             if cur is None:
@@ -202,8 +205,10 @@ def load_athletes(roster_csv: pathlib.Path, aliases: dict[int, int]) -> list[dic
             else:
                 # fold a duplicate profile in: keep the senior-most row, OR active
                 cur["active"] = cur["active"] or rec["active"]
+                cur["xc_roster_only"] = cur["xc_roster_only"] and rec["xc_roster_only"]
                 if rec["year"] > cur["year"]:
                     rec["active"] = cur["active"]
+                    rec["xc_roster_only"] = cur["xc_roster_only"]
                     merged[cid] = rec
     return list(merged.values())
 
@@ -274,10 +279,19 @@ def load_performances(
                 dropped_unknown += 1
                 dropped_ids.add(athlete_id)
                 continue
-            event_id = int(r["event_id"])
-            mark = Decimal(r["mark"]).quantize(_CENTS)
             season = r["season"].strip()[:1]
-            if meet_seasons:
+            distance = (r.get("distance") or "").strip() or None
+            if season == "x":
+                # Cross country: no event id; the race label stands in for it.
+                # (meet_seasons.csv is track only: XC meet ids are their own
+                # numbering, so a track meet's id can match an XC one.)
+                if not distance:
+                    continue
+                event_id = None
+            else:
+                event_id = int(r["event_id"])
+            mark = Decimal(r["mark"]).quantize(_CENTS)
+            if meet_seasons and season != "x":
                 m = _MEET_ID.search(r.get("result_link") or "")
                 fixed = meet_seasons.get(m.group(1)) if m else None
                 if fixed and fixed != season:
@@ -289,7 +303,7 @@ def load_performances(
                 dropped_window += 1
                 dropped_window_ids.add(athlete_id)
                 continue
-            key = (athlete_id, event_id, mark_key(mark), season, d)
+            key = (athlete_id, event_id or distance, mark_key(mark), season, d)
             if key in seen:
                 continue
             seen.add(key)
@@ -303,6 +317,8 @@ def load_performances(
                 "place": int(r["place"]) if (r.get("place") or "").strip() else None,
                 "round": (r.get("round") or "").strip() or None,
             }
+            if season == "x":
+                row["distance"] = distance
             for flag in _FLAGS:
                 row[flag] = False
             rows.append(row)
@@ -324,6 +340,58 @@ def load_performances(
             f"athlete(s) dropped — outside their Stevens window (results_from/through)."
         )
     return rows
+
+
+def split_xc(performances: list[dict]) -> tuple[list[dict], list[dict]]:
+    """(track rows, cross country rows) from load_performances()."""
+    track = [p for p in performances if p["season"] != "x"]
+    xc = [p for p in performances if p["season"] == "x"]
+    return track, xc
+
+
+def mark_xc_only(athletes: list[dict], track: list[dict], xc: list[dict]) -> list[dict]:
+    """Flag the athletes who only run cross country, and drop the empty ones.
+
+    An athlete only ever seen on an XC roster with no track results gets
+    `xc_only: True`. If they have no XC results either they're one of the
+    placeholder ids TFRRS made at re-registration (most of the 2018 batch)
+    and are left out entirely. Everyone else is untouched.
+    """
+    with_track = {p["athlete_id"] for p in track}
+    with_xc = {p["athlete_id"] for p in xc}
+    out = []
+    dropped = 0
+    for a in athletes:
+        a = dict(a)
+        roster_only = a.pop("xc_roster_only", False)
+        if roster_only and a["athlete_id"] not in with_track:
+            if a["athlete_id"] not in with_xc:
+                dropped += 1
+                continue
+            a["xc_only"] = True
+        out.append(a)
+    if dropped:
+        print(f"  {dropped} XC roster id(s) with no results at all left out (placeholders)")
+    return out
+
+
+def xc_result_rows(xc: list[dict]) -> list[dict]:
+    """Cross country rows as written to data/xc_results.json, with stable ids."""
+    out = []
+    for p in xc:
+        m = _MEET_ID.search(p["result_link"] or "")
+        out.append({
+            "athlete_id": p["athlete_id"],
+            "meet_id": int(m.group(1)) if m else None,
+            "distance": p["distance"],
+            "mark": float(p["mark"]),
+            "date": p["date"],
+            "place": p["place"],
+        })
+    out.sort(key=lambda r: (r["athlete_id"], r["date"], r["meet_id"] or 0, r["mark"]))
+    for i, r in enumerate(out, start=1):
+        r["result_id"] = i
+    return [{"result_id": r.pop("result_id"), **r} for r in out]
 
 
 def assign_ids(rows: list[dict]) -> None:
@@ -550,6 +618,8 @@ def _merge_athletes(
         base["athlete_id"] = athlete_id
         for field in _SCRAPED_ATHLETE_FIELDS:
             base[field] = a[field]
+        if a.get("xc_only"):
+            base["xc_only"] = True
         if base.get("year_override") is not None:
             base["year"] = base["year_override"]
         if base.get("active_override") is not None:
@@ -572,7 +642,8 @@ def _merge_athletes(
     return out
 
 
-def write_site_json(site_dir: pathlib.Path, athletes, events, performances, aliases) -> None:
+def write_site_json(site_dir: pathlib.Path, athletes, events, performances, aliases,
+                    xc_results: list[dict] | None = None) -> None:
     site_dir.mkdir(parents=True, exist_ok=True)
 
     merged = _merge_athletes(athletes, site_dir / "athletes.json", aliases)
@@ -604,6 +675,9 @@ def write_site_json(site_dir: pathlib.Path, athletes, events, performances, alia
         }
         for p in performances
     ])
+
+    if xc_results is not None:
+        _dump_json(site_dir / "xc_results.json", xc_results)
 
     # Human-maintained files: only create them if they don't exist yet.
     for name in ("qualifying_standards.json", "blog_posts.json"):
@@ -761,10 +835,12 @@ def main(argv: list[str] | None = None) -> int:
 
     athletes = load_athletes(args.data_dir / "roster_raw.csv", aliases)
     known = {a["athlete_id"] for a in athletes}
-    performances = load_performances(
+    performances, xc = split_xc(load_performances(
         args.data_dir / "performances_raw.csv", known, aliases, windows, owners,
         load_meet_seasons(MEET_SEASONS_CSV),
-    )
+    ))
+    athletes = mark_xc_only(athletes, performances, xc)
+    xc_results = xc_result_rows(xc)
     n_list = add_list_marks(performances, load_list_marks(LIST_MARKS_CSV), known, aliases,
                             args.site_dir / "top10.json")
     if n_list:
@@ -774,12 +850,13 @@ def main(argv: list[str] | None = None) -> int:
     events = tfrrs.EVENT_ROWS
 
     print(f"athletes={len(athletes)}  events={len(events)}  "
-          f"performances={len(performances)}  athlete-event groups={n_groups}")
+          f"performances={len(performances)}  athlete-event groups={n_groups}  "
+          f"xc results={len(xc_results)} ({sum(1 for a in athletes if a.get('xc_only'))} XC-only athletes)")
 
     write_csvs(args.data_dir, athletes, events, performances)
 
     if not args.no_site_json:
-        write_site_json(args.site_dir, athletes, events, performances, aliases)
+        write_site_json(args.site_dir, athletes, events, performances, aliases, xc_results)
 
     if args.push:
         print("pushing to SQL Server ...")

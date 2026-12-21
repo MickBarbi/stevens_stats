@@ -29,6 +29,8 @@ export type Athlete = {
   // former athletes only, hand-set in athletes.json:
   // "graduated" | "left" | "transferred" | null
   status: string | null;
+  // runs cross country only (no track results); set by scraper/load.py
+  xc_only?: boolean;
 };
 
 export type EventInfo = {
@@ -115,10 +117,14 @@ export type NotableAlumnus = {
 
 // `sex` is stored "M"/"F" but every comparison (filters, top10.json,
 // qualifying_standards.json, the dropdowns) uses "m"/"f" — normalise on load.
-export const athletes = (athletesJson as unknown as Athlete[]).map((a) => ({
-  ...a,
-  sex: a.sex ? a.sex.toLowerCase() : null,
-}));
+// Cross-country-only athletes stay off the site until the XC pages exist
+// (docs/XC_PLAN.md, Phase 3).
+export const athletes = (athletesJson as unknown as Athlete[])
+  .filter((a) => !a.xc_only)
+  .map((a) => ({
+    ...a,
+    sex: a.sex ? a.sex.toLowerCase() : null,
+  }));
 export const events = eventsJson as unknown as EventInfo[];
 export const performances = performancesJson as unknown as Performance[];
 

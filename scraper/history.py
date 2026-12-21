@@ -18,8 +18,10 @@ Default is active-only because graduated athletes don't compete any more, so
 re-fetching a few hundred alumni every week is wasted work. Run `--all` after a
 season ends (or `--stale`), and `--missing` while backfilling old rosters.
 
-Output columns: athlete_id, event_id, mark, season, date, result_link, place, round
-(place and round are blank in caches written before places were read).
+Output columns: athlete_id, event_id, mark, season, date, result_link, place, round,
+distance (place and round are blank in caches written before places were read).
+Cross country rows have season "x", a blank event_id and the race label in
+`distance` ("8k", "6k", ...); track rows have a blank distance.
 Also writes data/scrape_state.json  {athlete_id: {last_scraped, n}}.
 
 `load.py` turns the CSV into the site JSON and recomputes every best-flag from
@@ -39,7 +41,8 @@ from datetime import date, timedelta
 import tfrrs
 
 DATA_DIR = pathlib.Path(__file__).resolve().parent / "data"
-COLUMNS = ["athlete_id", "event_id", "mark", "season", "date", "result_link", "place", "round"]
+COLUMNS = ["athlete_id", "event_id", "mark", "season", "date", "result_link", "place", "round",
+           "distance"]
 FLUSH_EVERY = 25
 SITE_ATHLETES = pathlib.Path(__file__).resolve().parent.parent / "data" / "athletes.json"
 
@@ -211,13 +214,14 @@ def main(argv: list[str] | None = None) -> int:
         cache[athlete_id] = [
             {
                 "athlete_id": p.athlete_id,
-                "event_id": p.event_id,
+                "event_id": p.event_id if p.event_id is not None else "",
                 "mark": str(p.mark),
                 "season": p.season,
                 "date": p.date,
                 "result_link": p.result_link or "",
                 "place": p.place or "",
                 "round": p.round or "",
+                "distance": p.distance or "",
             }
             for p in perfs
         ]

@@ -11,7 +11,8 @@ already hold everything the cache would, so rebuild it from those:
 - roster_raw.csv      one row per athlete in athletes.json (`active` as published;
                       roster.py recomputes it from the live team pages anyway)
 - performances_raw.csv  every row of performances.json, minus the derived flags
-                      (load.py recomputes those)
+                      (load.py recomputes those), plus every cross country
+                      result in xc_results.json (season "x")
 
 Rows come out under canonical ids with transfer windows already applied, which
 is exactly what load.py would produce from them again, so a seed + load with no
@@ -51,11 +52,14 @@ def main(argv: list[str] | None = None) -> int:
 
     athletes = json.loads((SITE_DIR / "athletes.json").read_text("utf-8"))
     performances = json.loads((SITE_DIR / "performances.json").read_text("utf-8"))
+    xc_path = SITE_DIR / "xc_results.json"
+    xc_results = json.loads(xc_path.read_text("utf-8")) if xc_path.exists() else []
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     with roster_csv.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["athlete_id", "first_name", "last_name", "class_year", "sex", "active"])
+        w.writerow(["athlete_id", "first_name", "last_name", "class_year", "sex", "active",
+                    "sport"])
         for a in athletes:
             year = int(a.get("year") or 0)
             label = f"{_YEAR_LABEL.get(year, 'FR')}-{year}" if year else ""
@@ -66,9 +70,11 @@ def main(argv: list[str] | None = None) -> int:
                 label,
                 a.get("sex") or "",
                 1 if a.get("active") else 0,
+                "xc" if a.get("xc_only") else "",
             ])
 
-    cols = ["athlete_id", "event_id", "mark", "season", "date", "result_link", "place", "round"]
+    cols = ["athlete_id", "event_id", "mark", "season", "date", "result_link", "place", "round",
+            "distance"]
     with perf_csv.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
@@ -86,8 +92,22 @@ def main(argv: list[str] | None = None) -> int:
                 "round": p.get("round") or "",
             })
 
+        for x in xc_results:
+            w.writerow({
+                "athlete_id": x["athlete_id"],
+                "event_id": "",
+                "mark": repr(float(x["mark"])),
+                "season": "x",
+                "date": x["date"],
+                "result_link": f"https://www.tfrrs.org/results/xc/{x['meet_id']}/"
+                if x.get("meet_id") else "",
+                "place": x.get("place") or "",
+                "round": "",
+                "distance": x["distance"],
+            })
+
     print(f"seeded {len(athletes)} athletes -> {roster_csv}")
-    print(f"seeded {len(performances)} performances -> {perf_csv}")
+    print(f"seeded {len(performances)} performances + {len(xc_results)} XC results -> {perf_csv}")
     return 0
 
 

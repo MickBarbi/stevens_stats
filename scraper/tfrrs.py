@@ -331,13 +331,14 @@ def parse_roster(soup: BeautifulSoup, sex: str) -> list[RosterEntry]:
 @dataclass
 class Performance:
     athlete_id: int
-    event_id: int
+    event_id: int | None         # None for cross country (see `distance`)
     mark: Decimal
-    season: str                  # "i" / "o"
+    season: str                  # "i" / "o" / "x" (cross country)
     date: str                    # ISO YYYY-MM-DD
     result_link: str | None
     place: int | None = None     # finishing place, from the "Meet Results" tab
     round: str | None = None     # "F" (final), "P" (prelim), ... or None
+    distance: str | None = None  # XC only: TFRRS's race label, "8k", "6k", "8.001k"
 
 
 def _abs_link(href: str | None) -> str | None:
@@ -393,6 +394,12 @@ def parse_history(soup: BeautifulSoup, athlete_id: int) -> list[Performance]:
     with a link to the meet results. Relays and untracked events are skipped,
     as are DNF/DNS/FOUL/NH rows. Places come from the "Meet Results" tab
     (parse_places).
+
+    Cross country races are tables too, headed by a bare distance ("8k",
+    "6k", "8.001k") with no season tag, and their CSS class says "indoor".
+    What marks them is the result link, /results/xc/<meet>/. They come back
+    with season "x", event_id None and the label in `distance` (kept as
+    TFRRS writes it; the site decides how labels group into distances).
     """
     out: list[Performance] = []
     places = parse_places(soup)
@@ -408,10 +415,17 @@ def parse_history(soup: BeautifulSoup, athlete_id: int) -> list[Performance]:
         event_name = normalize_event_name(raw_name)
         if "Relay" in raw_name or " x " in raw_name.lower():
             continue
-        event_id = EVENT_IDS.get(event_name)
-        if event_id is None:
-            continue
-        season = "o" if event_name.endswith("(Outdoors)") else "i"
+        distance = None
+        if _is_xc_table(table):
+            distance = xc_distance_label(raw_name)
+            if distance is None:
+                continue
+            event_id, season = None, "x"
+        else:
+            event_id = EVENT_IDS.get(event_name)
+            if event_id is None:
+                continue
+            season = "o" if event_name.endswith("(Outdoors)") else "i"
 
         for row in rows[1:]:
             cells = row.find_all("td")
@@ -426,9 +440,30 @@ def parse_history(soup: BeautifulSoup, athlete_id: int) -> list[Performance]:
             link_tag = cells[0].find("a", href=True)
             link = _abs_link(link_tag["href"]) if link_tag else None
             place, rnd = places.get((link, mark), (None, None)) if link else (None, None)
-            out.append(Performance(athlete_id, event_id, mark, season, date, link, place, rnd))
+            out.append(Performance(athlete_id, event_id, mark, season, date, link, place, rnd,
+                                   distance))
 
     return out
+
+
+_XC_LINK = re.compile(r"/results/xc/\d+")
+_XC_LABEL = re.compile(r"^(\d+(?:\.\d+)?)\s*(k|km|mile|miles|mi|m)$", re.I)
+
+
+def _is_xc_table(table) -> bool:
+    """True when the table's results link to XC meets (/results/xc/...)."""
+    return any(_XC_LINK.search(a["href"]) for a in table.find_all("a", href=True))
+
+
+def xc_distance_label(raw: str) -> str | None:
+    """'8k Top↑' -> '8k';  '8.001k' -> '8.001k';  '4 Mile' -> '4mile'; junk -> None."""
+    name = _TOP_ANCHOR.sub("", _WS.sub(" ", raw.replace("↑", " ")).strip()).strip()
+    m = _XC_LABEL.match(name)
+    if not m:
+        return None
+    unit = m.group(2).lower()
+    unit = "k" if unit in ("k", "km") else ("m" if unit == "m" else "mile")
+    return f"{m.group(1)}{unit}"
 
 
 # ---------------------------------------------------------------------------
