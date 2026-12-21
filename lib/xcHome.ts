@@ -13,6 +13,7 @@ import {
   xcAthlete,
   xcLogForAthlete,
   xcMeets,
+  xcResultsForAthlete,
   type XcLogRow,
   type XcMeet,
 } from "./data";
@@ -49,7 +50,29 @@ const honorAt = (athleteId: number, meetId: number, place: number | null): strin
 };
 
 /** One Stevens runner's race, with its "at the time" PB/SB from the log. */
-type Run = XcLogRow & { athlete_id: number; name: string; rank: number | null; honor: string | null };
+type Run = XcLogRow & {
+  athlete_id: number;
+  name: string;
+  rank: number | null;
+  honor: string | null;
+  cb: boolean; // beat the runner's earlier times on this course at this distance
+  cb_delta: number | null; // by how much
+  cb_mark: number | null; // their best on this course at this distance, today
+};
+
+/** Course best at the time (a first run on a course isn't one: the PB badge
+ *  already marks a first race), and the best there today. */
+const courseBest = (id: number, r: XcLogRow): { cb: boolean; cb_delta: number | null; cb_mark: number | null } => {
+  if (!r.course) return { cb: false, cb_delta: null, cb_mark: null };
+  const there = xcResultsForAthlete(id).filter((x) => x.course === r.course && x.distance === r.distance);
+  const before = there.filter((x) => x.date < r.date).map((x) => x.mark);
+  const prev = before.length > 0 ? Math.min(...before) : null;
+  return {
+    cb: prev != null && r.mark < prev,
+    cb_delta: prev != null && r.mark < prev ? Math.round((prev - r.mark) * 10) / 10 : null,
+    cb_mark: Math.min(...there.map((x) => x.mark)),
+  };
+};
 
 const runsAt = (meets: XcMeet[]): Run[] => {
   const ids = new Set(meets.map((m) => m.meet_id));
@@ -67,6 +90,7 @@ const runsAt = (meets: XcMeet[]): Run[] => {
             name: nameOf(id),
             rank: listRank(id, r.result_id, r.distance),
             honor: r.champ ? honorAt(id, r.meet_id, r.place) : null,
+            ...courseBest(id, r),
           });
   return out;
 };
@@ -194,7 +218,7 @@ export const xcWeekendRecap = (limit = 5, upTo?: string): XcWeekendRecap | null 
     races,
     runners: new Set(runs.map((r) => r.athlete_id)).size,
     pbs: runs.filter((r) => r.pb).length,
-    sbs: runs.filter((r) => !r.pb && r.sb === "current").length,
+    sbs: runs.filter((r) => !r.pb && r.sb != null).length,
     records: runs.filter((r) => r.rank === 1).length,
     top10: runs.filter((r) => r.rank != null).length,
     honors: runs.filter((r) => r.honor).length,
@@ -214,9 +238,15 @@ export type XcFeedRow = {
   mark: number;
   place: number | null;
   rank: number | null;
+  honor: string | null; // "MAC Champion", "All-Region", "Second Team All-Conference"
   pb: boolean;
-  sb: boolean;
-  pb_mark: number | null; // the runner's PB at the distance, beside a slower run
+  pb_delta: number | null; // a PB's gain on the one before
+  sb: boolean; // not exclusive with cb: a PB covers both
+  cb: boolean;
+  cb_delta: number | null;
+  // under the time, the best to compare with: the course best, or the PB
+  // when this run is the course best
+  ref: { label: "Course best" | "PB"; mark: number } | null;
   link: string;
 };
 
@@ -258,9 +288,19 @@ export const xcLatestResults = (count = 2): XcFeedMeet[] =>
               mark: r!.mark,
               place: r!.place,
               rank: r!.rank,
+              honor: r!.honor,
               pb: !!r!.pb,
-              sb: !r!.pb && r!.sb === "current",
-              pb_mark: r!.off_pb != null ? r!.mark - r!.off_pb : null,
+              pb_delta: r!.pb && r!.pb_delta != null && r!.pb_delta > 0 ? r!.pb_delta : null,
+              sb: !r!.pb && r!.sb != null,
+              cb: !r!.pb && r!.cb,
+              cb_delta: !r!.pb && r!.cb ? r!.cb_delta : null,
+              ref: r!.pb
+                ? null
+                : r!.cb_mark != null && r!.cb_mark < r!.mark - 0.05
+                  ? { label: "Course best", mark: r!.cb_mark }
+                  : r!.off_pb != null
+                    ? { label: "PB", mark: r!.mark - r!.off_pb }
+                    : null,
               link: xcMeetUrl(m.meet_id),
             }));
           return {

@@ -5,6 +5,7 @@ import { formatMark, improvementLabel, markKind, ordinal } from "@/lib/format";
 import { xcIsLatest, xcWeekendRecap, type XcRecapStandout } from "@/lib/xcHome";
 import { formatXcTime, xcDistanceName, xcGap } from "@/lib/xc";
 import Place from "@/components/ui/Place";
+import XcHonorChip from "@/components/XcHonorChip";
 import { dateRange, recapLinks } from "@/lib/schedule";
 import Badge from "@/components/ui/Badge";
 import AllTimeBadge from "@/components/AllTimeBadge";
@@ -80,9 +81,6 @@ function Standout({ s }: { s: RecapStandout }) {
   );
 }
 
-const goldChip =
-  "inline-flex items-center whitespace-nowrap rounded-full border border-gold-edge bg-gold px-1.5 py-px text-2xs font-bold uppercase leading-none tracking-wide text-gold-fg";
-
 function XcStandout({ s }: { s: XcRecapStandout }) {
   return (
     <li className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
@@ -97,7 +95,7 @@ function XcStandout({ s }: { s: XcRecapStandout }) {
       </span>
       <span className="flex items-baseline gap-2">
         <Place place={s.place} />
-        {s.title && <span className={goldChip}>{s.title}</span>}
+        {s.title && <XcHonorChip honor={s.title} />}
         {s.rank != null && <AllTimeBadge rank={s.rank} pending={false} />}
         {s.pb_delta != null && (
           <>

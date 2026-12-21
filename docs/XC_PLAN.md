@@ -319,7 +319,14 @@ Left for you, not blocking Phase 2:
     top-10 > All-Region/Conference > PB (by %), and at a championship every
     finish (a lone national qualifier); Stevens Athletics recap links;
   - latest results: the two newest meets of either sport; an XC meet shows
-    each race's team place and its first 5 Stevens runners in finish order;
+    each race's team place and its first 5 Stevens runners in finish order,
+    with the recap's chips (place, honor, all-time rank, PB and its gain)
+    plus SB and CB (course best: beat their earlier times on that course,
+    with the gain; a first run there isn't one); under the time, their
+    course best, or the PB when this run is the course best (owner);
+  - honor chips (`components/XcHonorChip.tsx`): gold fill for titles,
+    All-American, All-Region and 1st Team All-Conf, gold outline for 2nd
+    Team, plain for 3rd (silver/bronze already mean places);
   - next meet and the /meet schedule merge the XC schedule
     (`fullSchedule()`), tagged "Cross country"; the calendar feed
     (schedule.ics) is unchanged for now;

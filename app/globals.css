@@ -39,6 +39,7 @@
   --color-link: var(--link);
   --color-pb: var(--pb);
   --color-sb: var(--sb);
+  --color-cb: var(--cb);
   --color-mac: var(--mac);
   --color-aartfc: var(--aartfc);
 
@@ -296,6 +297,7 @@
   --focus: #1749c4; /* keyboard focus ring */
   --pb: #137336; /* personal best (>=4.5:1 on every light surface) */
   --sb: #a64b07; /* season best     */
+  --cb: #6d3fb0; /* course best (cross country) */
   --mac: #c81e1e; /* MAC qualifying   */
   --aartfc: #1749c4; /* AARTFC qualifying */
 
@@ -334,6 +336,7 @@
   --focus: #7aa2f7;
   --pb: #4ade80;
   --sb: #fbbf24;
+  --cb: #c4a5f5;
   --mac: #f26d6d;
   --aartfc: #7aa2f7;
 

@@ -8,7 +8,8 @@ import Place from "@/components/ui/Place";
 import EmptyState from "@/components/ui/EmptyState";
 import RelayName from "@/components/ui/RelayName";
 import { xcLatestResults, type XcFeedMeet, type XcFeedRow } from "@/lib/xcHome";
-import { formatXcTime, xcDistanceName } from "@/lib/xc";
+import { formatXcTime, xcDistanceName, xcGap } from "@/lib/xc";
+import XcHonorChip from "@/components/XcHonorChip";
 
 // Each meet opens on its highlights: up to this many athletes, the most
 // notable first (the weekend recap's scoring: records, titles, top-10 marks,
@@ -130,10 +131,11 @@ function ResultRow({ r }: { r: FeedResult }) {
 
 /** A cross country runner, on the same grid as ResultRow. */
 function XcRow({ r }: { r: XcFeedRow }) {
-  const pbCtx =
-    !r.pb && r.pb_mark != null ? (
-      <span className="whitespace-nowrap text-xs text-fg-subtle">PB {formatXcTime(r.pb_mark)}</span>
-    ) : null;
+  const ref = r.ref ? (
+    <span className="whitespace-nowrap text-xs text-fg-subtle">
+      {r.ref.label} {formatXcTime(r.ref.mark)}
+    </span>
+  ) : null;
   return (
     <li
       className={`grid grid-cols-[minmax(0,1fr)_auto_auto] items-baseline gap-x-3 gap-y-0.5 border-b border-border px-4 py-2.5 last:border-0 @xl:col-span-full @xl:grid-cols-subgrid @xl:gap-x-4 @xl:gap-y-0 ${
@@ -154,14 +156,18 @@ function XcRow({ r }: { r: XcFeedRow }) {
           {formatXcTime(r.mark)}
         </a>
       </span>
-      <span className="col-span-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 @xl:col-span-1 @xl:flex-nowrap">
+      <span className="col-span-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 @xl:col-span-1">
         <Place place={r.place} />
+        {r.honor && <XcHonorChip honor={r.honor} />}
         <AllTimeBadge rank={r.rank} pending={false} />
         {r.pb && <Badge kind="pb" />}
+        {r.pb_delta != null && <span className="text-xs font-medium text-pb">−{xcGap(r.pb_delta)}</span>}
         {r.sb && <Badge kind="sb" />}
-        <span className="hidden @xl:inline">{pbCtx}</span>
+        {r.cb && <Badge kind="cb" />}
+        {r.cb_delta != null && <span className="text-xs font-medium text-cb">−{xcGap(r.cb_delta)}</span>}
+        <span className="hidden @xl:inline">{ref}</span>
       </span>
-      <span className="text-xs @xl:hidden">{pbCtx}</span>
+      <span className="text-xs @xl:hidden">{ref}</span>
     </li>
   );
 }

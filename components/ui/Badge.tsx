@@ -1,10 +1,11 @@
-export type BadgeKind = "pb" | "sb" | "sr" | "top10" | "mac" | "aartfc";
+export type BadgeKind = "pb" | "sb" | "cb" | "sr" | "top10" | "mac" | "aartfc";
 
 // A school record is the biggest thing a badge can say, so it's the one
 // filled badge (the rest are outlined) and spelled out.
 const CONFIG: Record<BadgeKind, { label: string; title: string; color: string }> = {
   pb: { label: "PB", title: "Personal best", color: "text-pb" },
   sb: { label: "SB", title: "Season best", color: "text-sb" },
+  cb: { label: "CB", title: "Course best: fastest on this course at this distance", color: "text-cb" },
   sr: { label: "School record", title: "School record", color: "border-brand bg-brand text-brand-fg" },
   top10: { label: "Top 10", title: "All-time top-10 mark", color: "text-brand-ink" },
   mac: { label: "MAC Q", title: "Meets the MAC qualifying standard", color: "text-mac" },
