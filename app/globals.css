@@ -176,6 +176,18 @@
   .data-table tbody tr.row-prior:hover > td {
     background: color-mix(in srgb, var(--fg) 10%, var(--bg));
   }
+  /* the same accents on a list (the XC course record cards) */
+  .board-list > li.row-current {
+    background: color-mix(in srgb, var(--brand) 11%, var(--bg));
+    box-shadow: inset 3px 0 0 var(--brand);
+  }
+  .board-list > li.row-current > :first-child {
+    font-weight: 600;
+  }
+  .board-list > li.row-prior {
+    background: color-mix(in srgb, var(--fg) 6%, var(--bg));
+    box-shadow: inset 3px 0 0 color-mix(in srgb, var(--fg) 35%, transparent);
+  }
 }
 
 /* the base of every place / PB / SB / rank chip (Badge, Place): one short

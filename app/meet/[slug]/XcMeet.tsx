@@ -11,7 +11,7 @@ import JsonLd from "@/components/JsonLd";
 import { athletes, xcOnlyAthletes, xcResultRows, type XcMeet, type XcRace, type XcRunner } from "@/lib/data";
 import { ordinal } from "@/lib/format";
 import { SITE_URL, TEAM_NAME } from "@/lib/site";
-import { formatXcTime, xcDistanceName, xcRaceName } from "@/lib/xc";
+import { formatXcTime, xcDistanceName, xcKm, xcRaceName } from "@/lib/xc";
 
 const longDate = (iso: string) =>
   new Date(iso + "T00:00:00").toLocaleDateString(undefined, {
@@ -93,6 +93,13 @@ const ranElsewhere = (u: XcRunner, race: XcRace, meet: XcMeet) =>
     (r) => r !== race && r.runners.some((x) => x.time != null && (x.tfrrs_id ?? x.name) === (u.tfrrs_id ?? u.name))
   );
 
+/** Within 1% of each other: a label tidied up, not a different race. */
+const sameDistance = (a: string, b: string | null) => {
+  const x = xcKm(a);
+  const y = b ? xcKm(b) : null;
+  return x != null && y != null && Math.abs(x - y) / y < 0.01;
+};
+
 /** A race is shown if Stevens was scored in it or someone finished it. */
 const ranIn = (race: XcRace) => race.stevens?.place != null || race.runners.some((u) => u.time != null);
 
@@ -120,7 +127,9 @@ function Race({ race, meet }: { race: XcRace; meet: XcMeet }) {
           <>Stevens ran without a team score</>
         )}
         {race.finishers > 0 && <> · {race.finishers} finishers</>}
-        {race.tfrrs_distance && (
+        {/* a real correction gets a note; a label folded into its distance
+            (8.001k counted as 8K) doesn't */}
+        {race.tfrrs_distance && !sameDistance(race.tfrrs_distance, race.distance) && (
           <span className="block text-xs text-fg-subtle">
             TFRRS lists this race as {xcDistanceName(race.tfrrs_distance)}; it was a{" "}
             {xcDistanceName(race.distance ?? "")}.

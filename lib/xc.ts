@@ -3,8 +3,8 @@
 //
 // A race's distance is the label TFRRS gives it, kept exactly as written
 // ("8k", "6k", "8.001k", "3.04mile"; docs/XC_PLAN.md D6): two races with
-// different labels are different distances. Folding near-identical ones
-// (8.001k into 8k) would be a change here only.
+// different labels are different distances. A label that's really another
+// (8.001k for an 8K) is folded per race in scraper/xc_distances.csv.
 
 const LABEL = /^(\d+(?:\.\d+)?)(k|mile|m)$/;
 

@@ -427,7 +427,8 @@ race its real distance where TFRRS's label is wrong (only with evidence;
 otherwise TFRRS's label stands). `load.py` applies it to `xc_results.json`
 and `xc_meets.py` to the race (keeping TFRRS's label as `tfrrs_distance`).
 Today: the 2013 Empire 8 women's race, labelled 6k but a 5K (Empire 8
-women ran 5K until 2017).
+women ran 5K until 2017), and the 2026 Border Battle men's 8K, labelled
+8.001k (folded into 8K; the meet page notes only real corrections).
 
 Wrong statuses: `xc_status.csv` (`meet_id,tfrrs_id,status,note`) gives a
 runner with no time their real status where TFRRS's is wrong (a DNF listed

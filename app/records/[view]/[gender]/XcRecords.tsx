@@ -148,7 +148,7 @@ function CourseCard({
         </div>
         <span className="shrink-0 text-sm font-semibold text-brand-ink">{xcDistanceName(c.distance)}</span>
       </div>
-      <ol className="divide-y divide-border text-sm">
+      <ol className="board-list divide-y divide-border text-sm">
         {c.entries.map((e) => (
           <li
             key={e.athlete_id}

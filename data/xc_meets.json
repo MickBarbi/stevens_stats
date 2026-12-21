@@ -55669,7 +55669,7 @@
    {
     "title": "Men 8k Open",
     "sex": "m",
-    "distance": "8.001k",
+    "distance": "8k",
     "teams": [
      {
       "place": 1,
@@ -55881,7 +55881,8 @@
       "team_place": null,
       "year": "SO-2"
      }
-    ]
+    ],
+    "tfrrs_distance": "8.001k"
    }
   ]
  },
