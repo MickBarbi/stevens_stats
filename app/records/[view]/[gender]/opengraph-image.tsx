@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
-import { clubRecords, topTen } from "@/lib/data";
+import { clubRecords, topTen, xcAllTime, xcCourseRecords } from "@/lib/data";
+import { formatXcTime, XC_LIST_DISTANCES, xcDistanceName } from "@/lib/xc";
 import { surfaceLabel } from "@/lib/clubRecords";
 import { RECORDS_GENDERS, RECORDS_VIEWS, type RecordsGender, type RecordsView } from "@/lib/recordsPath";
 import { getAthlete, ogPhotoUrl } from "@/lib/ogCard";
@@ -21,6 +22,31 @@ export function generateStaticParams(): Params[] {
 type Row = { event: string; mark: string; name: string; year: string; athlete_id: number | null };
 
 const rowsFor = (view: RecordsView, g: "m" | "f"): Row[] => {
+  // cross country: the distance records, then the newest course records
+  if (view === "xc") {
+    const lists = XC_LIST_DISTANCES[g]
+      .map((d) => ({ d, e: xcAllTime(g, d)[0] }))
+      .filter((x) => x.e)
+      .map(({ d, e }) => ({
+        event: `${xcDistanceName(d)} (all courses)`,
+        mark: formatXcTime(e.result.mark),
+        name: e.name,
+        year: e.result.date.slice(0, 4),
+        athlete_id: e.athlete_id,
+      }));
+    const courses = xcCourseRecords()
+      .filter((c) => c.sex === g && c.entries.length >= 10)
+      .map((c) => ({ c, e: c.entries[0] }))
+      .sort((a, b) => b.e.result.date.localeCompare(a.e.result.date))
+      .map(({ c, e }) => ({
+        event: `${c.course.split(",")[0]} ${xcDistanceName(c.distance)}`,
+        mark: formatXcTime(e.result.mark),
+        name: e.name,
+        year: e.result.date.slice(0, 4),
+        athlete_id: e.athlete_id,
+      }));
+    return [...lists, ...courses];
+  }
   if (view === "club")
     return clubRecords
       .filter((r) => r.gender === g)
@@ -50,6 +76,7 @@ export default async function Image({ params }: { params: Promise<Params> }) {
   const g = gender === "women" ? "f" : "m";
   const who = gender === "women" ? "WOMEN'S" : "MEN'S";
   const club = view === "club";
+  const xc = view === "xc";
   const rows = rowsFor(view, g);
   const shown = rows.slice(0, 5);
 
@@ -82,13 +109,13 @@ export default async function Image({ params }: { params: Promise<Params> }) {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontSize: 24, letterSpacing: 4, opacity: 0.85 }}>
-              {club ? "CASTLE POINT RACING" : "STEVENS TRACK & FIELD"}
+              {club ? "CASTLE POINT RACING" : xc ? "STEVENS CROSS COUNTRY" : "STEVENS TRACK & FIELD"}
             </div>
             <div style={{ display: "flex", fontSize: 64, fontWeight: 800, lineHeight: 1.05, marginTop: 6 }}>
-              {club ? "Club Records" : "All-Time Top 10"}
+              {club ? "Club Records" : xc ? "All-Time Records" : "All-Time Top 10"}
             </div>
             <div style={{ display: "flex", fontSize: 28, letterSpacing: 3, marginTop: 6, opacity: 0.9 }}>
-              {club ? `${who} · ALUMNI CLUB` : `${who} ${view.toUpperCase()}`}
+              {club ? `${who} · ALUMNI CLUB` : xc ? `${who} · LISTS & COURSES` : `${who} ${view.toUpperCase()}`}
             </div>
           </div>
           <div style={{ display: "flex" }}>
@@ -113,7 +140,7 @@ export default async function Image({ params }: { params: Promise<Params> }) {
           }}
         >
           <div style={{ display: "flex", fontSize: 18, fontWeight: 700, letterSpacing: 3, color: BRAND, padding: "8px 0 4px" }}>
-            {club ? "NEWEST CLUB RECORDS" : "NEWEST SCHOOL RECORDS"}
+            {club ? "NEWEST CLUB RECORDS" : xc ? "SCHOOL RECORDS · NEWEST COURSE RECORDS" : "NEWEST SCHOOL RECORDS"}
           </div>
           {shown.map((r, i) => (
             <div

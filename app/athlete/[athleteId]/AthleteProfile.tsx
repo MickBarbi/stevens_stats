@@ -257,7 +257,7 @@ const XC_COURSES_SHOWN = 5;
 /** A cross country distance's tile in Bests: the PB, its all-time place, and
  *  the best time on each course raced at that distance with its place on
  *  that course's Stevens list (best places first; a long list folds). */
-const XcTile = ({ t }: { t: XcBestTile }) => {
+const XcTile = ({ t, listHref }: { t: XcBestTile; listHref: string }) => {
   const [open, setOpen] = useState(false);
   const courses = open ? t.courses : t.courses.slice(0, XC_COURSES_SHOWN);
   return (
@@ -283,7 +283,11 @@ const XcTile = ({ t }: { t: XcBestTile }) => {
       <dl className="mt-3 space-y-1 border-t border-border pt-3 text-sm">
         {t.rank != null && (
           <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-fg-muted">All-time</dt>
+            <dt className="text-fg-muted">
+              <Link href={listHref} className="hover:text-fg hover:underline">
+                All-time
+              </Link>
+            </dt>
             <dd className={`font-mono tabular-nums ${t.rank === 1 ? "font-semibold text-brand-ink" : "text-fg-subtle"}`}>
               #{t.rank}
             </dd>
@@ -763,7 +767,7 @@ const AthleteProfile = ({
                 <h3 className="mb-3 text-lg font-semibold text-fg">Cross Country</h3>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {xc.bests.map((t) => (
-                    <XcTile key={t.distance} t={t} />
+                    <XcTile key={t.distance} t={t} listHref={recordsHref("xc", genderSlug(athlete.sex))} />
                   ))}
                 </div>
               </div>

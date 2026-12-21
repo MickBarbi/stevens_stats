@@ -1,13 +1,14 @@
 // URLs for the records board: /records/<view>/<gender>
-//   view   indoor | outdoor | club   (club = Castle Point Racing, the alumni club)
+//   view   indoor | outdoor | xc | club   (xc = cross country lists and course
+//          records; club = Castle Point Racing, the alumni club)
 //   gender men | women
-// Six static pages; /records itself redirects to the default (next.config.mjs).
+// Eight static pages; /records itself redirects to the default (next.config.mjs).
 // Dependency-free so client components can import it.
 
-export type RecordsView = "indoor" | "outdoor" | "club";
+export type RecordsView = "indoor" | "outdoor" | "xc" | "club";
 export type RecordsGender = "men" | "women";
 
-export const RECORDS_VIEWS: RecordsView[] = ["indoor", "outdoor", "club"];
+export const RECORDS_VIEWS: RecordsView[] = ["indoor", "outdoor", "xc", "club"];
 export const RECORDS_GENDERS: RecordsGender[] = ["men", "women"];
 
 export const RECORDS_DEFAULT = "/records/indoor/men";

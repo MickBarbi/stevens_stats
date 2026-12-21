@@ -11,6 +11,7 @@ import ShareButton from "@/components/ui/ShareButton";
 import EmptyState from "@/components/ui/EmptyState";
 import { CLUB_SURFACES, type ClubRecord } from "@/lib/clubRecords";
 import { recordsHref, type RecordsGender, type RecordsView } from "@/lib/recordsPath";
+import XcRecords, { type XcBoard } from "./XcRecords";
 
 const entrySeasonYear = (e: TopTenEntry): number | null => {
   if (e.date) {
@@ -123,16 +124,18 @@ export default function RecordsClient({
   lists,
   builtSeasonYear,
   club,
+  xc,
 }: {
   view: RecordsView;
   gender: RecordsGender;
   lists: TopTenList[];
   builtSeasonYear: number;
   club: ClubRecord[]; // this gender's CPR records, holders' profile names applied
+  xc?: XcBoard; // the cross country board (view "xc" only)
 }) {
   const router = useRouter();
   const gender = genderSlug === "women" ? "f" : "m";
-  const season = view; // "indoor" | "outdoor" | "club" (Castle Point Racing)
+  const season = view; // "indoor" | "outdoor" | "xc" | "club" (Castle Point Racing)
   const go = (v: RecordsView, g: RecordsGender) => router.push(recordsHref(v, g), { scroll: false });
 
   // This/last-season row accents. The HTML carries the season of the build;
@@ -143,10 +146,10 @@ export default function RecordsClient({
   return (
     <div>
       <PageHeader
-        title={season === "club" ? "CPR Club Records" : "Top 10"}
+        title={season === "club" ? "CPR Club Records" : season === "xc" ? "Cross Country Records" : "Top 10"}
         share={
           <ShareButton
-            title={`${season === "club" ? "CPR club records" : `Stevens all-time top 10, ${season}`} (${gender === "f" ? "women" : "men"}) — Stevens Stats`}
+            title={`${season === "club" ? "CPR club records" : season === "xc" ? "Stevens cross country records" : `Stevens all-time top 10, ${season}`} (${gender === "f" ? "women" : "men"}) — Stevens Stats`}
           />
         }
       >
@@ -167,12 +170,15 @@ export default function RecordsClient({
         >
           <option value="indoor">Indoor</option>
           <option value="outdoor">Outdoor</option>
+          <option value="xc">Cross Country</option>
           <option value="club">CPR (alumni club)</option>
         </select>
       </PageHeader>
 
       {season === "club" ? (
         <ClubRecords gender={gender} mine={club} />
+      ) : season === "xc" && xc ? (
+        <XcRecords board={xc} sex={gender} currentYear={currentYear} />
       ) : (
         <>
 

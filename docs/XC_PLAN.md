@@ -282,8 +282,16 @@ Left for you, not blocking Phase 2:
   with Stevens' team places ("Men 4th of 15 · Women 4th of 14"), and an
   XC count on season cards. Late-August openers count for the fall season
   ahead (`xcYearOf`).
-- [ ] **XC-3.4** **XC records** (D1): distance all-time lists and course
-  records, in the Records area next to Top 10 and CPR.
+- [x] **XC-3.4** **XC records** (D1), Dec 21: `/records/xc/men|women`, a
+  "Cross Country" choice in the Records season menu next to Indoor,
+  Outdoor and CPR (`app/records/[view]/[gender]/XcRecords.tsx`):
+  - a list per `XC_LIST_DISTANCES` distance: each runner's best on any
+    course, top 10 then "Show all N runners", with the course under the
+    name and the "courses differ" note; this/last-season accents;
+  - course records: a card per course and distance, Stevens' top 5 there,
+    most-raced courses first, 12 shown then "Show all";
+  - a share card (the distance records, then the newest course records on
+    courses with 10+ Stevens runners); a profile tile's "All-time" links here.
 - [ ] **XC-3.5** **Roster:** XC-only athletes appear, with an "XC" event
   group in the filter.
 - [ ] **XC-3.6** **Events page:** decide whether XC distances appear (they have
@@ -295,6 +303,11 @@ Left for you, not blocking Phase 2:
   ran the same course, or by distance with a note.
 - [ ] **XC-3.9** **Search** index: XC meets and courses.
 - [ ] **XC-3.10** `/xc` landing page (D2), if chosen.
+
+## Later (owner, to come back to)
+
+- Awards overlap: a group chip's count repeats the honors row above it
+  ("8 School records" under "8 School Records"). Left as is for now.
 
 ## Phase 4: Performance budget
 
