@@ -358,7 +358,10 @@ Left for you, not blocking Phase 2:
   athlete with no track results, known by their most-raced distance ("5K
   XC"); a "Cross country records" page. /search-index.json 41.6 -> 45 KB
   gzipped. No course pages: a course finds the meets run on it.
-- [ ] **XC-3.10** `/xc` landing page (D2), if chosen.
+- [x] **XC-3.10** ~~`/xc` landing page~~: dropped (owner, Dec 21). Everything
+  it would gather already lives in the shared pages (records menu, meets
+  list, home in the fall, events and roster filters), so it would be a
+  subset of the site to keep in step, with nothing of its own.
 
 ## Later (owner, to come back to)
 
