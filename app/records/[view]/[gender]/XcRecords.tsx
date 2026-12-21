@@ -97,7 +97,7 @@ function DistanceList({
                 <td>
                   {nameLink(e)}
                   {e.course && (
-                    <span className="block font-sans text-xs text-fg-subtle" title={e.course}>
+                    <span className="block font-sans text-xs text-fg-muted" title={e.course}>
                       {splitCourse(e.course)[0]}
                     </span>
                   )}
@@ -166,7 +166,7 @@ function CourseCard({
             >
               {formatXcTime(e.mark)}
             </a>
-            <span className="w-10 shrink-0 text-right text-xs tabular-nums text-fg-subtle">{e.date.slice(0, 4)}</span>
+            <span className="w-10 shrink-0 text-right text-xs tabular-nums text-fg-muted">{e.date.slice(0, 4)}</span>
           </li>
         ))}
       </ol>

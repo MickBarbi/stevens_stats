@@ -67,7 +67,7 @@ export default function MeetWeather({ meetId, sport }: { meetId: string | number
           href="https://open-meteo.com/"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-link hover:underline"
+          className="text-link underline"
         >
           Open-Meteo
         </a>

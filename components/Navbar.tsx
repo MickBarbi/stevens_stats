@@ -131,7 +131,7 @@ export default function Navbar() {
                 type="button"
                 onClick={openSearch}
                 className="ml-1 flex items-center gap-2 rounded-md py-2 pl-3 pr-2 text-base transition-colors hover:bg-white/10"
-                aria-label="Search"
+                aria-label={`Search ${mac ? "⌘K" : "Ctrl K"}`}
               >
                 <Search className="h-4 w-4" aria-hidden />
                 <kbd className="hidden rounded-sm border border-white/30 px-1.5 py-0.5 whitespace-nowrap text-xs font-medium text-brand-fg/80 lg:block">

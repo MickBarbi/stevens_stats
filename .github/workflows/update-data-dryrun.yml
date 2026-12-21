@@ -97,7 +97,7 @@ jobs:
       - name: Check the site builds
         run: npm run build
 
-      - name: What the refresh would commit (dry run: nothing is pushed)
+      - name: What the refresh would commit (dry run, nothing is pushed)
         run: |
           git add data
           git diff --cached --stat
