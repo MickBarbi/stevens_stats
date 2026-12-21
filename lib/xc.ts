@@ -129,3 +129,9 @@ export const xcAllConferenceTeam = (org: string, year: number, place: number): n
 const TEAM_WORD = ["", "First", "Second", "Third"];
 export const xcAllConferenceName = (team: number): string =>
   `${TEAM_WORD[team] ?? `${team}th`} Team All-Conference`;
+
+/** A stand-in event id for an XC list distance, where a page keys marks by
+ *  event id (the roster's event filter): negative metres, so it can't clash
+ *  with a TFRRS event ("8k" -> -8000). */
+export const xcEventId = (distance: string): number => -Math.round((xcKm(distance) ?? 0) * 1000);
+export const isXcEventId = (id: number): boolean => id < 0;

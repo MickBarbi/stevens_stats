@@ -6,13 +6,18 @@ import { currentSeasonYear } from "../season";
 import { type Athlete, type EventInfo, type Performance, activeAthletes, athletes, byName, eventNameById, events, higherIsBetterById, performances } from "./core";
 import { isBanked } from "./meets";
 import { teamRank } from "./topTen";
+import { xcBestsForAthlete, xcOnlyAthletes } from "./xc";
+import { hasXcList, xcEventId } from "../xc";
 
 // ---- Roster cards -----------------------------------------------------------
 // One entry per athlete, carrying just what the roster card needs: the
 // athlete fields it shows, the events they're known for, their PB in each
 // event (for the "filter by event" mini-leaderboard), and whether their most
 // recent result was a best. Kept lean: the page embeds all 558, and Vercel
-// bills page reads by size.
+// bills page reads by size. Cross country: each listed distance's PB is a
+// mark under a stand-in event id (xcEventId: "8k" -> -8000), so the event
+// filter can rank by it; XC-only runners are on it too, known for their
+// most-raced XC distance.
 
 export type RosterAthlete = Pick<
   Athlete,
@@ -44,18 +49,22 @@ export const rosterEntries = (): RosterEntry[] => {
   }
 
   // everyone — the roster page filters current / alumni / all
-  return [...athletes].sort(byName).map((athlete) => {
+  return [...athletes, ...xcOnlyAthletes()].sort(byName).map((athlete) => {
     const ps = byAthlete.get(athlete.athlete_id) ?? [];
+    const xc = xcBestsForAthlete(athlete.athlete_id).filter((b) => hasXcList(athlete.sex, b.distance));
 
     const count = new Map<number, number>();
     for (const p of ps) count.set(p.event_id, (count.get(p.event_id) ?? 0) + 1);
-    const specialties = Array.from(count.entries())
-      .sort((a, b) => b[1] - a[1] || a[0] - b[0])
-      .slice(0, 2)
-      .map(([event_id]) => event_id);
+    const specialties = ps.length
+      ? Array.from(count.entries())
+          .sort((a, b) => b[1] - a[1] || a[0] - b[0])
+          .slice(0, 2)
+          .map(([event_id]) => event_id)
+      : [...xc].sort((a, b) => b.races - a.races).slice(0, 2).map((b) => xcEventId(b.distance));
 
     const marks: Record<number, number> = {};
     for (const p of ps) if (p.is_personal_best) marks[p.event_id] = p.mark;
+    for (const b of xc) marks[xcEventId(b.distance)] = b.result.mark;
 
     // "on a high note" — a current athlete whose most recent result was a
     // lifetime PB. Not meaningful for alumni (their career already ended).

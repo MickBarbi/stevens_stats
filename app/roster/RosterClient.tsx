@@ -6,6 +6,7 @@ import { SearchX } from "lucide-react";
 import { alumniLabel, isFormerAthlete } from "@/lib/athlete";
 import type { RosterEntry } from "@/lib/data";
 import { formatMark, markKind } from "@/lib/format";
+import { formatXcTime, isXcEventId } from "@/lib/xc";
 import Card from "@/components/ui/Card";
 import PageHeader from "@/components/ui/PageHeader";
 import AthletePhoto from "@/components/ui/AthletePhoto";
@@ -138,11 +139,24 @@ const RosterClient = ({
           onChange={(e) => setEventId(e.target.value)}
         >
           <option value="">All Events</option>
-          {eventOpts.map((e) => (
-            <option key={e.event_id} value={e.event_id}>
-              {e.event_name}
-            </option>
-          ))}
+          {eventOpts
+            .filter((e) => !isXcEventId(e.event_id))
+            .map((e) => (
+              <option key={e.event_id} value={e.event_id}>
+                {e.event_name}
+              </option>
+            ))}
+          {eventOpts.some((e) => isXcEventId(e.event_id)) && (
+            <optgroup label="Cross Country">
+              {eventOpts
+                .filter((e) => isXcEventId(e.event_id))
+                .map((e) => (
+                  <option key={e.event_id} value={e.event_id}>
+                    {e.event_name}
+                  </option>
+                ))}
+            </optgroup>
+          )}
         </select>
         {scope === "current" && (
           <select
@@ -240,7 +254,9 @@ const RosterClient = ({
 
                     {selectedEvent ? (
                       <p className="mt-2 font-mono text-sm tabular-nums text-fg">
-                        {formatMark(mark as number, markKind(selectedEvent.event_id))}{" "}
+                        {isXcEventId(selectedEvent.event_id)
+                          ? formatXcTime(mark as number)
+                          : formatMark(mark as number, markKind(selectedEvent.event_id))}{" "}
                         <span className="text-fg-subtle">#{i + 1}</span>
                       </p>
                     ) : e.specialties.length > 0 ? (

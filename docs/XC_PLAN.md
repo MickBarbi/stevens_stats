@@ -292,8 +292,11 @@ Left for you, not blocking Phase 2:
     most-raced courses first, 12 shown then "Show all";
   - a share card (the distance records, then the newest course records on
     courses with 10+ Stevens runners); a profile tile's "All-time" links here.
-- [ ] **XC-3.5** **Roster:** XC-only athletes appear, with an "XC" event
-  group in the filter.
+- [x] **XC-3.5** **Roster** (Dec 21): XC-only athletes appear (all 4 are
+  former, so under Alumni / Everyone), known for their XC distance ("5K
+  XC"); the event filter has a "Cross Country" group (8K XC, 6K XC, 5K XC:
+  the list distances) that ranks by XC PB, through stand-in event ids
+  (`xcEventId`, "8k" -> -8000). /roster grows 1.9 KB (under 1%).
 - [ ] **XC-3.6** **Events page:** decide whether XC distances appear (they have
   no qualifying standards). *Default:* yes, under an "XC" season filter,
   no qualifier colouring.
