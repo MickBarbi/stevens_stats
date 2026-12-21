@@ -9,7 +9,8 @@
 # current roster's TFRRS pages (track and cross country), regenerates
 # data/*.json, reads the relays from any new meets (scraper/relays.py) and the
 # team scores from any new XC meets (scraper/xc_meets.py), fetches the meet schedule from
-# stevensducks.com (scraper/schedule.py), checks the new data
+# stevensducks.com (scraper/schedule.py) and the race-day weather of meets a
+# week old (scraper/weather.py), checks the new data
 # against what's live (scraper/check_refresh.py: stops if results vanish or look
 # broken), checks the site still builds, then commits to master. Vercel deploys
 # that push. If nothing changed on TFRRS, nothing is committed. The run's
@@ -95,6 +96,11 @@ jobs:
         # Never fails the run: if the site is down or changed, the committed
         # data/schedule.json stays and the run gets a warning.
         run: python scraper/schedule.py
+
+      - name: Race-day weather for meets a week old
+        # Open-Meteo's archive (no key). Cached in data/weather.json: each race
+        # day is fetched once, when it's 6+ days old. Never fails the run.
+        run: python scraper/weather.py || echo "::warning::weather.py failed; the cached weather stays"
 
       - name: Safety check (nothing is published if this fails)
         # Compares the new data with what's committed: fails if athletes or

@@ -1,0 +1,113 @@
+# Coordinates for each meet venue, for weather.py (race-day weather).
+#
+# venue: the text exactly as weather.py lists it (an XC course from
+# xc_courses.csv, or a track meet's venue as TFRRS's header has it).
+# lat/lon: decimal degrees. The weather is a model estimate over a grid cell
+# several miles across, so the town or campus is close enough.
+#
+venue,lat,lon
+"2009 NYC Qualifying Challenge",40.7936,-73.9236
+"Albany - Albany, NY",42.6864,-73.8237
+"Alfred University, Alfred, NY",42.2540,-77.7900
+"Army - West Point, NY",41.3915,-73.9560
+"Big Spring High School, Newville, PA",40.1730,-77.4030
+"Branch Brook Park, Newark, NJ",40.7640,-74.1760
+"Bucknell - Lewisburg, PA",40.9545,-76.8830
+"Carleton College, Northfield, MN",44.4620,-93.1550
+"Claremont-Mudd-Scripps (Eastern Deadline) - Claremont, CA",34.1015,-117.7080
+"College of NJ - Ewing, NJ",40.2690,-74.7790
+"Colt State Park, Bristol, RI",41.6880,-71.2950
+"Conn College - New London, CT",41.3790,-72.1050
+"DREAM Park, Logan Township, NJ",39.7930,-75.3530
+"DeSales - Center Valley, PA",40.5270,-75.3880
+"DeSales University, Center Valley, PA",40.5270,-75.3880
+"Delaware - Newark, DE",39.6640,-75.7500
+"Delaware Valley University, Doylestown, PA",40.2970,-75.1560
+"Doug Shaw Memorial Stadium - Myrtle Beach, SC",33.7120,-78.8920
+"E.P. ""Tom"" Sawyer State Park, Louisville, KY",38.2860,-85.5630
+"Fairfield University, Fairfield, CT",41.1600,-73.2570
+"Farmingdale State - Farmingdale, NY",40.7530,-73.4250
+"Field of Dreams, Houghton, NY",42.4250,-78.1560
+"Fortin Park, Oneonta, NY",42.4690,-75.0450
+"Franklin Park, Boston, MA",42.3040,-71.0900
+"Garret Mountain Reservation, Woodland Park, NJ",40.8960,-74.1840
+"Genesee Valley Park, Rochester, NY",43.1210,-77.6240
+"Goodman Campus (Lehigh), Bethlehem, PA",40.5900,-75.3640
+"Harkness Memorial State Park, Waterford, CT",41.3060,-72.1110
+"Haverford College, Haverford, PA",40.0090,-75.3070
+"Holmdel Park, Holmdel, NJ",40.3730,-74.1750
+"Houghton - Houghton, NY",42.4250,-78.1560
+"Hudson Valley Sports Dome, Milton, NY",41.6560,-73.9640
+"Icahn Stadium - New York, NY",40.7936,-73.9236
+"Ithaca - Ithaca, NY",42.4220,-76.4950
+"Johns Hopkins - Baltimore, MD",39.3330,-76.6200
+"K.T. Ayres Course (Hanover College), Hanover, IN",38.7130,-85.4610
+"King's College - Wilkes-Barre, PA",41.2490,-75.8810
+"Kings Island, Mason, OH",39.3440,-84.2690
+"Kutztown - Kutztown, PA",40.5100,-75.7830
+"LaVern Gibson Championship Course, Terre Haute, IN",39.4020,-87.3490
+"Lake Breeze Golf Club, Winneconne, WI",44.1100,-88.6900
+"Letchworth State Park, Mount Morris, NY",42.6100,-77.9800
+"Letterkenny Field, Dallas, PA",41.3360,-75.9630
+"Lock Haven University, Lock Haven, PA",41.1420,-77.4630
+"Messiah - Grantham, PA",40.1590,-76.9890
+"Messiah University, Mechanicsburg, PA",40.1590,-76.9890
+"Monmouth University - West Long Branch, NJ",40.2790,-74.0050
+"Moravian College - Bethlehem, PA",40.6280,-75.3830
+"Mount Greylock High School, Williamstown, MA",42.6830,-73.2350
+"Mount Union - Alliance, OH",40.9070,-81.1100
+"Muhlenberg - Allentown, PA",40.5980,-75.5100
+"N. Carolina A&T - Greensboro, NC",36.0770,-79.7720
+"Nazareth - Rochester, NY",43.1030,-77.5200
+"Ohio Wesleyan - Delaware, OH",40.2970,-83.0660
+"Oneonta - Oneonta, NY",42.4680,-75.0650
+"Parkview Fairways, Victor, NY",42.9900,-77.4300
+"Penn Franklin Field - Philadelphia, PA",39.9502,-75.1900
+"Princeton - Princeton, NJ",40.3450,-74.6540
+"RPI - Troy, NY",42.7300,-73.6790
+"Ramapo - Mahwah, NJ",41.0810,-74.1750
+"Ramapo College, Mahwah, NJ",41.0810,-74.1750
+"Rider - Lawrenceville, NJ",40.2810,-74.7400
+"Rochester - Rochester, NY",43.1300,-77.6260
+"Rowan - Glassboro, NJ",39.7090,-75.1190
+"Rowan College at Gloucester County, Sewell, NJ",39.7560,-75.0900
+"Rowan University, Glassboro, NJ",39.7090,-75.1190
+"SPIRE Institute - Geneva, OH",41.7860,-80.9670
+"SUNY Brockport - Brockport, NY",43.2090,-77.9530
+"SUNY Cortland - Cortland, NY",42.5980,-76.1880
+"SUNY New Paltz, New Paltz, NY",41.7400,-74.0830
+"Saratoga Spa State Park, Saratoga Springs, NY",43.0570,-73.7960
+"Springfield College - Springfield, MA",42.1040,-72.5550
+"St. John Fisher - Rochester, NY",43.1160,-77.5130
+"St. Lawrence University - Canton, NY",44.5890,-75.1610
+"St. Lawrence University, Canton, NY",44.5890,-75.1610
+"Stanford Cobb Track and Angell Field - Palo Alto, CA",37.4300,-122.1610
+"Stanley Park, Westfield, MA",42.1300,-72.7700
+"Stevenson University, Owings Mills, MD",39.4220,-76.7820
+"Stockton College - Pomona, NJ",39.4910,-74.5300
+"Stockton University, Galloway, NJ",39.4910,-74.5300
+"Susquehanna University - Selinsgrove, PA",40.7980,-76.8730
+"Swarthmore - Swarthmore, PA",39.9050,-75.3540
+"Thomas Edison Park",40.5480,-74.3720
+"Tufts - Medford, MA",42.4080,-71.1180
+"U. of Mary Washington - Fredericksburg, VA",38.3020,-77.4740
+"USMMA - Kings Point, NY",40.8120,-73.7630
+"UW-La Crosse - La Crosse, WI",43.8150,-91.2320
+"Union Canal Tunnel Park, Lebanon, PA",40.3600,-76.4600
+"University of Rochester, Rochester, NY",43.1300,-77.6260
+"Ursinus College - Collegeville, PA",40.1930,-75.4560
+"Utica District Park, Frederick, MD",39.4900,-77.3900
+"VCU - Richmond, VA",37.5490,-77.4530
+"Vassar - Poughkeepsie, NY",41.6870,-73.8960
+"Vassar Farm, Poughkeepsie, NY",41.6770,-73.8930
+"Virginia Wesleyan College - Norfolk, VA",36.8670,-76.1890
+"Wagner - Staten Island, NY",40.6150,-74.0940
+"Wartburg (Eastern Deadline) - Waverly, IA",42.7280,-92.4800
+"Washington & Lee - Lexington, VA",37.7900,-79.4430
+"Weehawken Waterfront Park, Weehawken, NJ",40.7600,-74.0200
+"Westfield State (O) - Westfield, MA",42.1310,-72.7930
+"White Clay Creek State Park, Newark, DE",39.7260,-75.7580
+"Widener - Chester, PA",39.8610,-75.3570
+"Williams - Williamstown, MA",42.7120,-73.2030
+"Yale - New Haven, CT",41.3020,-72.9620
+"York (Pa.) - York, PA",39.9450,-76.7300

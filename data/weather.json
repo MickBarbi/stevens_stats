@@ -1,0 +1,1627 @@
+{
+ "2125": {
+  "sport": "xc",
+  "venue": "Stockton University, Galloway, NJ",
+  "days": {}
+ },
+ "2359": {
+  "sport": "xc",
+  "venue": "White Clay Creek State Park, Newark, DE",
+  "days": {}
+ },
+ "2713": {
+  "sport": "xc",
+  "venue": "White Clay Creek State Park, Newark, DE",
+  "days": {}
+ },
+ "3651": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "3730": {
+  "sport": "track",
+  "venue": "Stockton College - Pomona, NJ",
+  "days": {}
+ },
+ "3778": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "3856": {
+  "sport": "xc",
+  "venue": "Rowan College at Gloucester County, Sewell, NJ",
+  "days": {}
+ },
+ "3880": {
+  "sport": "xc",
+  "venue": "University of Rochester, Rochester, NY",
+  "days": {}
+ },
+ "4109": {
+  "sport": "track",
+  "venue": "USMMA - Kings Point, NY",
+  "days": {}
+ },
+ "4251": {
+  "sport": "xc",
+  "venue": "Genesee Valley Park, Rochester, NY",
+  "days": {}
+ },
+ "4320": {
+  "sport": "track",
+  "venue": "NEW JERSEY INVITATIONAL",
+  "days": {}
+ },
+ "4537": {
+  "sport": "xc",
+  "venue": "Saratoga Spa State Park, Saratoga Springs, NY",
+  "days": {}
+ },
+ "4747": {
+  "sport": "xc",
+  "venue": "Saratoga Spa State Park, Saratoga Springs, NY",
+  "days": {}
+ },
+ "4798": {
+  "sport": "xc",
+  "venue": "LaVern Gibson Championship Course, Terre Haute, IN",
+  "days": {}
+ },
+ "4838": {
+  "sport": "xc",
+  "venue": "Garret Mountain Reservation, Woodland Park, NJ",
+  "days": {}
+ },
+ "5228": {
+  "sport": "xc",
+  "venue": "Vassar Farm, Poughkeepsie, NY",
+  "days": {}
+ },
+ "5262": {
+  "sport": "xc",
+  "venue": "Fairfield University, Fairfield, CT",
+  "days": {}
+ },
+ "5319": {
+  "sport": "xc",
+  "venue": "Colt State Park, Bristol, RI",
+  "days": {}
+ },
+ "5363": {
+  "sport": "xc",
+  "venue": "Harkness Memorial State Park, Waterford, CT",
+  "days": {}
+ },
+ "5479": {
+  "sport": "track",
+  "venue": "Wagner - Staten Island, NY",
+  "days": {}
+ },
+ "5490": {
+  "sport": "track",
+  "venue": "Stockton College - Pomona, NJ",
+  "days": {}
+ },
+ "5811": {
+  "sport": "xc",
+  "venue": "Goodman Campus (Lehigh), Bethlehem, PA",
+  "days": {}
+ },
+ "5951": {
+  "sport": "track",
+  "venue": "USMMA - Kings Point, NY",
+  "days": {}
+ },
+ "6015": {
+  "sport": "xc",
+  "venue": "Letchworth State Park, Mount Morris, NY",
+  "days": {}
+ },
+ "6145": {
+  "sport": "xc",
+  "venue": "Saratoga Spa State Park, Saratoga Springs, NY",
+  "days": {}
+ },
+ "6158": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "6216": {
+  "sport": "xc",
+  "venue": "K.T. Ayres Course (Hanover College), Hanover, IN",
+  "days": {}
+ },
+ "6317": {
+  "sport": "xc",
+  "venue": "Stockton University, Galloway, NJ",
+  "days": {}
+ },
+ "6363": {
+  "sport": "xc",
+  "venue": "Stanley Park, Westfield, MA",
+  "days": {}
+ },
+ "6552": {
+  "sport": "track",
+  "venue": "Oneonta - Oneonta, NY",
+  "days": {}
+ },
+ "6616": {
+  "sport": "track",
+  "venue": "USMMA - Kings Point, NY",
+  "days": {}
+ },
+ "6765": {
+  "sport": "xc",
+  "venue": "Weehawken Waterfront Park, Weehawken, NJ",
+  "days": {}
+ },
+ "6858": {
+  "sport": "xc",
+  "venue": "Harkness Memorial State Park, Waterford, CT",
+  "days": {}
+ },
+ "6907": {
+  "sport": "xc",
+  "venue": "Vassar Farm, Poughkeepsie, NY",
+  "days": {}
+ },
+ "7025": {
+  "sport": "xc",
+  "venue": "Saratoga Spa State Park, Saratoga Springs, NY",
+  "days": {}
+ },
+ "7158": {
+  "sport": "track",
+  "venue": "Last Chance 2007",
+  "days": {}
+ },
+ "7273": {
+  "sport": "xc",
+  "venue": "Genesee Valley Park, Rochester, NY",
+  "days": {}
+ },
+ "7335": {
+  "sport": "xc",
+  "venue": "Goodman Campus (Lehigh), Bethlehem, PA",
+  "days": {}
+ },
+ "7524": {
+  "sport": "xc",
+  "venue": "Haverford College, Haverford, PA",
+  "days": {}
+ },
+ "7560": {
+  "sport": "xc",
+  "venue": "Saratoga Spa State Park, Saratoga Springs, NY",
+  "days": {}
+ },
+ "7654": {
+  "sport": "xc",
+  "venue": "Kings Island, Mason, OH",
+  "days": {}
+ },
+ "7732": {
+  "sport": "xc",
+  "venue": "Rowan College at Gloucester County, Sewell, NJ",
+  "days": {}
+ },
+ "8032": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "8111": {
+  "sport": "xc",
+  "venue": "Field of Dreams, Houghton, NY",
+  "days": {}
+ },
+ "8131": {
+  "sport": "xc",
+  "venue": "Mount Greylock High School, Williamstown, MA",
+  "days": {}
+ },
+ "8233": {
+  "sport": "xc",
+  "venue": "Saratoga Spa State Park, Saratoga Springs, NY",
+  "days": {}
+ },
+ "8306": {
+  "sport": "xc",
+  "venue": "Letchworth State Park, Mount Morris, NY",
+  "days": {}
+ },
+ "8361": {
+  "sport": "xc",
+  "venue": "SUNY New Paltz, New Paltz, NY",
+  "days": {}
+ },
+ "8465": {
+  "sport": "xc",
+  "venue": "Vassar Farm, Poughkeepsie, NY",
+  "days": {}
+ },
+ "8830": {
+  "sport": "xc",
+  "venue": "Mount Greylock High School, Williamstown, MA",
+  "days": {}
+ },
+ "9198": {
+  "sport": "xc",
+  "venue": "Letchworth State Park, Mount Morris, NY",
+  "days": {}
+ },
+ "9349": {
+  "sport": "xc",
+  "venue": "Lake Breeze Golf Club, Winneconne, WI",
+  "days": {}
+ },
+ "9385": {
+  "sport": "xc",
+  "venue": "E.P. \"Tom\" Sawyer State Park, Louisville, KY",
+  "days": {}
+ },
+ "9824": {
+  "sport": "track",
+  "venue": "Springfield College - Springfield, MA",
+  "days": {}
+ },
+ "9829": {
+  "sport": "xc",
+  "venue": "Hudson Valley Sports Dome, Milton, NY",
+  "days": {}
+ },
+ "9953": {
+  "sport": "xc",
+  "venue": "Vassar Farm, Poughkeepsie, NY",
+  "days": {}
+ },
+ "9986": {
+  "sport": "xc",
+  "venue": "Rowan University, Glassboro, NJ",
+  "days": {}
+ },
+ "10075": {
+  "sport": "xc",
+  "venue": "Vassar Farm, Poughkeepsie, NY",
+  "days": {}
+ },
+ "10182": {
+  "sport": "track",
+  "venue": "Stockton College - Pomona, NJ",
+  "days": {}
+ },
+ "10624": {
+  "sport": "xc",
+  "venue": "Fortin Park, Oneonta, NY",
+  "days": {}
+ },
+ "10944": {
+  "sport": "xc",
+  "venue": "Fortin Park, Oneonta, NY",
+  "days": {}
+ },
+ "11017": {
+  "sport": "xc",
+  "venue": "Rowan University, Glassboro, NJ",
+  "days": {}
+ },
+ "11260": {
+  "sport": "xc",
+  "venue": "E.P. \"Tom\" Sawyer State Park, Louisville, KY",
+  "days": {}
+ },
+ "11374": {
+  "sport": "xc",
+  "venue": "Rowan University, Glassboro, NJ",
+  "days": {}
+ },
+ "11900": {
+  "sport": "xc",
+  "venue": "Field of Dreams, Houghton, NY",
+  "days": {}
+ },
+ "11920": {
+  "sport": "track",
+  "venue": "Springfield College - Springfield, MA",
+  "days": {}
+ },
+ "11980": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "11997": {
+  "sport": "xc",
+  "venue": "Vassar Farm, Poughkeepsie, NY",
+  "days": {}
+ },
+ "12001": {
+  "sport": "track",
+  "venue": "Princeton - Princeton, NJ",
+  "days": {}
+ },
+ "12366": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "12404": {
+  "sport": "xc",
+  "venue": "Vassar Farm, Poughkeepsie, NY",
+  "days": {}
+ },
+ "12444": {
+  "sport": "xc",
+  "venue": "Parkview Fairways, Victor, NY",
+  "days": {}
+ },
+ "12445": {
+  "sport": "xc",
+  "venue": "Saratoga Spa State Park, Saratoga Springs, NY",
+  "days": {}
+ },
+ "13030": {
+  "sport": "xc",
+  "venue": "Field of Dreams, Houghton, NY",
+  "days": {}
+ },
+ "13421": {
+  "sport": "track",
+  "venue": "2009 NYC Qualifying Challenge",
+  "days": {}
+ },
+ "13558": {
+  "sport": "track",
+  "venue": "Stockton College - Pomona, NJ",
+  "days": {}
+ },
+ "13562": {
+  "sport": "track",
+  "venue": "Icahn Stadium - New York, NY",
+  "days": {}
+ },
+ "13612": {
+  "sport": "xc",
+  "venue": "Rowan University, Glassboro, NJ",
+  "days": {}
+ },
+ "13674": {
+  "sport": "track",
+  "venue": "Army - West Point, NY",
+  "days": {}
+ },
+ "13754": {
+  "sport": "xc",
+  "venue": "Stockton University, Galloway, NJ",
+  "days": {}
+ },
+ "14129": {
+  "sport": "xc",
+  "venue": "Vassar Farm, Poughkeepsie, NY",
+  "days": {}
+ },
+ "14153": {
+  "sport": "xc",
+  "venue": "Harkness Memorial State Park, Waterford, CT",
+  "days": {}
+ },
+ "14201": {
+  "sport": "xc",
+  "venue": "Vassar Farm, Poughkeepsie, NY",
+  "days": {}
+ },
+ "14479": {
+  "sport": "xc",
+  "venue": "Saratoga Spa State Park, Saratoga Springs, NY",
+  "days": {}
+ },
+ "14516": {
+  "sport": "xc",
+  "venue": "DREAM Park, Logan Township, NJ",
+  "days": {}
+ },
+ "14952": {
+  "sport": "xc",
+  "venue": "Alfred University, Alfred, NY",
+  "days": {}
+ },
+ "15041": {
+  "sport": "xc",
+  "venue": "Utica District Park, Frederick, MD",
+  "days": {}
+ },
+ "15147": {
+  "sport": "track",
+  "venue": "U. of Mary Washington - Fredericksburg, VA",
+  "days": {}
+ },
+ "15160": {
+  "sport": "xc",
+  "venue": "Ramapo College, Mahwah, NJ",
+  "days": {}
+ },
+ "15179": {
+  "sport": "xc",
+  "venue": "Stockton University, Galloway, NJ",
+  "days": {}
+ },
+ "15472": {
+  "sport": "xc",
+  "venue": "Vassar Farm, Poughkeepsie, NY",
+  "days": {}
+ },
+ "15568": {
+  "sport": "track",
+  "venue": "Delaware - Newark, DE",
+  "days": {}
+ },
+ "15661": {
+  "sport": "track",
+  "venue": "DeSales - Center Valley, PA",
+  "days": {}
+ },
+ "15874": {
+  "sport": "xc",
+  "venue": "Goodman Campus (Lehigh), Bethlehem, PA",
+  "days": {}
+ },
+ "15984": {
+  "sport": "xc",
+  "venue": "Franklin Park, Boston, MA",
+  "days": {}
+ },
+ "16073": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "16299": {
+  "sport": "track",
+  "venue": "Farmingdale State - Farmingdale, NY",
+  "days": {}
+ },
+ "16561": {
+  "sport": "xc",
+  "venue": "St. Lawrence University, Canton, NY",
+  "days": {}
+ },
+ "17085": {
+  "sport": "track",
+  "venue": "Rochester - Rochester, NY",
+  "days": {}
+ },
+ "17311": {
+  "sport": "track",
+  "venue": "Princeton - Princeton, NJ",
+  "days": {}
+ },
+ "17332": {
+  "sport": "track",
+  "venue": "Penn Franklin Field - Philadelphia, PA",
+  "days": {}
+ },
+ "17560": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "17581": {
+  "sport": "track",
+  "venue": "Springfield College - Springfield, MA",
+  "days": {}
+ },
+ "17790": {
+  "sport": "xc",
+  "venue": "Union Canal Tunnel Park, Lebanon, PA",
+  "days": {}
+ },
+ "17795": {
+  "sport": "xc",
+  "venue": "DREAM Park, Logan Township, NJ",
+  "days": {}
+ },
+ "18314": {
+  "sport": "xc",
+  "venue": "Goodman Campus (Lehigh), Bethlehem, PA",
+  "days": {}
+ },
+ "18761": {
+  "sport": "xc",
+  "venue": "DeSales University, Center Valley, PA",
+  "days": {}
+ },
+ "18765": {
+  "sport": "xc",
+  "venue": "DeSales University, Center Valley, PA",
+  "days": {}
+ },
+ "19000": {
+  "sport": "xc",
+  "venue": "DREAM Park, Logan Township, NJ",
+  "days": {}
+ },
+ "19328": {
+  "sport": "xc",
+  "venue": "Union Canal Tunnel Park, Lebanon, PA",
+  "days": {}
+ },
+ "19385": {
+  "sport": "track",
+  "venue": "Delaware - Newark, DE",
+  "days": {}
+ },
+ "19397": {
+  "sport": "track",
+  "venue": "Washington & Lee - Lexington, VA",
+  "days": {}
+ },
+ "19843": {
+  "sport": "track",
+  "venue": "Ramapo - Mahwah, NJ",
+  "days": {}
+ },
+ "19969": {
+  "sport": "xc",
+  "venue": "DeSales University, Center Valley, PA",
+  "days": {}
+ },
+ "20087": {
+  "sport": "track",
+  "venue": "Stockton College - Pomona, NJ",
+  "days": {}
+ },
+ "20203": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "20321": {
+  "sport": "xc",
+  "venue": "Harkness Memorial State Park, Waterford, CT",
+  "days": {}
+ },
+ "20338": {
+  "sport": "xc",
+  "venue": "Vassar Farm, Poughkeepsie, NY",
+  "days": {}
+ },
+ "20649": {
+  "sport": "track",
+  "venue": "Stockton College - Pomona, NJ",
+  "days": {}
+ },
+ "20782": {
+  "sport": "xc",
+  "venue": "Mount Greylock High School, Williamstown, MA",
+  "days": {}
+ },
+ "20841": {
+  "sport": "track",
+  "venue": "Ramapo - Mahwah, NJ",
+  "days": {}
+ },
+ "20940": {
+  "sport": "track",
+  "venue": "Oneonta - Oneonta, NY",
+  "days": {}
+ },
+ "21072": {
+  "sport": "xc",
+  "venue": "Union Canal Tunnel Park, Lebanon, PA",
+  "days": {}
+ },
+ "21134": {
+  "sport": "track",
+  "venue": "Swarthmore - Swarthmore, PA",
+  "days": {}
+ },
+ "21227": {
+  "sport": "xc",
+  "venue": "DeSales University, Center Valley, PA",
+  "days": {}
+ },
+ "21431": {
+  "sport": "xc",
+  "venue": "Letterkenny Field, Dallas, PA",
+  "days": {}
+ },
+ "21472": {
+  "sport": "track",
+  "venue": "Rochester - Rochester, NY",
+  "days": {}
+ },
+ "21526": {
+  "sport": "track",
+  "venue": "Moravian College - Bethlehem, PA",
+  "days": {}
+ },
+ "21612": {
+  "sport": "xc",
+  "venue": "Big Spring High School, Newville, PA",
+  "days": {}
+ },
+ "21822": {
+  "sport": "track",
+  "venue": "Penn Franklin Field - Philadelphia, PA",
+  "days": {}
+ },
+ "21932": {
+  "sport": "track",
+  "venue": "Vassar - Poughkeepsie, NY",
+  "days": {}
+ },
+ "21961": {
+  "sport": "track",
+  "venue": "Ohio Wesleyan - Delaware, OH",
+  "days": {}
+ },
+ "22199": {
+  "sport": "xc",
+  "venue": "DREAM Park, Logan Township, NJ",
+  "days": {}
+ },
+ "22407": {
+  "sport": "xc",
+  "venue": "Vassar Farm, Poughkeepsie, NY",
+  "days": {}
+ },
+ "22450": {
+  "sport": "track",
+  "venue": "Army - West Point, NY",
+  "days": {}
+ },
+ "22641": {
+  "sport": "track",
+  "venue": "Washington & Lee - Lexington, VA",
+  "days": {}
+ },
+ "22880": {
+  "sport": "track",
+  "venue": "Stockton College - Pomona, NJ",
+  "days": {}
+ },
+ "22992": {
+  "sport": "xc",
+  "venue": "DREAM Park, Logan Township, NJ",
+  "days": {}
+ },
+ "23047": {
+  "sport": "xc",
+  "venue": "Letterkenny Field, Dallas, PA",
+  "days": {}
+ },
+ "23073": {
+  "sport": "track",
+  "venue": "Ramapo - Mahwah, NJ",
+  "days": {}
+ },
+ "23702": {
+  "sport": "xc",
+  "venue": "Stockton University, Galloway, NJ",
+  "days": {}
+ },
+ "23963": {
+  "sport": "xc",
+  "venue": "DREAM Park, Logan Township, NJ",
+  "days": {}
+ },
+ "24071": {
+  "sport": "xc",
+  "venue": "Vassar Farm, Poughkeepsie, NY",
+  "days": {}
+ },
+ "24242": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "24390": {
+  "sport": "xc",
+  "venue": "Goodman Campus (Lehigh), Bethlehem, PA",
+  "days": {}
+ },
+ "24420": {
+  "sport": "xc",
+  "venue": "Messiah University, Mechanicsburg, PA",
+  "days": {}
+ },
+ "24628": {
+  "sport": "xc",
+  "venue": "Messiah University, Mechanicsburg, PA",
+  "days": {}
+ },
+ "25059": {
+  "sport": "xc",
+  "venue": "Stockton University, Galloway, NJ",
+  "days": {}
+ },
+ "25089": {
+  "sport": "track",
+  "venue": "Moravian College - Bethlehem, PA",
+  "days": {}
+ },
+ "25420": {
+  "sport": "xc",
+  "venue": "Delaware Valley University, Doylestown, PA",
+  "days": {}
+ },
+ "25422": {
+  "sport": "track",
+  "venue": "Ithaca - Ithaca, NY",
+  "days": {}
+ },
+ "25788": {
+  "sport": "xc",
+  "venue": "Holmdel Park, Holmdel, NJ",
+  "days": {}
+ },
+ "25809": {
+  "sport": "xc",
+  "venue": "DeSales University, Center Valley, PA",
+  "days": {}
+ },
+ "25839": {
+  "sport": "xc",
+  "venue": "Lock Haven University, Lock Haven, PA",
+  "days": {}
+ },
+ "26096": {
+  "sport": "track",
+  "venue": "RPI - Troy, NY",
+  "days": {}
+ },
+ "26353": {
+  "sport": "xc",
+  "venue": "DREAM Park, Logan Township, NJ",
+  "days": {}
+ },
+ "26432": {
+  "sport": "track",
+  "venue": "Vassar - Poughkeepsie, NY",
+  "days": {}
+ },
+ "26460": {
+  "sport": "track",
+  "venue": "Claremont-Mudd-Scripps (Eastern Deadline) - Claremont, CA",
+  "days": {}
+ },
+ "26485": {
+  "sport": "xc",
+  "venue": "Delaware Valley University, Doylestown, PA",
+  "days": {}
+ },
+ "26890": {
+  "sport": "track",
+  "venue": "Ramapo - Mahwah, NJ",
+  "days": {}
+ },
+ "27002": {
+  "sport": "track",
+  "venue": "Moravian College - Bethlehem, PA",
+  "days": {}
+ },
+ "27041": {
+  "sport": "xc",
+  "venue": "DREAM Park, Logan Township, NJ",
+  "days": {}
+ },
+ "27087": {
+  "sport": "track",
+  "venue": "Nazareth - Rochester, NY",
+  "days": {}
+ },
+ "27393": {
+  "sport": "xc",
+  "venue": "Union Canal Tunnel Park, Lebanon, PA",
+  "days": {}
+ },
+ "27488": {
+  "sport": "xc",
+  "venue": "Holmdel Park, Holmdel, NJ",
+  "days": {}
+ },
+ "27572": {
+  "sport": "track",
+  "venue": "Stockton College - Pomona, NJ",
+  "days": {}
+ },
+ "27748": {
+  "sport": "xc",
+  "venue": "DREAM Park, Logan Township, NJ",
+  "days": {}
+ },
+ "27832": {
+  "sport": "xc",
+  "venue": "Goodman Campus (Lehigh), Bethlehem, PA",
+  "days": {}
+ },
+ "28258": {
+  "sport": "xc",
+  "venue": "Stevenson University, Owings Mills, MD",
+  "days": {}
+ },
+ "28466": {
+  "sport": "xc",
+  "venue": "Stevenson University, Owings Mills, MD",
+  "days": {}
+ },
+ "28852": {
+  "sport": "xc",
+  "venue": "Goodman Campus (Lehigh), Bethlehem, PA",
+  "days": {}
+ },
+ "28906": {
+  "sport": "xc",
+  "venue": "Branch Brook Park, Newark, NJ",
+  "days": {}
+ },
+ "29068": {
+  "sport": "xc",
+  "venue": "Carleton College, Northfield, MN",
+  "days": {}
+ },
+ "29097": {
+  "sport": "track",
+  "venue": "Oneonta - Oneonta, NY",
+  "days": {}
+ },
+ "29359": {
+  "sport": "track",
+  "venue": "Tufts - Medford, MA",
+  "days": {}
+ },
+ "29997": {
+  "sport": "track",
+  "venue": "Monmouth University - West Long Branch, NJ",
+  "days": {}
+ },
+ "30698": {
+  "sport": "track",
+  "venue": "Springfield College - Springfield, MA",
+  "days": {}
+ },
+ "30870": {
+  "sport": "track",
+  "venue": "Penn Franklin Field - Philadelphia, PA",
+  "days": {}
+ },
+ "31069": {
+  "sport": "track",
+  "venue": "UW-La Crosse - La Crosse, WI",
+  "days": {}
+ },
+ "31845": {
+  "sport": "track",
+  "venue": "Ramapo - Mahwah, NJ",
+  "days": {}
+ },
+ "32033": {
+  "sport": "track",
+  "venue": "Stockton College - Pomona, NJ",
+  "days": {}
+ },
+ "32103": {
+  "sport": "track",
+  "venue": "Kutztown - Kutztown, PA",
+  "days": {}
+ },
+ "33729": {
+  "sport": "track",
+  "venue": "Monmouth University - West Long Branch, NJ",
+  "days": {}
+ },
+ "34081": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "34157": {
+  "sport": "track",
+  "venue": "Oneonta - Oneonta, NY",
+  "days": {}
+ },
+ "34237": {
+  "sport": "track",
+  "venue": "St. John Fisher - Rochester, NY",
+  "days": {}
+ },
+ "35146": {
+  "sport": "track",
+  "venue": "Vassar - Poughkeepsie, NY",
+  "days": {}
+ },
+ "35387": {
+  "sport": "track",
+  "venue": "RPI - Troy, NY",
+  "days": {}
+ },
+ "35744": {
+  "sport": "track",
+  "venue": "Penn Franklin Field - Philadelphia, PA",
+  "days": {}
+ },
+ "36088": {
+  "sport": "track",
+  "venue": "Ohio Wesleyan - Delaware, OH",
+  "days": {}
+ },
+ "36235": {
+  "sport": "track",
+  "venue": "Springfield College - Springfield, MA",
+  "days": {}
+ },
+ "36412": {
+  "sport": "track",
+  "venue": "Ramapo - Mahwah, NJ",
+  "days": {}
+ },
+ "37012": {
+  "sport": "track",
+  "venue": "Princeton - Princeton, NJ",
+  "days": {}
+ },
+ "38925": {
+  "sport": "track",
+  "venue": "Kutztown - Kutztown, PA",
+  "days": {}
+ },
+ "39065": {
+  "sport": "track",
+  "venue": "Monmouth University - West Long Branch, NJ",
+  "days": {}
+ },
+ "39252": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "39302": {
+  "sport": "track",
+  "venue": "Bucknell - Lewisburg, PA",
+  "days": {}
+ },
+ "39704": {
+  "sport": "track",
+  "venue": "Albany - Albany, NY",
+  "days": {}
+ },
+ "40209": {
+  "sport": "track",
+  "venue": "St. John Fisher - Rochester, NY",
+  "days": {}
+ },
+ "40453": {
+  "sport": "track",
+  "venue": "Vassar - Poughkeepsie, NY",
+  "days": {}
+ },
+ "40951": {
+  "sport": "track",
+  "venue": "Penn Franklin Field - Philadelphia, PA",
+  "days": {}
+ },
+ "40983": {
+  "sport": "track",
+  "venue": "Penn Franklin Field - Philadelphia, PA",
+  "days": {}
+ },
+ "41247": {
+  "sport": "track",
+  "venue": "St. Lawrence University - Canton, NY",
+  "days": {}
+ },
+ "41717": {
+  "sport": "track",
+  "venue": "Yale - New Haven, CT",
+  "days": {}
+ },
+ "41757": {
+  "sport": "track",
+  "venue": "Stockton College - Pomona, NJ",
+  "days": {}
+ },
+ "44206": {
+  "sport": "track",
+  "venue": "Conn College - New London, CT",
+  "days": {}
+ },
+ "44235": {
+  "sport": "track",
+  "venue": "Ramapo - Mahwah, NJ",
+  "days": {}
+ },
+ "44333": {
+  "sport": "track",
+  "venue": "Monmouth University - West Long Branch, NJ",
+  "days": {}
+ },
+ "46109": {
+  "sport": "track",
+  "venue": "Houghton - Houghton, NY",
+  "days": {}
+ },
+ "46132": {
+  "sport": "track",
+  "venue": "Vassar - Poughkeepsie, NY",
+  "days": {}
+ },
+ "46385": {
+  "sport": "track",
+  "venue": "Penn Franklin Field - Philadelphia, PA",
+  "days": {}
+ },
+ "46592": {
+  "sport": "track",
+  "venue": "Wartburg (Eastern Deadline) - Waverly, IA",
+  "days": {}
+ },
+ "46655": {
+  "sport": "track",
+  "venue": "Westfield State (O) - Westfield, MA",
+  "days": {}
+ },
+ "46872": {
+  "sport": "track",
+  "venue": "Moravian College - Bethlehem, PA",
+  "days": {}
+ },
+ "49229": {
+  "sport": "track",
+  "venue": "Bucknell - Lewisburg, PA",
+  "days": {}
+ },
+ "49390": {
+  "sport": "track",
+  "venue": "Ramapo - Mahwah, NJ",
+  "days": {}
+ },
+ "49434": {
+  "sport": "track",
+  "venue": "Princeton - Princeton, NJ",
+  "days": {}
+ },
+ "49539": {
+  "sport": "track",
+  "venue": "Monmouth University - West Long Branch, NJ",
+  "days": {}
+ },
+ "50025": {
+  "sport": "track",
+  "venue": "Oneonta - Oneonta, NY",
+  "days": {}
+ },
+ "50496": {
+  "sport": "track",
+  "venue": "Stanford Cobb Track and Angell Field - Palo Alto, CA",
+  "days": {}
+ },
+ "50683": {
+  "sport": "track",
+  "venue": "Nazareth - Rochester, NY",
+  "days": {}
+ },
+ "51079": {
+  "sport": "track",
+  "venue": "Vassar - Poughkeepsie, NY",
+  "days": {}
+ },
+ "51113": {
+  "sport": "track",
+  "venue": "Swarthmore - Swarthmore, PA",
+  "days": {}
+ },
+ "51632": {
+  "sport": "track",
+  "venue": "Penn Franklin Field - Philadelphia, PA",
+  "days": {}
+ },
+ "51752": {
+  "sport": "track",
+  "venue": "Mount Union - Alliance, OH",
+  "days": {}
+ },
+ "52009": {
+  "sport": "track",
+  "venue": "Stockton College - Pomona, NJ",
+  "days": {}
+ },
+ "52464": {
+  "sport": "track",
+  "venue": "Kutztown - Kutztown, PA",
+  "days": {}
+ },
+ "53011": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "54590": {
+  "sport": "track",
+  "venue": "Bucknell - Lewisburg, PA",
+  "days": {}
+ },
+ "55191": {
+  "sport": "track",
+  "venue": "Princeton - Princeton, NJ",
+  "days": {}
+ },
+ "56049": {
+  "sport": "track",
+  "venue": "SUNY Brockport - Brockport, NY",
+  "days": {}
+ },
+ "56112": {
+  "sport": "track",
+  "venue": "Vassar - Poughkeepsie, NY",
+  "days": {}
+ },
+ "56318": {
+  "sport": "track",
+  "venue": "St. John Fisher - Rochester, NY",
+  "days": {}
+ },
+ "56767": {
+  "sport": "track",
+  "venue": "Penn Franklin Field - Philadelphia, PA",
+  "days": {}
+ },
+ "56833": {
+  "sport": "track",
+  "venue": "Swarthmore - Swarthmore, PA",
+  "days": {}
+ },
+ "56915": {
+  "sport": "track",
+  "venue": "UW-La Crosse - La Crosse, WI",
+  "days": {}
+ },
+ "57229": {
+  "sport": "track",
+  "venue": "Princeton - Princeton, NJ",
+  "days": {}
+ },
+ "57230": {
+  "sport": "track",
+  "venue": "Princeton - Princeton, NJ",
+  "days": {}
+ },
+ "57251": {
+  "sport": "track",
+  "venue": "Moravian College - Bethlehem, PA",
+  "days": {}
+ },
+ "57676": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "57677": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "58897": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "59162": {
+  "sport": "track",
+  "venue": "VCU - Richmond, VA",
+  "days": {}
+ },
+ "59680": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "60179": {
+  "sport": "track",
+  "venue": "Kutztown - Kutztown, PA",
+  "days": {}
+ },
+ "61219": {
+  "sport": "track",
+  "venue": "Swarthmore - Swarthmore, PA",
+  "days": {}
+ },
+ "62267": {
+  "sport": "track",
+  "venue": "Houghton - Houghton, NY",
+  "days": {}
+ },
+ "62328": {
+  "sport": "track",
+  "venue": "Penn Franklin Field - Philadelphia, PA",
+  "days": {}
+ },
+ "62360": {
+  "sport": "track",
+  "venue": "SUNY Cortland - Cortland, NY",
+  "days": {}
+ },
+ "62573": {
+  "sport": "track",
+  "venue": "SPIRE Institute - Geneva, OH",
+  "days": {}
+ },
+ "67753": {
+  "sport": "track",
+  "venue": "Rowan - Glassboro, NJ",
+  "days": {}
+ },
+ "67910": {
+  "sport": "track",
+  "venue": "Rowan - Glassboro, NJ",
+  "days": {}
+ },
+ "67938": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "67947": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "68066": {
+  "sport": "track",
+  "venue": "King's College - Wilkes-Barre, PA",
+  "days": {}
+ },
+ "69136": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "69322": {
+  "sport": "track",
+  "venue": "King's College - Wilkes-Barre, PA",
+  "days": {}
+ },
+ "69390": {
+  "sport": "track",
+  "venue": "DeSales - Center Valley, PA",
+  "days": {}
+ },
+ "70007": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "70059": {
+  "sport": "track",
+  "venue": "Rowan - Glassboro, NJ",
+  "days": {}
+ },
+ "70108": {
+  "sport": "track",
+  "venue": "Johns Hopkins - Baltimore, MD",
+  "days": {}
+ },
+ "70179": {
+  "sport": "track",
+  "venue": "N. Carolina A&T - Greensboro, NC",
+  "days": {}
+ },
+ "71568": {
+  "sport": "track",
+  "venue": "Moravian College - Bethlehem, PA",
+  "days": {}
+ },
+ "71570": {
+  "sport": "track",
+  "venue": "Moravian College - Bethlehem, PA",
+  "days": {}
+ },
+ "72624": {
+  "sport": "track",
+  "venue": "Ramapo - Mahwah, NJ",
+  "days": {}
+ },
+ "72903": {
+  "sport": "track",
+  "venue": "Monmouth University - West Long Branch, NJ",
+  "days": {}
+ },
+ "73056": {
+  "sport": "track",
+  "venue": "King's College - Wilkes-Barre, PA",
+  "days": {}
+ },
+ "73302": {
+  "sport": "track",
+  "venue": "Rowan - Glassboro, NJ",
+  "days": {}
+ },
+ "73629": {
+  "sport": "track",
+  "venue": "DeSales - Center Valley, PA",
+  "days": {}
+ },
+ "73705": {
+  "sport": "track",
+  "venue": "Kutztown - Kutztown, PA",
+  "days": {}
+ },
+ "73948": {
+  "sport": "track",
+  "venue": "Vassar - Poughkeepsie, NY",
+  "days": {}
+ },
+ "74772": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "74909": {
+  "sport": "track",
+  "venue": "Moravian College - Bethlehem, PA",
+  "days": {}
+ },
+ "75041": {
+  "sport": "track",
+  "venue": "SPIRE Institute - Geneva, OH",
+  "days": {}
+ },
+ "75322": {
+  "sport": "track",
+  "venue": "Moravian College - Bethlehem, PA",
+  "days": {}
+ },
+ "75370": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "76374": {
+  "sport": "track",
+  "venue": "Stockton College - Pomona, NJ",
+  "days": {}
+ },
+ "77252": {
+  "sport": "track",
+  "venue": "Rider - Lawrenceville, NJ",
+  "days": {}
+ },
+ "77479": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "77518": {
+  "sport": "track",
+  "venue": "Thomas Edison Park",
+  "days": {}
+ },
+ "77592": {
+  "sport": "track",
+  "venue": "Princeton - Princeton, NJ",
+  "days": {}
+ },
+ "78195": {
+  "sport": "track",
+  "venue": "York (Pa.) - York, PA",
+  "days": {}
+ },
+ "78544": {
+  "sport": "track",
+  "venue": "Vassar - Poughkeepsie, NY",
+  "days": {}
+ },
+ "78699": {
+  "sport": "track",
+  "venue": "Messiah - Grantham, PA",
+  "days": {}
+ },
+ "80008": {
+  "sport": "track",
+  "venue": "King's College - Wilkes-Barre, PA",
+  "days": {}
+ },
+ "80814": {
+  "sport": "track",
+  "venue": "Penn Franklin Field - Philadelphia, PA",
+  "days": {}
+ },
+ "81073": {
+  "sport": "track",
+  "venue": "St. John Fisher - Rochester, NY",
+  "days": {}
+ },
+ "81112": {
+  "sport": "track",
+  "venue": "Susquehanna University - Selinsgrove, PA",
+  "days": {}
+ },
+ "81514": {
+  "sport": "track",
+  "venue": "Ramapo - Mahwah, NJ",
+  "days": {}
+ },
+ "81564": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "82494": {
+  "sport": "track",
+  "venue": "Conn College - New London, CT",
+  "days": {}
+ },
+ "82592": {
+  "sport": "track",
+  "venue": "Rowan - Glassboro, NJ",
+  "days": {}
+ },
+ "83738": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "84112": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "84512": {
+  "sport": "track",
+  "venue": "Muhlenberg - Allentown, PA",
+  "days": {}
+ },
+ "84747": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "85814": {
+  "sport": "track",
+  "venue": "King's College - Wilkes-Barre, PA",
+  "days": {}
+ },
+ "86526": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "86574": {
+  "sport": "track",
+  "venue": "Penn Franklin Field - Philadelphia, PA",
+  "days": {}
+ },
+ "86755": {
+  "sport": "track",
+  "venue": "Doug Shaw Memorial Stadium - Myrtle Beach, SC",
+  "days": {}
+ },
+ "86868": {
+  "sport": "track",
+  "venue": "SUNY Cortland - Cortland, NY",
+  "days": {}
+ },
+ "87195": {
+  "sport": "track",
+  "venue": "Moravian College - Bethlehem, PA",
+  "days": {}
+ },
+ "87208": {
+  "sport": "track",
+  "venue": "Virginia Wesleyan College - Norfolk, VA",
+  "days": {}
+ },
+ "87613": {
+  "sport": "track",
+  "venue": "Army - West Point, NY",
+  "days": {}
+ },
+ "89140": {
+  "sport": "track",
+  "venue": "Muhlenberg - Allentown, PA",
+  "days": {}
+ },
+ "89375": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "89383": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "89410": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "90702": {
+  "sport": "track",
+  "venue": "York (Pa.) - York, PA",
+  "days": {}
+ },
+ "90817": {
+  "sport": "track",
+  "venue": "King's College - Wilkes-Barre, PA",
+  "days": {}
+ },
+ "91008": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "92361": {
+  "sport": "track",
+  "venue": "Williams - Williamstown, MA",
+  "days": {}
+ },
+ "93121": {
+  "sport": "track",
+  "venue": "Stockton College - Pomona, NJ",
+  "days": {}
+ },
+ "93267": {
+  "sport": "track",
+  "venue": "Moravian College - Bethlehem, PA",
+  "days": {}
+ },
+ "94941": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "95433": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "95491": {
+  "sport": "track",
+  "venue": "Princeton - Princeton, NJ",
+  "days": {}
+ },
+ "95653": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "95708": {
+  "sport": "track",
+  "venue": "College of NJ - Ewing, NJ",
+  "days": {}
+ },
+ "95727": {
+  "sport": "track",
+  "venue": "Muhlenberg - Allentown, PA",
+  "days": {}
+ },
+ "95737": {
+  "sport": "track",
+  "venue": "King's College - Wilkes-Barre, PA",
+  "days": {}
+ },
+ "95929": {
+  "sport": "track",
+  "venue": "Messiah - Grantham, PA",
+  "days": {}
+ },
+ "96428": {
+  "sport": "track",
+  "venue": "Army - West Point, NY",
+  "days": {}
+ },
+ "96570": {
+  "sport": "track",
+  "venue": "Widener - Chester, PA",
+  "days": {}
+ },
+ "96737": {
+  "sport": "track",
+  "venue": "Ursinus College - Collegeville, PA",
+  "days": {}
+ }
+}

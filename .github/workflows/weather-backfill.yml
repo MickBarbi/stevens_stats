@@ -1,0 +1,40 @@
+# TEMPORARY: fetch the race-day weather for every past meet once
+# (scraper/weather.py; the session's own network is over Open-Meteo's free
+# daily limit). Runs on pushes to the XC branch that touch this file; never
+# on master. Commits data/weather.json to the branch. Delete afterwards.
+name: Weather backfill
+
+on:
+  push:
+    branches: ["claude/places-honors-179766209810416"]
+    paths: [".github/workflows/weather-backfill.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install "requests>=2.31" "beautifulsoup4>=4.12"
+
+      - name: Fetch the weather
+        run: python scraper/weather.py
+
+      - name: Commit to the branch
+        run: |
+          git add data/weather.json
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Weather: race-day conditions for every past meet (Open-Meteo archive)" || echo "nothing changed"
+          git push origin HEAD:claude/places-honors-179766209810416
