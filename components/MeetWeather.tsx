@@ -3,7 +3,7 @@ import {
   CloudSnow, CloudSun, Sun, type LucideIcon,
 } from "lucide-react";
 import { meetWeather } from "@/lib/data";
-import { skyLabel, tempLabel, windLabel, windowLabel, type Sky } from "@/lib/weather";
+import { shownSky, skyLabel, tempLabel, windLabel, windowLabel, type Sky } from "@/lib/weather";
 
 const ICON: Record<Sky, LucideIcon> = {
   clear: Sun,
@@ -31,7 +31,7 @@ export default function MeetWeather({ meetId, sport }: { meetId: string | number
   return (
     <div className="-mt-5 mb-8 space-y-1 text-sm text-fg-muted">
       {w.days.map(([date, d]) => {
-        const Icon = ICON[d.sky];
+        const Icon = ICON[shownSky(d)];
         const wind = windLabel(d);
         const parts = [
           skyLabel(d),

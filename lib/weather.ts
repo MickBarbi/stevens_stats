@@ -34,10 +34,18 @@ export const clock = (hm: string): string => {
   return `${h12}${m === "00" ? "" : `:${m}`} ${h < 12 ? "AM" : "PM"}`;
 };
 
+const WET: Sky[] = ["drizzle", "rain", "heavy rain", "snow", "thunderstorms"];
+
+/** The sky to show: the model codes a trace of drizzle or rain (under 0.01
+ * in over the window) as wet, which reads wrong for a dry race, so that's
+ * shown as cloudy. */
+export const shownSky = (d: WeatherDay): Sky =>
+  WET.includes(d.sky) && d.sky !== "thunderstorms" && d.precip < 0.01 ? "cloudy" : d.sky;
+
 export const skyLabel = (d: WeatherDay): string => {
-  const s = d.sky[0].toUpperCase() + d.sky.slice(1);
-  const wet = ["drizzle", "rain", "heavy rain", "snow", "thunderstorms"].includes(d.sky);
-  return wet && d.precip >= 0.01 ? `${s}, ${d.precip.toFixed(2)} in` : s;
+  const sky = shownSky(d);
+  const s = sky[0].toUpperCase() + sky.slice(1);
+  return WET.includes(sky) && d.precip >= 0.01 ? `${s}, ${d.precip.toFixed(2)} in` : s;
 };
 
 export const tempLabel = (d: WeatherDay): string =>
