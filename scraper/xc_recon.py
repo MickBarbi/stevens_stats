@@ -1,5 +1,8 @@
 """TEMPORARY (docs/XC_PLAN.md, Phase 0): save sample TFRRS cross country pages.
 
+Pass 2 (pass 1 is in git history): every XC roster 2012-2026 and the
+athletes and meets pass 1 missed.
+
 TFRRS blocks the dev container, so the xc-recon workflow runs this on GitHub,
 then tars the pages up so they can be read locally. Delete this file and the
 workflow once Phase 0 is done.
@@ -74,110 +77,66 @@ def links(html: str, pat: re.Pattern) -> dict[int, str]:
     return out
 
 
+XC_YEARS = {  # config_hnd of each XC season on the team page (pass 1)
+    2026: 442, 2025: 398, 2024: 350, 2023: 305, 2022: 266, 2021: 224, 2020: 197,
+    2019: 169, 2018: 140, 2017: 117, 2016: 98, 2015: 80, 2014: 63, 2013: 45, 2012: 27,
+}
+
+
 def main() -> int:
+    """Pass 2: every XC roster, then the athletes and meets pass 1 missed."""
     OUT.mkdir(exist_ok=True)
     from bs4 import BeautifulSoup
 
     known = {a["athlete_id"]: a for a in json.loads((ROOT / "data/athletes.json").read_text())}
-    known_names = {(a["first_name"].lower(), a["last_name"].lower(), a["sex"]): a["athlete_id"]
-                   for a in known.values()}
+    rosters = []  # {year, sex, id, name, class}
+    for year, hnd in XC_YEARS.items():
+        for sex, url in XC_TEAM.items():
+            html = get(f"{url}?config_hnd={hnd}")
+            if not html:
+                manifest["notes"].append(f"FAILED roster {year} {sex}")
+                continue
+            soup = BeautifulSoup(html, "html.parser")
+            for table in soup.find_all("table"):
+                head = [c.get_text(strip=True).upper() for c in table.find("tr").find_all(["th", "td"])]
+                if head[:2] != ["NAME", "YEAR"]:
+                    continue
+                for tr in table.find_all("tr")[1:]:
+                    a = tr.find("a", href=ATHLETE)
+                    tds = tr.find_all("td")
+                    if a:
+                        rosters.append({"year": year, "sex": sex, "id": int(ATHLETE.search(a["href"]).group(1)),
+                                        "name": " ".join(a.get_text(" ", strip=True).split()),
+                                        "class": tds[1].get_text(strip=True) if len(tds) > 1 else None,
+                                        "on_track_site": int(ATHLETE.search(a["href"]).group(1)) in known})
+    (OUT / "xc_rosters.json").write_text(json.dumps(rosters, indent=0))
+    print(f"roster rows: {len(rosters)}; ids: {len({r['id'] for r in rosters})}")
 
-    roster: dict[int, tuple[str, str, str]] = {}  # id -> (name, sex, page)
+    # Athletes: Mick's XC id, every XC id not on the site (up to 12), and
+    # the oldest roster's first two runners.
+    picks: dict[int, str] = {}
+    for r in rosters:
+        if "barbi" in r["name"].lower():
+            picks.setdefault(r["id"], "Mick Barbi (XC roster)")
+    for r in sorted(rosters, key=lambda r: r["year"]):
+        if not r["on_track_site"] and len(picks) < 14:
+            picks.setdefault(r["id"], f"not on the site ({r['year']})")
+    for r in [r for r in rosters if r["year"] == 2012][:2]:
+        picks.setdefault(r["id"], "2012 roster")
     meets: dict[int, str] = {}
-    oldest_ids: list[int] = []
-    for sex, url in XC_TEAM.items():
-        html = save(f"team_{sex}_current.html", url, get(url))
-        if not html:
-            continue
-        sel = BeautifulSoup(html, "html.parser").find("select", attrs={"name": "config_hnd"})
-        opts = [(o.get("value"), o.get_text(strip=True)) for o in (sel.find_all("option") if sel else [])]
-        manifest["team_pages"].append({"sex": sex, "years": opts})
-        pages = [("current", html)]
-        if opts:
-            for label, (val, text) in (("middle", opts[len(opts) // 2]), ("oldest", opts[-1])):
-                h = save(f"team_{sex}_{label}.html", f"{url}?config_hnd={val}",
-                         get(f"{url}?config_hnd={val}"))
-                if h:
-                    pages.append((f"{label} {text}", h))
-        for page, h in pages:
-            for aid, name in links(h, ATHLETE).items():
-                roster.setdefault(aid, (name, sex, page))
-                if page.startswith("oldest"):
-                    oldest_ids.append(aid)
-            meets.update(links(h, XC_MEET))
-
-    # Classify the XC roster against the track data.
-    both, split, xc_only = [], [], []
-    for aid, (name, sex, page) in roster.items():
-        if aid in known:
-            both.append(aid)
-            continue
-        parts = name.replace(",", " ").split()
-        # TFRRS rosters print "LAST, FIRST"; try both orders.
-        keys = set()
-        if len(parts) >= 2:
-            keys = {(parts[-1].lower(), parts[0].lower(), sex.upper()),
-                    (parts[0].lower(), parts[-1].lower(), sex.upper())}
-        hit = next((known_names[k] for k in keys if k in known_names), None)
-        (split if hit else xc_only).append((aid, hit))
-    manifest["notes"].append(
-        f"XC roster ids seen: {len(roster)}; same id as track: {len(both)}; "
-        f"name matches a track id: {len(split)}; XC-only: {len(xc_only)}")
-    manifest["split_candidates"] = [
-        {"xc_id": a, "track_id": t, "name": roster[a][0]} for a, t in split]
-    manifest["xc_only"] = [{"xc_id": a, "name": roster[a][0], "page": roster[a][2]} for a, _ in xc_only]
-
-    picks: list[tuple[int, str]] = []
-    mick = next((a for a, _ in split if "barbi" in roster[a][0].lower()), None)
-    if mick:
-        picks += [(mick, "split: Mick Barbi XC id"), (8327859, "split: Mick Barbi track id")]
-    else:
-        manifest["notes"].append("Mick Barbi not found among split candidates")
-        picks.append((8327859, "Mick Barbi track id (XC id not found)"))
-    for sex in ("m", "f"):
-        b = next((a for a in both if roster[a][1] == sex and a not in dict(picks)), None)
-        if b:
-            picks.append((b, f"same id track+XC ({sex})"))
-    other_split = next((a for a, _ in split if a != mick), None)
-    if other_split:
-        picks.append((other_split, "split: another XC id"))
-    if xc_only:
-        picks.append((xc_only[0][0], "XC-only"))
-    old = next((a for a in oldest_ids if a not in dict(picks)), None)
-    if old:
-        picks.append((old, "from the oldest XC roster"))
-
-    for aid, why in picks:
+    for aid, why in picks.items():
         url = f"{tfrrs.TFRRS_BASE}/athletes/{aid}"
         h = save(f"athlete_{aid}.html", url, get(url))
-        manifest["athletes"].append({"id": aid, "why": why, "name": roster.get(aid, ("?",))[0]})
+        manifest["athletes"].append({"id": aid, "why": why})
         if h:
             meets.update(links(h, XC_MEET))
-
-    manifest["all_xc_meets_seen"] = {str(k): v for k, v in sorted(meets.items())}
-
-    def pick(pat: str, avoid: set[int]) -> int | None:
-        return next((m for m, n in sorted(meets.items(), reverse=True)
-                     if re.search(pat, n, re.I) and m not in avoid), None)
-
-    chosen: dict[int, str] = {}
-    for pat, why in ((r"NCAA.*Champ", "NCAA championship"),
-                     (r"Region", "NCAA regional"),
-                     (r"(MAC|Middle Atlantic|Empire 8).*Champ|Champ.*(MAC|Empire)", "conference champs"),
-                     (r"Invit|Classic|Open", "invitational")):
-        m = pick(pat, set(chosen))
-        if m:
-            chosen[m] = why
-    oldest_meet = min(meets) if meets else None
-    if oldest_meet and oldest_meet not in chosen:
-        chosen[oldest_meet] = "oldest meet id seen"
-    for mid, why in chosen.items():
-        url = f"{tfrrs.TFRRS_BASE}/results/xc/{mid}/"
-        save(f"meet_{mid}.html", url, get(url))
-        manifest["meets"].append({"id": mid, "why": why, "name": meets[mid]})
-
+    manifest["xc_meets_seen_pass2"] = {str(k): v for k, v in sorted(meets.items())}
+    for mid in sorted(meets)[:2]:  # the two oldest XC meets seen
+        save(f"meet_{mid}.html", f"{tfrrs.TFRRS_BASE}/results/xc/{mid}/",
+             get(f"{tfrrs.TFRRS_BASE}/results/xc/{mid}/"))
+        manifest["meets"].append({"id": mid, "why": "oldest seen", "name": meets[mid]})
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1))
-    print(json.dumps({k: v for k, v in manifest.items() if k != "all_xc_meets_seen"}, indent=1)[:6000])
+    print(json.dumps(manifest, indent=1)[:4000])
     return 0
 
 
