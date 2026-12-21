@@ -162,37 +162,45 @@ function Race({ race, meet, runs }: { race: XcRace; meet: XcMeet; runs: Map<numb
             const note = scoringNote(i, u, scored);
             const run = res ? runs.get(res.result_id) : undefined;
             return (
+              // phones: name and time on the first line, the chips under
+              // them (wrapping chips never push the time down); wider: one
+              // line, the time at the right ("contents" flattens the groups
+              // into the row, "order" places them)
               <li
                 key={`${u.tfrrs_id ?? u.name}-${i}`}
-                className={`flex flex-wrap items-baseline gap-x-2.5 gap-y-1 px-4 py-2.5 ${run?.pb ? "feed-pb" : ""}`}
+                className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 px-4 py-2.5 sm:flex sm:flex-wrap sm:gap-x-2.5 ${run?.pb ? "feed-pb" : ""}`}
               >
                 {u.athlete_id != null && withPage.has(u.athlete_id) ? (
-                  <Link href={`/athlete/${u.athlete_id}`} className="font-medium text-fg hover:text-link">
+                  <Link href={`/athlete/${u.athlete_id}`} className="min-w-0 font-medium text-fg hover:text-link sm:order-1">
                     {u.name}
                   </Link>
                 ) : (
-                  <span className="font-medium text-fg">{u.name}</span>
+                  <span className="min-w-0 font-medium text-fg sm:order-1">{u.name}</span>
                 )}
-                <Place place={u.place} />
-                {run?.honor && <XcHonorChip honor={run.honor} />}
-                {note && <span className="text-xs text-fg-subtle">{note}</span>}
-                <span className="ml-auto font-mono tabular-nums text-fg">
+                <span className="col-start-2 row-start-1 text-right font-mono tabular-nums text-fg sm:order-3 sm:ml-auto">
                   {u.time != null ? formatXcTime(u.time) : "DNF"}
                 </span>
-                {run && (
-                  <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                    <AllTimeBadge rank={run.rank} pending={false} />
-                    {run.pb && <Badge kind="pb" />}
-                    {run.pb && run.pb_delta != null && run.pb_delta > 0 && (
-                      <span className="text-xs font-medium text-pb">−{xcGap(run.pb_delta)}</span>
-                    )}
-                    {!run.pb && run.sb && <Badge kind="sb" />}
-                    {!run.pb && run.cb && <Badge kind="cb" />}
-                    {!run.pb && run.cb_delta != null && (
-                      <span className="text-xs font-medium text-cb">−{xcGap(run.cb_delta)}</span>
-                    )}
+                <span className="col-span-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:contents">
+                  <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:order-2">
+                    <Place place={u.place} />
+                    {run?.honor && <XcHonorChip honor={run.honor} />}
+                    {note && <span className="text-xs text-fg-subtle">{note}</span>}
                   </span>
-                )}
+                  {run && (
+                    <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:order-4">
+                      <AllTimeBadge rank={run.rank} pending={false} />
+                      {run.pb && <Badge kind="pb" />}
+                      {run.pb && run.pb_delta != null && run.pb_delta > 0 && (
+                        <span className="text-xs font-medium text-pb">−{xcGap(run.pb_delta)}</span>
+                      )}
+                      {!run.pb && run.sb && <Badge kind="sb" />}
+                      {!run.pb && run.cb && <Badge kind="cb" />}
+                      {!run.pb && run.cb_delta != null && (
+                        <span className="text-xs font-medium text-cb">−{xcGap(run.cb_delta)}</span>
+                      )}
+                    </span>
+                  )}
+                </span>
               </li>
             );
           })}
