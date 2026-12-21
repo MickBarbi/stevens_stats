@@ -401,15 +401,31 @@ Left for you, not blocking Phase 2:
 
 ## Phase 5: Verification
 
-- [ ] **XC-5.1** `tsc`, lint, build and `check_data.py` clean.
-- [ ] **XC-5.2** axe sweep (light/dark × desktop/phone), with the XC pages
+- [x] **XC-5.1** `tsc`, lint, build and `check_data.py` clean (Dec 21; one
+  check_data warning: a 2021 DNS runner with no profile, nothing missing).
+- [x] **XC-5.2** axe sweep (light/dark × desktop/phone), with the XC pages
   added to its list.
-- [ ] **XC-5.3** Spot-check 10 XC results against TFRRS by hand from the
+- [x] **XC-5.3** Spot-check 10 XC results against TFRRS by hand from the
   recon pages: place, time, team score, course.
-- [ ] **XC-5.4** Track regression: the Phase 2.6 scripts once more, against
+- [x] **XC-5.4** Track regression: the Phase 2.6 scripts once more, against
   live.
-- [ ] **XC-5.5** One "Update data" dry run on the branch to prove the weekly
+- [x] **XC-5.5** One "Update data" dry run on the branch to prove the weekly
   refresh handles XC end to end (scrape → check → build).
+
+Results (Dec 21):
+- 5.2: 12 pages (home, Meets, an XC and an outdoor meet, a season, two XC
+  runners, XC records m/f, Events, Roster, Compare) x light/dark x
+  desktop/phone, clean after three fixes (weather note link underlined;
+  XC records' course/year text muted instead of subtle on current-season
+  rows; the search button's name includes its shortcut, a live issue too).
+- 5.3: 10 random runners, 2012-2023, against the TFRRS meet pages: place,
+  time, team-scoring place, and both races' team place and score all
+  match; courses agree with TFRRS's venue text.
+- 5.4: track-only pages vs live: same 332, the 26 approved Awards diffs.
+- 5.5: a temporary copy of update-data.yml ran every step on the branch
+  (roster, histories, load, relays, XC meets, schedule, weather, safety
+  check, build), all green, and would have committed nothing: a fresh
+  scrape reproduces the branch's data exactly. Removed afterwards.
 
 ## Phase 6: Ship
 
