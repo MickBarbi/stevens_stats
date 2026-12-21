@@ -30,8 +30,8 @@ Errors (fail):
 - xc_results.json: unknown athlete, no meet id or distance, a bad or future
   date, or a time that's implausible for the distance (under 2:20 or over
   10:00 per km)
-- xc_meets.json: a bad date, a race with a bad gender, a team row without a
-  place
+- xc_meets.json: a bad date, a race with a bad gender, a scored team
+  without a place
 
 Warnings (printed, don't fail):
 - a linked individual top-10 mark that isn't among the athlete's results in
@@ -61,8 +61,10 @@ from load import (  # noqa: E402  (reuse the loader's own parsers)
     load_aliases,
     load_list_marks,
     load_owners,
+    XC_PACE,
     mark_key,
     parse_list_mark,
+    xc_km,
 )
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -100,18 +102,6 @@ def performance_problems(athletes: list[dict], perfs: list[dict], events: list[d
     return [f"performances.json: {n} result(s) with {what}" for what, n in bad.items()]
 
 
-_XC_KM = re.compile(r"^(\d+(?:\.\d+)?)(k|mile|m)$")
-
-
-def xc_km(label: str) -> float | None:
-    """'8k' -> 8.0, '4mile' -> 6.44, '3200m' -> 3.2; None when unreadable."""
-    m = _XC_KM.match(label or "")
-    if not m:
-        return None
-    n = float(m.group(1))
-    return {"k": n, "mile": n * 1.609344, "m": n / 1000}[m.group(2)]
-
-
 def xc_problems(athletes: list[dict], xc: list[dict]) -> list[str]:
     """xc_results.json rows that can't be right (shared with check_refresh.py)."""
     ids = {a["athlete_id"] for a in athletes}
@@ -126,7 +116,7 @@ def xc_problems(athletes: list[dict], xc: list[dict]) -> list[str]:
         km = xc_km(r.get("distance"))
         if km is None:
             errors.append(f"{where}: unreadable distance {r.get('distance')!r}")
-        elif not isinstance(r.get("mark"), (int, float)) or not 140 <= r["mark"] / km <= 600:
+        elif not isinstance(r.get("mark"), (int, float)) or not XC_PACE[0] <= r["mark"] / km <= XC_PACE[1]:
             errors.append(f"{where}: implausible time {r.get('mark')!r} for {r['distance']}")
         try:
             if dt.date.fromisoformat(r.get("date") or "") > today:
@@ -354,8 +344,11 @@ def check() -> tuple[list[str], list[str]]:
         for r in m.get("races", []):
             if r.get("sex") not in ("m", "f"):
                 errors.append(f"{where} {r.get('title')!r}: bad gender {r.get('sex')!r}")
-            if any(t.get("place") is None for t in r.get("teams", [])):
-                errors.append(f"{where} {r.get('title')!r}: a team row has no place")
+            # an incomplete team (under 5 finishers) is listed with no place or
+            # score; a scored team without a place is a parsing problem
+            if any(t.get("place") is None and t.get("score") is not None
+                   for t in r.get("teams", [])):
+                errors.append(f"{where} {r.get('title')!r}: a scored team has no place")
             unknown |= {x["athlete_id"] for x in r.get("runners", [])
                         if x.get("athlete_id") and x["athlete_id"] not in ids}
     if unknown:

@@ -34,7 +34,11 @@ Writes  ../data/xc_meets.json      {meet_id: {...}}
 Like relays.json, the file is a committed cache: a meet is fetched once. A meet
 whose page fails is left out so the next run tries again. `course` is filled
 from xc_courses.csv on every run (no fetching), and the run lists meets with
-no course yet, with their venue text as a hint.
+no course yet, with their venue text as a hint. Each runner's `athlete_id` is
+also worked out again every run from their TFRRS id, through
+performance_owners.csv (a shared id: who that time really belongs to) and
+athlete_aliases.csv, so a newly confirmed pair or owner fix reaches the
+cached meets without fetching them again.
 
 Stevens is the team whose link is a Stevens XC team page
 (/teams/xc/NJ_college_[mf]_Stevens.html); the name alone would also match
@@ -58,7 +62,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 
 import tfrrs
-from load import ALIASES_CSV, load_aliases
+from load import ALIASES_CSV, OWNERS_CSV, load_aliases, load_owners, mark_key, owner_link
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE_DIR = HERE.parent / "data"
@@ -298,8 +302,18 @@ def main(argv: list[str] | None = None) -> int:
             one(mid)
 
     courses = load_courses(COURSES_CSV)
+    owners = load_owners(OWNERS_CSV)
     for mid, meet in meets.items():
         meet["course"] = courses.get(mid)
+        link = owner_link(f"/results/xc/{mid}/")
+        for race in meet["races"]:
+            for r in race["runners"]:
+                tid = r.get("tfrrs_id")
+                if not tid:
+                    continue
+                owner = owners.get((tid, link, mark_key(r["time"]))) if r["time"] else None
+                aid = owner or tid
+                r["athlete_id"] = aliases.get(aid, aid)
     OUT.write_text(json.dumps(dict(sorted(meets.items(), key=lambda kv: int(kv[0]))),
                               ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"wrote {len(meets)} meets -> {OUT}")

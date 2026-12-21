@@ -139,6 +139,18 @@ def load_aliases(path: pathlib.Path) -> dict[int, int]:
     return resolved
 
 
+_XC_MEET = re.compile(r"/results/xc/(\d+)")
+
+
+def owner_link(link: str) -> str:
+    """The result link as performance_owners.csv keys it. An XC result's link
+    is the meet page, written with or without the meet's name
+    (/results/xc/26485/MAC_Champs vs /results/xc/26485/), so it's cut back
+    to the meet id; track links are used as they are."""
+    m = _XC_MEET.search(link or "")
+    return f"{tfrrs.TFRRS_BASE}/results/xc/{m.group(1)}/" if m else (link or "").strip()
+
+
 def load_owners(path: pathlib.Path) -> dict[tuple[int, str, str], int]:
     """(tfrrs_athlete_id, result_link, mark_key) -> owner athlete_id.
 
@@ -152,7 +164,7 @@ def load_owners(path: pathlib.Path) -> dict[tuple[int, str, str], int]:
     lines = [ln for ln in path.read_text("utf-8").splitlines()
              if ln.strip() and not ln.lstrip().startswith("#")]
     for r in csv.DictReader(lines):
-        key = (int(r["tfrrs_athlete_id"]), r["result_link"].strip(),
+        key = (int(r["tfrrs_athlete_id"]), owner_link(r["result_link"]),
                mark_key(Decimal(r["mark"])))
         if key in out and out[key] != int(r["owner_id"]):
             sys.exit(f"conflicting owners for {key} in {path.name}")
@@ -269,7 +281,7 @@ def load_performances(
         for r in csv.DictReader(fh):
             athlete_id = int(r["athlete_id"])
             if athlete_id in owned_ids:  # a shared TFRRS id: move the row to its owner
-                owner = owners.get((athlete_id, (r.get("result_link") or "").strip(),
+                owner = owners.get((athlete_id, owner_link(r.get("result_link") or ""),
                                     mark_key(Decimal(r["mark"]))))
                 if owner is not None:
                     athlete_id = owner
@@ -342,10 +354,39 @@ def load_performances(
     return rows
 
 
+_XC_KM = re.compile(r"^(\d+(?:\.\d+)?)(k|mile|m)$")
+XC_PACE = (140, 600)  # seconds per km: faster than 2:20 or slower than 10:00 is a bad time
+
+
+def xc_km(label: str | None) -> float | None:
+    """'8k' -> 8.0, '4mile' -> 6.44, '3200m' -> 3.2; None when unreadable."""
+    m = _XC_KM.match(label or "")
+    if not m:
+        return None
+    n = float(m.group(1))
+    return {"k": n, "mile": n * 1.609344, "m": n / 1000}[m.group(2)]
+
+
 def split_xc(performances: list[dict]) -> tuple[list[dict], list[dict]]:
-    """(track rows, cross country rows) from load_performances()."""
+    """(track rows, cross country rows) from load_performances().
+
+    XC rows with an impossible time are dropped: TFRRS has phantom copies
+    of some results (the 2013 Conn College Invitational lists each runner a
+    second time with 0:00 or a few seconds, placed 200+), next to the real
+    one. Anything faster than 2:20 or slower than 10:00 per km goes.
+    """
     track = [p for p in performances if p["season"] != "x"]
-    xc = [p for p in performances if p["season"] == "x"]
+    xc, bad = [], 0
+    for p in performances:
+        if p["season"] != "x":
+            continue
+        km = xc_km(p.get("distance"))
+        if km is None or not XC_PACE[0] <= float(p["mark"]) / km <= XC_PACE[1]:
+            bad += 1
+            continue
+        xc.append(p)
+    if bad:
+        print(f"  {bad} XC result(s) with an impossible time left out (TFRRS phantom rows)")
     return track, xc
 
 
