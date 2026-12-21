@@ -7,7 +7,7 @@ import { type Athlete, type EventInfo, type Performance, activeAthletes, athlete
 import { isBanked } from "./meets";
 import { teamRank } from "./topTen";
 import { type XcResultRow, xcAllTime, xcBestsForAthlete, xcOnlyAthletes, xcResultsForAthlete } from "./xc";
-import { XC_LIST_DISTANCES, hasXcList, xcDistanceName, xcEventId, xcMeetUrl } from "../xc";
+import { XC_LIST_DISTANCES, byXcDistance, hasXcList, xcDistanceName, xcEventId, xcMeetUrl } from "../xc";
 
 // ---- Roster cards -----------------------------------------------------------
 // One entry per athlete, carrying just what the roster card needs: the
@@ -240,19 +240,28 @@ export const eventLeaderboard = (): LeaderboardEvent[] => {
 };
 
 // ---- Cross country on the events page ----------------------------------------
-// The XC list distances (XC_LIST_DISTANCES) as events with event_season "XC",
-// for the current team: in the leaderboard row's outdoor fields, the season
+// Cross country distances as events with event_season "XC", for the current
+// team: the list distances (XC_LIST_DISTANCES) and any other distance someone
+// on the team raced this season. In the leaderboard row's outdoor fields, the season
 // best is this competitive year's (fall 2026 counts for 2027, like the indoor
 // and outdoor seasons after it) and the all-time best the PB; rank_outdoor is
-// the all-time list place. Event ids are xcEventId's stand-ins ("8k" -> -8000).
+// the all-time list place (list distances only). Event ids are xcEventId's
+// stand-ins ("8k" -> -8000).
 export const xcLeaderboard = (): LeaderboardEvent[] => {
   const year = currentSeasonYear();
   const out: LeaderboardEvent[] = [];
-  const distances = [...new Set([...XC_LIST_DISTANCES.m, ...XC_LIST_DISTANCES.f])];
+  const team = activeAthletes();
+  const raced = new Set<string>(); // "m|5k": a distance someone raced this season
+  for (const a of team)
+    for (const r of xcResultsForAthlete(a.athlete_id)) if (r.year === year) raced.add(`${a.sex}|${r.distance}`);
+  const shown = (sex: string | null, d: string) => hasXcList(sex, d) || raced.has(`${sex}|${d}`);
+  const distances = [
+    ...new Set([...XC_LIST_DISTANCES.m, ...XC_LIST_DISTANCES.f, ...[...raced].map((k) => k.split("|")[1])]),
+  ].sort(byXcDistance);
   for (const distance of distances) {
     const rows: LeaderboardRow[] = [];
-    for (const a of activeAthletes()) {
-      if (!hasXcList(a.sex, distance)) continue;
+    for (const a of team) {
+      if (!shown(a.sex, distance)) continue;
       const rs = xcResultsForAthlete(a.athlete_id).filter((r) => r.distance === distance);
       const pb = rs.find((r) => r.is_pb);
       if (!pb) continue;
@@ -271,7 +280,9 @@ export const xcLeaderboard = (): LeaderboardEvent[] => {
         outdoor_season_best: sb ? (sb === pb ? pbCell : cellOf(sb)) : null,
         personal_best: pbCell,
         rank_indoor: null,
-        rank_outdoor: xcAllTime(a.sex!, distance).find((e) => e.athlete_id === a.athlete_id)?.rank ?? null,
+        rank_outdoor: hasXcList(a.sex, distance)
+          ? (xcAllTime(a.sex!, distance).find((e) => e.athlete_id === a.athlete_id)?.rank ?? null)
+          : null,
         indoor_split: null,
       });
     }

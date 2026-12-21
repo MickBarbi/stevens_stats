@@ -162,7 +162,7 @@ const EventsClient = ({
   const standardFor = (eventId: number, s: string, g: string): QualifyingStandard | null =>
     stdMap.get(eventId)?.get(s)?.[g] ?? null;
 
-  // the mark to rank / headline by: this-season best or all-time best, for the
+  // the mark to rank / headline by: this-season best or personal best, for the
   // chosen season half. Relays / mixed lists aren't in play here.
   const bestOf = (r: LeaderboardRow): BestCell => {
     if (season === "indoor")
@@ -216,7 +216,7 @@ const EventsClient = ({
           onChange={setScope}
           options={[
             { value: "season", label: "This season" },
-            { value: "alltime", label: "All-time" },
+            { value: "alltime", label: "Personal bests" },
           ]}
         />
         <Segmented
@@ -260,7 +260,7 @@ const EventsClient = ({
           }
         >
           {scope === "season"
-            ? "Try All-time, or switch season / gender above."
+            ? "Try Personal bests, or switch season / gender above."
             : "Try a different season or gender."}
         </EmptyState>
       ) : (
@@ -376,7 +376,7 @@ const EventsClient = ({
                   <span className="text-xs uppercase tracking-wide text-fg-subtle">
                     {xc ? "Cross Country" : season === "indoor" ? "Indoor" : "Outdoor"}
                     {" · "}
-                    {scope === "season" ? "this season" : "all-time"}
+                    {scope === "season" ? "this season" : "personal bests"}
                   </span>
                 </div>
 

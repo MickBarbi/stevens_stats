@@ -64,7 +64,7 @@ export const isXcSeason = (d: Date = new Date()): boolean => {
  * on profiles, meet pages and course records.
  */
 export const XC_LIST_DISTANCES: Record<"m" | "f", readonly string[]> = {
-  m: ["8k"],
+  m: ["8k", "5k"], // 5K: the Stevens home opener (owner, Dec 21)
   f: ["6k", "5k"],
 };
 

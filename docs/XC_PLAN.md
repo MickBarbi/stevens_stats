@@ -35,7 +35,8 @@ Status key: `[ ]` to do, `[~]` in progress, `[x]` done, `[?]` needs your call.
   2016). Adding one later (men's 5K, say) must stay a one-line change:
   `XC_LIST_DISTANCES` in `lib/xc.ts`, which the lists, the records page
   and every runner's team rank read. Other distances still show on
-  profiles, meet pages and course records.
+  profiles, meet pages and course records. Men's 5K added later the same
+  day (the home opener), by that one line.
 - [x] **D2. Where XC lives.** Decided Dec 21: mostly XC is a third season
   inside the existing pages (filters gain "XC" next to Indoor/Outdoor),
   no big divide. An `/xc` page for the lists and latest meet is fine, but
@@ -298,11 +299,15 @@ Left for you, not blocking Phase 2:
   the list distances) that ranks by XC PB, through stand-in event ids
   (`xcEventId`, "8k" -> -8000). /roster grows 1.9 KB (under 1%).
 - [x] **XC-3.6** **Events page** (Dec 21, the default): an "XC" season
-  beside Indoor and Outdoor, with the list distances (8K, 6K, 5K) for the
-  current team: this season's best or the PB, the PB beside a slower
+  beside Indoor and Outdoor, with the list distances, and any other
+  distance the team raced this season (owner), for the current team: this season's best or the PB, the PB beside a slower
   season best, the all-time list place; no qualifying standards. XC is the
   default mid-August to November (D5). `xcLeaderboard()` in
   lib/data/lists.ts. /events 358 -> 379 KB.
+  - Owner, Dec 21: men's 5K joins `XC_LIST_DISTANCES` (the Stevens home
+    opener, run every year), so it has an all-time list; the events page's
+    "All-time" toggle is renamed "Personal bests" (people read it as an
+    all-time list).
   - Roster (owner): the "last result was a PB" dot counts XC too, the
     latest race across track and XC.
 - [ ] **XC-3.7** **Home** (D5): fall recap with team place/score as the lead
