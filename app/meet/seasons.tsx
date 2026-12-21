@@ -1,28 +1,66 @@
-// The meets list, one competitive year at a time (indoor and outdoor of the
-// same year together; December rolls forward, like the rest of the site).
-// /meet shows the latest year and a card per earlier one; each year has its
-// own page, /meet/season/2024-25, so no page lists all 400+ meets.
+// The meets list, one competitive year at a time (cross country, indoor and
+// outdoor of the same year together; fall and December roll forward, like
+// the rest of the site). /meet shows the latest year and a card per earlier
+// one; each year has its own page, /meet/season/2024-25, so no page lists
+// all 500+ meets.
 import Link from "@/components/ui/Link";
-import { allMeets, seasonYearOf, type Meet } from "@/lib/data";
+import { ordinal } from "@/lib/format";
+import { allMeets, seasonYearOf, xcMeets, type XcMeet } from "@/lib/data";
+import { xcRaceQualifier } from "@/lib/xc";
 
-export type MeetSeason = { year: number; meets: Meet[]; indoor: number; outdoor: number };
+/** One row of the list: a track meet or a cross country meet. */
+export type ListMeet = { slug: string; name: string; date: string; detail: string; xc: boolean };
+
+export type MeetSeason = { year: number; meets: ListMeet[]; xc: number; indoor: number; outdoor: number };
+
+const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
+
+/** "Men 4th of 12 · Women 6th of 14", or the runner count when Stevens
+ *  wasn't scored as a team. */
+const xcDetail = (m: XcMeet): string => {
+  const races = [...m.races].sort((a, b) => (a.sex === b.sex ? 0 : a.sex === "m" ? -1 : 1));
+  const scored = races.filter((r) => r.stevens?.place != null);
+  const parts = scored.map((r) => {
+    const teams = r.teams.filter((t) => t.place != null).length;
+    const twin = m.races.some((x) => x !== r && x.sex === r.sex && x.distance === r.distance);
+    const q = twin ? xcRaceQualifier(r.title, m.name) : null;
+    return `${r.sex === "m" ? "Men" : "Women"}${q ? ` (${q})` : ""} ${ordinal(r.stevens!.place!)} of ${teams}`;
+  });
+  if (parts.length > 0) return parts.join(" · ");
+  const runners = new Set(m.races.flatMap((r) => r.runners.filter((u) => u.time != null).map((u) => u.tfrrs_id ?? u.name))).size;
+  return plural(runners, "runner");
+};
 
 let _seasons: MeetSeason[] | null = null;
 
 /** Every competitive year with meets, newest first. */
 export const meetSeasons = (): MeetSeason[] => {
   if (_seasons) return _seasons;
-  const out: MeetSeason[] = [];
+  const byYear = new Map<number, MeetSeason>();
+  const season = (year: number) =>
+    byYear.get(year) ??
+    byYear.set(year, { year, meets: [], xc: 0, indoor: 0, outdoor: 0 }).get(year)!;
   for (const m of allMeets()) {
-    // already newest-first
-    const y = seasonYearOf(new Date(`${m.date}T00:00:00`));
-    let last = out.at(-1);
-    if (!last || last.year !== y) out.push((last = { year: y, meets: [], indoor: 0, outdoor: 0 }));
-    last.meets.push(m);
-    if (m.results[0]?.season === "i") last.indoor++;
-    else last.outdoor++;
+    const s = season(seasonYearOf(new Date(`${m.date}T00:00:00`)));
+    s.meets.push({
+      slug: m.slug,
+      name: m.name,
+      date: m.date,
+      detail: `${plural(m.athlete_count, "athlete")} · ${plural(m.event_count, "event")}`,
+      xc: false,
+    });
+    if (m.results[0]?.season === "i") s.indoor++;
+    else s.outdoor++;
   }
-  return (_seasons = out);
+  for (const m of xcMeets()) {
+    const s = season(m.year);
+    s.meets.push({ slug: m.slug, name: m.name, date: m.date, detail: xcDetail(m), xc: true });
+    s.xc++;
+  }
+  // newest first, by date (a stable sort keeps each source's own order on a
+  // shared date)
+  for (const s of byYear.values()) s.meets.sort((a, b) => b.date.localeCompare(a.date));
+  return (_seasons = [...byYear.values()].sort((a, b) => b.year - a.year));
 };
 
 /** "2024–25" */
@@ -38,16 +76,18 @@ const longDate = (iso: string) =>
     year: "numeric",
   });
 
-const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
-
-/** "14 indoor · 12 outdoor" */
+/** "5 cross country · 14 indoor · 12 outdoor" */
 export const seasonCounts = (s: MeetSeason) =>
-  [s.indoor > 0 && `${s.indoor} indoor`, s.outdoor > 0 && `${s.outdoor} outdoor`]
+  [
+    s.xc > 0 && `${s.xc} cross country`,
+    s.indoor > 0 && `${s.indoor} indoor`,
+    s.outdoor > 0 && `${s.outdoor} outdoor`,
+  ]
     .filter(Boolean)
     .join(" · ");
 
 /** One year's meets, newest first. */
-export function MeetRows({ meets }: { meets: Meet[] }) {
+export function MeetRows({ meets }: { meets: ListMeet[] }) {
   return (
     // row styles live in .meet-rows (globals.css): written once, not on
     // each link
@@ -57,8 +97,8 @@ export function MeetRows({ meets }: { meets: Meet[] }) {
           <Link href={`/meet/${m.slug}`}>
             <span className="font-medium text-fg">{m.name}</span>
             <span className="text-xs text-fg-subtle">
-              {longDate(m.date)} · {plural(m.athlete_count, "athlete")} ·{" "}
-              {plural(m.event_count, "event")}
+              {longDate(m.date)} · {m.xc && "Cross country · "}
+              {m.detail}
             </span>
           </Link>
         </li>

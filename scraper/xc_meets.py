@@ -21,7 +21,8 @@ gender: "Open Men", "Invitational Men"):
     runners   Stevens finishers: athlete_id (aliases applied; null when
               TFRRS doesn't link one), name, place, time (seconds; null for
               DNF), team_place (the SCORE column: their place among scoring
-              teams, null when they don't score) and class year
+              teams, null when they don't score), class year, and status
+              (TFRRS's "DNF"/"DNS" when there's no time)
 
 plus the meet's name, date (last day) and venue (the header text as TFRRS
 has it, typos and all; null on old meets).
@@ -150,7 +151,8 @@ def parse_team_table(table) -> tuple[list[dict], dict | None]:
 
 
 def parse_individual_table(table, aliases: dict[int, int]) -> tuple[list[dict], int]:
-    """(Stevens runners, number of finishers listed)."""
+    """(Stevens runners, number of finishers: rows with a place and a time,
+    so entrants who didn't start or finish aren't counted)."""
     cols = _cols(table)
     team_i = cols.get("TEAM")
     runners, n = [], 0
@@ -158,7 +160,8 @@ def parse_individual_table(table, aliases: dict[int, int]) -> tuple[list[dict], 
         tds = tr.find_all("td")
         if len(tds) < 4:
             continue
-        n += 1
+        if _int(_cell(tds, cols, "PL")) and tfrrs.parse_mark(_cell(tds, cols, "TIME")) is not None:
+            n += 1
         link = tds[team_i].find("a", href=True) if team_i is not None and team_i < len(tds) else None
         if not (link and _STEVENS_TEAM.search(link["href"])):
             continue
@@ -173,6 +176,9 @@ def parse_individual_table(table, aliases: dict[int, int]) -> tuple[list[dict], 
             "name": _cell(tds, cols, "NAME"),
             "place": place if place else None,  # DNF rows say 0
             "time": float(time) if time is not None else None,
+            # TFRRS's word when there's no time ("DNF", "DNS"): entrants who
+            # never started are listed too, so only "DNF" is a DNF
+            "status": None if time is not None else (_cell(tds, cols, "TIME").upper() or None),
             "team_place": _int(_cell(tds, cols, "SCORE")),
             "year": _cell(tds, cols, "YEAR") or None,
         })

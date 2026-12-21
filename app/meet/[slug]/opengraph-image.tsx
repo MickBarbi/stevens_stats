@@ -1,9 +1,11 @@
 import { ImageResponse } from "next/og";
-import { allMeets, meetBySlug, type MeetResult } from "@/lib/data";
+import { allMeets, meetBySlug, xcMeetBySlug, xcMeets, xcResultRows, type MeetResult, type XcMeet } from "@/lib/data";
 import { formatMark, markKind, ordinal, shortEventName } from "@/lib/format";
 import { championshipOf } from "@/lib/champMeet";
 import { getAthlete, ogPhotoUrl } from "@/lib/ogCard";
 import { Avatar, BRAND, BRAND_DEEP, Brand, INK, MUTED, OG_SIZE, clip, initialsOf } from "@/lib/ogParts";
+import { formatXcTime, xcRaceQualifier } from "@/lib/xc";
+import { raceName } from "./XcMeet";
 
 // Meet share card: a calendar-page date on brand red, then the meet and its
 // three best Stevens marks (all-time places first, then PBs), with faces.
@@ -13,7 +15,7 @@ export const alt = "Stevens Stats — meet results";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return allMeets().map((m) => ({ slug: m.slug }));
+  return [...allMeets(), ...xcMeets()].map((m) => ({ slug: m.slug }));
 }
 
 const won = (r: MeetResult) => r.place === 1 && !r.prelim;
@@ -51,14 +53,64 @@ const tag = (r: MeetResult, org: string | null) =>
           ? "SB"
           : null;
 
+/** "Men", or "Men (Open)" when the meet had two men's races of that distance. */
+const xcTeamLabel = (r: XcMeet["races"][number], meet: XcMeet) => {
+  const twin = meet.races.some((x) => x !== r && x.sex === r.sex && x.distance === r.distance);
+  const q = twin ? xcRaceQualifier(r.title, meet.name) : null;
+  return `${r.sex === "m" ? "Men" : "Women"}${q ? ` (${q})` : ""}`;
+};
+
+type Standout = { name: string; line: string; tag: string | null; photo: string | null; initials: string };
+
+/** A cross country meet: the team places lead, then the first Stevens
+ *  finishers (one per race first, then the next fastest). */
+async function xcImage(meet: XcMeet) {
+  const races = [...meet.races].sort((a, b) => (a.sex === b.sex ? 0 : a.sex === "m" ? -1 : 1));
+  const stats = races
+    .filter((r) => r.stevens?.place != null)
+    .map((r) => `${xcTeamLabel(r, meet)} ${ordinal(r.stevens!.place!)} of ${r.teams.filter((t) => t.place != null).length}`)
+    .join("  ·  ") || `${new Set(races.flatMap((r) => r.runners.filter((u) => u.time != null).map((u) => u.tfrrs_id ?? u.name))).size} runners`;
+  const rows = xcResultRows().filter((r) => r.meet_id === meet.meet_id);
+  const firsts = races.flatMap((race) =>
+    [...race.runners]
+      .filter((u) => u.place != null && u.time != null)
+      .sort((x, y) => x.place! - y.place!)
+      .map((u, i) => ({ race, u, i }))
+  );
+  const title = clip(meet.name, 60);
+  const long = title.length > 28;
+  const picked = [...firsts].sort((x, y) => x.i - y.i || x.u.place! - y.u.place!).slice(0, long ? 2 : 3);
+  const best: Standout[] = await Promise.all(
+    picked.map(async ({ race, u }) => {
+      const a = u.athlete_id != null ? getAthlete(u.athlete_id) : null;
+      const name = a ? `${a.nickname ?? a.first_name} ${a.last_name}` : u.name;
+      const res = rows.find((r) => r.athlete_id === u.athlete_id && Math.abs(r.mark - u.time!) < 0.05);
+      return {
+        name,
+        line: [raceName(race, meet), formatXcTime(u.time), ordinal(u.place!)].join("  ·  "),
+        tag:
+          meet.championship && u.place === 1
+            ? `${meet.championship.org.toUpperCase()} CHAMPION`
+            : res?.is_pb
+              ? "PB"
+              : res?.is_sb
+                ? "SB"
+                : null,
+        photo: a ? await ogPhotoUrl(a, 96, 96) : null,
+        initials: initialsOf(name),
+      };
+    })
+  );
+  return card({ date: meet.date, season: "CROSS COUNTRY", label: "STEVENS CROSS COUNTRY · RESULTS", title, stats, best });
+}
+
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
-  const meet = meetBySlug((await params).slug);
+  const { slug } = await params;
+  const xc = xcMeetBySlug(slug);
+  if (xc) return xcImage(xc);
+  const meet = meetBySlug(slug);
   if (!meet) return new ImageResponse(<div style={{ display: "flex" }} />, size);
 
-  const d = new Date(meet.date + "T00:00:00");
-  const month = d.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
-  const day = d.getDate();
-  const weekday = d.toLocaleDateString("en-US", { weekday: "long" });
   const seasons = new Set(meet.results.map((r) => r.season));
   const season = seasons.size === 1 ? (seasons.has("i") ? "INDOOR" : "OUTDOOR") : "";
   const pbs = meet.results.filter((r) => r.is_personal_best).length;
@@ -97,6 +149,30 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     })
   );
 
+  return card({ date: meet.date, season, label: "STEVENS TRACK & FIELD · RESULTS", title, stats, best });
+}
+
+/** The card: the date as a tear-off calendar page on brand red, then the
+ *  meet, a stats line and up to three standouts with faces. */
+function card({
+  date,
+  season,
+  label,
+  title,
+  stats,
+  best,
+}: {
+  date: string;
+  season: string;
+  label: string;
+  title: string;
+  stats: string;
+  best: Standout[];
+}) {
+  const d = new Date(date + "T00:00:00");
+  const month = d.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
+  const day = d.getDate();
+  const weekday = d.toLocaleDateString("en-US", { weekday: "long" });
   return new ImageResponse(
     (
       <div style={{ display: "flex", width: "100%", height: "100%", background: "#ffffff", fontFamily: "sans-serif" }}>
@@ -153,7 +229,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
 
         <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "50px 60px 40px 56px" }}>
           <div style={{ display: "flex", fontSize: 22, fontWeight: 700, letterSpacing: 3, color: BRAND }}>
-            STEVENS TRACK &amp; FIELD · RESULTS
+            {label}
           </div>
           <div
             style={{

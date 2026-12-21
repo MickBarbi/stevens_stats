@@ -2,7 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/ui/Link";
 import { ExternalLink } from "lucide-react";
-import { allMeets, meetBySlug, relaysForMeet, type MeetResult, type RelayResult } from "@/lib/data";
+import {
+  allMeets,
+  meetBySlug,
+  relaysForMeet,
+  xcMeetBySlug,
+  xcMeets,
+  type MeetResult,
+  type RelayResult,
+} from "@/lib/data";
 import { formatMark, markKind } from "@/lib/format";
 import { SITE_URL, TEAM_NAME, pageMetadata } from "@/lib/site";
 import PageHeader from "@/components/ui/PageHeader";
@@ -13,9 +21,11 @@ import Place from "@/components/ui/Place";
 import { championshipOf } from "@/lib/champMeet";
 import JsonLd from "@/components/JsonLd";
 import RelayName from "@/components/ui/RelayName";
+import XcMeetView from "./XcMeet";
 
 export function generateStaticParams() {
-  return allMeets().map((m) => ({ slug: m.slug }));
+  // cross country meets share the route; their slugs start "xc-<id>-"
+  return [...allMeets(), ...xcMeets()].map((m) => ({ slug: m.slug }));
 }
 
 export const dynamicParams = false;
@@ -102,7 +112,23 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const meet = meetBySlug((await params).slug);
+  const { slug } = await params;
+  const xc = xcMeetBySlug(slug);
+  if (xc) {
+    const year = xc.date.slice(0, 4);
+    const titleYear = xc.name.includes(year) ? xc.name : `${xc.name} (${year})`;
+    const runners = new Set(xc.races.flatMap((r) => r.runners.filter((u) => u.time != null).map((u) => u.tfrrs_id ?? u.name))).size;
+    return pageMetadata({
+      title: titleYear,
+      ogTitle: `${titleYear} — Stevens Cross Country`,
+      path: `/meet/${xc.slug}`,
+      description:
+        `Stevens Institute of Technology cross country results from ${xc.name} on ` +
+        `${longDate(xc.date)}${xc.course ? ` at ${xc.course}` : ""} — team places and ` +
+        `scores, and ${runners} Stevens ${runners === 1 ? "runner" : "runners"}.`,
+    });
+  }
+  const meet = meetBySlug(slug);
   if (!meet) return {};
   const year = meet.date.slice(0, 4);
   const season = seasonWord(meet.results);
@@ -126,6 +152,8 @@ export default async function MeetPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const xc = xcMeetBySlug(slug);
+  if (xc) return <XcMeetView meet={xc} />;
   const meet = meetBySlug(slug);
   if (!meet) notFound();
 

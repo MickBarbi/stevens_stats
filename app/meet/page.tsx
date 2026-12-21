@@ -1,6 +1,6 @@
 import Link from "@/components/ui/Link";
 import { CalendarPlus, ExternalLink } from "lucide-react";
-import { allMeets, linkedSchedule, schedule } from "@/lib/data";
+import { linkedSchedule, schedule } from "@/lib/data";
 import { SITE_URL, pageMetadata } from "@/lib/site";
 import {
   dateRange,
@@ -18,9 +18,9 @@ export const metadata = pageMetadata({
   ogTitle: "Stevens Track & Field — Meet Results",
   path: "/meet",
   description:
-    "Every meet the Stevens track & field team has competed at, indoor and " +
-    "outdoor, back through the program's history — with the team's results " +
-    "from each one.",
+    "Every meet the Stevens track & field and cross country teams have " +
+    "competed at, back through the program's history — with the team's " +
+    "results from each one.",
 });
 
 // webcal:// makes phones offer "subscribe" instead of a one-time import
@@ -79,8 +79,9 @@ function ScheduleRow({ m, today }: { m: LinkedMeet; today: string }) {
 }
 
 export default function MeetsIndexPage() {
-  const total = allMeets().length;
-  const [latest, ...earlier] = meetSeasons();
+  const seasons = meetSeasons();
+  const total = seasons.reduce((n, s) => n + s.meets.length, 0);
+  const [latest, ...earlier] = seasons;
   const upcoming = linkedSchedule();
   const today = todayIso();
 

@@ -13,8 +13,8 @@ import {
   seasonSlug,
 } from "../../seasons";
 
-// One competitive year's meets (/meet/season/2024-25), indoor and outdoor
-// together, newest first.
+// One competitive year's meets (/meet/season/2024-25), cross country, indoor
+// and outdoor together, newest first.
 
 export const dynamicParams = false;
 
@@ -39,10 +39,10 @@ export async function generateMetadata({
   const label = seasonLabel(f.s.year);
   return pageMetadata({
     title: `${label} Meets`,
-    ogTitle: `Stevens Track & Field — ${label} Meet Results`,
+    ogTitle: `Stevens Track & Field and Cross Country — ${label} Meet Results`,
     path: seasonHref(f.s.year),
     description:
-      `Every meet the Stevens track & field team competed at in the ${label} ` +
+      `Every meet the Stevens track & field and cross country teams competed at in the ${label} ` +
       `season (${seasonCounts(f.s)}), with the team's results from each one.`,
   });
 }

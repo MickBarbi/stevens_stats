@@ -244,13 +244,24 @@ Left for you, not blocking Phase 2:
       2018: Tantillo, 4th on TFRRS, was "second" in the recap). A computed
       honor needs an override file for those.
   - Packed through `athletePageData.ts`, so no duplicate data.
-- [ ] **XC-3.2** **Meet page** for an XC meet:
-  - the team scores table (Stevens highlighted, scoring five and
-    displacers);
-  - individual results with team-scoring places;
-  - course name.
-- [ ] **XC-3.3** **Meets list:** XC meets in each competitive-year page
-  (already grouped by year), plus an XC count on season cards.
+- [x] **XC-3.2** **Meet page** for an XC meet (`/meet/xc-<id>-<name>`, same
+  route as track; `app/meet/[slug]/XcMeet.tsx`), Dec 21:
+  - per race: Stevens' place, score and average; the Stevens runners with
+    place, team points (scorers 1-5) or "Displacer" (6-7), time, PB/SB;
+  - the top 10 teams plus Stevens, highlighted;
+  - course name, championship badge, TFRRS link, a share card;
+  - a second race of the same sex and distance gets TFRRS's qualifier
+    ("Men's 8K (Open)"); a corrected distance says what TFRRS listed.
+  - TFRRS lists every entrant, so no-time rows are mostly DNS: only rows
+    TFRRS marks "DNF" show. The scraper now keeps that word (`status`) and
+    counts only real finishers.
+  - **Follow-up:** re-fetch all 112 meets once (a workflow run) so the
+    stored `finishers` counts and DNF statuses are right; the page shows
+    neither until then.
+- [x] **XC-3.3** **Meets list:** XC meets in each competitive-year page,
+  with Stevens' team places ("Men 4th of 15 · Women 4th of 14"), and an
+  XC count on season cards. Late-August openers count for the fall season
+  ahead (`xcYearOf`).
 - [ ] **XC-3.4** **XC records** (D1): distance all-time lists and course
   records, in the Records area next to Top 10 and CPR.
 - [ ] **XC-3.5** **Roster:** XC-only athletes appear, with an "XC" event

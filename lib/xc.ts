@@ -70,3 +70,36 @@ export const XC_LIST_DISTANCES: Record<"m" | "f", readonly string[]> = {
 
 export const hasXcList = (sex: string | null | undefined, distance: string): boolean =>
   (sex === "m" || sex === "f") && XC_LIST_DISTANCES[sex].includes(distance);
+
+type RaceLike = { title: string; sex: "m" | "f"; distance: string | null };
+
+/** What sets a race apart from its meet's other race of the same sex and
+ *  distance, from TFRRS's title: "Men 8k Run CC Open OPEN" -> "Open",
+ *  "Mens Brown Non D1 8000 METER RUN" -> "Brown Non D1". Null if nothing's
+ *  left once the sex, distance and filler words are gone. */
+export const xcRaceQualifier = (title: string, meetName = ""): string | null => {
+  let t = meetName ? title.split(meetName).join(" ") : title;
+  t = t
+    .replace(/\b(wo)?men'?s?\b/gi, " ")
+    .replace(/\b\d+(\.\d+)?\s*(k|km|meters?|m|mile)\b/gi, " ")
+    .replace(/\b(meter|run|cc|race|xc)\b/gi, " ")
+    .replace(/[-–—:]+/g, " ");
+  const seen = new Set<string>();
+  const words = t.split(/\s+/).filter((w) => {
+    const k = w.toLowerCase();
+    if (!w || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  return words.length ? words.join(" ") : null;
+};
+
+/** "Men's 8K", or "Men's 8K (Open)" when the meet had two such races. */
+export const xcRaceName = (race: RaceLike, all: RaceLike[], meetName = ""): string => {
+  const base = race.distance
+    ? `${race.sex === "m" ? "Men's" : "Women's"} ${xcDistanceName(race.distance)}`
+    : race.title;
+  const twin = all.some((r) => r !== race && r.sex === race.sex && r.distance === race.distance);
+  const q = twin ? xcRaceQualifier(race.title, meetName) : null;
+  return q ? `${base} (${q})` : base;
+};

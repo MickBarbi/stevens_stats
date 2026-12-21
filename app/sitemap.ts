@@ -2,7 +2,7 @@ import { meetSeasons, seasonHref } from "./meet/seasons";
 import { archiveDecades, clippings, decadeHref } from "@/lib/archives";
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { allMeets, athletes, blogPosts, latestMarkDate, performances } from "@/lib/data";
+import { allMeets, athletes, blogPosts, latestMarkDate, performances, xcMeets } from "@/lib/data";
 import { RECORDS_GENDERS, RECORDS_VIEWS, recordsHref } from "@/lib/recordsPath";
 
 // Kept lean: crawlers fetch this file often, and Vercel bills reads by size.
@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/history/archives",
   ].map((path) => ({ url: `${SITE_URL}${path}`, lastModified: latest }));
 
-  const meetRoutes: MetadataRoute.Sitemap = allMeets().map((m) => ({
+  const meetRoutes: MetadataRoute.Sitemap = [...allMeets(), ...xcMeets()].map((m) => ({
     url: `${SITE_URL}/meet/${m.slug}`,
     lastModified: m.date,
   }));

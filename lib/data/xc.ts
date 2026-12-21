@@ -41,6 +41,7 @@ export type XcRunner = {
   time: number | null;
   team_place: number | null; // place among scoring teams' runners (TFRRS "SCORE")
   year: string | null;
+  status?: string | null; // TFRRS's "DNF"/"DNS" when time is null (meets fetched since Dec 2026)
 };
 
 export type XcRace = {
@@ -103,8 +104,13 @@ export const xcMeetSlug = (meetId: number, name: string): string =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")}`;
 
-/** Competitive year of a date: fall counts for the next year (lib/season.ts). */
-export const xcYearOf = (date: string): number => seasonYearOf(new Date(`${date}T12:00:00`));
+/** Competitive year of an XC race: fall counts for the next year, like
+ *  lib/season.ts, but from August (late-August openers belong to the fall
+ *  season ahead, not the spring that just ended). */
+export const xcYearOf = (date: string): number => {
+  const d = new Date(`${date}T12:00:00`);
+  return d.getMonth() >= 7 ? d.getFullYear() + 1 : seasonYearOf(d);
+};
 
 let _meets: XcMeet[] | null = null;
 
