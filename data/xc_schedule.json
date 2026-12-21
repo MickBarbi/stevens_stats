@@ -1,0 +1,228 @@
+{
+  "season": "2026-27",
+  "source": "https://stevensducks.com (men's and women's cross country schedules)",
+  "meets": [
+    {
+      "name": "Back To The Bowl Invitational",
+      "start": "2026-09-12",
+      "end": "2026-09-12",
+      "time": "10:00 AM",
+      "city": "Holmdel Park",
+      "venue": null,
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": null,
+      "recaps": [
+        {
+          "team": "m",
+          "date": "2026-09-12",
+          "url": "https://stevensducks.com/news/2026/9/12/mens-cross-country-takes-second-at-back-to-the-bowl-invitational.aspx"
+        },
+        {
+          "team": "f",
+          "date": "2026-09-12",
+          "url": "https://stevensducks.com/news/2026/9/12/womens-cross-country-wins-season-opening-back-to-the-bowl-invitational.aspx"
+        }
+      ],
+      "done": true
+    },
+    {
+      "name": "MAC Conference Country Preview Meet",
+      "start": "2026-09-18",
+      "end": "2026-09-18",
+      "time": "4:15 PM",
+      "city": "Stevenson, MD",
+      "venue": null,
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": "http://gomustangsports.com",
+      "recaps": [
+        {
+          "team": "m",
+          "date": "2026-09-18",
+          "url": "https://stevensducks.com/news/2026/9/18/mens-cross-country-posts-second-straight-second-place-finish-at-mac-preview-meet.aspx"
+        },
+        {
+          "team": "f",
+          "date": "2026-09-18",
+          "url": "https://stevensducks.com/news/2026/9/18/womens-cross-country-fifth-at-mac-preview-meet.aspx"
+        }
+      ],
+      "done": true
+    },
+    {
+      "name": "Paul Short Run",
+      "start": "2026-10-02",
+      "end": "2026-10-02",
+      "time": "9:30 AM",
+      "city": "Bethlehem, PA",
+      "venue": null,
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": "http://www.lehighsports.com",
+      "recaps": [
+        {
+          "team": "m",
+          "date": "2026-10-02",
+          "url": "https://stevensducks.com/news/2026/10/2/mens-cross-country-sends-10-to-paul-short-run.aspx"
+        },
+        {
+          "team": "f",
+          "date": "2026-10-02",
+          "url": "https://stevensducks.com/news/2026/10/2/adamchuk-byhre-compete-for-womens-cross-country-at-paul-short-run.aspx"
+        }
+      ],
+      "done": true
+    },
+    {
+      "name": "22nd Annual NJIT XC Invitational",
+      "start": "2026-10-10",
+      "end": "2026-10-10",
+      "time": "10:30 AM",
+      "city": "Newark, NJ",
+      "venue": null,
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": "http://www.njithighlanders.com/",
+      "recaps": [
+        {
+          "team": "m",
+          "date": "2026-10-10",
+          "url": "https://stevensducks.com/news/2026/10/10/mens-cross-country-finishes-third-at-njit-xc-invitational.aspx"
+        },
+        {
+          "team": "f",
+          "date": "2026-10-10",
+          "url": "https://stevensducks.com/news/2026/10/10/womens-cross-country-post-myriad-of-personal-bests-at-njit-xc-invitational.aspx"
+        }
+      ],
+      "done": true
+    },
+    {
+      "name": "Rowan Border Battle",
+      "start": "2026-10-17",
+      "end": "2026-10-17",
+      "time": "11:00 AM",
+      "city": "Logan Twp, NJ",
+      "venue": null,
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": "http://www.rowanathletics.com/",
+      "recaps": [
+        {
+          "team": "m",
+          "date": "2026-10-17",
+          "url": "https://stevensducks.com/news/2026/10/17/mens-cross-country-places-sixth-in-championship-race-at-rowan-border-battle.aspx"
+        },
+        {
+          "team": "f",
+          "date": "2026-10-17",
+          "url": "https://stevensducks.com/news/2026/10/17/womens-cross-country-takes-14th-place-at-rowan-border-battle.aspx"
+        }
+      ],
+      "done": true
+    },
+    {
+      "name": "LVC Last Chance Run Fast",
+      "start": "2026-10-23",
+      "end": "2026-10-23",
+      "time": "3:45 PM",
+      "city": "Annville, PA",
+      "venue": null,
+      "teams": [
+        "m"
+      ],
+      "info": "http://www.godutchmen.com/",
+      "recaps": [
+        {
+          "team": "m",
+          "date": "2026-10-23",
+          "url": "https://stevensducks.com/news/2026/10/23/mens-cross-country-sixth-at-last-chance-run-fast-invitational.aspx"
+        }
+      ],
+      "done": true
+    },
+    {
+      "name": "MAC Cross Country Championship (Hosted by Stevenson University)",
+      "start": "2026-10-31",
+      "end": "2026-10-31",
+      "time": "11:00 AM",
+      "city": "Owings Mill, MD",
+      "venue": null,
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": "https://gomacsports.com/index.aspx",
+      "recaps": [
+        {
+          "team": "m",
+          "date": "2026-10-31",
+          "url": "https://stevensducks.com/news/2026/10/31/mens-cross-country-finish-4th-at-mac-championships-four-named-all-conference.aspx"
+        },
+        {
+          "team": "f",
+          "date": "2026-10-31",
+          "url": "https://stevensducks.com/news/2026/10/31/gabay-and-adams-threepeat-on-womens-cross-country-all-mac-teams-ducks-take-4th-at-conference-championships.aspx"
+        }
+      ],
+      "done": true
+    },
+    {
+      "name": "NCAA Metro Regional Championship (Hosted by Lehigh University)",
+      "start": "2026-11-14",
+      "end": "2026-11-14",
+      "time": "11:00 AM",
+      "city": "Bethlehem, PA",
+      "venue": null,
+      "teams": [
+        "m",
+        "f"
+      ],
+      "info": "http://www.ncaa.com/",
+      "recaps": [
+        {
+          "team": "m",
+          "date": "2026-11-14",
+          "url": "https://stevensducks.com/news/2026/11/14/paradine-daou-hoyer-post-top-40-finishes-for-mens-cross-country-at-ncaa-regionals.aspx"
+        },
+        {
+          "team": "f",
+          "date": "2026-11-14",
+          "url": "https://stevensducks.com/news/2026/11/14/womens-cross-countrys-gabay-qualifies-for-national-championships-at-ncaa-regionals.aspx"
+        }
+      ],
+      "done": true
+    },
+    {
+      "name": "NCAA Cross Country Championship (Hosted by Carleton College)",
+      "start": "2026-11-21",
+      "end": "2026-11-21",
+      "time": "1:00 PM",
+      "city": "Northfield, MN",
+      "venue": null,
+      "teams": [
+        "f"
+      ],
+      "info": "http://www.ncaa.com/",
+      "recaps": [
+        {
+          "team": "f",
+          "date": "2026-11-21",
+          "url": "https://stevensducks.com/news/2026/11/21/gabay-finishes-strong-at-womens-cross-country-ncaa-championships.aspx"
+        }
+      ],
+      "done": true
+    }
+  ]
+}

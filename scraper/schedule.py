@@ -1,4 +1,5 @@
-"""Fetch the track & field schedule from stevensducks.com -> data/schedule.json.
+"""Fetch the track & field schedule from stevensducks.com -> data/schedule.json,
+and the cross country schedule -> data/xc_schedule.json.
 
     python scraper/schedule.py              # fetch and write
     python scraper/schedule.py --check      # fetch and print, write nothing
@@ -16,7 +17,12 @@ runs it every refresh, and "Update schedule" runs it on Thursdays.
 
 Never blocks a refresh: if the site is down, its layout changes or a page
 parses as empty, this keeps the current data/schedule.json, prints a
-warning (an annotation in Actions) and exits 0.
+warning (an annotation in Actions) and exits 0. Track and cross country are
+fetched and kept independently: one failing doesn't stop the other.
+
+The XC pages title their season with one year ("2026"); it's read as the
+academic year it starts ("2026-27"), the same as track's. The site doesn't
+use xc_schedule.json yet (docs/XC_PLAN.md, Phase 3).
 """
 
 from __future__ import annotations
@@ -38,7 +44,12 @@ PAGES = {
     "m": f"{ORIGIN}/sports/mens-track-and-field/schedule",
     "f": f"{ORIGIN}/sports/womens-track-and-field/schedule",
 }
+XC_PAGES = {
+    "m": f"{ORIGIN}/sports/mens-cross-country/schedule",
+    "f": f"{ORIGIN}/sports/womens-cross-country/schedule",
+}
 OUT = pathlib.Path(__file__).resolve().parent.parent / "data" / "schedule.json"
+XC_OUT = OUT.with_name("xc_schedule.json")
 
 # "... For Big Apple Invite - February 6, 2026" (the entry's show/hide button)
 FULL_DATE = re.compile(r"-\s*([A-Z][a-z]+ \d{1,2}, \d{4})\s*$")
@@ -73,6 +84,9 @@ def parse_page(html: str, team: str) -> tuple[str | None, list[dict]]:
     soup = BeautifulSoup(html, "html.parser")
     title = text(soup.title)
     season = m.group(1) if (m := re.search(r"(\d{4}-\d{2})", title)) else None
+    if season is None and (y := re.search(r"\b(\d{4})\b", title)):
+        # cross country: "2026 Men's Cross Country Schedule" -> "2026-27"
+        season = f"{y.group(1)}-{(int(y.group(1)) + 1) % 100:02d}"
     days: list[dict] = []
     for li in soup.select("li.sidearm-schedule-game"):
         name = text(li.select_one(".sidearm-schedule-game-opponent-name"))
@@ -163,6 +177,42 @@ def merge(days: list[dict]) -> list[dict]:
     return sorted(meets, key=lambda m: (m["start"], m["name"]))
 
 
+def fetch(session, pages: dict[str, str], source: str) -> dict | None:
+    """One schedule (track or XC) from its men's and women's pages, or None
+    (with a warning) when a page fails or parses as empty."""
+    seasons: set[str] = set()
+    days: list[dict] = []
+    for team, url in pages.items():
+        try:
+            r = session.get(url, timeout=30)
+            r.raise_for_status()
+        except requests.RequestException as e:
+            warn(f"couldn't fetch {url} ({e}); keeping the current schedule")
+            return None
+        season, found = parse_page(r.text, team)
+        if not found:
+            warn(f"no meets found on {url} (layout change?); keeping the current schedule")
+            return None
+        if season:
+            seasons.add(season)
+        days += found
+    return {
+        "season": sorted(seasons)[-1] if seasons else None,
+        "source": source,
+        "meets": merge(days),
+    }
+
+
+def write(out: dict, path: pathlib.Path) -> None:
+    new = json.dumps(out, indent=2, ensure_ascii=False) + "\n"
+    old = path.read_text("utf-8") if path.exists() else None
+    if new == old:
+        print(f"{path.name}: unchanged ({len(out['meets'])} meets)")
+        return
+    path.write_text(new, "utf-8")
+    print(f"{path.name}: wrote {len(out['meets'])} meets for {out['season']}")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="print, don't write")
@@ -170,39 +220,17 @@ def main(argv: list[str] | None = None) -> int:
 
     session = requests.Session()
     session.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"})
-    seasons: set[str] = set()
-    days: list[dict] = []
-    for team, url in PAGES.items():
-        try:
-            r = session.get(url, timeout=30)
-            r.raise_for_status()
-        except requests.RequestException as e:
-            warn(f"couldn't fetch {url} ({e}); keeping the current schedule")
-            return 0
-        season, found = parse_page(r.text, team)
-        if not found:
-            warn(f"no meets found on {url} (layout change?); keeping the current schedule")
-            return 0
-        if season:
-            seasons.add(season)
-        days += found
-
-    out = {
-        "season": sorted(seasons)[-1] if seasons else None,
-        "source": "https://stevensducks.com (men's and women's track & field schedules)",
-        "meets": merge(days),
-    }
-    if args.check:
-        print(json.dumps(out, indent=2))
-        return 0
-
-    new = json.dumps(out, indent=2, ensure_ascii=False) + "\n"
-    old = OUT.read_text("utf-8") if OUT.exists() else None
-    if new == old:
-        print(f"schedule: unchanged ({len(out['meets'])} meets)")
-        return 0
-    OUT.write_text(new, "utf-8")
-    print(f"schedule: wrote {len(out['meets'])} meets for {out['season']} to {OUT.name}")
+    for pages, source, path in (
+        (PAGES, "https://stevensducks.com (men's and women's track & field schedules)", OUT),
+        (XC_PAGES, "https://stevensducks.com (men's and women's cross country schedules)", XC_OUT),
+    ):
+        out = fetch(session, pages, source)
+        if out is None:
+            continue
+        if args.check:
+            print(json.dumps(out, indent=2))
+        else:
+            write(out, path)
     return 0
 
 

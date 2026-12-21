@@ -25,7 +25,7 @@ Errors (fail):
   gender), a bad season, or no reason
 - relays.json: a meet without a date or season, a relay with a bad gender,
   an unknown relay event, a time that isn't plausible, or over 4 legs
-- schedule.json: a meet without a name, a bad or backwards date range, or an
+- schedule.json / xc_schedule.json: a meet without a name, a bad or backwards date range, or an
   unknown team
 - xc_results.json: unknown athlete, no meet id or distance, a bad or future
   date, or a time that's implausible for the distance (under 2:20 or over
@@ -252,9 +252,11 @@ def check() -> tuple[list[str], list[str]]:
         if q["event_id"] not in hib or q["gender"] not in ("m", "f") or q["season"] not in ("indoor", "outdoor"):
             errors.append(f"qualifying_standards.json: bad row {q}")
 
-    sched = _json("schedule.json")
-    for m in sched.get("meets", []):
-        where = f'schedule.json: {m.get("name")!r} {m.get("start")}'
+    sched_meets = [("schedule.json", m) for m in _json("schedule.json").get("meets", [])]
+    if _exists("xc_schedule.json"):
+        sched_meets += [("xc_schedule.json", m) for m in _json("xc_schedule.json").get("meets", [])]
+    for file, m in sched_meets:
+        where = f'{file}: {m.get("name")!r} {m.get("start")}'
         try:
             start, end = (dt.date.fromisoformat(m[k]) for k in ("start", "end"))
             if end < start or (end - start).days > 4:
