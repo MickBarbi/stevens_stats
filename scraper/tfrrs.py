@@ -211,7 +211,8 @@ _FIELD_METRIC = re.compile(r"\s*(\d+(?:\.\d+)?)\s*m(?:\b|$)")
 def parse_mark(raw: str) -> Decimal | None:
     """TFRRS mark string -> Decimal.
 
-    Track times  -> seconds  ('1:56.98' -> 116.98, '15:40.80' -> 940.80).
+    Track times  -> seconds  ('1:56.98' -> 116.98, '15:40.80' -> 940.80,
+                             '1:02:10' -> 3730).
     Field marks  -> metres, imperial half dropped ('8.81m 28\\' 11"' -> 8.81).
     Multi-events -> the point total ('4321' -> 4321).
     DNF/DNS/FOUL/NH/NM/no-mark/unparseable -> None.
@@ -234,8 +235,11 @@ def parse_mark(raw: str) -> Decimal | None:
         return None
     try:
         if ":" in token:
-            minutes, seconds = token.split(":", 1)
-            return Decimal(minutes) * 60 + Decimal(seconds)
+            # "15:40.80", or past an hour "1:02:10.5" (long XC / 10,000m)
+            total = Decimal(0)
+            for part in token.split(":"):
+                total = total * 60 + Decimal(part)
+            return total
         return Decimal(token)
     except (InvalidOperation, ValueError):
         return None

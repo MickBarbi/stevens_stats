@@ -14,11 +14,13 @@ there's no reason to pull a few hundred alumni pages every week. Run
 `history.py --all` after a season ends for a full reconciliation.
 
 ```
-roster.py   team pages (+ merge)  ───► data/roster_raw.csv
+roster.py   team pages (+ merge)  ───► data/roster_raw.csv        (track + XC rosters)
 history.py  active athletes' pages ──► data/performances_raw.csv   (a persistent cache)
                                        data/scrape_state.json
 load.py     the two files above  ────► data/athletes.csv  data/events.csv
                                        data/performances.csv  + ../data/*.json
+                                       (cross country -> ../data/xc_results.json)
+xc_meets.py XC meet pages ──────────► ../data/xc_meets.json      (team scores, cached)
             (--push) ───────────────► SQL Server (the site's database)
 ```
 
@@ -177,6 +179,12 @@ TFRRS re-issues an athlete id on re-registration and did a mass split around
 python dedupe_scan.py            # cluster by name, show the candidates
 python dedupe_scan.py --write    # (re)generate athlete_aliases.csv
 ```
+
+Cross country ids: `python dedupe_scan.py --xc` lists only clusters with an
+XC-only athlete (TFRRS gave some runners a separate XC id in 2018 and 2022),
+track id as canonical; `--xc --write` *appends* them to `athlete_aliases.csv`
+commented out under a REVIEW heading and never rewrites the rest. Uncomment
+the pairs that are one person.
 
 Careful: aliases already folded by `load.py` no longer show up as clusters, so
 `--write` on a loaded dataset *drops* them. To add new ones, run without
@@ -375,6 +383,47 @@ TFRRS prints several decoy TIME cells per row and hides all but one with a
 `<style>` rule (`.round_… { display: none }`); the time is the cell whose class
 isn't hidden. Each round has a full-width summary table followed by one table
 per heat repeating it with last names only; only the summaries are read.
+
+## Cross country
+
+TFRRS lists XC races on the same athlete pages as track, so `history.py`
+already reads them: a table whose results link to `/results/xc/<meet>/` is
+XC (its CSS class says "indoor"; ignore that). Those rows have season `x`, no
+event id, and the race label as TFRRS writes it in `distance` (`8k`, `6k`,
+`8.001k`, `3.2k`; kept as is, the site decides how they group). `load.py`
+writes them to `../data/xc_results.json` (`result_id`, `athlete_id`,
+`meet_id`, `distance`, `mark` in seconds, `date`, `place`), leaving
+`performances.json` to track.
+
+Athletes: `roster.py` also reads the XC team pages (the current one every run,
+past seasons from `rosters.txt`, 2012 on). An XC roster only *adds* people no
+track roster has (`sport` = `xc` in `roster_raw.csv`), so track athletes keep
+their track class year and `active`. `load.py` gives an XC-only athlete with
+results `"xc_only": true` and leaves out XC ids with no results (TFRRS's empty
+re-registration ids). `xc_active` marks everyone on the current XC page, so
+`history.py` re-reads them weekly in the fall even before the indoor roster
+is up.
+
+Team scores: `xc_meets.py` (new meets only, cached like `relays.json`):
+
+```bash
+python xc_meets.py                # new meets only
+python xc_meets.py --meet 26485   # re-fetch one meet
+python xc_meets.py --add-runners  # + Stevens runners with unknown ids
+```
+
+For each race Stevens ran it keeps every scored team (place, name, score),
+Stevens' row (place, score, times, runners 1-7) and the Stevens finishers
+(place, time, team-scoring place). Stevens is matched by its XC team-page
+link, not the name ("Wis.-Stevens Point" runs at NCAAs).
+
+Courses: `xc_courses.csv` (`meet_id,course,note`), by hand, because TFRRS's
+venue text is typo'd or missing. `xc_meets.py` copies it into
+`xc_meets.json` every run and lists the meets without one.
+
+Before 2012 there are no XC rosters. `--add-runners` appends Stevens runners
+found on meet pages to `roster_raw.csv`; then `history.py --missing`,
+`load.py`, and `xc_meets.py --add-runners` again, until it adds no one.
 
 ## If TFRRS changes its HTML
 

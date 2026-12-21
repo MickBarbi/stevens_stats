@@ -41,12 +41,10 @@ Status key: `[ ]` to do, `[~]` in progress, `[x]` done, `[?]` needs your call.
   - a separate `/xc` section;
   - *recommend* both: XC as a season in the existing pages, plus an `/xc`
     landing page (latest meet, team scores, distance lists).
-- [?] **D3. Linking split profiles.** When we find a track id and an XC id
-  that are the same person, every pair is added to
-  `athlete_aliases.csv` by hand-reviewed list, **not** automatically. Same
-  rule as today's dedupe scan. OK?
-- [?] **D4. How far back.** TFRRS XC for Stevens likely goes back about as far
-  as track (around 2005). Take everything TFRRS has? *Recommend yes.*
+- [x] **D3. Linking split profiles.** Built that way: `dedupe_scan.py --xc`
+  appends each track/XC pair to `athlete_aliases.csv` commented out, and
+  nothing folds until you uncomment it.
+- [x] **D4. How far back.** Decided Dec 21: everything TFRRS has, like track.
 - [?] **D5. Home page in the fall.** During XC season (Sept–Nov), should the
   home page lead with XC (latest meet, team score, standouts) the way it
   leads with track in spring? *Recommend yes.*
@@ -107,56 +105,64 @@ Status key: `[ ]` to do, `[~]` in progress, `[x]` done, `[?]` needs your call.
       ("Jeremy, Simoes").
 - [x] **XC-0.3** Go. Nothing harder than expected. The recon files are deleted.
 
-New decision from recon (add to the list above when we get there):
+New decision from recon:
 
-- [?] **D6. Odd distances.** TFRRS labels some races `8.001k`, `3.2k`, `4k`.
-  Fold measured oddities into the nearest standard distance (8.001k → 8k)
-  and keep genuinely short races (3.2k, 4k) as their own distances, or keep
-  every label as TFRRS has it?
+- [x] **D6. Odd distances.** Decided Dec 21: keep every label exactly as TFRRS
+  has it (`8.001k`, `3.2k`, …) for now, and revisit depending on how
+  common the odd ones turn out to be. The data stores the raw label, so
+  folding later is a change on the site side only.
 
 ## Phase 1: Scraper collects XC (data only, site unchanged)
 
-- [ ] **XC-1.1** `tfrrs.py`:
-  - an XC result is one with a `/results/xc/` link. Give it season `"x"`
-    and map its bare distance (`5k`, `8k`, …; D6 for the odd ones) to new
-    event ids from 40, with `event_season: "XC"`.
-- [ ] **XC-1.2** Marks: XC times parse like track times (already handled).
-  Add unit tests for "25:41.3", "1:02:10" and DNF.
-- [ ] **XC-1.3** `roster.py`: also read the XC rosters (config_hnd per XC
-  season, 2012–2026) so XC-only athletes get ids, names, sex and class.
-  Skip ids whose page has no results (the empty 2018 placeholders).
-- [ ] **XC-1.4** New `scraper/xc_meets.py`, the XC counterpart of `relays.py`
-  and cached per meet the same way. For each XC meet Stevens ran, read:
-  - meet name and date;
-  - the course/venue (if TFRRS has it);
-  - the team scores table: every team's place and score, Stevens'
-    scoring five and displacers;
-  - the race distance per gender.
+Layout, settled while building: XC lives in **its own files**
+(`xc_results.json`, `xc_meets.json`, `xc_schedule.json`), not as a third
+season in `performances.json`, so the track data and every track page stay
+exactly as they are until Phase 2 deliberately reads XC. XC-only athletes are
+in `athletes.json` with `"xc_only": true`, and `lib/data/core.ts` leaves them
+out for now.
 
-  Writes `data/xc_meets.json`.
-- [ ] **XC-1.5** Course names: venue text is typo'd and missing on old meets.
-  Add a hand-kept `scraper/xc_courses.csv` (meet id → canonical course
-  name), like `meet_seasons.csv`. `xc_meets.py` lists any unmapped meet with
-  its venue text as a hint.
-- [ ] **XC-1.6** `dedupe_scan.py`: add a track-id ↔ XC-id pass. Same name, same
-  sex, overlapping years, one side XC-only. It writes candidates under
-  `# REVIEW` in `athlete_aliases.csv` for you to confirm (D3).
-- [ ] **XC-1.7** Bests flags in `load.py`:
-  - PB, SB and collegiate best per **distance** for XC (`is_*_best` as
-    today);
-  - course bests computed on the site side from `xc_meets.json` + courses,
-    not stored.
-- [ ] **XC-1.8** Safety nets:
-  - `check_refresh.py`: XC counts mustn't drop sharply.
-  - `check_data.py`: every XC result's meet is in `xc_meets.json`, every
-    course maps, aliases still resolve.
-- [ ] **XC-1.9** First full XC scrape via the Action on the side branch.
-  Commit the data there only, then review:
+- [x] **XC-1.1** `tfrrs.parse_history`: a table whose links are `/results/xc/`
+  is XC. Its rows get season `"x"`, no event id, and the TFRRS label in
+  `distance` (D6). The cache gains a `distance` column; `load.py` writes
+  XC to `xc_results.json`; `seed_cache.py` rebuilds it. Checked: track
+  results identical on all 21 saved pages, and a seed + load of the
+  committed data reproduces it byte for byte.
+- [x] **XC-1.2** Marks: XC times parse as seconds. `parse_mark` now also
+  reads times past an hour ("1:02:10"), which it used to drop. There's no
+  Python test suite in the repo; checked by hand on the saved pages and
+  sample strings.
+- [x] **XC-1.3** `roster.py` reads the current XC pages every run, and past
+  XC seasons (2012–2025) are in `rosters.txt`. An XC roster only adds
+  people no track roster has (`sport` = `xc`), so track athletes' class
+  year and `active` can't move. XC ids with no results are left out by
+  `load.py`. A new `xc_active` column makes `history.py` re-read everyone
+  on the current XC page in the fall, without touching `active`.
+- [x] **XC-1.4** `scraper/xc_meets.py` → `data/xc_meets.json`: per race,
+  every scored team, Stevens' row (place, score, times, runners 1–7) and
+  the Stevens finishers (place, time, team-scoring place). Stevens is
+  matched by its team-page link. `--add-runners` finds pre-2012 runners
+  from meet pages (no rosters then), so XC goes back as far as TFRRS does.
+- [x] **XC-1.5** `scraper/xc_courses.csv` (meet id → course), re-applied every
+  run; `xc_meets.py` lists meets without a course. **Filling it in is
+  hand work for after the backfill.**
+- [x] **XC-1.6** `dedupe_scan.py --xc` (see D3).
+- [x] **XC-1.7** Bests: moved to the site side (Phase 2). Which labels count
+  as one distance isn't settled (D6), so PBs, season bests and course
+  bests are computed from `xc_results.json` there rather than stored.
+- [x] **XC-1.8** `check_data.py` and `check_refresh.py` cover XC: sanity
+  (a known athlete, a meet, a readable distance, 2:20–10:00 per km), the
+  track drop rules applied to XC on their own, warnings for unfetched
+  meets and unknown runners, and XC in the run summary. `update-data.yml`
+  runs `xc_meets.py`; `npm run data` too.
+- [~] **XC-1.9** First full XC scrape: a temporary `xc-backfill.yml` on the
+  branch (rosters, `history.py --all`, meets plus up to 4 rounds of
+  pre-roster runners, then the checks), committing to the branch only.
+  Then review:
   - row counts;
-  - Mick's merged profile;
+  - your merged profile;
   - a handful of known results.
-- [ ] **XC-1.10** `schedule.py`: add the stevensducks.com cross-country
-  schedule (reachable from here) so the fall schedule fills in.
+- [x] **XC-1.10** `schedule.py` also writes `data/xc_schedule.json` (9 meets
+  this fall); `schedule.json` is untouched.
 
 ## Phase 2: Site data layer understands three seasons
 
