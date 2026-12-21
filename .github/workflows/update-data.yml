@@ -6,8 +6,9 @@
 #
 # What it does: rebuilds the scraper cache from the committed data/*.json
 # (scraper/data/ is git-ignored, so the runner starts without it), re-scrapes the
-# current roster's TFRRS pages, regenerates data/*.json, reads the relays from
-# any new meets (scraper/relays.py), fetches the meet schedule from
+# current roster's TFRRS pages (track and cross country), regenerates
+# data/*.json, reads the relays from any new meets (scraper/relays.py) and the
+# team scores from any new XC meets (scraper/xc_meets.py), fetches the meet schedule from
 # stevensducks.com (scraper/schedule.py), checks the new data
 # against what's live (scraper/check_refresh.py: stops if results vanish or look
 # broken), checks the site still builds, then commits to master. Vercel deploys
@@ -84,6 +85,11 @@ jobs:
         # Athlete pages don't list relays, so they come from the meet pages.
         # Cached in data/relays.json: only meets not seen before are fetched.
         run: python scraper/relays.py
+
+      - name: Cross country team scores from any new XC meets
+        # Athlete pages give each runner's time; team scores are on the meet
+        # page. Cached in data/xc_meets.json: only meets not seen before.
+        run: python scraper/xc_meets.py
 
       - name: Meet schedule from stevensducks.com
         # Never fails the run: if the site is down or changed, the committed

@@ -27,12 +27,19 @@ Errors (fail):
   an unknown relay event, a time that isn't plausible, or over 4 legs
 - schedule.json: a meet without a name, a bad or backwards date range, or an
   unknown team
+- xc_results.json: unknown athlete, no meet id or distance, a bad or future
+  date, or a time that's implausible for the distance (under 2:20 or over
+  10:00 per km)
+- xc_meets.json: a bad date, a race with a bad gender, a team row without a
+  place
 
 Warnings (printed, don't fail):
 - a linked individual top-10 mark that isn't among the athlete's results in
   that event and season (a typo on the list, or a meet that's not on TFRRS:
   then add it to list_marks.csv)
 - a top10_exclusions.json row that matches none of the athlete's results
+- an XC result whose meet isn't in xc_meets.json yet (xc_meets.py fetches it
+  next run), or a Stevens runner on a meet page whose id isn't an athlete
 """
 
 from __future__ import annotations
@@ -63,6 +70,10 @@ DATA = ROOT / "data"
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
+def _exists(name: str) -> bool:
+    return (DATA / name).exists()
+
+
 def _json(name: str):
     return json.loads((DATA / name).read_text("utf-8"))
 
@@ -87,6 +98,42 @@ def performance_problems(athletes: list[dict], perfs: list[dict], events: list[d
         if p["season"] not in ("i", "o"):
             bad["season not i/o"] += 1
     return [f"performances.json: {n} result(s) with {what}" for what, n in bad.items()]
+
+
+_XC_KM = re.compile(r"^(\d+(?:\.\d+)?)(k|mile|m)$")
+
+
+def xc_km(label: str) -> float | None:
+    """'8k' -> 8.0, '4mile' -> 6.44, '3200m' -> 3.2; None when unreadable."""
+    m = _XC_KM.match(label or "")
+    if not m:
+        return None
+    n = float(m.group(1))
+    return {"k": n, "mile": n * 1.609344, "m": n / 1000}[m.group(2)]
+
+
+def xc_problems(athletes: list[dict], xc: list[dict]) -> list[str]:
+    """xc_results.json rows that can't be right (shared with check_refresh.py)."""
+    ids = {a["athlete_id"] for a in athletes}
+    today = date.today() + timedelta(days=1)
+    errors = []
+    for r in xc:
+        where = f"xc_results.json #{r.get('result_id')} (athlete {r.get('athlete_id')})"
+        if r.get("athlete_id") not in ids:
+            errors.append(f"{where}: unknown athlete")
+        if not isinstance(r.get("meet_id"), int):
+            errors.append(f"{where}: no meet id")
+        km = xc_km(r.get("distance"))
+        if km is None:
+            errors.append(f"{where}: unreadable distance {r.get('distance')!r}")
+        elif not isinstance(r.get("mark"), (int, float)) or not 140 <= r["mark"] / km <= 600:
+            errors.append(f"{where}: implausible time {r.get('mark')!r} for {r['distance']}")
+        try:
+            if dt.date.fromisoformat(r.get("date") or "") > today:
+                errors.append(f"{where}: date {r['date']} is in the future")
+        except ValueError:
+            errors.append(f"{where}: bad date {r.get('date')!r}")
+    return errors
 
 
 def check() -> tuple[list[str], list[str]]:
@@ -287,6 +334,32 @@ def check() -> tuple[list[str], list[str]]:
                 errors.append(f"{w}: implausible time {r.get('mark')!r}")
             if len(r.get("legs", [])) > 4:
                 errors.append(f"{w}: {len(r['legs'])} legs")
+
+    # Cross country (scraper/load.py, scraper/xc_meets.py).
+    xc = _json("xc_results.json") if _exists("xc_results.json") else []
+    errors += xc_problems(athletes, xc)
+    meets = _json("xc_meets.json") if _exists("xc_meets.json") else {}
+    missing = sorted({r["meet_id"] for r in xc if str(r.get("meet_id")) not in meets})
+    if missing:
+        warnings.append(f"xc_meets.json: {len(missing)} XC meet(s) not fetched yet "
+                        f"({', '.join(map(str, missing[:8]))}{' …' if len(missing) > 8 else ''})")
+    ids = {a["athlete_id"] for a in athletes}
+    unknown = set()
+    for mid, m in meets.items():
+        where = f"xc_meets.json: meet {mid}"
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", m.get("date") or ""):
+            errors.append(f"{where}: bad date {m.get('date')!r}")
+        for r in m.get("races", []):
+            if r.get("sex") not in ("m", "f"):
+                errors.append(f"{where} {r.get('title')!r}: bad gender {r.get('sex')!r}")
+            if any(t.get("place") is None for t in r.get("teams", [])):
+                errors.append(f"{where} {r.get('title')!r}: a team row has no place")
+            unknown |= {x["athlete_id"] for x in r.get("runners", [])
+                        if x.get("athlete_id") and x["athlete_id"] not in ids}
+    if unknown:
+        warnings.append(f"xc_meets.json: {len(unknown)} Stevens runner id(s) on meet pages aren't "
+                        f"athletes (xc_meets.py --add-runners): "
+                        f"{', '.join(map(str, sorted(unknown)[:8]))}{' …' if len(unknown) > 8 else ''}")
 
     return errors, warnings
 

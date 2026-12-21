@@ -22,6 +22,10 @@ Fails when:
 - a top-10 entry links to an athlete id that doesn't exist
 - more than 25 results lose the place they had (TFRRS's "Meet Results" tab
   stopped parsing)
+- the same drop rules for cross country (xc_results.json, checked on its
+  own: a runner with 3+ XC results losing over half, more than 25 gone, or
+  the count shrinking over 1%), and an XC result with a bad value
+  (check_data.xc_problems)
 
 A result "disappears" when no new row has the same athlete, event, season,
 date and mark. TFRRS does occasionally fix or remove a result, which shows up
@@ -42,7 +46,7 @@ import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from check_data import performance_problems  # noqa: E402
+from check_data import performance_problems, xc_problems  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -64,6 +68,26 @@ def _old(ref: str, name: str):
 
 def _key(p: dict) -> tuple:
     return (p["athlete_id"], p["event_id"], p["season"], p["date"], round(float(p["mark"]), 2))
+
+
+def _xc_key(r: dict) -> tuple:
+    return (r["athlete_id"], r["meet_id"], r["distance"], r["date"], round(float(r["mark"]), 2))
+
+
+def drop_problems(old_keys: set, new_keys: set, what: str) -> list[str]:
+    """The drop rules, for one set of result keys (athlete id first)."""
+    out = []
+    lost = old_keys - new_keys
+    old_count = Counter(k[0] for k in old_keys)
+    for aid, n in sorted(Counter(k[0] for k in lost).items(), key=lambda x: -x[1]):
+        if old_count[aid] >= 3 and n > old_count[aid] / 2:
+            out.append(f"athlete {aid} lost {n} of {old_count[aid]} {what}")
+    if len(lost) > MAX_TOTAL_DROPS:
+        out.append(f"{len(lost)} {what} disappeared (limit {MAX_TOTAL_DROPS})")
+    if old_keys and len(new_keys) < len(old_keys) * (1 - MAX_SHRINK):
+        out.append(f"{what} count shrank {len(old_keys)} -> {len(new_keys)} "
+                   f"(more than {MAX_SHRINK:.0%})")
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -132,6 +156,15 @@ def main(argv: list[str] | None = None) -> int:
         drops.append(f"result count shrank {len(old_perfs)} -> {len(perfs)} "
                      f"(more than {MAX_SHRINK:.0%})")
 
+    # ---- cross country (its own file, its own counts) -----------------------
+    xc_path = DATA / "xc_results.json"
+    xc = json.loads(xc_path.read_text("utf-8")) if xc_path.exists() else []
+    old_xc = _old(args.base_ref, "xc_results.json") or []
+    errors += xc_problems(athletes, xc)
+    xc_new, xc_old = {_xc_key(r) for r in xc}, {_xc_key(r) for r in old_xc}
+    drops += drop_problems(xc_old, xc_new, "XC results")
+    xc_added = sorted(xc_new - xc_old, key=lambda k: (k[3], k[0]))
+
     # ---- summary -------------------------------------------------------------
     ev_name = {e["event_id"]: e["event_name"] for e in events}
     added_by = defaultdict(list)
@@ -145,12 +178,25 @@ def main(argv: list[str] | None = None) -> int:
                  f"(+{len(added)} new, -{len(lost)} gone)")
     placed = sum(1 for p in perfs if p.get("place") is not None)
     lines.append(f"- with a place: {len(old_place)} -> {placed}")
+    lines.append(f"- cross country results: {len(old_xc)} -> {len(xc)} "
+                 f"(+{len(xc_added)} new, -{len(xc_old - xc_new)} gone)")
     if added_by:
         lines += ["", "### New results", ""]
         for aid, ks in sorted(added_by.items(), key=lambda x: name.get(x[0], "")):
             marks = "; ".join(f"{ev_name.get(k[1], k[1])} {k[4]:g} ({k[3]})" for k in ks[:6])
             more = f" … +{len(ks) - 6} more" if len(ks) > 6 else ""
             lines.append(f"- {name.get(aid, aid)}: {marks}{more}")
+    if xc_added:
+        lines += ["", "### New cross country results", ""]
+        by = defaultdict(list)
+        for k in xc_added:
+            by[k[0]].append(k)
+        for aid, ks in sorted(by.items(), key=lambda x: name.get(x[0], ""))[:40]:
+            marks = "; ".join(f"{k[2]} {int(k[4] // 60)}:{k[4] % 60:04.1f} ({k[3]})" for k in ks[:4])
+            more = f" … +{len(ks) - 4} more" if len(ks) > 4 else ""
+            lines.append(f"- {name.get(aid, aid)}: {marks}{more}")
+        if len(by) > 40:
+            lines.append(f"- … and {len(by) - 40} more runners")
     if lost:
         lines += ["", "### Results no longer in the data", ""]
         for k in sorted(lost, key=lambda k: (old_name.get(k[0], ""), k[3]))[:30]:
