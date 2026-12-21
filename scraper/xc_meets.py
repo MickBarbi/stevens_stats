@@ -271,6 +271,8 @@ def main(argv: list[str] | None = None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--limit", type=int, help="fetch at most N meets")
     ap.add_argument("--meet", action="append", default=[], help="re-fetch this meet id")
+    ap.add_argument("--all", action="store_true",
+                    help="re-fetch every meet (after a parser change)")
     ap.add_argument("--workers", type=int, default=1, help="meets fetched at once")
     ap.add_argument("--add-runners", action="store_true",
                     help="append unknown Stevens runners to data/roster_raw.csv")
@@ -280,7 +282,7 @@ def main(argv: list[str] | None = None) -> int:
     meets: dict[str, dict] = json.loads(OUT.read_text("utf-8")) if OUT.exists() else {}
     results = json.loads(RESULTS.read_text("utf-8")) if RESULTS.exists() else []
     wanted = sorted({str(r["meet_id"]) for r in results if r.get("meet_id")}, key=int)
-    todo = list(dict.fromkeys([m for m in wanted if m not in meets] + args.meet))
+    todo = list(dict.fromkeys([m for m in wanted if args.all or m not in meets] + args.meet))
     if args.limit:
         todo = todo[: args.limit]
     print(f"{len(wanted)} XC meets in xc_results.json; {len(meets)} cached; fetching {len(todo)}")

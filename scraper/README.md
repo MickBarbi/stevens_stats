@@ -409,6 +409,7 @@ Team scores: `xc_meets.py` (new meets only, cached like `relays.json`):
 ```bash
 python xc_meets.py                # new meets only
 python xc_meets.py --meet 26485   # re-fetch one meet
+python xc_meets.py --all           # re-fetch every meet (after a parser change)
 python xc_meets.py --add-runners  # + Stevens runners with unknown ids
 ```
 
