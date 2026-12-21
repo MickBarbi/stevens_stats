@@ -283,7 +283,7 @@ def main(argv: list[str] | None = None) -> int:
     stopped = False
     t0 = time.monotonic()
     jobs: list[tuple] = []
-    for mid, m in sorted(meets.items(), key=lambda kv: min(kv[1]["days"])):
+    for mid, m in sorted(meets.items(), key=lambda kv: max(kv[1]["days"]), reverse=True):
         entry = cache.get(mid)
         if entry is None:
             if args.limit and new >= args.limit:
