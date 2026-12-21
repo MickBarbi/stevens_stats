@@ -3,7 +3,7 @@
   "meet": "CTC's",
   "date": "2009-10-17",
   "venue": null,
-  "course": null,
+  "course": "Stockton University, Galloway, NJ",
   "races": [
    {
     "title": "Women 6k Run CC",
@@ -400,7 +400,7 @@
   "meet": "University of Delaware Cross Country Invitational #1",
   "date": "2009-09-19",
   "venue": null,
-  "course": "University of Delaware, Newark, DE",
+  "course": "White Clay Creek State Park, Newark, DE",
   "races": [
    {
     "title": "Men 8k Run CC",
@@ -806,7 +806,7 @@
   "meet": "Delaware Invitational Cross Country Meet",
   "date": "2010-09-18",
   "venue": null,
-  "course": "University of Delaware, Newark, DE",
+  "course": "White Clay Creek State Park, Newark, DE",
   "races": [
    {
     "title": "Men's 8k",
@@ -1131,7 +1131,7 @@
   "meet": "CTC XC Championships",
   "date": "2012-10-20",
   "venue": null,
-  "course": null,
+  "course": "Rowan College at Gloucester County, Sewell, NJ",
   "races": [
    {
     "title": "Women's 6k",
@@ -3106,7 +3106,7 @@
   "meet": "2012 Empire Eight Cross Country Championship",
   "date": "2012-10-27",
   "venue": null,
-  "course": null,
+  "course": "Saratoga Spa State Park, Saratoga Springs, NY",
   "races": [
    {
     "title": "Women's 3.04 Mile Run",
@@ -3503,7 +3503,7 @@
   "meet": "2012 NCAA Division III Cross Country Championships",
   "date": "2012-11-17",
   "venue": null,
-  "course": null,
+  "course": "LaVern Gibson Championship Course, Terre Haute, IN",
   "races": [
    {
     "title": "Women's 6k",
@@ -3723,7 +3723,7 @@
   "meet": "2nd Annual Roadrunner XC Invitational",
   "date": "2013-09-14",
   "venue": null,
-  "course": "Ramapo College, Mahwah, NJ",
+  "course": "Garret Mountain Reservation, Woodland Park, NJ",
   "races": [
    {
     "title": "men",
@@ -4664,7 +4664,7 @@
   "meet": "Father O'Neil Invitational",
   "date": "2013-08-31",
   "venue": null,
-  "course": null,
+  "course": "Fairfield University, Fairfield, CT",
   "races": [
    {
     "title": "Women's 4.1k",
@@ -5031,7 +5031,7 @@
   "meet": "ECAC Division III XC Championship",
   "date": "2013-11-09",
   "venue": null,
-  "course": null,
+  "course": "Colt State Park, Bristol, RI",
   "races": [
    {
     "title": "Women's 6k",
@@ -7375,7 +7375,7 @@
   "meet": "NCAA Division III Atlantic Region Cross Country Championships",
   "date": "2013-11-16",
   "venue": null,
-  "course": null,
+  "course": "Letchworth State Park, Mount Morris, NY",
   "races": [
    {
     "title": "Men",
@@ -8021,7 +8021,7 @@
   "meet": "Empire 8 XC Championships",
   "date": "2013-11-02",
   "venue": null,
-  "course": null,
+  "course": "Saratoga Spa State Park, Saratoga Springs, NY",
   "races": [
    {
     "title": "Women's 6k",
@@ -8491,7 +8491,7 @@
   "meet": "NCAA Division III Cross Country Championships",
   "date": "2013-11-23",
   "venue": null,
-  "course": null,
+  "course": "K.T. Ayres Course (Hanover College), Hanover, IN",
   "races": [
    {
     "title": "Women's 6k",
@@ -9269,7 +9269,7 @@
   "meet": "ECAC Division III XC Championship",
   "date": "2014-11-08",
   "venue": null,
-  "course": null,
+  "course": "Stanley Park, Westfield, MA",
   "races": [
    {
     "title": "Women's 6k",
@@ -9949,7 +9949,7 @@
   "meet": "Steven's Tech Season Opener",
   "date": "2014-08-29",
   "venue": null,
-  "course": null,
+  "course": "Weehawken Waterfront Park, Weehawken, NJ",
   "races": [
    {
     "title": "Women's 3.2k",
@@ -11852,7 +11852,7 @@
   "meet": "NCAA Division III Atlantic Region Cross Country Championships",
   "date": "2014-11-15",
   "venue": null,
-  "course": null,
+  "course": "Genesee Valley Park, Rochester, NY",
   "races": [
    {
     "title": "Men",
@@ -13671,7 +13671,7 @@
   "meet": "Empire 8 XC Championships",
   "date": "2014-11-01",
   "venue": null,
-  "course": null,
+  "course": "Saratoga Spa State Park, Saratoga Springs, NY",
   "races": [
    {
     "title": "Women's 3 Mile Run",
@@ -14119,7 +14119,7 @@
   "meet": "NCAA Division III Cross Country Championships",
   "date": "2014-11-22",
   "venue": null,
-  "course": null,
+  "course": "Kings Island, Mason, OH",
   "races": [
    {
     "title": "Women's 6k",

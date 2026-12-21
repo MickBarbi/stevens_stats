@@ -10,42 +10,42 @@
 #
 #
 # DRAFT (Dec 2026), for the owner to check. Most rows come from TFRRS's venue
-# text, tidied to one spelling per course. Rows noted GUESS were filled in
-# from the meet name (the usual host course) because TFRRS has no venue;
-# rows with an empty course are unknown and are left out until filled in.
+# text, tidied to one spelling per course. Where TFRRS has no venue, the
+# course comes from the Stevens recap on stevensducks.com (noted "Stevens
+# recap: ..."). An empty course is unknown and is left out until filled in.
 # A host can move its race between courses over the years (Rowan: Sewell,
 # then Glassboro, then DREAM Park), so check those especially.
 
 meet_id,course,note
-2359,"University of Delaware, Newark, DE",2009-09-19 University of Delaware Cross Country Invitational #1 -- GUESS from the meet name (no venue on TFRRS)
-2125,,2009-10-17 CTC's -- unknown: no venue on TFRRS
-2713,"University of Delaware, Newark, DE",2010-09-18 Delaware Invitational Cross Country Meet -- GUESS from the meet name (no venue on TFRRS)
-3880,"University of Rochester, Rochester, NY",2012-09-15 Rochester Yellowjacket Cross Country Invitational -- GUESS from the meet name (no venue on TFRRS)
-4537,"Saratoga Spa State Park, Saratoga Springs, NY",2012-10-06 2012 Saratoga Invitational -- GUESS from the meet name (no venue on TFRRS)
-3856,,2012-10-20 CTC XC Championships -- unknown: no venue on TFRRS
-4747,,2012-10-27 2012 Empire Eight Cross Country Championship -- unknown: no venue on TFRRS
-4251,,2012-11-10 NCAA Division III Atlantic Region Cross Country Championships -- unknown: no venue on TFRRS
-4798,,2012-11-17 2012 NCAA Division III Cross Country Championships -- unknown: no venue on TFRRS
-5262,,2013-08-31 Father O'Neil Invitational -- unknown: no venue on TFRRS
-5228,"Vassar Farm, Poughkeepsie, NY",2013-09-07 Vassar Ron Stonitsch Invitational -- GUESS from the meet name (no venue on TFRRS)
-4838,"Ramapo College, Mahwah, NJ",2013-09-14 2nd Annual Roadrunner XC Invitational -- GUESS from the meet name (no venue on TFRRS)
-5811,"Goodman Campus (Lehigh), Bethlehem, PA",2013-10-05 Lehigh's Paul Short Run -- GUESS from the meet name (no venue on TFRRS)
-5363,"Harkness Memorial State Park, Waterford, CT",2013-10-19 Conn College Cross Country Invitational -- GUESS from the meet name (no venue on TFRRS)
-6145,,2013-11-02 Empire 8 XC Championships -- unknown: no venue on TFRRS
-5319,,2013-11-09 ECAC Division III XC Championship -- unknown: no venue on TFRRS
-6015,,2013-11-16 NCAA Division III Atlantic Region Cross Country Championships -- unknown: no venue on TFRRS
-6216,,2013-11-23 NCAA Division III Cross Country Championships -- unknown: no venue on TFRRS
-6765,,2014-08-29 Steven's Tech Season Opener -- unknown: no venue on TFRRS
-6907,"Vassar Farm, Poughkeepsie, NY",2014-09-06 Ron Stonitsch Invitational -- GUESS from the meet name (no venue on TFRRS)
-7025,"Saratoga Spa State Park, Saratoga Springs, NY",2014-09-13 Saratoga Invitational -- GUESS from the meet name (no venue on TFRRS)
-6317,"Stockton University, Galloway, NJ",2014-09-20 NJAIAW Champs/Osprey Open XC -- GUESS from the meet name (no venue on TFRRS)
-7335,"Goodman Campus (Lehigh), Bethlehem, PA",2014-10-04 Lehigh Paul Short Run -- GUESS from the meet name (no venue on TFRRS)
-6858,"Harkness Memorial State Park, Waterford, CT",2014-10-18 2014 Conn College XC Invite -- GUESS from the meet name (no venue on TFRRS)
-7524,"Haverford College, Haverford, PA",2014-10-24 Haverford Invitational -- GUESS from the meet name (no venue on TFRRS)
-7560,,2014-11-01 Empire 8 XC Championships -- unknown: no venue on TFRRS
-6363,,2014-11-08 ECAC Division III XC Championship -- unknown: no venue on TFRRS
-7273,,2014-11-15 NCAA Division III Atlantic Region Cross Country Championships -- unknown: no venue on TFRRS
-7654,,2014-11-22 NCAA Division III Cross Country Championships -- unknown: no venue on TFRRS
+2359,"White Clay Creek State Park, Newark, DE","2009-09-19 University of Delaware Cross Country Invitational #1 -- Stevens recap: White Clay Creek State Park, Newark"
+2125,"Stockton University, Galloway, NJ",2009-10-17 CTC's -- Stevens recap: held at The Richard Stockton College of New Jersey (Pomona)
+2713,"White Clay Creek State Park, Newark, DE","2010-09-18 Delaware Invitational Cross Country Meet -- Stevens recap: White Clay Creek, Del. (University of Delaware Invitational)"
+3880,"University of Rochester, Rochester, NY",2012-09-15 Rochester Yellowjacket Cross Country Invitational -- Stevens recap: hosted by the University of Rochester; park not named
+4537,"Saratoga Spa State Park, Saratoga Springs, NY",2012-10-06 2012 Saratoga Invitational -- Stevens recap: Saratoga Springs State Park (RPI host)
+3856,"Rowan College at Gloucester County, Sewell, NJ","2012-10-20 CTC XC Championships -- Stevens recap: CTC Championship in Sewell, N.J. (same town as the Rowan Border Battle course)"
+4747,"Saratoga Spa State Park, Saratoga Springs, NY","2012-10-27 2012 Empire Eight Cross Country Championship -- Stevens recap: Saratoga Springs, N.Y."
+4251,,"2012-11-10 NCAA Division III Atlantic Region Cross Country Championships -- Stevens recap: Rochester, N.Y.; park not named (2014's regional was Genesee Valley Park)"
+4798,"LaVern Gibson Championship Course, Terre Haute, IN","2012-11-17 2012 NCAA Division III Cross Country Championships -- Stevens recap: the 6K LaVern Gibson course, Terre Haute"
+5262,"Fairfield University, Fairfield, CT",2013-08-31 Father O'Neil Invitational -- Stevens recap: Father O'Neill Invitational hosted by Fairfield University
+5228,"Vassar Farm, Poughkeepsie, NY","2013-09-07 Vassar Ron Stonitsch Invitational -- Stevens recap: Vassar College, Poughkeepsie"
+4838,"Garret Mountain Reservation, Woodland Park, NJ","2013-09-14 2nd Annual Roadrunner XC Invitational -- Stevens recap: Ramapo Roadrunner Invitational at Garret Mountain, Woodland Park"
+5811,"Goodman Campus (Lehigh), Bethlehem, PA","2013-10-05 Lehigh's Paul Short Run -- Stevens recap: hosted by Lehigh, Bethlehem"
+5363,"Harkness Memorial State Park, Waterford, CT",2013-10-19 Conn College Cross Country Invitational -- Stevens recap: the Harkness Memorial State Park course
+6145,"Saratoga Spa State Park, Saratoga Springs, NY",2013-11-02 Empire 8 XC Championships -- Stevens recap: Saratoga Springs State Park
+5319,"Colt State Park, Bristol, RI","2013-11-09 ECAC Division III XC Championship -- Stevens recap: Colt State Park, Bristol"
+6015,"Letchworth State Park, Mount Morris, NY",2013-11-16 NCAA Division III Atlantic Region Cross Country Championships -- Stevens recap: Letchworth State Park (SUNY Geneseo host)
+6216,"K.T. Ayres Course (Hanover College), Hanover, IN",2013-11-23 NCAA Division III Cross Country Championships -- Stevens recap: hosted by Hanover College on its Ayres course
+6765,"Weehawken Waterfront Park, Weehawken, NJ",2014-08-29 Steven's Tech Season Opener -- Stevens recap: Stevens Two-Miler at Weehawken Waterfront Park
+6907,"Vassar Farm, Poughkeepsie, NY","2014-09-06 Ron Stonitsch Invitational -- Stevens recap: Vassar College, Poughkeepsie"
+7025,"Saratoga Spa State Park, Saratoga Springs, NY",2014-09-13 Saratoga Invitational -- Stevens recap: RPI Invitational at Saratoga Springs State Park
+6317,"Stockton University, Galloway, NJ","2014-09-20 NJAIAW Champs/Osprey Open XC -- Stevens recap: Richard Stockton Invitational, Galloway"
+7335,"Goodman Campus (Lehigh), Bethlehem, PA","2014-10-04 Lehigh Paul Short Run -- Stevens recap: Paul Short Run hosted by Lehigh, Bethlehem"
+6858,"Harkness Memorial State Park, Waterford, CT",2014-10-18 2014 Conn College XC Invite -- Stevens recap: the Harkness Memorial State Park course
+7524,"Haverford College, Haverford, PA",2014-10-24 Haverford Invitational -- Stevens recap: Haverford College Invitational
+7560,"Saratoga Spa State Park, Saratoga Springs, NY",2014-11-01 Empire 8 XC Championships -- Stevens recap: Saratoga Springs State Park
+6363,"Stanley Park, Westfield, MA","2014-11-08 ECAC Division III XC Championship -- Stevens recap: Stanley Park, Westfield"
+7273,"Genesee Valley Park, Rochester, NY","2014-11-15 NCAA Division III Atlantic Region Cross Country Championships -- Stevens recap: Genesee Valley Park, Rochester"
+7654,"Kings Island, Mason, OH","2014-11-22 NCAA Division III Cross Country Championships -- Stevens recap: King's Island, Mason, Ohio"
 8361,"SUNY New Paltz, New Paltz, NY",2015-09-01 SUNY New Paltz Season Open
 8465,"Vassar Farm, Poughkeepsie, NY",2015-09-05 Vassar Ron Stonitsch
 8233,"Saratoga Spa State Park, Saratoga Springs, NY",2015-09-12 Saratoga Invitational
@@ -98,13 +98,13 @@ meet_id,course,note
 20782,"Mount Greylock High School, Williamstown, MA",2022-10-01 Purple Valley XC Classic
 19969,"DeSales University, Center Valley, PA",2022-10-08 DeSales Cross Country Invitational
 20321,"Harkness Memorial State Park, Waterford, CT",2022-10-15 Connecticut College Invitational
-21072,"Union Canal Tunnel Park, Lebanon, PA",2022-10-29 2022 Middle Atlantic Conference Cross Country Championships -- GUESS from the meet name (no venue on TFRRS)
+21072,"Union Canal Tunnel Park, Lebanon, PA","2022-10-29 2022 Middle Atlantic Conference Cross Country Championships -- Stevens recap: Location: Union Canal Tunnel Park, Lebanon"
 21227,"DeSales University, Center Valley, PA",2022-11-12 NCAA Division III Metro Region Cross Country Championships
 22407,"Vassar Farm, Poughkeepsie, NY",2023-09-01 Vassar Season Starter Invitational
 21431,"Letterkenny Field, Dallas, PA",2023-09-16 Misericordia University Cougar Classic
 21612,"Big Spring High School, Newville, PA",2023-10-07 NCAA DIII Pre-Nationals
 22199,"DREAM Park, Logan Township, NJ",2023-10-14 Rowan Interregional Border Battle
-23047,"Letterkenny Field, Dallas, PA",2023-10-28 2023 Middle Atlantic Conference Cross Country Championships -- GUESS from the meet name (no venue on TFRRS)
+23047,"Letterkenny Field, Dallas, PA","2023-10-28 2023 Middle Atlantic Conference Cross Country Championships -- Stevens recap: hosted by Misericordia on its 42nd Street Course, Dallas (same course as the 2023 Cougar Classic row)"
 22992,"DREAM Park, Logan Township, NJ",2023-11-11 NCAA Division III Metro Region Cross Country Championships
 24071,"Vassar Farm, Poughkeepsie, NY",2024-08-30 Vassar Season Starter 2024
 23702,"Stockton University, Galloway, NJ",2024-09-14 Osprey Open
