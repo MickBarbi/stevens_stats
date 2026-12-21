@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
-import { athletes } from "@/lib/data";
+import { athletes, xcAthlete, xcBestTilesForAthlete, xcOnlyAthletes } from "@/lib/data";
+import { formatXcTime, xcDistanceName } from "@/lib/xc";
 import { cardHonors, honorsFor, type HonorLine } from "@/lib/championships";
 import { getAthlete, ogBests, ogInitials, ogPhotoUrl, ogYearLabel } from "@/lib/ogCard";
 import { BRAND, Brand, INK, MUTED } from "@/lib/ogParts";
@@ -10,7 +11,7 @@ export const alt = "Stevens Stats — athlete card";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return athletes.map((a) => ({ athleteId: String(a.athlete_id) }));
+  return [...athletes, ...xcOnlyAthletes()].map((a) => ({ athleteId: String(a.athlete_id) }));
 }
 
 const GOLD = "#e0a800";
@@ -63,17 +64,25 @@ export default async function Image({
   params: Promise<{ athleteId: string }>;
 }) {
   const id = Number((await params).athleteId);
-  const a = getAthlete(id);
+  const a = getAthlete(id) ?? xcAthlete(id);
+  const sport = a?.xc_only ? "Cross Country" : "Track & Field";
 
   const name = a ? `${a.nickname ?? a.first_name} ${a.last_name}` : "Athlete";
   const year = a ? ogYearLabel(a) : "";
-  const team = a?.sex === "f" ? "Women's Track & Field" : a?.sex === "m" ? "Men's Track & Field" : "";
+  const team = a?.sex === "f" ? `Women's ${sport}` : a?.sex === "m" ? `Men's ${sport}` : "";
   const photo = a ? await ogPhotoUrl(a, 440, 630) : null;
   const initials = a ? ogInitials(a) : "SS";
 
   const longName = name.length > 17; // wraps to two lines at the big size
   const honors = a ? cardHonors(honorsFor(id), longName ? 2 : 3) : [];
-  const bests = a ? ogBests(id, a.sex, 3) : [];
+  const trackBests = a ? ogBests(id, a.sex, 3) : [];
+  // no track marks: the cross country PBs, best all-time place first
+  const bests = trackBests.length
+    ? trackBests
+    : xcBestTilesForAthlete(id)
+        .sort((x, y) => (x.rank ?? 99) - (y.rank ?? 99) || y.races - x.races)
+        .slice(0, 3)
+        .map((t) => ({ event: `${xcDistanceName(t.distance)} XC`, mark: formatXcTime(t.mark), rank: t.rank }));
   // one line each, all one size: the longest ("2024 MAC Outdoor 3000m
   // Steeplechase Champion") sets it, smaller instead of wrapping
   const longest = Math.max(0, ...honors.map((h) => h.text.length));
@@ -134,7 +143,7 @@ export default async function Image({
           {/* everything but the footer, centred in the space above it */}
           <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "center" }}>
           <div style={{ display: "flex", fontSize: 22, fontWeight: 700, letterSpacing: 3, color: BRAND }}>
-            STEVENS TRACK &amp; FIELD
+            {a?.xc_only ? "STEVENS CROSS COUNTRY" : "STEVENS TRACK & FIELD"}
           </div>
           <div
             style={{

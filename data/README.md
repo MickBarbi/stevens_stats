@@ -61,6 +61,14 @@ to be added. An array of:
   "date": "2026-04-18", "reason": "mixed team" }` (`mark` in seconds; leave
   out `mark` / `date` as above). The season's next-fastest team then counts.
 
+**`xc_all_conference.json`**: All-Conference cross country honors the
+place rule gets wrong. The profile works the team out from the TFRRS place at
+the conference meet (`xcAllConferenceTeam` in `lib/xc.ts`: MAC 10 a team, three
+teams; Empire 8 and CTC by year, docs/XC_PLAN.md XC-3.1), but TFRRS's place can
+count runners from outside the conference. One row per fix:
+`{ "meet_id": 6145, "athlete_id": 4173507, "team": 2, "note": "..." }`
+(`team` 1-3, or 0 for no honor).
+
 `load.py` creates the files below empty if missing and never overwrites them:
 
 **`qualifying_standards.json`** — array of:

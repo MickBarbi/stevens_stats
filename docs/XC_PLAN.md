@@ -222,7 +222,7 @@ Left for you, not blocking Phase 2:
 
 ## Phase 3: Pages
 
-- [ ] **XC-3.1** **Athlete profile:**
+- [x] **XC-3.1** **Athlete profile** (Dec 21; track-only profiles unchanged):
   - XC results in the results log as their own season, opened only when
     clicked (keeps today's sizes);
   - XC bests tiles (distance PB plus best per course run);
@@ -244,6 +244,17 @@ Left for you, not blocking Phase 2:
       2018: Tantillo, 4th on TFRRS, was "second" in the recap). A computed
       honor needs an override file for those.
   - Packed through `athletePageData.ts`, so no duplicate data.
+  - Built: XC seasons in Results ("Cross Country 2025", closed until
+    clicked, a "Cross Country" filter chip; at-the-time PB/SB, pace, course,
+    gap to PB); a Cross Country group in Bests (a tile per distance: PB,
+    all-time place, best per course); XC races in Championships with their
+    honor; XC titles and All-Americans count in the honors row; All-Region
+    and All-Conference spelled out in Awards (not when the race was won);
+    overrides in `data/xc_all_conference.json`. The 4 XC-only runners get
+    pages and share cards. Honor text: "2025 MAC Cross Country Second Team
+    All-Conference".
+  - Size: XC runners' pages grow 15-23% (Amy Regan 194 → 239 KB), part of
+    it the closed seasons' rows; trimming those is XC-4.2's job.
 - [x] **XC-3.2** **Meet page** for an XC meet (`/meet/xc-<id>-<name>`, same
   route as track; `app/meet/[slug]/XcMeet.tsx`), Dec 21:
   - per race: Stevens' place, score and average; the Stevens runners with

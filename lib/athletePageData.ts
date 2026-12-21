@@ -10,7 +10,9 @@
 // into the same ProgressionPerformance[] and ResultsLog it always used.
 // Championship finishes work the same way: an individual finish points at
 // its result (relays aren't performances, so they travel whole), and only
-// the parts of the honors the page shows are sent.
+// the parts of the honors the page shows are sent. Cross country (its log
+// and bests tiles) travels as built: those rows aren't performances. Only a
+// runner with XC results has the `xc` key, so track-only pages are unchanged.
 //
 // No data imports (type-only), so the client profile can use it.
 
@@ -23,7 +25,12 @@ import type {
   Performance,
   ProgressionPerformance,
   ResultsLog,
+  XcBestTile,
+  XcLogSeason,
 } from "@/lib/data";
+
+/** an athlete's cross country, when they have any */
+export type AthleteXc = { seasons: XcLogSeason[]; bests: XcBestTile[] };
 
 type PackedRow = Omit<LogRow, "event_id" | "event_name" | "mark" | "result_link">;
 type PackedFinish =
@@ -41,13 +48,15 @@ export type AthletePageData = {
   events: Record<number, [string, boolean]>;
   log: { seasons: PackedSeason[]; events: ResultsLog["events"] };
   honors: Omit<PageHonors, "finishes"> & { finishes: PackedFinish[] };
+  xc?: AthleteXc;
 };
 
 /** Server side: pack the progression, log and honors for the page. */
 export const packAthletePage = (
   progression: ProgressionPerformance[],
   log: ResultsLog,
-  honors: Honors
+  honors: Honors,
+  xc?: AthleteXc
 ): AthletePageData => {
   const events: AthletePageData["events"] = {};
   const ids = new Set<number>();
@@ -84,6 +93,7 @@ export const packAthletePage = (
     events,
     log: { seasons, events: log.events },
     honors: { summary: honors.summary, awards: honors.awards, finishes },
+    ...(xc ? { xc } : {}),
   };
 };
 
@@ -91,7 +101,12 @@ export const packAthletePage = (
 export const unpackAthletePage = (
   data: AthletePageData,
   athleteId: number
-): { progression: ProgressionPerformance[]; log: ResultsLog; honors: PageHonors } => {
+): {
+  progression: ProgressionPerformance[];
+  log: ResultsLog;
+  honors: PageHonors;
+  xc: AthleteXc | null;
+} => {
   const progression = data.perfs.map((p) => {
     const [event_name, higher_is_better] = data.events[p.event_id];
     return { ...p, athlete_id: athleteId, event_name, higher_is_better };
@@ -134,5 +149,6 @@ export const unpackAthletePage = (
     progression,
     log: { seasons, events: data.log.events },
     honors: { ...data.honors, finishes },
+    xc: data.xc ?? null,
   };
 };

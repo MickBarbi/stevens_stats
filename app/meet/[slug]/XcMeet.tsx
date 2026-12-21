@@ -8,7 +8,7 @@ import Place from "@/components/ui/Place";
 import PageHeader from "@/components/ui/PageHeader";
 import ShareButton from "@/components/ui/ShareButton";
 import JsonLd from "@/components/JsonLd";
-import { athletes, xcResultRows, type XcMeet, type XcRace, type XcRunner } from "@/lib/data";
+import { athletes, xcOnlyAthletes, xcResultRows, type XcMeet, type XcRace, type XcRunner } from "@/lib/data";
 import { ordinal } from "@/lib/format";
 import { SITE_URL, TEAM_NAME } from "@/lib/site";
 import { formatXcTime, xcDistanceName, xcRaceName } from "@/lib/xc";
@@ -21,8 +21,8 @@ const longDate = (iso: string) =>
     year: "numeric",
   });
 
-// XC-only runners have no athlete page yet, so only link the ones that do
-const withPage = new Set(athletes.map((a) => a.athlete_id));
+// every runner with an athlete page (track athletes and the XC-only ones)
+const withPage = new Set([...athletes, ...xcOnlyAthletes()].map((a) => a.athlete_id));
 
 /** "Men's 8K", "Men's 8K (Open)" when the meet had two (lib/xc.ts). */
 export const raceName = (r: XcRace, meet: XcMeet) => xcRaceName(r, meet.races, meet.name);

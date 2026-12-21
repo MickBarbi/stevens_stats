@@ -23,7 +23,9 @@ import type {
   PickerAthlete,
   ProgressionPerformance,
   RelayBest,
+  XcBestTile,
 } from "@/lib/data";
+import { formatXcTime, xcDistanceName, xcMeetUrl } from "@/lib/xc";
 import { unpackAthletePage, type AthletePageData } from "@/lib/athletePageData";
 import { formatMark, markKind, shortEventName } from "@/lib/format";
 import Badge from "@/components/ui/Badge";
@@ -249,6 +251,60 @@ const RelayTile = ({ b }: { b: RelayBest }) => {
   );
 };
 
+/** A cross country distance's tile in Bests: the PB, its all-time place, and
+ *  the best time on each course raced at that distance. */
+const XcTile = ({ t }: { t: XcBestTile }) => (
+  <Card className="p-4">
+    <div className="flex items-start justify-between gap-2">
+      <h3 className="font-semibold text-fg">{xcDistanceName(t.distance)}</h3>
+      {t.rank === 1 && <Badge kind="sr" />}
+    </div>
+    <div className="mt-1 flex items-end justify-between gap-3">
+      <a
+        href={xcMeetUrl(t.meet_id)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-mono text-2xl font-semibold tabular-nums text-fg hover:text-link"
+      >
+        {formatXcTime(t.mark)}
+      </a>
+      <Sparkline points={t.spark} />
+    </div>
+    <p className="mt-0.5 text-xs uppercase tracking-wide text-fg-subtle">
+      Personal Best · {t.races} {t.races === 1 ? "race" : "races"}
+    </p>
+    <dl className="mt-3 space-y-1 border-t border-border pt-3 text-sm">
+      {t.rank != null && (
+        <div className="flex items-baseline justify-between gap-3">
+          <dt className="text-fg-muted">All-time</dt>
+          <dd className={`font-mono tabular-nums ${t.rank === 1 ? "font-semibold text-brand-ink" : "text-fg-subtle"}`}>
+            #{t.rank}
+          </dd>
+        </div>
+      )}
+      {t.courses.map((c) => (
+        <div key={c.course} className="flex items-baseline justify-between gap-3">
+          <dt className="min-w-0 truncate text-fg-muted" title={c.course}>
+            {c.course.split(",")[0]}
+          </dt>
+          <dd className="font-mono tabular-nums">
+            <a href={xcMeetUrl(c.meet_id)} target="_blank" rel="noopener noreferrer" className="text-fg hover:text-link">
+              {formatXcTime(c.mark)}
+            </a>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </Card>
+);
+
+/** The XC distance to headline a runner with no track marks: their best
+ *  all-time place, else their most-raced distance. */
+const xcHeadline = (tiles: XcBestTile[]): XcBestTile | null =>
+  [...tiles].sort(
+    (a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity) || b.races - a.races
+  )[0] ?? null;
+
 const AWARD_ICON: Record<Award["kind"], { Icon: typeof Medal; cls: string }> = {
   national: { Icon: Trophy, cls: "text-gold-edge" },
   record: { Icon: Star, cls: "text-brand-ink" },
@@ -310,7 +366,7 @@ const AthleteProfile = ({
   prev: PickerAthlete | null;
   next: PickerAthlete | null;
 }) => {
-  const { progression, log, honors } = useMemo(
+  const { progression, log, honors, xc } = useMemo(
     () => unpackAthletePage(data, athlete.athlete_id),
     [data, athlete.athlete_id]
   );
@@ -324,6 +380,9 @@ const AthleteProfile = ({
   const headlinePB = headline
     ? progression.find((p) => p.event_id === headline.event_id && p.is_personal_best) ?? null
     : null;
+
+  const xcTop = headlinePB || !xc ? null : xcHeadline(xc.bests);
+  const hasResults = log.seasons.length > 0 || !!xc;
 
   const rankOf = (season: "indoor" | "outdoor", eventId: number) =>
     ranks[eventId]?.[season] ?? null;
@@ -383,7 +442,14 @@ const AthleteProfile = ({
                 : YEAR_LABEL[athlete.year] ?? `Year ${athlete.year}`}
             </span>
             {athlete.sex && (
-              <span>{athlete.sex === "m" ? "Men's" : "Women's"} Track &amp; Field</span>
+              xc ? (
+                <span>
+                  {athlete.sex === "m" ? "Men's" : "Women's"}{" "}
+                  {athlete.xc_only ? "Cross Country" : "Track & Field and Cross Country"}
+                </span>
+              ) : (
+                <span>{athlete.sex === "m" ? "Men's" : "Women's"} Track &amp; Field</span>
+              )
             )}
           </div>
 
@@ -422,6 +488,23 @@ const AthleteProfile = ({
                     <span className="font-semibold text-brand-ink">School Record</span>
                   ) : (
                     <span className="text-fg-muted">#{headline.rank} all-time</span>
+                  )}
+                </>
+              )}
+            </p>
+          )}
+
+          {xcTop && (
+            <p className="mt-3 text-lg text-fg">
+              <span className="font-semibold">{xcDistanceName(xcTop.distance)}</span>{" "}
+              <span className="font-mono tabular-nums text-fg-muted">PB {formatXcTime(xcTop.mark)}</span>
+              {xcTop.rank != null && (
+                <>
+                  {" · "}
+                  {xcTop.rank === 1 ? (
+                    <span className="font-semibold text-brand-ink">School Record</span>
+                  ) : (
+                    <span className="text-fg-muted">#{xcTop.rank} all-time</span>
                   )}
                 </>
               )}
@@ -478,142 +561,155 @@ const AthleteProfile = ({
       <div>
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h2 className="section-title">Bests</h2>
-          {log.seasons.length > 0 && (
+          {hasResults && (
             <JumpLink to="results" className="text-sm text-link hover:underline">
               Meet-by-meet results ↓
             </JumpLink>
           )}
         </div>
-        {bestsRows.length + relayBests.length > 0 ? (
+        {bestsRows.length + relayBests.length + (xc?.bests.length ?? 0) > 0 ? (
           <div className="space-y-8">
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {bestsRows.map((row) => {
-                const kind = markKind(row.event_id);
-                const ri = rankOf("indoor", row.event_id);
-                const ro = rankOf("outdoor", row.event_id);
-                const pb = row.personal_best!;
-                const evPerfs = progression
-                  .filter((p) => p.event_id === row.event_id)
-                  .sort((a, b) => a.date.localeCompare(b.date));
-                const hib = evPerfs[0]?.higher_is_better ?? false;
-                const spark = bestProgression(evPerfs, hib).map((p) => Number(p.mark));
-                const pbText = formatMark(pb.mark, kind);
+            {bestsRows.length + relayBests.length > 0 && (
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {bestsRows.map((row) => {
+                  const kind = markKind(row.event_id);
+                  const ri = rankOf("indoor", row.event_id);
+                  const ro = rankOf("outdoor", row.event_id);
+                  const pb = row.personal_best!;
+                  const evPerfs = progression
+                    .filter((p) => p.event_id === row.event_id)
+                    .sort((a, b) => a.date.localeCompare(b.date));
+                  const hib = evPerfs[0]?.higher_is_better ?? false;
+                  const spark = bestProgression(evPerfs, hib).map((p) => Number(p.mark));
+                  const pbText = formatMark(pb.mark, kind);
 
-                const markLink = (p: Perf) =>
-                  p.source === "list" ? (
-                    <span className="text-fg" title={LIST_MARK_NOTE}>
-                      {formatMark(p.mark, kind)}
-                      <ListMarker />
-                    </span>
-                  ) : (
-                    <a
-                      href={p.result_link ?? undefined}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-fg hover:text-link"
-                    >
-                      {formatMark(p.mark, kind)}
-                    </a>
+                  const markLink = (p: Perf) =>
+                    p.source === "list" ? (
+                      <span className="text-fg" title={LIST_MARK_NOTE}>
+                        {formatMark(p.mark, kind)}
+                        <ListMarker />
+                      </span>
+                    ) : (
+                      <a
+                        href={p.result_link ?? undefined}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-fg hover:text-link"
+                      >
+                        {formatMark(p.mark, kind)}
+                      </a>
+                    );
+                  const hasListMark = [
+                    pb,
+                    row.indoor_overall_best,
+                    row.outdoor_overall_best,
+                    row.indoor_season_best,
+                    row.outdoor_season_best,
+                    row.collegiate_best,
+                  ].some((p) => p?.source === "list");
+
+                  const detailRows: { label: string; best: Perf; rank: number | null }[] = [
+                    { label: "Indoor", best: row.indoor_overall_best, rank: ri },
+                    { label: "Outdoor", best: row.outdoor_overall_best, rank: ro },
+                    { label: "Indoor SB", best: row.indoor_season_best, rank: null },
+                    { label: "Outdoor SB", best: row.outdoor_season_best, rank: null },
+                    {
+                      label: "Collegiate",
+                      best:
+                        row.collegiate_best &&
+                        formatMark(row.collegiate_best.mark, kind) !== pbText
+                          ? row.collegiate_best
+                          : null,
+                      rank: null,
+                    },
+                  ].filter(
+                    (r): r is { label: string; best: Perf; rank: number | null } => r.best != null
                   );
-                const hasListMark = [
-                  pb,
-                  row.indoor_overall_best,
-                  row.outdoor_overall_best,
-                  row.indoor_season_best,
-                  row.outdoor_season_best,
-                  row.collegiate_best,
-                ].some((p) => p?.source === "list");
 
-                const detailRows: { label: string; best: Perf; rank: number | null }[] = [
-                  { label: "Indoor", best: row.indoor_overall_best, rank: ri },
-                  { label: "Outdoor", best: row.outdoor_overall_best, rank: ro },
-                  { label: "Indoor SB", best: row.indoor_season_best, rank: null },
-                  { label: "Outdoor SB", best: row.outdoor_season_best, rank: null },
-                  {
-                    label: "Collegiate",
-                    best:
-                      row.collegiate_best &&
-                      formatMark(row.collegiate_best.mark, kind) !== pbText
-                        ? row.collegiate_best
-                        : null,
-                    rank: null,
-                  },
-                ].filter(
-                  (r): r is { label: string; best: Perf; rank: number | null } => r.best != null
-                );
+                  return (
+                    <Card key={row.event_id} className="p-4">
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="font-semibold text-fg">{shortEventName(row.event_name)}</h3>
+                        {(ri === 1 || ro === 1) && <Badge kind="sr" />}
+                      </div>
 
-                return (
-                  <Card key={row.event_id} className="p-4">
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-semibold text-fg">{shortEventName(row.event_name)}</h3>
-                      {(ri === 1 || ro === 1) && <Badge kind="sr" />}
-                    </div>
-
-                    <div className="mt-1 flex items-end justify-between gap-3">
-                      {pb.source === "list" ? (
-                        <span
-                          className="font-mono text-2xl font-semibold tabular-nums text-fg"
-                          title={LIST_MARK_NOTE}
-                        >
-                          {pbText}
-                          <ListMarker />
-                        </span>
-                      ) : (
-                        <a
-                          href={pb.result_link ?? undefined}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-mono text-2xl font-semibold tabular-nums text-fg hover:text-link"
-                        >
-                          {pbText}
-                        </a>
-                      )}
-                      <Sparkline points={spark} />
-                    </div>
-                    <p className="mt-0.5 text-xs uppercase tracking-wide text-fg-subtle">
-                      Personal Best
-                    </p>
-
-                    {detailRows.length > 0 && (
-                      <dl className="mt-3 space-y-1 border-t border-border pt-3 text-sm">
-                        {detailRows.map((r) => (
-                          <div
-                            key={r.label}
-                            className="flex items-baseline justify-between gap-3"
+                      <div className="mt-1 flex items-end justify-between gap-3">
+                        {pb.source === "list" ? (
+                          <span
+                            className="font-mono text-2xl font-semibold tabular-nums text-fg"
+                            title={LIST_MARK_NOTE}
                           >
-                            <dt className="text-fg-muted">{r.label}</dt>
-                            <dd className="flex items-baseline gap-2 font-mono tabular-nums">
-                              {markLink(r.best)}
-                              {r.rank != null && (
-                                <span
-                                  className={
-                                    r.rank === 1
-                                      ? "font-semibold text-brand-ink"
-                                      : "text-fg-subtle"
-                                  }
-                                >
-                                  #{r.rank}
-                                </span>
-                              )}
-                            </dd>
-                          </div>
-                        ))}
-                      </dl>
-                    )}
-
-                    {hasListMark && (
-                      <p className="mt-3 text-xs text-fg-subtle">
-                        <span aria-hidden="true">*</span> From the team records list;
-                        this meet isn&apos;t on TFRRS.
+                            {pbText}
+                            <ListMarker />
+                          </span>
+                        ) : (
+                          <a
+                            href={pb.result_link ?? undefined}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-mono text-2xl font-semibold tabular-nums text-fg hover:text-link"
+                          >
+                            {pbText}
+                          </a>
+                        )}
+                        <Sparkline points={spark} />
+                      </div>
+                      <p className="mt-0.5 text-xs uppercase tracking-wide text-fg-subtle">
+                        Personal Best
                       </p>
-                    )}
-                  </Card>
-                );
-              })}
-              {relayBests.map((b) => (
-                <RelayTile key={b.event} b={b} />
-              ))}
-            </div>
+
+                      {detailRows.length > 0 && (
+                        <dl className="mt-3 space-y-1 border-t border-border pt-3 text-sm">
+                          {detailRows.map((r) => (
+                            <div
+                              key={r.label}
+                              className="flex items-baseline justify-between gap-3"
+                            >
+                              <dt className="text-fg-muted">{r.label}</dt>
+                              <dd className="flex items-baseline gap-2 font-mono tabular-nums">
+                                {markLink(r.best)}
+                                {r.rank != null && (
+                                  <span
+                                    className={
+                                      r.rank === 1
+                                        ? "font-semibold text-brand-ink"
+                                        : "text-fg-subtle"
+                                    }
+                                  >
+                                    #{r.rank}
+                                  </span>
+                                )}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
+
+                      {hasListMark && (
+                        <p className="mt-3 text-xs text-fg-subtle">
+                          <span aria-hidden="true">*</span> From the team records list;
+                          this meet isn&apos;t on TFRRS.
+                        </p>
+                      )}
+                    </Card>
+                  );
+                })}
+                {relayBests.map((b) => (
+                  <RelayTile key={b.event} b={b} />
+                ))}
+              </div>
+            )}
+
+            {xc && xc.bests.length > 0 && (
+              <div>
+                <h3 className="mb-3 text-lg font-semibold text-fg">Cross Country</h3>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {xc.bests.map((t) => (
+                    <XcTile key={t.distance} t={t} />
+                  ))}
+                </div>
+              </div>
+            )}
 
             {progression.length > 0 && (
               <div>
@@ -630,7 +726,7 @@ const AthleteProfile = ({
         )}
       </div>
 
-      {log.seasons.length > 0 && <ResultsLog log={log} />}
+      {hasResults && <ResultsLog log={log} xc={xc?.seasons} />}
     </div>
   );
 };

@@ -7,6 +7,7 @@ import { ordinal } from "@/lib/format";
 import Card from "@/components/ui/Card";
 import { MEDAL_FILL as MEDAL } from "@/components/ui/Place";
 import RelayName from "@/components/ui/RelayName";
+import { xcDistanceName } from "@/lib/xc";
 
 const PlaceMark = ({ place, final = true }: { place: number; final?: boolean }) => (
   <span
@@ -20,9 +21,10 @@ const PlaceMark = ({ place, final = true }: { place: number; final?: boolean }) 
 );
 
 // What counts as worth showing up front: a podium anywhere, a scoring place
-// (top 8) in a final, and every NCAA appearance. The rest open on request.
+// (top 8) in a final, every NCAA appearance, and a cross country race that
+// earned an honor (All-Conference, All-Region). The rest open on request.
 const featured = (f: ChampFinish) =>
-  f.meet.level === "national" || (f.final && f.place <= 8);
+  f.meet.level === "national" || (f.final && f.place <= 8) || !!f.xc?.honor;
 
 const LEVEL_TAG: Record<ChampFinish["meet"]["level"], string> = {
   national: "National",
@@ -57,7 +59,12 @@ export default function Championships({ finishes }: { finishes: ChampFinish[] })
                     {f.meet.level === "national" ? "National Champion" : "Champion"}
                   </span>
                 )}
-                {f.meet.level === "national" && f.final && f.place > 1 && f.place <= 8 && (
+                {f.xc?.honor && f.place > 1 && (
+                  <span className="ml-2 text-xs font-bold uppercase tracking-wide text-brand-ink">
+                    {f.xc.honor}
+                  </span>
+                )}
+                {!f.xc && f.meet.level === "national" && f.final && f.place > 1 && f.place <= 8 && (
                   <span className="ml-2 text-xs font-bold uppercase tracking-wide text-brand-ink">
                     All-American
                   </span>
@@ -76,6 +83,7 @@ export default function Championships({ finishes }: { finishes: ChampFinish[] })
                 ) : (
                   `${f.year} ${f.meet.label}`
                 )}
+                {f.xc && ` · ${xcDistanceName(f.xc.distance)}`}
                 <span className="hidden text-fg-subtle sm:inline"> · {LEVEL_TAG[f.meet.level]}</span>
               </p>
               {f.teammates.length > 0 && (

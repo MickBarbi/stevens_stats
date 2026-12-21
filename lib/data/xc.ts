@@ -362,3 +362,113 @@ export const xcTeamChampFinishes = (): XcTeamFinish[] =>
           teams: race.teams.filter((t) => t.place != null).length,
         }))
     );
+
+// ---- Athlete profile ---------------------------------------------------------------
+// The profile's cross country: a results log by season and a bests tile per
+// distance. Like the track log (resultsLog.ts), badges are "at the time": a
+// PB beat every earlier time at that distance (a first race at a distance is
+// one), "current" if it's still the best, "past" if later beaten.
+
+type BestState = "current" | "past" | null;
+const tenths = (x: number) => Math.round(x * 10) / 10;
+
+export type XcLogRow = {
+  result_id: number;
+  meet_id: number;
+  meet_name: string;
+  meet_slug: string | null;
+  champ: string | null; // "MAC XC" at a championship
+  date: string;
+  distance: string;
+  course: string | null;
+  mark: number;
+  place: number | null;
+  pb: BestState;
+  pb_delta: number | null; // improvement on the previous best (null for a first race)
+  sb: BestState; // shown as the track log shows it (not on a current PB)
+  off_pb: number | null; // how far short of the current PB
+};
+
+export type XcLogSeason = {
+  key: string; // "2026-x": competitive year, like the track log's "2026-i"
+  label: string; // "Cross Country 2025"
+  rows: XcLogRow[]; // newest first
+  pb_count: number;
+};
+
+/** An athlete's XC races by season, newest first. */
+export const xcLogForAthlete = (id: number): XcLogSeason[] => {
+  const asc = [...xcResultsForAthlete(id)].reverse();
+  const best = new Map<string, number>(); // distance -> best so far
+  const seasonBest = new Map<string, number>(); // distance|year -> best so far
+  const pbMark = new Map(asc.filter((r) => r.is_pb).map((r) => [r.distance, r.mark]));
+  const seasons = new Map<number, XcLogSeason>();
+  for (const r of asc) {
+    const prev = best.get(r.distance);
+    const sk = `${r.distance}|${r.year}`;
+    const prevS = seasonBest.get(sk);
+    const isPb = prev == null || r.mark < prev;
+    const isSb = prevS == null || r.mark < prevS;
+    if (isPb) best.set(r.distance, r.mark);
+    if (isSb) seasonBest.set(sk, r.mark);
+    const pb: BestState = isPb ? (r.is_pb ? "current" : "past") : null;
+    const sb: BestState =
+      pb === "current" ? null : pb === "past" ? (r.is_sb ? "current" : null) : isSb ? (r.is_sb ? "current" : "past") : null;
+    const pbNow = pbMark.get(r.distance)!;
+    let s = seasons.get(r.year);
+    if (!s) seasons.set(r.year, (s = { key: `${r.year}-x`, label: `Cross Country ${r.year - 1}`, rows: [], pb_count: 0 }));
+    s.rows.unshift({
+      result_id: r.result_id,
+      meet_id: r.meet_id,
+      meet_name: r.meet_name,
+      meet_slug: r.meet_slug,
+      champ: r.championship?.label ?? null,
+      date: r.date,
+      distance: r.distance,
+      course: r.course,
+      mark: r.mark,
+      place: r.place,
+      pb,
+      pb_delta: isPb && prev != null ? tenths(prev - r.mark) : null,
+      sb,
+      off_pb: r.is_pb ? null : tenths(r.mark - pbNow),
+    });
+    if (pb) s.pb_count += 1;
+  }
+  return [...seasons.values()].sort((a, b) => b.key.localeCompare(a.key));
+};
+
+export type XcBestTile = {
+  distance: string;
+  mark: number; // the PB
+  meet_id: number;
+  date: string;
+  rank: number | null; // all-time list place (XC_LIST_DISTANCES only)
+  races: number;
+  spark: number[]; // each new best, oldest first (the tile's trend line)
+  courses: { course: string; mark: number; meet_id: number }[]; // best per course, fastest first
+};
+
+/** A tile per distance for the profile's Bests: the PB, its all-time place,
+ *  and the best time on each course run at that distance. */
+export const xcBestTilesForAthlete = (id: number): XcBestTile[] => {
+  const rows = xcResultsForAthlete(id);
+  return xcBestsForAthlete(id).map((b) => {
+    const at = rows.filter((r) => r.distance === b.distance);
+    const spark: number[] = [];
+    for (const r of [...at].reverse()) if (!spark.length || r.mark < spark[spark.length - 1]) spark.push(r.mark);
+    return {
+      distance: b.distance,
+      mark: b.result.mark,
+      meet_id: b.result.meet_id,
+      date: b.result.date,
+      rank: b.team_rank,
+      races: b.races,
+      spark,
+      courses: at
+        .filter((r) => r.is_course_best && r.course)
+        .sort(faster)
+        .map((r) => ({ course: r.course!, mark: r.mark, meet_id: r.meet_id })),
+    };
+  });
+};

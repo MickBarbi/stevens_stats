@@ -1,7 +1,9 @@
 // Championship finishes and the honors they add up to: conference, regional
 // and national titles, All-Americans, podiums. Built from the places on each
 // result (performances.json `place` / `round`, read from the athlete's TFRRS
-// "Meet Results" tab) and on each relay (relays.json). Server-only: it reads
+// "Meet Results" tab), on each relay (relays.json) and on each cross country
+// race (xc_results.json, with the All-Conference fixes in
+// data/xc_all_conference.json). Server-only: it reads
 // the data module. Client components get the finished Honors object.
 
 import {
@@ -12,8 +14,12 @@ import {
   relaysForAthlete,
   teamRank,
   events,
+  xcAthlete,
+  xcChampFinishesFor,
   type Performance,
 } from "./data";
+import xcAllConferenceJson from "@/data/xc_all_conference.json";
+import { formatXcTime, xcAllConferenceName, xcAllConferenceTeam, xcMeetUrl } from "./xc";
 import { formatMark, markKind, ordinal, shortEventName } from "./format";
 import { championshipOf, ORGS, type ChampLevel, type ChampMeet } from "./champMeet";
 
@@ -32,6 +38,10 @@ export type ChampFinish = {
   link: string | null;
   teammates: string[]; // relay: the other legs
   performance_id?: number; // an individual finish's result (not relays)
+  /** a cross country race (event "Cross Country"; the meet's label drops
+   *  "XC": "MAC"), with the honor its place earned: "All-American",
+   *  "All-Region", "First Team All-Conference" */
+  xc?: { distance: string; honor: string | null };
 };
 
 type SchoolRecord = { event: string; season: "Indoor" | "Outdoor"; relay: boolean };
@@ -80,6 +90,16 @@ const awardKey = (t: string) =>
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
+/** "2025 MAC Cross Country First Team All-Conference" */
+const xcHonorTitle = (f: ChampFinish): string => `${f.year} ${f.meet.label} ${f.event} ${f.xc!.honor}`;
+
+const xcAllConferenceFixes = new Map(
+  (xcAllConferenceJson as { meet_id: number; athlete_id: number; team: number }[]).map((x) => [
+    `${x.meet_id}|${x.athlete_id}`,
+    x.team,
+  ])
+);
+
 const ts0 = (e: [string, ChampFinish[]]) => e[1][0];
 
 const _cache = new Map<number, Honors>();
@@ -93,7 +113,7 @@ export const honorsFor = (id: number): Honors => {
 const eventName = new Map(events.map((e) => [e.event_id, e.event_name]));
 
 const buildHonors = (id: number): Honors => {
-  const a = getAthlete(id);
+  const a = getAthlete(id) ?? xcAthlete(id);
   const finishes: ChampFinish[] = [];
 
   // Individual: one finish per meet + event, the final over the prelims.
@@ -154,6 +174,36 @@ const buildHonors = (id: number): Honors => {
   }
   finishes.push(...relayBest.values());
 
+  // Cross country: championship races, with the honor each place earned.
+  for (const x of xcChampFinishesFor(id)) {
+    const r = x.result;
+    const year = Number(r.date.slice(0, 4));
+    const place = r.place!;
+    let honor: string | null = null;
+    if (x.all_american) honor = "All-American";
+    else if (x.all_region) honor = "All-Region";
+    else if (x.meet.level === "conference") {
+      const team =
+        xcAllConferenceFixes.get(`${r.meet_id}|${id}`) ?? xcAllConferenceTeam(x.meet.org, year, place);
+      if (team) honor = xcAllConferenceName(team);
+    }
+    finishes.push({
+      key: `xc|${r.meet_id}`,
+      date: r.date,
+      year,
+      meet: { ...x.meet, label: x.meet.label.replace(/ XC$/, "") },
+      meet_slug: r.meet_slug,
+      event: "Cross Country",
+      relay: false,
+      place,
+      final: true,
+      mark: formatXcTime(r.mark),
+      link: xcMeetUrl(r.meet_id),
+      teammates: [],
+      xc: { distance: r.distance, honor },
+    });
+  }
+
   finishes.sort(
     (x, y) =>
       y.date.localeCompare(x.date) ||
@@ -163,7 +213,10 @@ const buildHonors = (id: number): Honors => {
 
   const titles = finishes.filter((f) => f.final && f.place === 1);
   const ncaa = finishes.filter((f) => f.meet.level === "national");
-  const allAmericans = ncaa.filter((f) => f.final && f.place <= 8);
+  // track: top 8 in a final; cross country: top 40
+  const allAmericans = ncaa.filter((f) =>
+    f.xc ? f.xc.honor === "All-American" : f.final && f.place <= 8
+  );
 
   // School records: #1 on an all-time list (individual), or a relay team
   // that is #1 on its list.
@@ -253,12 +306,20 @@ const buildHonors = (id: number): Honors => {
     add("ncaa", n > 1 ? `${n}× NCAA Qualifier` : `${first.year} NCAA Qualifier · ${first.event}`);
   }
 
+  // cross country All-Region and All-Conference: spelled out in Awards,
+  // unless the race was won (the title says more)
+  const xcHonors = finishes.filter((f) => f.xc?.honor && f.xc.honor !== "All-American" && f.place > 1);
+  awards.push(...xcHonors.map((f) => ({ text: xcHonorTitle(f), kind: "aa" as const })));
+  const xcRegion = xcHonors.some((f) => f.xc!.honor === "All-Region");
+
   // the athlete's own awards, unless the results already say them
   const said = new Set(
     [...summary.map((x) => x.text), ...awards.map((x) => x.text), ...titles.map(finishTitle)].map(awardKey)
   );
   for (const own of a?.awards ?? []) {
     if (said.has(awardKey(own))) continue;
+    // "All-Regional in Cross Country": said by the XC All-Region above
+    if (xcRegion && /all[- ]?region/i.test(own) && /cross country|\bxc\b/i.test(own)) continue;
     // "3x MAC Champion": already said by the titles when they add up to it
     const n = own.match(/^(\d+)\s*[x×]\s*(.+?)\s+champ(ion)?s?$/i);
     const org = ORGS.find((o) => n && o.re.test(n[2]))?.org;

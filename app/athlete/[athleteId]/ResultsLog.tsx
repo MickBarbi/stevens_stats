@@ -3,12 +3,22 @@
 import { useState } from "react";
 import Link from "@/components/ui/Link";
 import { ChevronDown } from "lucide-react";
-import type { LogMeet, LogRelay, LogRow, LogSeason, ResultsLog as Log } from "@/lib/data";
+import type { LogMeet, LogRelay, LogRow, LogSeason, ResultsLog as Log, XcLogSeason } from "@/lib/data";
 import Place from "@/components/ui/Place";
+import XcSeason, { xcMeetCount } from "./XcLog";
 
 // "Relays" in the event filter (RELAYS_FILTER in lib/data; not imported, so
 // the client bundle doesn't pull in the data module)
 const RELAYS = -1;
+// "Cross Country" in the event filter
+const XC = -2;
+
+/** Newest first: a competitive year's outdoor, then indoor, then the cross
+ *  country before them ("2026-o", "2026-i", "2026-x"). */
+const seasonOrder = (key: string) => {
+  const [y, f] = key.split("-");
+  return Number(y) * 3 + (f === "o" ? 2 : f === "i" ? 1 : 0);
+};
 import {
   formatMark,
   improvementLabel,
@@ -304,27 +314,44 @@ const onlyEvent = (seasons: LogSeason[], eventId: number): LogSeason[] =>
     })
     .filter((s) => s.meets.length > 0);
 
-export default function ResultsLog({ log }: { log: Log }) {
+type AnySeason = { track: LogSeason } | { xc: XcLogSeason };
+const keyOf = (s: AnySeason) => ("xc" in s ? s.xc.key : s.track.key);
+
+export default function ResultsLog({ log, xc = [] }: { log: Log; xc?: XcLogSeason[] }) {
   const [event, setEvent] = useState<number | null>(null);
-  const seasons = event == null ? log.seasons : onlyEvent(log.seasons, event);
-  const meetCount = log.seasons.reduce((n, s) => n + s.meets.length, 0);
+  const track = event == null ? log.seasons : event === XC ? [] : onlyEvent(log.seasons, event);
+  const seasons: AnySeason[] = [
+    ...track.map((t) => ({ track: t })),
+    ...(event == null || event === XC ? xc.map((x) => ({ xc: x })) : []),
+  ].sort((a, b) => seasonOrder(keyOf(b)) - seasonOrder(keyOf(a)));
+  // what opens: the latest track season (cross country stays closed until
+  // clicked), or the latest of all when there's no track
+  const first = seasons.find((s) => "track" in s) ?? seasons[0];
+  const openKey = first ? keyOf(first) : null;
+  const meetCount =
+    log.seasons.reduce((n, s) => n + s.meets.length, 0) + xc.reduce((n, s) => n + xcMeetCount(s), 0);
+  const seasonCount = log.seasons.length + xc.length;
+  const filters = [
+    ...log.events,
+    ...(xc.length ? [{ event_id: XC, event_name: "Cross Country", count: 0 }] : []),
+  ];
 
   return (
     <section id="results" className="scroll-mt-[calc(104px+env(safe-area-inset-top))]">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="section-title">Results</h2>
         <span className="text-sm text-fg-subtle">
-          {plural(meetCount, "meet")} · {plural(log.seasons.length, "season")}
+          {plural(meetCount, "meet")} · {plural(seasonCount, "season")}
         </span>
       </div>
 
-      {log.events.length > 1 && (
+      {filters.length > 1 && (
         <div
           className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
           role="group"
           aria-label="Show one event"
         >
-          {[{ event_id: null, event_name: "All events" }, ...log.events].map(
+          {[{ event_id: null, event_name: "All events" }, ...filters].map(
             (e) => (
               <button
                 key={e.event_id ?? "all"}
@@ -350,15 +377,19 @@ export default function ResultsLog({ log }: { log: Log }) {
       </p>
 
       <div className="space-y-3">
-        {seasons.map((s, i) => (
+        {seasons.map((s) =>
           // remount on filter change: one event opens every season, "All"
           // goes back to just the latest one open
-          <Season
-            key={`${s.key}-${event ?? "all"}`}
-            s={s}
-            open={event != null || i === 0}
-          />
-        ))}
+          "xc" in s ? (
+            <XcSeason key={`${s.xc.key}-${event ?? "all"}`} s={s.xc} open={event != null || keyOf(s) === openKey} />
+          ) : (
+            <Season
+              key={`${s.track.key}-${event ?? "all"}`}
+              s={s.track}
+              open={event != null || keyOf(s) === openKey}
+            />
+          )
+        )}
       </div>
     </section>
   );

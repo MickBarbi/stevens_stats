@@ -103,3 +103,29 @@ export const xcRaceName = (race: RaceLike, all: RaceLike[], meetName = ""): stri
   const q = twin ? xcRaceQualifier(race.title, meetName) : null;
   return q ? `${base} (${q})` : base;
 };
+
+/** A meet's results page on TFRRS. */
+export const xcMeetUrl = (meetId: number): string => `https://www.tfrrs.org/results/xc/${meetId}/`;
+
+// All-Conference teams by place at the conference championship
+// (docs/XC_PLAN.md XC-3.1): [runners per team, teams].
+const ALL_CONFERENCE: Record<string, (year: number) => [number, number]> = {
+  MAC: () => [10, 3],
+  "Empire 8": (y) => (y >= 2016 ? [10, 2] : y === 2012 ? [8, 2] : [7, 2]),
+  CTC: () => [7, 2],
+};
+
+/** The All-Conference team (1 = first team) a place earns at a conference
+ *  championship, or null. TFRRS's place can count runners from outside the
+ *  conference, so data/xc_all_conference.json corrects the odd one. */
+export const xcAllConferenceTeam = (org: string, year: number, place: number): number | null => {
+  const rule = ALL_CONFERENCE[org];
+  if (!rule) return null;
+  const [size, teams] = rule(year);
+  const team = Math.ceil(place / size);
+  return team <= teams ? team : null;
+};
+
+const TEAM_WORD = ["", "First", "Second", "Third"];
+export const xcAllConferenceName = (team: number): string =>
+  `${TEAM_WORD[team] ?? `${team}th`} Team All-Conference`;
