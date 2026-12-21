@@ -26,6 +26,13 @@ export default function Navbar() {
   const pathname = usePathname();
   // the drawer remembers the page it was opened on, so navigating closes it
   const [openOn, setOpenOn] = useState<string | null>(null);
+  // forget it on any navigation, or going back to that page (the logo, Back)
+  // would open the drawer again
+  const [seenPath, setSeenPath] = useState(pathname);
+  if (seenPath !== pathname) {
+    setSeenPath(pathname);
+    setOpenOn(null);
+  }
   const open = openOn !== null && openOn === pathname;
   const setOpen = (o: boolean) => setOpenOn(o ? pathname : null);
   // Home ("/") also owns the news posts at /home/<id>.
