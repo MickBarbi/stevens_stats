@@ -371,7 +371,8 @@ Left for you, not blocking Phase 2:
   line under the header of XC and outdoor track meet pages (owner's picks:
   both sports; the scheduled start where known, else a typical race window;
   a one-line summary). Backfilled by a temporary branch workflow
-  (weather-backfill.yml, delete before the launch); the weekly refresh adds
+  (weather-backfill.yml, since removed: 323 race days, all but the two
+  old meets with no venue); the weekly refresh adds
   new days. Venue coordinates drafted at town level, for the owner to skim.
 
 ## Phase 4: Performance budget
