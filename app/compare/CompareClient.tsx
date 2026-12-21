@@ -15,6 +15,7 @@ import { ArrowLeftRight, ChevronsUpDown, Search, X } from "lucide-react";
 import type { PickerAthlete } from "@/lib/data";
 import { isFormerAthlete } from "@/lib/athlete";
 import { formatMark, markKind } from "@/lib/format";
+import { formatXcTime, isXcEventId, xcGap } from "@/lib/xc";
 import AthletePhoto from "@/components/ui/AthletePhoto";
 import Card from "@/components/ui/Card";
 
@@ -27,7 +28,7 @@ const CompareChart = dynamic(() => import("./CompareChart"), {
 // ---- data shapes (/compare-data.json, built by lib/publicData.ts) ----------
 type EvRow = {
   e: number; // event_id
-  s: "i" | "o"; // season
+  s: "i" | "o" | "x"; // season ("x": cross country, e is a stand-in id)
   pb: number;
   d: string; // PB date (YYYY-MM-DD)
   r: number | null; // all-time team rank
@@ -42,6 +43,7 @@ type Row = {
   gy?: number; // graduation year
   st?: string; // status
   ev: EvRow[];
+  c?: [string, number, number, string][]; // XC course bests: course, event id, time, date
 };
 type EventMeta = Record<number, { name: string; hib: boolean }>;
 
@@ -63,10 +65,15 @@ const fold = (s: string) =>
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase();
 
-const seasonLabel = (s: "i" | "o") => (s === "i" ? "Indoor" : "Outdoor");
+const seasonLabel = (s: "i" | "o" | "x") =>
+  s === "i" ? "Indoor" : s === "o" ? "Outdoor" : "Cross Country";
+
+/** A mark in its event's format (XC times to the tenth). */
+const fmtMark = (e: number, v: number) => (isXcEventId(e) ? formatXcTime(v) : formatMark(v, markKind(e)));
 
 // the size of a PB gap, in the event's own unit
-const deltaText = (d: number, kind: ReturnType<typeof markKind>) => {
+const deltaText = (d: number, kind: ReturnType<typeof markKind>, xc = false) => {
+  if (xc) return `${xcGap(d)} s`;
   if (kind === "points") return `${Math.round(d)} pts`;
   if (kind === "distance") return `${d.toFixed(2)} m`;
   return `${d.toFixed(2)} s`;
@@ -220,7 +227,7 @@ function AthleteHeader({
               {eventMeta[headline.e]?.name ?? headline.e}
             </span>{" "}
             <span className="font-mono tabular-nums text-fg-muted">
-              {formatMark(headline.pb, markKind(headline.e))}
+              {fmtMark(headline.e, headline.pb)}
             </span>
             {headline.r != null && (
               <span
@@ -238,6 +245,60 @@ function AthleteHeader({
         )}
       </div>
     </Card>
+  );
+}
+
+// ---- cross country: same-course times -------------------------------------
+
+/** Courses differ, so a distance's times across all courses aren't like for
+ *  like: the courses both ran at this distance, each one's best there. */
+function SameCourse({
+  e,
+  a,
+  b,
+  names,
+}: {
+  e: number;
+  a: Row["c"];
+  b: Row["c"];
+  names: [string, string];
+}) {
+  const bOn = new Map((b ?? []).filter((x) => x[1] === e).map((x) => [x[0], x]));
+  const both = (a ?? [])
+    .filter((x) => x[1] === e && bOn.has(x[0]))
+    .map((x) => ({ course: x[0], a: x[2], b: bOn.get(x[0])![2] }));
+  return (
+    <div className="mt-3 text-sm">
+      <p className="text-xs text-fg-subtle">
+        Bests above are on any course; courses differ.
+        {both.length > 0 ? " On the same course:" : " They haven't raced this distance on the same course."}
+      </p>
+      {both.length > 0 && (
+        <ul className="mt-1.5 divide-y divide-border overflow-hidden rounded-md border border-border">
+          {both.map((c) => {
+            const aBetter = c.a < c.b;
+            return (
+              <li key={c.course} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-3 py-1.5">
+                <span className="min-w-0 flex-1 text-fg-muted">{c.course}</span>
+                {[c.a, c.b].map((t, i) => (
+                  <span key={i} className="inline-flex items-baseline gap-1.5">
+                    <span className={`h-2 w-2 shrink-0 self-center rounded-full ${SIDE[i].dot}`} aria-hidden />
+                    <span
+                      className={`font-mono tabular-nums ${
+                        (i === 0 ? aBetter : !aBetter && c.a !== c.b) ? "font-semibold text-fg" : "text-fg-muted"
+                      }`}
+                      title={names[i]}
+                    >
+                      {formatXcTime(t)}
+                    </span>
+                  </span>
+                ))}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
   );
 }
 
@@ -315,7 +376,8 @@ export default function CompareClient({
       else onlyA.push(e);
     }
     for (const [k, e] of bMap) if (!aMap.has(k)) onlyB.push(e);
-    const ord = (e: EvRow) => e.e * 2 + (e.s === "i" ? 0 : 1);
+    // track by event, indoor before outdoor; cross country last, shortest first
+    const ord = (e: EvRow) => (e.s === "x" ? 1e6 - e.e : e.e * 2 + (e.s === "i" ? 0 : 1));
     shared.sort((x, y) => ord(x.a) - ord(y.a));
     onlyA.sort((x, y) => ord(x) - ord(y));
     onlyB.sort((x, y) => ord(x) - ord(y));
@@ -414,7 +476,7 @@ export default function CompareClient({
                           <span className="text-xs text-fg-subtle">
                             {aBetter ? names[0] : names[1]} by{" "}
                             <span className="font-mono tabular-nums">
-                              {deltaText(diff, kind)}
+                              {deltaText(diff, kind, a.s === "x")}
                             </span>
                           </span>
                         )}
@@ -444,7 +506,7 @@ export default function CompareClient({
                                   best ? "font-semibold text-fg" : "text-fg-muted"
                                 }`}
                               >
-                                {formatMark(row.pb, kind)}
+                                {fmtMark(row.e, row.pb)}
                               </span>
                               <span className="w-14 shrink-0 text-right text-xs text-fg-subtle">
                                 {row.r != null
@@ -457,6 +519,10 @@ export default function CompareClient({
                           );
                         })}
                       </div>
+
+                      {a.s === "x" && (
+                        <SameCourse e={a.e} a={aRow?.c} b={bRow?.c} names={names} />
+                      )}
 
                       <div className="mt-3">
                         <CompareChart
@@ -507,7 +573,7 @@ export default function CompareClient({
                               </span>
                             </span>
                             <span className="shrink-0 font-mono tabular-nums text-fg">
-                              {formatMark(e.pb, markKind(e.e))}
+                              {fmtMark(e.e, e.pb)}
                               {e.r != null && (
                                 <span className="ml-1.5 text-xs text-fg-subtle">
                                   {e.r === 1 ? "SR" : `#${e.r}`}

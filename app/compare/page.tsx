@@ -1,13 +1,19 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { athletePickerList, events, getAthlete } from "@/lib/data";
+import { athletePickerList, events, getAthlete, toPicker, xcAthlete, xcDistances, xcOnlyAthletes } from "@/lib/data";
+import { xcDistanceName, xcEventId } from "@/lib/xc";
 import { SITE_NAME, pageMetadata } from "@/lib/site";
 import CompareClient from "./CompareClient";
 
-const eventMeta: Record<number, { name: string; hib: boolean }> =
-  Object.fromEntries(
+const eventMeta: Record<number, { name: string; hib: boolean }> = {
+  ...Object.fromEntries(
     events.map((e) => [e.event_id, { name: e.event_name, hib: e.higher_is_better }])
-  );
+  ),
+  // cross country distances under their stand-in ids (lib/xc.ts xcEventId)
+  ...Object.fromEntries(
+    xcDistances().map((d) => [xcEventId(d.distance), { name: `${xcDistanceName(d.distance)} XC`, hib: false }])
+  ),
+};
 
 const DESCRIPTION =
   "Put two Stevens track & field athletes side by side — career bests, " +
@@ -27,7 +33,7 @@ const idParam = (v: string | undefined): number | null => {
 
 const nameOf = (id: number | null): string | null => {
   if (id == null) return null;
-  const a = getAthlete(id);
+  const a = getAthlete(id) ?? xcAthlete(id);
   return a ? `${a.nickname ?? a.first_name} ${a.last_name}` : null;
 };
 
@@ -84,7 +90,7 @@ export async function generateMetadata({
 export default function ComparePage() {
   return (
     <Suspense fallback={null}>
-      <CompareClient athletes={athletePickerList()} eventMeta={eventMeta} />
+      <CompareClient athletes={[...athletePickerList(), ...xcOnlyAthletes().map(toPicker)]} eventMeta={eventMeta} />
     </Suspense>
   );
 }

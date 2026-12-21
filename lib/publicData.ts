@@ -27,7 +27,11 @@ import {
   teamRank,
   topTen,
   type Performance,
+  xcAllTime,
+  xcOnlyAthletes,
+  xcResultsForAthlete,
 } from "./data";
+import { hasXcList, xcEventId } from "./xc";
 import { alumniLabel, isFormerAthlete } from "./athlete";
 import { clippings, isHighlight } from "./archives";
 import { formatMark, listMarkValue, markKind } from "./format";
@@ -149,16 +153,37 @@ export const buildCompareData = () => {
     n: string;
     x: string | null;
     ev: Ev[];
+    c?: [string, number, number, string][]; // XC course bests: course, event id, time, date
     alt?: string;
     f?: 1;
     gy?: number;
     st?: string;
   }[] = [];
 
-  for (const a of athletes) {
-    const groups = byAthlete.get(a.athlete_id);
-    if (!groups) continue;
+  for (const a of [...athletes, ...xcOnlyAthletes()]) {
+    const groups = byAthlete.get(a.athlete_id) ?? new Map<string, Performance[]>();
     const evOut: Ev[] = [];
+    // cross country: a line per distance (season "x", a stand-in event id,
+    // lib/xc.ts xcEventId), and the best on each course for same-course
+    // comparisons
+    const xc = xcResultsForAthlete(a.athlete_id);
+    const byDistance = new Map<string, typeof xc>();
+    for (const r of xc) byDistance.set(r.distance, [...(byDistance.get(r.distance) ?? []), r]);
+    for (const [distance, rs] of byDistance) {
+      const prog: [string, number][] = [];
+      let best = Infinity;
+      for (const r of [...rs].sort((x, y) => x.date.localeCompare(y.date)))
+        if (r.mark < best) prog.push([r.date, (best = r.mark)]);
+      const pbRow = rs.find((r) => r.is_pb)!;
+      const rank =
+        a.sex && hasXcList(a.sex, distance)
+          ? (xcAllTime(a.sex, distance).find((x) => x.athlete_id === a.athlete_id)?.rank ?? null)
+          : null;
+      evOut.push({ e: xcEventId(distance), s: "x", pb: pbRow.mark, d: pbRow.date, r: rank, p: prog });
+    }
+    const courses: [string, number, number, string][] = xc
+      .filter((r) => r.is_course_best && r.course)
+      .map((r) => [r.course!, xcEventId(r.distance), r.mark, r.date]);
     for (const [key, perfs] of groups) {
       const [eventId, season] = key.split("|");
       const eid = Number(eventId);
@@ -189,6 +214,7 @@ export const buildCompareData = () => {
     evOut.sort((x, y) => x.e - y.e || x.s.localeCompare(y.s));
 
     const row: (typeof out)[number] = { id: a.athlete_id, n: displayName(a), x: a.sex, ev: evOut };
+    if (courses.length) row.c = courses;
     const alt = altName(a);
     if (alt) row.alt = alt;
     if (isFormerAthlete(a)) {

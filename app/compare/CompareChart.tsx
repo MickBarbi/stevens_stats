@@ -15,6 +15,7 @@ import {
   YAxis,
 } from "recharts";
 import { formatMark, markKind } from "@/lib/format";
+import { formatXcTime, isXcEventId } from "@/lib/xc";
 
 const SIDE = [
   { key: "a", color: "var(--brand)", dot: "bg-brand" },
@@ -80,6 +81,8 @@ export default function CompareChart({
   names: [string, string];
 }) {
   const kind = markKind(eventId);
+  // XC times (stand-in ids) to the tenth, like everywhere else
+  const fmt = (v: number) => (isXcEventId(eventId) ? formatXcTime(v) : formatMark(v, kind));
 
   // A side needs 2+ improvements to draw a trend line; a side with a single
   // mark gets a dashed reference line at that mark instead of a lonely dot.
@@ -117,7 +120,7 @@ export default function CompareChart({
   const spanDays = (tsMax - tsMin) / 86_400_000;
 
   const best = (pts: [string, number][] | null) =>
-    pts && pts.length ? formatMark(pts[pts.length - 1][1], kind) : "no mark";
+    pts && pts.length ? fmt(pts[pts.length - 1][1]) : "no mark";
   const chartLabel =
     `${eventName} best-mark progression. ` +
     `${names[0]}: best ${best(a)}. ${names[1]}: best ${best(b)}.`;
@@ -148,7 +151,7 @@ export default function CompareChart({
           type="number"
           domain={yd.domain}
           ticks={yd.ticks}
-          tickFormatter={(v: number) => formatMark(v, kind)}
+          tickFormatter={(v: number) => fmt(v)}
           tick={{ fontSize: 11, fill: "var(--fg-subtle)" }}
           tickLine={false}
           axisLine={false}
@@ -163,7 +166,7 @@ export default function CompareChart({
             })
           }
           formatter={(v, seriesName) => [
-            formatMark(Number(v), kind),
+            fmt(Number(v)),
             seriesName,
           ]}
           contentStyle={{
@@ -180,7 +183,7 @@ export default function CompareChart({
             stroke={SIDE[0].color}
             strokeDasharray="4 4"
             label={{
-              value: `${names[0]} ${formatMark(aRef, kind)}`,
+              value: `${names[0]} ${fmt(aRef)}`,
               position: "insideTopLeft",
               fontSize: 11,
               fill: SIDE[0].color,
@@ -193,7 +196,7 @@ export default function CompareChart({
             stroke={SIDE[1].color}
             strokeDasharray="4 4"
             label={{
-              value: `${names[1]} ${formatMark(bRef, kind)}`,
+              value: `${names[1]} ${fmt(bRef)}`,
               position: "insideBottomLeft",
               fontSize: 11,
               fill: SIDE[1].color,

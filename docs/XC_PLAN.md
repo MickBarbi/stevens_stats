@@ -342,8 +342,16 @@ Left for you, not blocking Phase 2:
   - school records strip: XC list records and top-10 times from the same
     competitive year count too (today's strip: 13 -> 22 top-10 marks); its
     link opens the XC board while XC is the newest.
-- [ ] **XC-3.8** **Compare:** XC distances compared only when both athletes
-  ran the same course, or by distance with a note.
+- [x] **XC-3.8** **Compare** (Dec 21, functionality first): each XC
+  distance is a "Cross Country" event (stand-in id, "8K XC") with the PB on
+  any course, all-time list place, progression chart, and a "same course"
+  list of the courses both ran at that distance (each one's best there),
+  under a "courses differ" note; XC-only athletes can be picked.
+  /compare-data.json grows 370 -> 543 KB (78 -> 110 KB gzipped), about
+  20 KB gz of it repeated course names (Phase 4: index them). Left for the
+  layout pass: the share card (/api/og/compare) is track-only, and the
+  header's headline can pick a modest XC rank (#30) for a runner with no
+  track top-10.
 - [ ] **XC-3.9** **Search** index: XC meets and courses.
 - [ ] **XC-3.10** `/xc` landing page (D2), if chosen.
 
@@ -351,6 +359,12 @@ Left for you, not blocking Phase 2:
 
 - Awards overlap: a group chip's count repeats the honors row above it
   ("8 School records" under "8 School Records"). Left as is for now.
+- Weather for each race (owner's friend): Open-Meteo's historical API
+  (archive-api.open-meteo.com, no key, hourly back to 1940, ERA5
+  reanalysis) by venue coordinates and race time, fetched once per meet by
+  the scraper into data/, shown on XC and outdoor meet pages. Needs a
+  lat/lon per venue (a hand file or geocoding) and the host allowed.
+  Not started.
 
 ## Phase 4: Performance budget
 

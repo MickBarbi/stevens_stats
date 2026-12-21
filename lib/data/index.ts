@@ -14,7 +14,7 @@ export { alumniLabel, isFormerAthlete } from "../athlete";
 export { seasonYearOf } from "../season";
 
 export type { Athlete, EventInfo, Performance, QualifyingStandard, BlogPost, CoachAssistant, Coach, NotableAlumnus, PickerAthlete, ProgressionPerformance, Season } from "./core";
-export { athletes, events, performances, clubRecords, qualifyingStandards, blogPosts, coaches, notableAlumni, latestMarkDate, activeAthletes, getAthlete, athletePickerList, adjacentActiveAthletes, progressionForAthlete, seasonName, currentSeason } from "./core";
+export { athletes, events, performances, clubRecords, qualifyingStandards, blogPosts, coaches, notableAlumni, latestMarkDate, activeAthletes, getAthlete, toPicker, athletePickerList, adjacentActiveAthletes, progressionForAthlete, seasonName, currentSeason } from "./core";
 
 export type { RosterEntry, BestCell, LeaderboardRow, LeaderboardEvent } from "./lists";
 export { rosterEntries, eventLeaderboard, xcLeaderboard } from "./lists";
