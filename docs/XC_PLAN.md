@@ -154,15 +154,44 @@ out for now.
   track drop rules applied to XC on their own, warnings for unfetched
   meets and unknown runners, and XC in the run summary. `update-data.yml`
   runs `xc_meets.py`; `npm run data` too.
-- [~] **XC-1.9** First full XC scrape: a temporary `xc-backfill.yml` on the
-  branch (rosters, `history.py --all`, meets plus up to 4 rounds of
-  pre-roster runners, then the checks), committing to the branch only.
-  Then review:
-  - row counts;
-  - your merged profile;
-  - a handful of known results.
+- [x] **XC-1.9** First full XC scrape (Dec 21), through a temporary
+  `xc-backfill.yml` on the branch (deleted after; history has it). It
+  found:
+  - **2,339 results** for 196 runners at 112 meets, fall 2009 to 2026,
+    every one with a place, plus team scores for 233 races (Stevens has a
+    team score in 210).
+  - **Coverage:** 2009 has 2 meets, 2010 has 1, 2011 has none, then 6–11
+    a fall from 2012 (none in 2020). Re-reading every athlete page found
+    nothing more, and pre-2012 meet pages turned up only one runner not
+    already on the site, so this looks like what TFRRS has. Older XC can
+    only come from another source.
+  - **Labels** as TFRRS writes them (D6): 8k 1,015, 6k 749, 5k 304, 4k 68,
+    3k 44, 3.2k 42, 3.04mile 29, 3mile 22, 4mile 17, 4.5k 15, 7.8k 14,
+    8.001k 12, 4.1k 8.
+  - **16 XC-only athletes**, and **12 track/XC pairs** appended to
+    `athlete_aliases.csv` commented out for you to confirm, among them
+    Mick Barbi, whose 21 XC results match TFRRS exactly.
+  - **Fixed in review:**
+    - 56 phantom TFRRS times at the 2013 Conn College meet: `load.py`
+      drops impossible paces.
+    - 109 XC results of 27 teammates sitting on Ashley Princiotta's shared
+      id: added to `performance_owners.csv`, matched from the meet pages.
+    - Incomplete teams listed without a place: the check was too strict.
+  - Checked against the recon pages: Mick's 21 results, MAC 2025 (4th
+    and 4th) and Metro Regionals 2026 (7th and 7th). Track data
+    (`performances.json`) and every track athlete are byte-for-byte
+    unchanged.
 - [x] **XC-1.10** `schedule.py` also writes `data/xc_schedule.json` (9 meets
   this fall); `schedule.json` is untouched.
+
+Left for you, not blocking Phase 2:
+
+- [ ] **XC-1.11** Confirm the 12 track/XC pairs in `athlete_aliases.csv`
+  (uncomment the real ones).
+- [ ] **XC-1.12** Fill in `xc_courses.csv` for the 112 meets
+  (`python scraper/xc_meets.py` lists them with their venue text). Needed
+  for course records (Phase 3), not before. I can draft it from the venue
+  text and meet names for you to correct.
 
 ## Phase 2: Site data layer understands three seasons
 
