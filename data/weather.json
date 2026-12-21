@@ -22,7 +22,21 @@
  "2359": {
   "sport": "xc",
   "venue": "White Clay Creek State Park, Newark, DE",
-  "days": {}
+  "days": {
+   "2009-09-19": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 61,
+    "hi": 66,
+    "hum": 48,
+    "wind": 6,
+    "dir": "NNE",
+    "gust": 20,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "2713": {
   "sport": "xc",
@@ -106,7 +120,22 @@
  "3856": {
   "sport": "xc",
   "venue": "Rowan College at Gloucester County, Sewell, NJ",
-  "days": {}
+  "days": {
+   "2012-10-20": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 62,
+    "hi": 65,
+    "hum": 56,
+    "wind": 7,
+    "dir": "WNW",
+    "gust": 18,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 61
+   }
+  }
  },
  "3880": {
   "sport": "xc",
@@ -491,12 +520,41 @@
  "6317": {
   "sport": "xc",
   "venue": "Stockton University, Galloway, NJ",
-  "days": {}
+  "days": {
+   "2014-09-20": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 72,
+    "hi": 73,
+    "hum": 65,
+    "wind": 11,
+    "dir": "SE",
+    "gust": 28,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "6363": {
   "sport": "xc",
   "venue": "Stanley Park, Westfield, MA",
-  "days": {}
+  "days": {
+   "2014-11-08": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 40,
+    "hi": 45,
+    "hum": 47,
+    "wind": 5,
+    "dir": "W",
+    "gust": 18,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 38
+   }
+  }
  },
  "6552": {
   "sport": "track",
@@ -521,27 +579,98 @@
  "6616": {
   "sport": "track",
   "venue": "USMMA - Kings Point, NY",
-  "days": {}
+  "days": {
+   "2007-05-05": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 64,
+    "hi": 67,
+    "hum": 40,
+    "wind": 4,
+    "dir": "SSE",
+    "gust": 13,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "6765": {
   "sport": "xc",
   "venue": "Weehawken Waterfront Park, Weehawken, NJ",
-  "days": {}
+  "days": {
+   "2014-08-29": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 72,
+    "hi": 76,
+    "hum": 42,
+    "wind": 3,
+    "dir": "NNE",
+    "gust": 12,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "6858": {
   "sport": "xc",
   "venue": "Harkness Memorial State Park, Waterford, CT",
-  "days": {}
+  "days": {
+   "2014-10-18": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 66,
+    "hi": 67,
+    "hum": 73,
+    "wind": 9,
+    "dir": "SW",
+    "gust": 28,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "6907": {
   "sport": "xc",
   "venue": "Vassar Farm, Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2014-09-06": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 83,
+    "hi": 89,
+    "hum": 57,
+    "wind": 8,
+    "dir": "SW",
+    "gust": 31,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 94
+   }
+  }
  },
  "7025": {
   "sport": "xc",
   "venue": "Saratoga Spa State Park, Saratoga Springs, NY",
-  "days": {}
+  "days": {
+   "2014-09-13": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 54,
+    "hi": 57,
+    "hum": 71,
+    "wind": 4,
+    "dir": "ESE",
+    "gust": 14,
+    "precip": 0.01,
+    "sky": "drizzle"
+   }
+  }
  },
  "7158": {
   "sport": "track",
@@ -551,32 +680,121 @@
  "7273": {
   "sport": "xc",
   "venue": "Genesee Valley Park, Rochester, NY",
-  "days": {}
+  "days": {
+   "2014-11-15": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 34,
+    "hi": 37,
+    "hum": 49,
+    "wind": 7,
+    "dir": "W",
+    "gust": 22,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 29
+   }
+  }
  },
  "7335": {
   "sport": "xc",
   "venue": "Goodman Campus (Lehigh), Bethlehem, PA",
-  "days": {}
+  "days": {
+   "2014-10-04": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 63,
+    "hi": 64,
+    "hum": 93,
+    "wind": 7,
+    "dir": "WNW",
+    "gust": 23,
+    "precip": 0.05,
+    "sky": "drizzle"
+   }
+  }
  },
  "7524": {
   "sport": "xc",
   "venue": "Haverford College, Haverford, PA",
-  "days": {}
+  "days": {
+   "2014-10-24": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 57,
+    "hi": 63,
+    "hum": 55,
+    "wind": 12,
+    "dir": "NNW",
+    "gust": 30,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 56
+   }
+  }
  },
  "7560": {
   "sport": "xc",
   "venue": "Saratoga Spa State Park, Saratoga Springs, NY",
-  "days": {}
+  "days": {
+   "2014-11-01": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 43,
+    "hi": 45,
+    "hum": 65,
+    "wind": 10,
+    "dir": "NNE",
+    "gust": 27,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 37
+   }
+  }
  },
  "7654": {
   "sport": "xc",
   "venue": "Kings Island, Mason, OH",
-  "days": {}
+  "days": {
+   "2014-11-22": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 40,
+    "hi": 45,
+    "hum": 80,
+    "wind": 11,
+    "dir": "SSW",
+    "gust": 24,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 37
+   }
+  }
  },
  "7732": {
   "sport": "xc",
   "venue": "Rowan College at Gloucester County, Sewell, NJ",
-  "days": {}
+  "days": {
+   "2015-10-17": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 53,
+    "hi": 55,
+    "hum": 43,
+    "wind": 10,
+    "dir": "WNW",
+    "gust": 26,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 47
+   }
+  }
  },
  "8032": {
   "sport": "track",
@@ -601,52 +819,198 @@
  "8111": {
   "sport": "xc",
   "venue": "Field of Dreams, Houghton, NY",
-  "days": {}
+  "days": {
+   "2015-10-31": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 43,
+    "hi": 45,
+    "hum": 72,
+    "wind": 6,
+    "dir": "S",
+    "gust": 15,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 39
+   }
+  }
  },
  "8131": {
   "sport": "xc",
   "venue": "Mount Greylock High School, Williamstown, MA",
-  "days": {}
+  "days": {
+   "2015-11-07": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 50,
+    "hi": 50,
+    "hum": 59,
+    "wind": 12,
+    "dir": "WNW",
+    "gust": 31,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 42
+   }
+  }
  },
  "8233": {
   "sport": "xc",
   "venue": "Saratoga Spa State Park, Saratoga Springs, NY",
-  "days": {}
+  "days": {
+   "2015-09-12": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 73,
+    "hi": 74,
+    "hum": 61,
+    "wind": 4,
+    "dir": "SSE",
+    "gust": 17,
+    "precip": 0.01,
+    "sky": "drizzle"
+   }
+  }
  },
  "8306": {
   "sport": "xc",
   "venue": "Letchworth State Park, Mount Morris, NY",
-  "days": {}
+  "days": {
+   "2015-10-03": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 44,
+    "hi": 44,
+    "hum": 79,
+    "wind": 9,
+    "dir": "ENE",
+    "gust": 25,
+    "precip": 0.07,
+    "sky": "drizzle",
+    "feels": 36
+   }
+  }
  },
  "8361": {
   "sport": "xc",
   "venue": "SUNY New Paltz, New Paltz, NY",
-  "days": {}
+  "days": {
+   "2015-09-01": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 80,
+    "hi": 84,
+    "hum": 48,
+    "wind": 4,
+    "dir": "NNE",
+    "gust": 13,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 89
+   }
+  }
  },
  "8465": {
   "sport": "xc",
   "venue": "Vassar Farm, Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2015-09-05": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 76,
+    "hi": 82,
+    "hum": 37,
+    "wind": 2,
+    "dir": "ENE",
+    "gust": 11,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "8830": {
   "sport": "xc",
   "venue": "Mount Greylock High School, Williamstown, MA",
-  "days": {}
+  "days": {
+   "2015-09-26": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 60,
+    "hi": 65,
+    "hum": 51,
+    "wind": 5,
+    "dir": "E",
+    "gust": 17,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "9198": {
   "sport": "xc",
   "venue": "Letchworth State Park, Mount Morris, NY",
-  "days": {}
+  "days": {
+   "2015-11-14": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 37,
+    "hi": 39,
+    "hum": 57,
+    "wind": 13,
+    "dir": "WNW",
+    "gust": 32,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 29
+   }
+  }
  },
  "9349": {
   "sport": "xc",
   "venue": "Lake Breeze Golf Club, Winneconne, WI",
-  "days": {}
+  "days": {
+   "2015-11-21": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 30,
+    "hi": 31,
+    "hum": 54,
+    "wind": 10,
+    "dir": "N",
+    "gust": 16,
+    "precip": 0.0,
+    "sky": "snow",
+    "feels": 21
+   }
+  }
  },
  "9385": {
   "sport": "xc",
   "venue": "E.P. \"Tom\" Sawyer State Park, Louisville, KY",
-  "days": {}
+  "days": {
+   "2016-10-01": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 58,
+    "hi": 63,
+    "hum": 90,
+    "wind": 4,
+    "dir": "S",
+    "gust": 15,
+    "precip": 0.02,
+    "sky": "drizzle"
+   }
+  }
  },
  "9824": {
   "sport": "track",
@@ -670,22 +1034,81 @@
  "9829": {
   "sport": "xc",
   "venue": "Hudson Valley Sports Dome, Milton, NY",
-  "days": {}
+  "days": {
+   "2016-11-05": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 51,
+    "hi": 58,
+    "hum": 57,
+    "wind": 6,
+    "dir": "WNW",
+    "gust": 22,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 52
+   }
+  }
  },
  "9953": {
   "sport": "xc",
   "venue": "Vassar Farm, Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2016-09-10": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 79,
+    "hi": 84,
+    "hum": 65,
+    "wind": 4,
+    "dir": "SSE",
+    "gust": 25,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 89
+   }
+  }
  },
  "9986": {
   "sport": "xc",
   "venue": "Rowan University, Glassboro, NJ",
-  "days": {}
+  "days": {
+   "2016-10-15": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 60,
+    "hi": 64,
+    "hum": 54,
+    "wind": 4,
+    "dir": "SE",
+    "gust": 14,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "10075": {
   "sport": "xc",
   "venue": "Vassar Farm, Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2016-09-01": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 74,
+    "hi": 77,
+    "hum": 73,
+    "wind": 3,
+    "dir": "NNW",
+    "gust": 17,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 82
+   }
+  }
  },
  "10182": {
   "sport": "track",
@@ -710,32 +1133,120 @@
  "10624": {
   "sport": "xc",
   "venue": "Fortin Park, Oneonta, NY",
-  "days": {}
+  "days": {
+   "2016-09-17": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 66,
+    "hi": 72,
+    "hum": 62,
+    "wind": 12,
+    "dir": "SSW",
+    "gust": 29,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "10944": {
   "sport": "xc",
   "venue": "Fortin Park, Oneonta, NY",
-  "days": {}
+  "days": {
+   "2016-10-29": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 44,
+    "hi": 48,
+    "hum": 72,
+    "wind": 12,
+    "dir": "SW",
+    "gust": 28,
+    "precip": 0.05,
+    "sky": "drizzle",
+    "feels": 41
+   }
+  }
  },
  "11017": {
   "sport": "xc",
   "venue": "Rowan University, Glassboro, NJ",
-  "days": {}
+  "days": {
+   "2016-11-12": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 42,
+    "hi": 46,
+    "hum": 44,
+    "wind": 6,
+    "dir": "NW",
+    "gust": 18,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 38
+   }
+  }
  },
  "11260": {
   "sport": "xc",
   "venue": "E.P. \"Tom\" Sawyer State Park, Louisville, KY",
-  "days": {}
+  "days": {
+   "2016-11-19": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 42,
+    "hi": 43,
+    "hum": 46,
+    "wind": 16,
+    "dir": "WNW",
+    "gust": 39,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 31
+   }
+  }
  },
  "11374": {
   "sport": "xc",
   "venue": "Rowan University, Glassboro, NJ",
-  "days": {}
+  "days": {
+   "2017-09-16": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 79,
+    "hi": 81,
+    "hum": 61,
+    "wind": 2,
+    "dir": "ESE",
+    "gust": 8,
+    "precip": 0.0,
+    "sky": "drizzle",
+    "feels": 87
+   }
+  }
  },
  "11900": {
   "sport": "xc",
   "venue": "Field of Dreams, Houghton, NY",
-  "days": {}
+  "days": {
+   "2017-10-07": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 67,
+    "hi": 76,
+    "hum": 71,
+    "wind": 8,
+    "dir": "S",
+    "gust": 25,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "11920": {
   "sport": "track",
@@ -780,7 +1291,22 @@
  "11997": {
   "sport": "xc",
   "venue": "Vassar Farm, Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2017-09-01": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 62,
+    "hi": 66,
+    "hum": 38,
+    "wind": 8,
+    "dir": "NNW",
+    "gust": 22,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 63
+   }
+  }
  },
  "12001": {
   "sport": "track",
@@ -823,12 +1349,42 @@
  "12404": {
   "sport": "xc",
   "venue": "Vassar Farm, Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2017-09-09": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 61,
+    "hi": 64,
+    "hum": 59,
+    "wind": 8,
+    "dir": "N",
+    "gust": 21,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 60
+   }
+  }
  },
  "12444": {
   "sport": "xc",
   "venue": "Parkview Fairways, Victor, NY",
-  "days": {}
+  "days": {
+   "2017-10-28": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 61,
+    "hi": 64,
+    "hum": 57,
+    "wind": 9,
+    "dir": "S",
+    "gust": 23,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 60
+   }
+  }
  },
  "12445": {
   "sport": "xc",
@@ -838,7 +1394,22 @@
  "13030": {
   "sport": "xc",
   "venue": "Field of Dreams, Houghton, NY",
-  "days": {}
+  "days": {
+   "2017-11-11": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 26,
+    "hi": 32,
+    "hum": 40,
+    "wind": 5,
+    "dir": "ESE",
+    "gust": 17,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 23
+   }
+  }
  },
  "13421": {
   "sport": "track",
@@ -901,7 +1472,22 @@
  "13612": {
   "sport": "xc",
   "venue": "Rowan University, Glassboro, NJ",
-  "days": {}
+  "days": {
+   "2018-09-15": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 76,
+    "hi": 79,
+    "hum": 66,
+    "wind": 6,
+    "dir": "E",
+    "gust": 17,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 82
+   }
+  }
  },
  "13674": {
   "sport": "track",
@@ -925,42 +1511,160 @@
  "13754": {
   "sport": "xc",
   "venue": "Stockton University, Galloway, NJ",
-  "days": {}
+  "days": {
+   "2018-09-22": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 76,
+    "hi": 77,
+    "hum": 59,
+    "wind": 9,
+    "dir": "N",
+    "gust": 22,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "14129": {
   "sport": "xc",
   "venue": "Vassar Farm, Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2018-09-08": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 65,
+    "hi": 66,
+    "hum": 61,
+    "wind": 7,
+    "dir": "N",
+    "gust": 22,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "14153": {
   "sport": "xc",
   "venue": "Harkness Memorial State Park, Waterford, CT",
-  "days": {}
+  "days": {
+   "2018-10-13": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 47,
+    "hi": 48,
+    "hum": 92,
+    "wind": 8,
+    "dir": "WNW",
+    "gust": 23,
+    "precip": 0.06,
+    "sky": "drizzle",
+    "feels": 42
+   }
+  }
  },
  "14201": {
   "sport": "xc",
   "venue": "Vassar Farm, Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2018-08-31": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 70,
+    "hi": 71,
+    "hum": 79,
+    "wind": 5,
+    "dir": "ESE",
+    "gust": 14,
+    "precip": 0.05,
+    "sky": "drizzle",
+    "feels": 74
+   }
+  }
  },
  "14479": {
   "sport": "xc",
   "venue": "Saratoga Spa State Park, Saratoga Springs, NY",
-  "days": {}
+  "days": {
+   "2018-09-29": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 62,
+    "hi": 65,
+    "hum": 52,
+    "wind": 7,
+    "dir": "WNW",
+    "gust": 20,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 60
+   }
+  }
  },
  "14516": {
   "sport": "xc",
   "venue": "DREAM Park, Logan Township, NJ",
-  "days": {}
+  "days": {
+   "2018-11-10": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 42,
+    "hi": 43,
+    "hum": 43,
+    "wind": 17,
+    "dir": "WNW",
+    "gust": 35,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 31
+   }
+  }
  },
  "14952": {
   "sport": "xc",
   "venue": "Alfred University, Alfred, NY",
-  "days": {}
+  "days": {
+   "2018-10-27": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 37,
+    "hi": 38,
+    "hum": 100,
+    "wind": 8,
+    "dir": "ENE",
+    "gust": 24,
+    "precip": 0.15,
+    "sky": "rain",
+    "feels": 31
+   }
+  }
  },
  "15041": {
   "sport": "xc",
   "venue": "Utica District Park, Frederick, MD",
-  "days": {}
+  "days": {
+   "2019-11-02": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 44,
+    "hi": 49,
+    "hum": 54,
+    "wind": 4,
+    "dir": "SSE",
+    "gust": 14,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 44
+   }
+  }
  },
  "15147": {
   "sport": "track",
@@ -985,17 +1689,60 @@
  "15160": {
   "sport": "xc",
   "venue": "Ramapo College, Mahwah, NJ",
-  "days": {}
+  "days": {
+   "2019-08-30": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 78,
+    "hi": 82,
+    "hum": 49,
+    "wind": 9,
+    "dir": "SW",
+    "gust": 25,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "15179": {
   "sport": "xc",
   "venue": "Stockton University, Galloway, NJ",
-  "days": {}
+  "days": {
+   "2019-09-21": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 76,
+    "hi": 81,
+    "hum": 48,
+    "wind": 3,
+    "dir": "WNW",
+    "gust": 12,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 84
+   }
+  }
  },
  "15472": {
   "sport": "xc",
   "venue": "Vassar Farm, Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2019-09-07": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 66,
+    "hi": 71,
+    "hum": 52,
+    "wind": 6,
+    "dir": "NNW",
+    "gust": 19,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "15568": {
   "sport": "track",
@@ -1045,7 +1792,22 @@
  "15984": {
   "sport": "xc",
   "venue": "Franklin Park, Boston, MA",
-  "days": {}
+  "days": {
+   "2019-10-19": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 50,
+    "hi": 54,
+    "hum": 55,
+    "wind": 7,
+    "dir": "WNW",
+    "gust": 18,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 50
+   }
+  }
  },
  "16073": {
   "sport": "track",
@@ -1090,7 +1852,22 @@
  "16561": {
   "sport": "xc",
   "venue": "St. Lawrence University, Canton, NY",
-  "days": {}
+  "days": {
+   "2019-11-16": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 17,
+    "hi": 20,
+    "hum": 63,
+    "wind": 2,
+    "dir": "NE",
+    "gust": 11,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 13
+   }
+  }
  },
  "17085": {
   "sport": "track",
@@ -1115,7 +1892,21 @@
  "17311": {
   "sport": "track",
   "venue": "Princeton - Princeton, NJ",
-  "days": {}
+  "days": {
+   "2010-05-01": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 83,
+    "hi": 89,
+    "hum": 35,
+    "wind": 5,
+    "dir": "SW",
+    "gust": 15,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "17332": {
   "sport": "track",
@@ -1177,37 +1968,137 @@
  "17790": {
   "sport": "xc",
   "venue": "Union Canal Tunnel Park, Lebanon, PA",
-  "days": {}
+  "days": {
+   "2021-09-11": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 70,
+    "hi": 74,
+    "hum": 53,
+    "wind": 6,
+    "dir": "WSW",
+    "gust": 17,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "17795": {
   "sport": "xc",
   "venue": "DREAM Park, Logan Township, NJ",
-  "days": {}
+  "days": {
+   "2021-10-16": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 75,
+    "hi": 80,
+    "hum": 65,
+    "wind": 14,
+    "dir": "S",
+    "gust": 31,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "18314": {
   "sport": "xc",
   "venue": "Goodman Campus (Lehigh), Bethlehem, PA",
-  "days": {}
+  "days": {
+   "2021-10-01": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 60,
+    "hi": 64,
+    "hum": 55,
+    "wind": 4,
+    "dir": "WNW",
+    "gust": 15,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "18761": {
   "sport": "xc",
   "venue": "DeSales University, Center Valley, PA",
-  "days": {}
+  "days": {
+   "2021-10-30": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 58,
+    "hi": 64,
+    "hum": 77,
+    "wind": 9,
+    "dir": "SSE",
+    "gust": 25,
+    "precip": 0.01,
+    "sky": "drizzle",
+    "feels": 60
+   }
+  }
  },
  "18765": {
   "sport": "xc",
   "venue": "DeSales University, Center Valley, PA",
-  "days": {}
+  "days": {
+   "2021-10-09": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 63,
+    "hi": 65,
+    "hum": 73,
+    "wind": 8,
+    "dir": "ENE",
+    "gust": 22,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "19000": {
   "sport": "xc",
   "venue": "DREAM Park, Logan Township, NJ",
-  "days": {}
+  "days": {
+   "2021-11-13": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 59,
+    "hi": 61,
+    "hum": 74,
+    "wind": 11,
+    "dir": "SSW",
+    "gust": 27,
+    "precip": 0.11,
+    "sky": "rain",
+    "feels": 57
+   }
+  }
  },
  "19328": {
   "sport": "xc",
   "venue": "Union Canal Tunnel Park, Lebanon, PA",
-  "days": {}
+  "days": {
+   "2022-09-10": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 72,
+    "hi": 76,
+    "hum": 52,
+    "wind": 4,
+    "dir": "SSE",
+    "gust": 14,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "19385": {
   "sport": "track",
@@ -1272,12 +2163,42 @@
  "19969": {
   "sport": "xc",
   "venue": "DeSales University, Center Valley, PA",
-  "days": {}
+  "days": {
+   "2022-10-08": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 50,
+    "hi": 55,
+    "hum": 52,
+    "wind": 9,
+    "dir": "NW",
+    "gust": 24,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 48
+   }
+  }
  },
  "20087": {
   "sport": "track",
   "venue": "Stockton College - Pomona, NJ",
-  "days": {}
+  "days": {
+   "2011-04-21": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 55,
+    "hi": 60,
+    "hum": 37,
+    "wind": 14,
+    "dir": "NW",
+    "gust": 32,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 52
+   }
+  }
  },
  "20203": {
   "sport": "track",
@@ -1302,12 +2223,40 @@
  "20321": {
   "sport": "xc",
   "venue": "Harkness Memorial State Park, Waterford, CT",
-  "days": {}
+  "days": {
+   "2022-10-15": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 65,
+    "hi": 67,
+    "hum": 48,
+    "wind": 3,
+    "dir": "SW",
+    "gust": 13,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "20338": {
   "sport": "xc",
   "venue": "Vassar Farm, Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2022-09-01": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 76,
+    "hi": 78,
+    "hum": 35,
+    "wind": 7,
+    "dir": "WNW",
+    "gust": 24,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "20649": {
   "sport": "track",
@@ -1332,7 +2281,21 @@
  "20782": {
   "sport": "xc",
   "venue": "Mount Greylock High School, Williamstown, MA",
-  "days": {}
+  "days": {
+   "2022-10-01": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 57,
+    "hi": 59,
+    "hum": 64,
+    "wind": 3,
+    "dir": "ENE",
+    "gust": 12,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "20841": {
   "sport": "track",
@@ -1376,7 +2339,22 @@
  "21072": {
   "sport": "xc",
   "venue": "Union Canal Tunnel Park, Lebanon, PA",
-  "days": {}
+  "days": {
+   "2022-10-29": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 51,
+    "hi": 56,
+    "hum": 46,
+    "wind": 2,
+    "dir": "NNE",
+    "gust": 9,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 52
+   }
+  }
  },
  "21134": {
   "sport": "track",
@@ -1400,12 +2378,41 @@
  "21227": {
   "sport": "xc",
   "venue": "DeSales University, Center Valley, PA",
-  "days": {}
+  "days": {
+   "2022-11-12": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 64,
+    "hi": 64,
+    "hum": 65,
+    "wind": 11,
+    "dir": "WNW",
+    "gust": 30,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 61
+   }
+  }
  },
  "21431": {
   "sport": "xc",
   "venue": "Letterkenny Field, Dallas, PA",
-  "days": {}
+  "days": {
+   "2023-09-16": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 64,
+    "hi": 69,
+    "hum": 54,
+    "wind": 8,
+    "dir": "NNW",
+    "gust": 24,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "21472": {
   "sport": "track",
@@ -1449,7 +2456,22 @@
  "21612": {
   "sport": "xc",
   "venue": "Big Spring High School, Newville, PA",
-  "days": {}
+  "days": {
+   "2023-10-07": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 55,
+    "hi": 58,
+    "hum": 83,
+    "wind": 8,
+    "dir": "WNW",
+    "gust": 20,
+    "precip": 0.11,
+    "sky": "rain",
+    "feels": 54
+   }
+  }
  },
  "21822": {
   "sport": "track",
@@ -1513,17 +2535,60 @@
  "22199": {
   "sport": "xc",
   "venue": "DREAM Park, Logan Township, NJ",
-  "days": {}
+  "days": {
+   "2023-10-14": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 53,
+    "hi": 54,
+    "hum": 85,
+    "wind": 6,
+    "dir": "NE",
+    "gust": 13,
+    "precip": 0.07,
+    "sky": "drizzle"
+   }
+  }
  },
  "22407": {
   "sport": "xc",
   "venue": "Vassar Farm, Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2023-09-01": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 69,
+    "hi": 73,
+    "hum": 46,
+    "wind": 3,
+    "dir": "NNW",
+    "gust": 12,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "22450": {
   "sport": "track",
   "venue": "Army - West Point, NY",
-  "days": {}
+  "days": {
+   "2012-03-31": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 38,
+    "hi": 42,
+    "hum": 86,
+    "wind": 5,
+    "dir": "NE",
+    "gust": 17,
+    "precip": 0.04,
+    "sky": "drizzle",
+    "feels": 37
+   }
+  }
  },
  "22641": {
   "sport": "track",
@@ -1567,12 +2632,41 @@
  "22992": {
   "sport": "xc",
   "venue": "DREAM Park, Logan Township, NJ",
-  "days": {}
+  "days": {
+   "2023-11-11": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 52,
+    "hi": 57,
+    "hum": 49,
+    "wind": 5,
+    "dir": "NNW",
+    "gust": 16,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 50
+   }
+  }
  },
  "23047": {
   "sport": "xc",
   "venue": "Letterkenny Field, Dallas, PA",
-  "days": {}
+  "days": {
+   "2023-10-28": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 69,
+    "hi": 71,
+    "hum": 74,
+    "wind": 10,
+    "dir": "WSW",
+    "gust": 26,
+    "precip": 0.01,
+    "sky": "drizzle"
+   }
+  }
  },
  "23073": {
   "sport": "track",
@@ -1597,17 +2691,59 @@
  "23702": {
   "sport": "xc",
   "venue": "Stockton University, Galloway, NJ",
-  "days": {}
+  "days": {
+   "2024-09-14": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 76,
+    "hi": 80,
+    "hum": 51,
+    "wind": 8,
+    "dir": "ENE",
+    "gust": 22,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "23963": {
   "sport": "xc",
   "venue": "DREAM Park, Logan Township, NJ",
-  "days": {}
+  "days": {
+   "2024-10-19": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 62,
+    "hi": 69,
+    "hum": 41,
+    "wind": 2,
+    "dir": "NNE",
+    "gust": 10,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "24071": {
   "sport": "xc",
   "venue": "Vassar Farm, Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2024-08-30": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 70,
+    "hi": 75,
+    "hum": 57,
+    "wind": 5,
+    "dir": "SE",
+    "gust": 15,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "24242": {
   "sport": "track",
@@ -1632,22 +2768,80 @@
  "24390": {
   "sport": "xc",
   "venue": "Goodman Campus (Lehigh), Bethlehem, PA",
-  "days": {}
+  "days": {
+   "2024-10-05": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 68,
+    "hi": 72,
+    "hum": 51,
+    "wind": 8,
+    "dir": "N",
+    "gust": 19,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "24420": {
   "sport": "xc",
   "venue": "Messiah University, Mechanicsburg, PA",
-  "days": {}
+  "days": {
+   "2024-09-28": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 70,
+    "hi": 72,
+    "hum": 87,
+    "wind": 9,
+    "dir": "E",
+    "gust": 21,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "24628": {
   "sport": "xc",
   "venue": "Messiah University, Mechanicsburg, PA",
-  "days": {}
+  "days": {
+   "2024-11-02": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 54,
+    "hi": 58,
+    "hum": 45,
+    "wind": 6,
+    "dir": "NNW",
+    "gust": 16,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 52
+   }
+  }
  },
  "25059": {
   "sport": "xc",
   "venue": "Stockton University, Galloway, NJ",
-  "days": {}
+  "days": {
+   "2024-11-16": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 56,
+    "hi": 60,
+    "hum": 51,
+    "wind": 12,
+    "dir": "NW",
+    "gust": 28,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 52
+   }
+  }
  },
  "25089": {
   "sport": "track",
@@ -1672,7 +2866,21 @@
  "25420": {
   "sport": "xc",
   "venue": "Delaware Valley University, Doylestown, PA",
-  "days": {}
+  "days": {
+   "2025-09-20": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 70,
+    "hi": 75,
+    "hum": 37,
+    "wind": 9,
+    "dir": "ENE",
+    "gust": 23,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "25422": {
   "sport": "track",
@@ -1697,17 +2905,61 @@
  "25788": {
   "sport": "xc",
   "venue": "Holmdel Park, Holmdel, NJ",
-  "days": {}
+  "days": {
+   "2025-09-06": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 85,
+    "hi": 88,
+    "hum": 56,
+    "wind": 10,
+    "dir": "SSW",
+    "gust": 32,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 91
+   }
+  }
  },
  "25809": {
   "sport": "xc",
   "venue": "DeSales University, Center Valley, PA",
-  "days": {}
+  "days": {
+   "2025-10-11": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 57,
+    "hi": 66,
+    "hum": 68,
+    "wind": 6,
+    "dir": "E",
+    "gust": 19,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "25839": {
   "sport": "xc",
   "venue": "Lock Haven University, Lock Haven, PA",
-  "days": {}
+  "days": {
+   "2025-09-27": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 70,
+    "hi": 78,
+    "hum": 62,
+    "wind": 2,
+    "dir": "ESE",
+    "gust": 10,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 81
+   }
+  }
  },
  "26096": {
   "sport": "track",
@@ -1731,7 +2983,22 @@
  "26353": {
   "sport": "xc",
   "venue": "DREAM Park, Logan Township, NJ",
-  "days": {}
+  "days": {
+   "2025-10-18": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 62,
+    "hi": 67,
+    "hum": 41,
+    "wind": 4,
+    "dir": "SSW",
+    "gust": 14,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 62
+   }
+  }
  },
  "26432": {
   "sport": "track",
@@ -1775,7 +3042,22 @@
  "26485": {
   "sport": "xc",
   "venue": "Delaware Valley University, Doylestown, PA",
-  "days": {}
+  "days": {
+   "2025-11-01": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 54,
+    "hi": 55,
+    "hum": 49,
+    "wind": 14,
+    "dir": "WNW",
+    "gust": 28,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 46
+   }
+  }
  },
  "26890": {
   "sport": "track",
@@ -1820,7 +3102,22 @@
  "27041": {
   "sport": "xc",
   "venue": "DREAM Park, Logan Township, NJ",
-  "days": {}
+  "days": {
+   "2025-11-15": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 48,
+    "hi": 53,
+    "hum": 51,
+    "wind": 2,
+    "dir": "SE",
+    "gust": 10,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 49
+   }
+  }
  },
  "27087": {
   "sport": "track",
@@ -1845,12 +3142,41 @@
  "27393": {
   "sport": "xc",
   "venue": "Union Canal Tunnel Park, Lebanon, PA",
-  "days": {}
+  "days": {
+   "2026-10-23": {
+    "from": "16:00",
+    "to": "19:00",
+    "timed": true,
+    "lo": 49,
+    "hi": 57,
+    "hum": 55,
+    "wind": 4,
+    "dir": "ESE",
+    "gust": 11,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 52
+   }
+  }
  },
  "27488": {
   "sport": "xc",
   "venue": "Holmdel Park, Holmdel, NJ",
-  "days": {}
+  "days": {
+   "2026-09-12": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": true,
+    "lo": 76,
+    "hi": 78,
+    "hum": 57,
+    "wind": 6,
+    "dir": "SE",
+    "gust": 20,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "27572": {
   "sport": "track",
@@ -1875,37 +3201,139 @@
  "27748": {
   "sport": "xc",
   "venue": "DREAM Park, Logan Township, NJ",
-  "days": {}
+  "days": {
+   "2026-10-17": {
+    "from": "11:00",
+    "to": "14:00",
+    "timed": true,
+    "lo": 52,
+    "hi": 53,
+    "hum": 53,
+    "wind": 13,
+    "dir": "N",
+    "gust": 30,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 44
+   }
+  }
  },
  "27832": {
   "sport": "xc",
   "venue": "Goodman Campus (Lehigh), Bethlehem, PA",
-  "days": {}
+  "days": {
+   "2026-10-02": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": true,
+    "lo": 78,
+    "hi": 82,
+    "hum": 60,
+    "wind": 9,
+    "dir": "SW",
+    "gust": 23,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "28258": {
   "sport": "xc",
   "venue": "Stevenson University, Owings Mills, MD",
-  "days": {}
+  "days": {
+   "2026-10-31": {
+    "from": "11:00",
+    "to": "14:00",
+    "timed": true,
+    "lo": 57,
+    "hi": 60,
+    "hum": 45,
+    "wind": 4,
+    "dir": "NW",
+    "gust": 14,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 55
+   }
+  }
  },
  "28466": {
   "sport": "xc",
   "venue": "Stevenson University, Owings Mills, MD",
-  "days": {}
+  "days": {
+   "2026-09-18": {
+    "from": "16:00",
+    "to": "19:00",
+    "timed": true,
+    "lo": 76,
+    "hi": 80,
+    "hum": 60,
+    "wind": 8,
+    "dir": "N",
+    "gust": 18,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "28852": {
   "sport": "xc",
   "venue": "Goodman Campus (Lehigh), Bethlehem, PA",
-  "days": {}
+  "days": {
+   "2026-11-14": {
+    "from": "11:00",
+    "to": "14:00",
+    "timed": true,
+    "lo": 44,
+    "hi": 44,
+    "hum": 54,
+    "wind": 13,
+    "dir": "NW",
+    "gust": 28,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 34
+   }
+  }
  },
  "28906": {
   "sport": "xc",
   "venue": "Branch Brook Park, Newark, NJ",
-  "days": {}
+  "days": {
+   "2026-10-10": {
+    "from": "11:00",
+    "to": "14:00",
+    "timed": true,
+    "lo": 65,
+    "hi": 69,
+    "hum": 42,
+    "wind": 2,
+    "dir": "ENE",
+    "gust": 12,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "29068": {
   "sport": "xc",
   "venue": "Carleton College, Northfield, MN",
-  "days": {}
+  "days": {
+   "2026-11-21": {
+    "from": "13:00",
+    "to": "16:00",
+    "timed": true,
+    "lo": 47,
+    "hi": 50,
+    "hum": 81,
+    "wind": 10,
+    "dir": "NW",
+    "gust": 20,
+    "precip": 0.02,
+    "sky": "drizzle",
+    "feels": 45
+   }
+  }
  },
  "29097": {
   "sport": "track",
@@ -1989,7 +3417,21 @@
  "30870": {
   "sport": "track",
   "venue": "Penn Franklin Field - Philadelphia, PA",
-  "days": {}
+  "days": {
+   "2013-04-27": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 63,
+    "hi": 67,
+    "hum": 32,
+    "wind": 1,
+    "dir": "WNW",
+    "gust": 9,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "31069": {
   "sport": "track",
@@ -2014,7 +3456,22 @@
  "31845": {
   "sport": "track",
   "venue": "Ramapo - Mahwah, NJ",
-  "days": {}
+  "days": {
+   "2014-04-05": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 46,
+    "hi": 51,
+    "hum": 42,
+    "wind": 14,
+    "dir": "WNW",
+    "gust": 37,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 42
+   }
+  }
  },
  "32033": {
   "sport": "track",
@@ -2039,7 +3496,22 @@
  "32103": {
   "sport": "track",
   "venue": "Kutztown - Kutztown, PA",
-  "days": {}
+  "days": {
+   "2014-04-11": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 61,
+    "hi": 70,
+    "hum": 59,
+    "wind": 8,
+    "dir": "WSW",
+    "gust": 24,
+    "precip": 0.02,
+    "sky": "drizzle",
+    "feels": 66
+   }
+  }
  },
  "33729": {
   "sport": "track",
@@ -2064,102 +3536,398 @@
  "34081": {
   "sport": "track",
   "venue": "College of NJ - Ewing, NJ",
-  "days": {}
+  "days": {
+   "2014-04-26": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 60,
+    "hi": 66,
+    "hum": 45,
+    "wind": 8,
+    "dir": "W",
+    "gust": 29,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 61
+   }
+  }
  },
  "34157": {
   "sport": "track",
   "venue": "Oneonta - Oneonta, NY",
-  "days": {}
+  "days": {
+   "2014-05-10": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 68,
+    "hi": 71,
+    "hum": 66,
+    "wind": 13,
+    "dir": "WSW",
+    "gust": 31,
+    "precip": 0.02,
+    "sky": "drizzle",
+    "feels": 67
+   }
+  }
  },
  "34237": {
   "sport": "track",
   "venue": "St. John Fisher - Rochester, NY",
-  "days": {}
+  "days": {
+   "2014-04-19": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 44,
+    "hi": 49,
+    "hum": 48,
+    "wind": 7,
+    "dir": "N",
+    "gust": 22,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 44
+   }
+  }
  },
  "35146": {
   "sport": "track",
   "venue": "Vassar - Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2014-05-02": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 60,
+    "hi": 63,
+    "hum": 43,
+    "wind": 10,
+    "dir": "WSW",
+    "gust": 29,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 56
+   }
+  }
  },
  "35387": {
   "sport": "track",
   "venue": "RPI - Troy, NY",
-  "days": {}
+  "days": {
+   "2014-05-16": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 63,
+    "hi": 66,
+    "hum": 95,
+    "wind": 15,
+    "dir": "SSE",
+    "gust": 37,
+    "precip": 0.23,
+    "sky": "rain"
+   }
+  }
  },
  "35744": {
   "sport": "track",
   "venue": "Penn Franklin Field - Philadelphia, PA",
-  "days": {}
+  "days": {
+   "2014-04-26": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 61,
+    "hi": 68,
+    "hum": 43,
+    "wind": 10,
+    "dir": "W",
+    "gust": 31,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 62
+   }
+  }
  },
  "36088": {
   "sport": "track",
   "venue": "Ohio Wesleyan - Delaware, OH",
-  "days": {}
+  "days": {
+   "2014-05-24": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 67,
+    "hi": 71,
+    "hum": 50,
+    "wind": 3,
+    "dir": "NNW",
+    "gust": 11,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "36235": {
   "sport": "track",
   "venue": "Springfield College - Springfield, MA",
-  "days": {}
+  "days": {
+   "2015-05-15": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 69,
+    "hi": 72,
+    "hum": 24,
+    "wind": 5,
+    "dir": "SW",
+    "gust": 17,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 68
+   }
+  }
  },
  "36412": {
   "sport": "track",
   "venue": "Ramapo - Mahwah, NJ",
-  "days": {}
+  "days": {
+   "2015-04-04": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 48,
+    "hi": 49,
+    "hum": 32,
+    "wind": 19,
+    "dir": "NW",
+    "gust": 46,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 38
+   }
+  }
  },
  "37012": {
   "sport": "track",
   "venue": "Princeton - Princeton, NJ",
-  "days": {}
+  "days": {
+   "2015-05-02": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 63,
+    "hi": 68,
+    "hum": 46,
+    "wind": 3,
+    "dir": "N",
+    "gust": 15,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 65
+   }
+  }
  },
  "38925": {
   "sport": "track",
   "venue": "Kutztown - Kutztown, PA",
-  "days": {}
+  "days": {
+   "2015-04-10": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 49,
+    "hi": 54,
+    "hum": 97,
+    "wind": 7,
+    "dir": "SSW",
+    "gust": 19,
+    "precip": 0.1,
+    "sky": "rain"
+   }
+  }
  },
  "39065": {
   "sport": "track",
   "venue": "Monmouth University - West Long Branch, NJ",
-  "days": {}
+  "days": {
+   "2015-03-28": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 39,
+    "hi": 42,
+    "hum": 46,
+    "wind": 11,
+    "dir": "NW",
+    "gust": 25,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 32
+   }
+  }
  },
  "39252": {
   "sport": "track",
   "venue": "College of NJ - Ewing, NJ",
-  "days": {}
+  "days": {
+   "2015-04-25": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 48,
+    "hi": 55,
+    "hum": 42,
+    "wind": 7,
+    "dir": "W",
+    "gust": 20,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 48
+   }
+  }
  },
  "39302": {
   "sport": "track",
   "venue": "Bucknell - Lewisburg, PA",
-  "days": {}
+  "days": {
+   "2015-04-11": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 47,
+    "hi": 53,
+    "hum": 41,
+    "wind": 12,
+    "dir": "NW",
+    "gust": 34,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 46
+   }
+  }
  },
  "39704": {
   "sport": "track",
   "venue": "Albany - Albany, NY",
-  "days": {}
+  "days": {
+   "2015-05-08": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 78,
+    "hi": 82,
+    "hum": 46,
+    "wind": 4,
+    "dir": "S",
+    "gust": 13,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "40209": {
   "sport": "track",
   "venue": "St. John Fisher - Rochester, NY",
-  "days": {}
+  "days": {
+   "2015-04-19": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 53,
+    "hi": 62,
+    "hum": 39,
+    "wind": 9,
+    "dir": "E",
+    "gust": 26,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 54
+   }
+  }
  },
  "40453": {
   "sport": "track",
   "venue": "Vassar - Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2015-05-01": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 56,
+    "hi": 61,
+    "hum": 56,
+    "wind": 4,
+    "dir": "E",
+    "gust": 14,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 57
+   }
+  }
  },
  "40951": {
   "sport": "track",
   "venue": "Penn Franklin Field - Philadelphia, PA",
-  "days": {}
+  "days": {
+   "2015-04-22": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 56,
+    "hi": 68,
+    "hum": 50,
+    "wind": 15,
+    "dir": "WSW",
+    "gust": 39,
+    "precip": 0.12,
+    "sky": "rain",
+    "feels": 59
+   }
+  }
  },
  "40983": {
   "sport": "track",
   "venue": "Penn Franklin Field - Philadelphia, PA",
-  "days": {}
+  "days": {
+   "2015-04-25": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 46,
+    "hi": 54,
+    "hum": 43,
+    "wind": 6,
+    "dir": "W",
+    "gust": 18,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 48
+   }
+  }
  },
  "41247": {
   "sport": "track",
   "venue": "St. Lawrence University - Canton, NY",
-  "days": {}
+  "days": {
+   "2015-05-23": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 52,
+    "hi": 57,
+    "hum": 34,
+    "wind": 12,
+    "dir": "WSW",
+    "gust": 32,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 51
+   }
+  }
  },
  "41717": {
   "sport": "track",
@@ -2169,22 +3937,82 @@
  "41757": {
   "sport": "track",
   "venue": "Stockton College - Pomona, NJ",
-  "days": {}
+  "days": {
+   "2016-04-09": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 36,
+    "hi": 42,
+    "hum": 93,
+    "wind": 10,
+    "dir": "NNW",
+    "gust": 30,
+    "precip": 0.4,
+    "sky": "snow",
+    "feels": 37
+   }
+  }
  },
  "44206": {
   "sport": "track",
   "venue": "Conn College - New London, CT",
-  "days": {}
+  "days": {
+   "2016-04-16": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 52,
+    "hi": 57,
+    "hum": 34,
+    "wind": 12,
+    "dir": "NNE",
+    "gust": 32,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 50
+   }
+  }
  },
  "44235": {
   "sport": "track",
   "venue": "Ramapo - Mahwah, NJ",
-  "days": {}
+  "days": {
+   "2016-04-02": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 50,
+    "hi": 56,
+    "hum": 66,
+    "wind": 9,
+    "dir": "WSW",
+    "gust": 25,
+    "precip": 0.04,
+    "sky": "drizzle",
+    "feels": 48
+   }
+  }
  },
  "44333": {
   "sport": "track",
   "venue": "Monmouth University - West Long Branch, NJ",
-  "days": {}
+  "days": {
+   "2016-03-26": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 46,
+    "hi": 49,
+    "hum": 59,
+    "wind": 6,
+    "dir": "E",
+    "gust": 18,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 46
+   }
+  }
  },
  "46109": {
   "sport": "track",
@@ -2214,147 +4042,570 @@
  "46872": {
   "sport": "track",
   "venue": "Moravian College - Bethlehem, PA",
-  "days": {}
+  "days": {
+   "2017-04-08": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 49,
+    "hi": 56,
+    "hum": 31,
+    "wind": 14,
+    "dir": "WNW",
+    "gust": 32,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 45
+   }
+  }
  },
  "49229": {
   "sport": "track",
   "venue": "Bucknell - Lewisburg, PA",
-  "days": {}
+  "days": {
+   "2017-04-15": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 64,
+    "hi": 71,
+    "hum": 55,
+    "wind": 10,
+    "dir": "S",
+    "gust": 23,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "49390": {
   "sport": "track",
   "venue": "Ramapo - Mahwah, NJ",
-  "days": {}
+  "days": {
+   "2017-04-01": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 44,
+    "hi": 48,
+    "hum": 59,
+    "wind": 12,
+    "dir": "N",
+    "gust": 35,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 40
+   }
+  }
  },
  "49434": {
   "sport": "track",
   "venue": "Princeton - Princeton, NJ",
-  "days": {}
+  "days": {
+   "2017-04-08": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 49,
+    "hi": 56,
+    "hum": 29,
+    "wind": 13,
+    "dir": "WNW",
+    "gust": 34,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 46
+   }
+  }
  },
  "49539": {
   "sport": "track",
   "venue": "Monmouth University - West Long Branch, NJ",
-  "days": {}
+  "days": {
+   "2017-03-25": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 51,
+    "hi": 62,
+    "hum": 83,
+    "wind": 6,
+    "dir": "NE",
+    "gust": 26,
+    "precip": 0.11,
+    "sky": "drizzle"
+   }
+  }
  },
  "50025": {
   "sport": "track",
   "venue": "Oneonta - Oneonta, NY",
-  "days": {}
+  "days": {
+   "2017-05-18": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 79,
+    "hi": 82,
+    "hum": 49,
+    "wind": 11,
+    "dir": "WSW",
+    "gust": 31,
+    "precip": 0.0,
+    "sky": "drizzle"
+   }
+  }
  },
  "50496": {
   "sport": "track",
   "venue": "Stanford Cobb Track and Angell Field - Palo Alto, CA",
-  "days": {}
+  "days": {
+   "2017-04-01": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 67,
+    "hi": 74,
+    "hum": 42,
+    "wind": 5,
+    "dir": "NNE",
+    "gust": 17,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "50683": {
   "sport": "track",
   "venue": "Nazareth - Rochester, NY",
-  "days": {}
+  "days": {
+   "2017-04-22": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 47,
+    "hi": 51,
+    "hum": 58,
+    "wind": 9,
+    "dir": "NNW",
+    "gust": 26,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 45
+   }
+  }
  },
  "51079": {
   "sport": "track",
   "venue": "Vassar - Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2017-05-05": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 50,
+    "hi": 55,
+    "hum": 100,
+    "wind": 9,
+    "dir": "E",
+    "gust": 39,
+    "precip": 0.91,
+    "sky": "rain"
+   }
+  }
  },
  "51113": {
   "sport": "track",
   "venue": "Swarthmore - Swarthmore, PA",
-  "days": {}
+  "days": {
+   "2017-05-15": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 65,
+    "hi": 67,
+    "hum": 40,
+    "wind": 17,
+    "dir": "NW",
+    "gust": 39,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 59
+   }
+  }
  },
  "51632": {
   "sport": "track",
   "venue": "Penn Franklin Field - Philadelphia, PA",
-  "days": {}
+  "days": {
+   "2017-04-29": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 81,
+    "hi": 86,
+    "hum": 52,
+    "wind": 11,
+    "dir": "W",
+    "gust": 26,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "51752": {
   "sport": "track",
   "venue": "Mount Union - Alliance, OH",
-  "days": {}
+  "days": {
+   "2017-05-27": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 67,
+    "hi": 71,
+    "hum": 63,
+    "wind": 3,
+    "dir": "NE",
+    "gust": 13,
+    "precip": 0.0,
+    "sky": "drizzle"
+   }
+  }
  },
  "52009": {
   "sport": "track",
   "venue": "Stockton College - Pomona, NJ",
-  "days": {}
+  "days": {
+   "2018-03-31": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 50,
+    "hi": 55,
+    "hum": 34,
+    "wind": 7,
+    "dir": "S",
+    "gust": 25,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "52464": {
   "sport": "track",
   "venue": "Kutztown - Kutztown, PA",
-  "days": {}
+  "days": {
+   "2018-04-13": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 72,
+    "hi": 77,
+    "hum": 43,
+    "wind": 11,
+    "dir": "SW",
+    "gust": 25,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 74
+   }
+  }
  },
  "53011": {
   "sport": "track",
   "venue": "College of NJ - Ewing, NJ",
-  "days": {}
+  "days": {
+   "2018-04-08": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 42,
+    "hi": 44,
+    "hum": 33,
+    "wind": 11,
+    "dir": "NW",
+    "gust": 31,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 36
+   }
+  }
  },
  "54590": {
   "sport": "track",
   "venue": "Bucknell - Lewisburg, PA",
-  "days": {}
+  "days": {
+   "2018-04-15": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 45,
+    "hi": 46,
+    "hum": 77,
+    "wind": 8,
+    "dir": "ESE",
+    "gust": 22,
+    "precip": 0.06,
+    "sky": "drizzle",
+    "feels": 39
+   }
+  }
  },
  "55191": {
   "sport": "track",
   "venue": "Princeton - Princeton, NJ",
-  "days": {}
+  "days": {
+   "2018-04-06": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 49,
+    "hi": 59,
+    "hum": 52,
+    "wind": 15,
+    "dir": "SSW",
+    "gust": 38,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 49
+   }
+  }
  },
  "56049": {
   "sport": "track",
   "venue": "SUNY Brockport - Brockport, NY",
-  "days": {}
+  "days": {
+   "2018-05-17": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 68,
+    "hi": 73,
+    "hum": 54,
+    "wind": 7,
+    "dir": "NNE",
+    "gust": 22,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "56112": {
   "sport": "track",
   "venue": "Vassar - Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2018-04-21": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 54,
+    "hi": 59,
+    "hum": 30,
+    "wind": 8,
+    "dir": "NW",
+    "gust": 23,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 53
+   }
+  }
  },
  "56318": {
   "sport": "track",
   "venue": "St. John Fisher - Rochester, NY",
-  "days": {}
+  "days": {
+   "2018-05-05": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 70,
+    "hi": 73,
+    "hum": 38,
+    "wind": 12,
+    "dir": "WSW",
+    "gust": 32,
+    "precip": 0.0,
+    "sky": "drizzle",
+    "feels": 69
+   }
+  }
  },
  "56767": {
   "sport": "track",
   "venue": "Penn Franklin Field - Philadelphia, PA",
-  "days": {}
+  "days": {
+   "2018-04-28": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 68,
+    "hi": 71,
+    "hum": 55,
+    "wind": 10,
+    "dir": "SSW",
+    "gust": 25,
+    "precip": 0.08,
+    "sky": "rain"
+   }
+  }
  },
  "56833": {
   "sport": "track",
   "venue": "Swarthmore - Swarthmore, PA",
-  "days": {}
+  "days": {
+   "2018-05-14": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 66,
+    "hi": 75,
+    "hum": 71,
+    "wind": 4,
+    "dir": "SW",
+    "gust": 16,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "56915": {
   "sport": "track",
   "venue": "UW-La Crosse - La Crosse, WI",
-  "days": {}
+  "days": {
+   "2018-05-26": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 84,
+    "hi": 89,
+    "hum": 50,
+    "wind": 6,
+    "dir": "SSW",
+    "gust": 17,
+    "precip": 0.0,
+    "sky": "drizzle",
+    "feels": 94
+   }
+  }
  },
  "57229": {
   "sport": "track",
   "venue": "Princeton - Princeton, NJ",
-  "days": {}
+  "days": {
+   "2019-04-06": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 56,
+    "hi": 67,
+    "hum": 52,
+    "wind": 4,
+    "dir": "WNW",
+    "gust": 16,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 63
+   }
+  }
  },
  "57230": {
   "sport": "track",
   "venue": "Princeton - Princeton, NJ",
-  "days": {}
+  "days": {
+   "2019-04-20": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 66,
+    "hi": 68,
+    "hum": 77,
+    "wind": 12,
+    "dir": "SSE",
+    "gust": 30,
+    "precip": 0.01,
+    "sky": "drizzle",
+    "feels": 64
+   }
+  }
  },
  "57251": {
   "sport": "track",
   "venue": "Moravian College - Bethlehem, PA",
-  "days": {}
+  "days": {
+   "2019-04-13": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 70,
+    "hi": 74,
+    "hum": 46,
+    "wind": 7,
+    "dir": "WSW",
+    "gust": 19,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "57676": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2019-03-30": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 66,
+    "hi": 72,
+    "hum": 46,
+    "wind": 12,
+    "dir": "S",
+    "gust": 29,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 67
+   }
+  }
  },
  "57677": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2019-04-20": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 67,
+    "hi": 69,
+    "hum": 68,
+    "wind": 14,
+    "dir": "S",
+    "gust": 30,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 64
+   }
+  }
  },
  "58897": {
   "sport": "track",
   "venue": "College of NJ - Ewing, NJ",
-  "days": {}
+  "days": {
+   "2019-04-06": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 57,
+    "hi": 68,
+    "hum": 51,
+    "wind": 5,
+    "dir": "NW",
+    "gust": 17,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 64
+   }
+  }
  },
  "59162": {
   "sport": "track",
@@ -2364,32 +4615,120 @@
  "59680": {
   "sport": "track",
   "venue": "College of NJ - Ewing, NJ",
-  "days": {}
+  "days": {
+   "2019-04-27": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 57,
+    "hi": 60,
+    "hum": 37,
+    "wind": 17,
+    "dir": "WNW",
+    "gust": 46,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 51
+   }
+  }
  },
  "60179": {
   "sport": "track",
   "venue": "Kutztown - Kutztown, PA",
-  "days": {}
+  "days": {
+   "2019-04-12": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 62,
+    "hi": 70,
+    "hum": 72,
+    "wind": 12,
+    "dir": "S",
+    "gust": 32,
+    "precip": 0.11,
+    "sky": "rain"
+   }
+  }
  },
  "61219": {
   "sport": "track",
   "venue": "Swarthmore - Swarthmore, PA",
-  "days": {}
+  "days": {
+   "2019-05-13": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 49,
+    "hi": 52,
+    "hum": 88,
+    "wind": 8,
+    "dir": "ENE",
+    "gust": 25,
+    "precip": 0.46,
+    "sky": "rain",
+    "feels": 48
+   }
+  }
  },
  "62267": {
   "sport": "track",
   "venue": "Houghton - Houghton, NY",
-  "days": {}
+  "days": {
+   "2019-05-04": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 59,
+    "hi": 61,
+    "hum": 76,
+    "wind": 4,
+    "dir": "NNE",
+    "gust": 15,
+    "precip": 0.02,
+    "sky": "drizzle"
+   }
+  }
  },
  "62328": {
   "sport": "track",
   "venue": "Penn Franklin Field - Philadelphia, PA",
-  "days": {}
+  "days": {
+   "2019-04-27": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 58,
+    "hi": 64,
+    "hum": 33,
+    "wind": 21,
+    "dir": "WNW",
+    "gust": 42,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 53
+   }
+  }
  },
  "62360": {
   "sport": "track",
   "venue": "SUNY Cortland - Cortland, NY",
-  "days": {}
+  "days": {
+   "2019-05-16": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 57,
+    "hi": 61,
+    "hum": 52,
+    "wind": 8,
+    "dir": "WNW",
+    "gust": 25,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 56
+   }
+  }
  },
  "62573": {
   "sport": "track",
@@ -2399,7 +4738,22 @@
  "67753": {
   "sport": "track",
   "venue": "Rowan - Glassboro, NJ",
-  "days": {}
+  "days": {
+   "2021-04-03": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 44,
+    "hi": 51,
+    "hum": 29,
+    "wind": 7,
+    "dir": "WNW",
+    "gust": 20,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 44
+   }
+  }
  },
  "67910": {
   "sport": "track",
@@ -2409,17 +4763,60 @@
  "67938": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2021-04-10": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 64,
+    "hi": 70,
+    "hum": 66,
+    "wind": 6,
+    "dir": "SSW",
+    "gust": 20,
+    "precip": 0.0,
+    "sky": "drizzle"
+   }
+  }
  },
  "67947": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2021-03-27": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 64,
+    "hi": 68,
+    "hum": 50,
+    "wind": 7,
+    "dir": "SW",
+    "gust": 18,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "68066": {
   "sport": "track",
   "venue": "King's College - Wilkes-Barre, PA",
-  "days": {}
+  "days": {
+   "2021-03-20": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 49,
+    "hi": 56,
+    "hum": 28,
+    "wind": 4,
+    "dir": "N",
+    "gust": 14,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 50
+   }
+  }
  },
  "69136": {
   "sport": "track",
@@ -2429,12 +4826,42 @@
  "69322": {
   "sport": "track",
   "venue": "King's College - Wilkes-Barre, PA",
-  "days": {}
+  "days": {
+   "2021-05-01": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 54,
+    "hi": 62,
+    "hum": 29,
+    "wind": 7,
+    "dir": "NW",
+    "gust": 27,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 58
+   }
+  }
  },
  "69390": {
   "sport": "track",
   "venue": "DeSales - Center Valley, PA",
-  "days": {}
+  "days": {
+   "2021-04-24": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 64,
+    "hi": 67,
+    "hum": 27,
+    "wind": 6,
+    "dir": "SW",
+    "gust": 19,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 62
+   }
+  }
  },
  "70007": {
   "sport": "track",
@@ -2444,187 +4871,728 @@
  "70059": {
   "sport": "track",
   "venue": "Rowan - Glassboro, NJ",
-  "days": {}
+  "days": {
+   "2021-05-20": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 78,
+    "hi": 82,
+    "hum": 23,
+    "wind": 9,
+    "dir": "SE",
+    "gust": 23,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "70108": {
   "sport": "track",
   "venue": "Johns Hopkins - Baltimore, MD",
-  "days": {}
+  "days": {
+   "2021-05-11": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 61,
+    "hi": 64,
+    "hum": 43,
+    "wind": 13,
+    "dir": "W",
+    "gust": 26,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 58
+   }
+  }
  },
  "70179": {
   "sport": "track",
   "venue": "N. Carolina A&T - Greensboro, NC",
-  "days": {}
+  "days": {
+   "2021-05-29": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 70,
+    "hi": 77,
+    "hum": 65,
+    "wind": 10,
+    "dir": "NNE",
+    "gust": 28,
+    "precip": 0.06,
+    "sky": "drizzle"
+   }
+  }
  },
  "71568": {
   "sport": "track",
   "venue": "Moravian College - Bethlehem, PA",
-  "days": {}
+  "days": {
+   "2022-04-15": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 62,
+    "hi": 68,
+    "hum": 28,
+    "wind": 12,
+    "dir": "WSW",
+    "gust": 30,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 59
+   }
+  }
  },
  "71570": {
   "sport": "track",
   "venue": "Moravian College - Bethlehem, PA",
-  "days": {}
+  "days": {
+   "2022-04-23": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 56,
+    "hi": 63,
+    "hum": 44,
+    "wind": 5,
+    "dir": "SSE",
+    "gust": 14,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "72624": {
   "sport": "track",
   "venue": "Ramapo - Mahwah, NJ",
-  "days": {}
+  "days": {
+   "2022-04-02": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 45,
+    "hi": 52,
+    "hum": 38,
+    "wind": 6,
+    "dir": "NW",
+    "gust": 25,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 46
+   }
+  }
  },
  "72903": {
   "sport": "track",
   "venue": "Monmouth University - West Long Branch, NJ",
-  "days": {}
+  "days": {
+   "2022-03-26": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 46,
+    "hi": 52,
+    "hum": 61,
+    "wind": 7,
+    "dir": "WSW",
+    "gust": 23,
+    "precip": 0.13,
+    "sky": "snow",
+    "feels": 44
+   }
+  }
  },
  "73056": {
   "sport": "track",
   "venue": "King's College - Wilkes-Barre, PA",
-  "days": {}
+  "days": {
+   "2022-04-30": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 57,
+    "hi": 62,
+    "hum": 28,
+    "wind": 7,
+    "dir": "NNW",
+    "gust": 19,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 57
+   }
+  }
  },
  "73302": {
   "sport": "track",
   "venue": "Rowan - Glassboro, NJ",
-  "days": {}
+  "days": {
+   "2022-03-26": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 47,
+    "hi": 53,
+    "hum": 42,
+    "wind": 14,
+    "dir": "W",
+    "gust": 34,
+    "precip": 0.09,
+    "sky": "snow",
+    "feels": 44
+   }
+  }
  },
  "73629": {
   "sport": "track",
   "venue": "DeSales - Center Valley, PA",
-  "days": {}
+  "days": {
+   "2022-05-07": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 43,
+    "hi": 47,
+    "hum": 99,
+    "wind": 14,
+    "dir": "NE",
+    "gust": 32,
+    "precip": 0.57,
+    "sky": "rain",
+    "feels": 41
+   }
+  }
  },
  "73705": {
   "sport": "track",
   "venue": "Kutztown - Kutztown, PA",
-  "days": {}
+  "days": {
+   "2022-04-14": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 61,
+    "hi": 76,
+    "hum": 63,
+    "wind": 13,
+    "dir": "WSW",
+    "gust": 35,
+    "precip": 0.12,
+    "sky": "rain"
+   }
+  }
  },
  "73948": {
   "sport": "track",
   "venue": "Vassar - Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2022-04-08": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 57,
+    "hi": 62,
+    "hum": 42,
+    "wind": 7,
+    "dir": "WSW",
+    "gust": 21,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 55
+   }
+  }
  },
  "74772": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2022-05-16": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 69,
+    "hi": 75,
+    "hum": 82,
+    "wind": 11,
+    "dir": "SW",
+    "gust": 33,
+    "precip": 0.41,
+    "sky": "rain"
+   }
+  }
  },
  "74909": {
   "sport": "track",
   "venue": "Moravian College - Bethlehem, PA",
-  "days": {}
+  "days": {
+   "2022-05-19": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 63,
+    "hi": 74,
+    "hum": 67,
+    "wind": 8,
+    "dir": "W",
+    "gust": 23,
+    "precip": 0.0,
+    "sky": "drizzle"
+   }
+  }
  },
  "75041": {
   "sport": "track",
   "venue": "SPIRE Institute - Geneva, OH",
-  "days": {}
+  "days": {
+   "2022-05-28": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 62,
+    "hi": 65,
+    "hum": 66,
+    "wind": 8,
+    "dir": "WNW",
+    "gust": 23,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "75322": {
   "sport": "track",
   "venue": "Moravian College - Bethlehem, PA",
-  "days": {}
+  "days": {
+   "2023-04-22": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 71,
+    "hi": 76,
+    "hum": 41,
+    "wind": 15,
+    "dir": "SSE",
+    "gust": 33,
+    "precip": 0.0,
+    "sky": "drizzle",
+    "feels": 72
+   }
+  }
  },
  "75370": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2023-04-01": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 63,
+    "hi": 69,
+    "hum": 70,
+    "wind": 13,
+    "dir": "SW",
+    "gust": 32,
+    "precip": 0.02,
+    "sky": "drizzle",
+    "feels": 65
+   }
+  }
  },
  "76374": {
   "sport": "track",
   "venue": "Stockton College - Pomona, NJ",
-  "days": {}
+  "days": {
+   "2023-03-25": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 49,
+    "hi": 60,
+    "hum": 93,
+    "wind": 8,
+    "dir": "SSE",
+    "gust": 28,
+    "precip": 0.26,
+    "sky": "rain"
+   }
+  }
  },
  "77252": {
   "sport": "track",
   "venue": "Rider - Lawrenceville, NJ",
-  "days": {}
+  "days": {
+   "2023-04-22": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 70,
+    "hi": 76,
+    "hum": 50,
+    "wind": 16,
+    "dir": "S",
+    "gust": 42,
+    "precip": 0.04,
+    "sky": "drizzle",
+    "feels": 70
+   }
+  }
  },
  "77479": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2023-05-15": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 67,
+    "hi": 75,
+    "hum": 33,
+    "wind": 7,
+    "dir": "SW",
+    "gust": 18,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 70
+   }
+  }
  },
  "77518": {
   "sport": "track",
   "venue": "Thomas Edison Park",
-  "days": {}
+  "days": {
+   "2023-04-15": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 66,
+    "hi": 75,
+    "hum": 73,
+    "wind": 7,
+    "dir": "SE",
+    "gust": 21,
+    "precip": 0.25,
+    "sky": "rain"
+   }
+  }
  },
  "77592": {
   "sport": "track",
   "venue": "Princeton - Princeton, NJ",
-  "days": {}
+  "days": {
+   "2023-04-15": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 65,
+    "hi": 77,
+    "hum": 71,
+    "wind": 6,
+    "dir": "SSE",
+    "gust": 22,
+    "precip": 0.48,
+    "sky": "rain"
+   }
+  }
  },
  "78195": {
   "sport": "track",
   "venue": "York (Pa.) - York, PA",
-  "days": {}
+  "days": {
+   "2023-05-06": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 65,
+    "hi": 69,
+    "hum": 38,
+    "wind": 4,
+    "dir": "NNW",
+    "gust": 14,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "78544": {
   "sport": "track",
   "venue": "Vassar - Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2023-04-07": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 50,
+    "hi": 54,
+    "hum": 34,
+    "wind": 10,
+    "dir": "WNW",
+    "gust": 27,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 46
+   }
+  }
  },
  "78699": {
   "sport": "track",
   "venue": "Messiah - Grantham, PA",
-  "days": {}
+  "days": {
+   "2023-04-15": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 66,
+    "hi": 71,
+    "hum": 76,
+    "wind": 4,
+    "dir": "SSE",
+    "gust": 19,
+    "precip": 0.06,
+    "sky": "drizzle"
+   }
+  }
  },
  "80008": {
   "sport": "track",
   "venue": "King's College - Wilkes-Barre, PA",
-  "days": {}
+  "days": {
+   "2023-04-29": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 55,
+    "hi": 56,
+    "hum": 77,
+    "wind": 11,
+    "dir": "ESE",
+    "gust": 31,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 51
+   }
+  }
  },
  "80814": {
   "sport": "track",
   "venue": "Penn Franklin Field - Philadelphia, PA",
-  "days": {}
+  "days": {
+   "2023-04-29": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 59,
+    "hi": 63,
+    "hum": 84,
+    "wind": 8,
+    "dir": "ENE",
+    "gust": 24,
+    "precip": 0.02,
+    "sky": "drizzle"
+   }
+  }
  },
  "81073": {
   "sport": "track",
   "venue": "St. John Fisher - Rochester, NY",
-  "days": {}
+  "days": {
+   "2023-05-27": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 69,
+    "hi": 73,
+    "hum": 37,
+    "wind": 5,
+    "dir": "N",
+    "gust": 19,
+    "precip": 0.0,
+    "sky": "clear"
+   }
+  }
  },
  "81112": {
   "sport": "track",
   "venue": "Susquehanna University - Selinsgrove, PA",
-  "days": {}
+  "days": {
+   "2023-05-18": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 61,
+    "hi": 68,
+    "hum": 29,
+    "wind": 6,
+    "dir": "S",
+    "gust": 19,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 64
+   }
+  }
  },
  "81514": {
   "sport": "track",
   "venue": "Ramapo - Mahwah, NJ",
-  "days": {}
+  "days": {
+   "2024-05-10": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 48,
+    "hi": 50,
+    "hum": 94,
+    "wind": 6,
+    "dir": "ESE",
+    "gust": 19,
+    "precip": 0.11,
+    "sky": "drizzle",
+    "feels": 46
+   }
+  }
  },
  "81564": {
   "sport": "track",
   "venue": "College of NJ - Ewing, NJ",
-  "days": {}
+  "days": {
+   "2024-04-13": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 50,
+    "hi": 56,
+    "hum": 52,
+    "wind": 17,
+    "dir": "WNW",
+    "gust": 42,
+    "precip": 0.01,
+    "sky": "drizzle",
+    "feels": 45
+   }
+  }
  },
  "82494": {
   "sport": "track",
   "venue": "Conn College - New London, CT",
-  "days": {}
+  "days": {
+   "2024-04-13": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 48,
+    "hi": 51,
+    "hum": 56,
+    "wind": 16,
+    "dir": "W",
+    "gust": 35,
+    "precip": 0.02,
+    "sky": "drizzle",
+    "feels": 41
+   }
+  }
  },
  "82592": {
   "sport": "track",
   "venue": "Rowan - Glassboro, NJ",
-  "days": {}
+  "days": {
+   "2024-03-23": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 49,
+    "hi": 52,
+    "hum": 92,
+    "wind": 12,
+    "dir": "NNW",
+    "gust": 33,
+    "precip": 1.06,
+    "sky": "heavy rain",
+    "feels": 48
+   }
+  }
  },
  "83738": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2024-03-30": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 53,
+    "hi": 60,
+    "hum": 43,
+    "wind": 9,
+    "dir": "W",
+    "gust": 23,
+    "precip": 0.0,
+    "sky": "drizzle",
+    "feels": 52
+   }
+  }
  },
  "84112": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2024-05-04": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 53,
+    "hi": 56,
+    "hum": 81,
+    "wind": 8,
+    "dir": "ESE",
+    "gust": 19,
+    "precip": 0.14,
+    "sky": "drizzle",
+    "feels": 52
+   }
+  }
  },
  "84512": {
   "sport": "track",
   "venue": "Muhlenberg - Allentown, PA",
-  "days": {}
+  "days": {
+   "2024-04-06": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 48,
+    "hi": 51,
+    "hum": 46,
+    "wind": 17,
+    "dir": "NNW",
+    "gust": 37,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 40
+   }
+  }
  },
  "84747": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2024-04-20": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 63,
+    "hi": 68,
+    "hum": 38,
+    "wind": 10,
+    "dir": "W",
+    "gust": 34,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 60
+   }
+  }
  },
  "85814": {
   "sport": "track",
@@ -2634,141 +5602,552 @@
  "86526": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2024-05-13": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 64,
+    "hi": 72,
+    "hum": 51,
+    "wind": 8,
+    "dir": "SW",
+    "gust": 20,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "86574": {
   "sport": "track",
   "venue": "Penn Franklin Field - Philadelphia, PA",
-  "days": {}
+  "days": {
+   "2024-04-27": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 54,
+    "hi": 57,
+    "hum": 41,
+    "wind": 9,
+    "dir": "SSE",
+    "gust": 19,
+    "precip": 0.01,
+    "sky": "drizzle",
+    "feels": 48
+   }
+  }
  },
  "86755": {
   "sport": "track",
   "venue": "Doug Shaw Memorial Stadium - Myrtle Beach, SC",
-  "days": {}
+  "days": {
+   "2024-05-24": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 80,
+    "hi": 86,
+    "hum": 69,
+    "wind": 9,
+    "dir": "SSW",
+    "gust": 21,
+    "precip": 0.1,
+    "sky": "rain",
+    "feels": 93
+   }
+  }
  },
  "86868": {
   "sport": "track",
   "venue": "SUNY Cortland - Cortland, NY",
-  "days": {}
+  "days": {
+   "2024-05-16": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 69,
+    "hi": 71,
+    "hum": 53,
+    "wind": 7,
+    "dir": "ENE",
+    "gust": 22,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "87195": {
   "sport": "track",
   "venue": "Moravian College - Bethlehem, PA",
-  "days": {}
+  "days": {
+   "2025-04-18": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 65,
+    "hi": 70,
+    "hum": 44,
+    "wind": 13,
+    "dir": "S",
+    "gust": 30,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 65
+   }
+  }
  },
  "87208": {
   "sport": "track",
   "venue": "Virginia Wesleyan College - Norfolk, VA",
-  "days": {}
+  "days": {
+   "2025-03-22": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 62,
+    "hi": 68,
+    "hum": 30,
+    "wind": 14,
+    "dir": "WSW",
+    "gust": 35,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 58
+   }
+  }
  },
  "87613": {
   "sport": "track",
   "venue": "Army - West Point, NY",
-  "days": {}
+  "days": {
+   "2025-05-08": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 63,
+    "hi": 72,
+    "hum": 80,
+    "wind": 4,
+    "dir": "NW",
+    "gust": 17,
+    "precip": 0.34,
+    "sky": "rain",
+    "feels": 76
+   }
+  }
  },
  "89140": {
   "sport": "track",
   "venue": "Muhlenberg - Allentown, PA",
-  "days": {}
+  "days": {
+   "2025-04-05": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 52,
+    "hi": 54,
+    "hum": 76,
+    "wind": 9,
+    "dir": "ESE",
+    "gust": 25,
+    "precip": 0.01,
+    "sky": "drizzle",
+    "feels": 49
+   }
+  }
  },
  "89375": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2025-03-29": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 73,
+    "hi": 77,
+    "hum": 45,
+    "wind": 13,
+    "dir": "SW",
+    "gust": 28,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 73
+   }
+  }
  },
  "89383": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2025-04-19": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 74,
+    "hi": 79,
+    "hum": 55,
+    "wind": 12,
+    "dir": "SW",
+    "gust": 28,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "89410": {
   "sport": "track",
   "venue": "College of NJ - Ewing, NJ",
-  "days": {}
+  "days": {
+   "2025-04-12": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 38,
+    "hi": 39,
+    "hum": 95,
+    "wind": 13,
+    "dir": "N",
+    "gust": 30,
+    "precip": 0.2,
+    "sky": "rain",
+    "feels": 30
+   }
+  }
  },
  "90702": {
   "sport": "track",
   "venue": "York (Pa.) - York, PA",
-  "days": {}
+  "days": {
+   "2025-05-03": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 74,
+    "hi": 82,
+    "hum": 53,
+    "wind": 8,
+    "dir": "SW",
+    "gust": 30,
+    "precip": 0.06,
+    "sky": "rain"
+   }
+  }
  },
  "90817": {
   "sport": "track",
   "venue": "King's College - Wilkes-Barre, PA",
-  "days": {}
+  "days": {
+   "2025-04-25": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 75,
+    "hi": 79,
+    "hum": 30,
+    "wind": 9,
+    "dir": "SSW",
+    "gust": 24,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 73
+   }
+  }
  },
  "91008": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2025-05-12": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 79,
+    "hi": 82,
+    "hum": 31,
+    "wind": 9,
+    "dir": "S",
+    "gust": 28,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 78
+   }
+  }
  },
  "92361": {
   "sport": "track",
   "venue": "Williams - Williamstown, MA",
-  "days": {}
+  "days": {
+   "2025-05-15": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 69,
+    "hi": 73,
+    "hum": 81,
+    "wind": 5,
+    "dir": "SSE",
+    "gust": 20,
+    "precip": 0.18,
+    "sky": "rain",
+    "feels": 76
+   }
+  }
  },
  "93121": {
   "sport": "track",
   "venue": "Stockton College - Pomona, NJ",
-  "days": {}
+  "days": {
+   "2026-03-21": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 60,
+    "hi": 66,
+    "hum": 49,
+    "wind": 5,
+    "dir": "NNW",
+    "gust": 23,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "93267": {
   "sport": "track",
   "venue": "Moravian College - Bethlehem, PA",
-  "days": {}
+  "days": {
+   "2026-04-18": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 69,
+    "hi": 75,
+    "hum": 51,
+    "wind": 10,
+    "dir": "SSE",
+    "gust": 28,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "94941": {
   "sport": "track",
   "venue": "College of NJ - Ewing, NJ",
-  "days": {}
+  "days": {
+   "2026-04-11": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 57,
+    "hi": 62,
+    "hum": 40,
+    "wind": 11,
+    "dir": "NNW",
+    "gust": 26,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 56
+   }
+  }
  },
  "95433": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2026-03-28": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 41,
+    "hi": 46,
+    "hum": 26,
+    "wind": 13,
+    "dir": "NW",
+    "gust": 31,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 35
+   }
+  }
  },
  "95491": {
   "sport": "track",
   "venue": "Princeton - Princeton, NJ",
-  "days": {}
+  "days": {
+   "2026-04-04": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 62,
+    "hi": 74,
+    "hum": 59,
+    "wind": 11,
+    "dir": "E",
+    "gust": 30,
+    "precip": 0.0,
+    "sky": "partly cloudy"
+   }
+  }
  },
  "95653": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2026-04-18": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 72,
+    "hi": 76,
+    "hum": 52,
+    "wind": 9,
+    "dir": "SE",
+    "gust": 25,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "95708": {
   "sport": "track",
   "venue": "College of NJ - Ewing, NJ",
-  "days": {}
+  "days": {
+   "2026-04-25": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 44,
+    "hi": 51,
+    "hum": 79,
+    "wind": 12,
+    "dir": "E",
+    "gust": 27,
+    "precip": 0.28,
+    "sky": "rain",
+    "feels": 42
+   }
+  }
  },
  "95727": {
   "sport": "track",
   "venue": "Muhlenberg - Allentown, PA",
-  "days": {}
+  "days": {
+   "2026-04-03": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 60,
+    "hi": 66,
+    "hum": 67,
+    "wind": 10,
+    "dir": "SW",
+    "gust": 28,
+    "precip": 0.0,
+    "sky": "cloudy"
+   }
+  }
  },
  "95737": {
   "sport": "track",
   "venue": "King's College - Wilkes-Barre, PA",
-  "days": {}
+  "days": {
+   "2026-04-25": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 44,
+    "hi": 46,
+    "hum": 94,
+    "wind": 6,
+    "dir": "SE",
+    "gust": 16,
+    "precip": 0.33,
+    "sky": "rain",
+    "feels": 42
+   }
+  }
  },
  "95929": {
   "sport": "track",
   "venue": "Messiah - Grantham, PA",
-  "days": {}
+  "days": {
+   "2026-05-02": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 54,
+    "hi": 56,
+    "hum": 35,
+    "wind": 8,
+    "dir": "NW",
+    "gust": 20,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 51
+   }
+  }
  },
  "96428": {
   "sport": "track",
   "venue": "Army - West Point, NY",
-  "days": {}
+  "days": {
+   "2026-05-07": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 56,
+    "hi": 63,
+    "hum": 38,
+    "wind": 10,
+    "dir": "NW",
+    "gust": 30,
+    "precip": 0.0,
+    "sky": "partly cloudy",
+    "feels": 58
+   }
+  }
  },
  "96570": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2026-05-11": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 57,
+    "hi": 60,
+    "hum": 36,
+    "wind": 3,
+    "dir": "NNW",
+    "gust": 14,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 53
+   }
+  }
  },
  "96737": {
   "sport": "track",
   "venue": "Ursinus College - Collegeville, PA",
-  "days": {}
+  "days": {
+   "2026-05-14": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 59,
+    "hi": 61,
+    "hum": 50,
+    "wind": 11,
+    "dir": "WNW",
+    "gust": 27,
+    "precip": 0.0,
+    "sky": "drizzle",
+    "feels": 58
+   }
+  }
  }
 }
