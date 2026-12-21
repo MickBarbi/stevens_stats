@@ -7,6 +7,7 @@ import {
   Medal,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   LineChart,
   ArrowLeftRight,
   Trophy,
@@ -327,44 +328,83 @@ const AWARD_ICON: Record<Award["kind"], { Icon: typeof Medal; cls: string }> = {
   national: { Icon: Trophy, cls: "text-gold-edge" },
   record: { Icon: Star, cls: "text-brand-ink" },
   aa: { Icon: AwardIcon, cls: "text-brand-ink" },
+  rtitle: { Icon: Trophy, cls: "text-gold-edge" },
   title: { Icon: Trophy, cls: "text-gold-edge" },
+  region: { Icon: AwardIcon, cls: "text-brand-ink" },
+  conf: { Icon: AwardIcon, cls: "text-brand-ink" },
   own: { Icon: Medal, cls: "text-sb" },
 };
-const AWARDS_SHOWN = 6;
 
-/** Titles, records and All-Americans from the results, then the athlete's own
- *  awards; a long list folds after the first few. */
+// A kind with several awards folds into one chip ("15 Conference titles")
+// that opens its list; most impressive kinds first. The athlete's own awards
+// are always listed (there are only a few).
+const AWARD_GROUPS: { kind: Award["kind"]; label: (n: number) => string }[] = [
+  { kind: "national", label: (n) => `${n} National titles` },
+  { kind: "record", label: (n) => `${n} School records` },
+  { kind: "aa", label: (n) => `${n} All-Americans` },
+  { kind: "rtitle", label: (n) => `${n} Regional titles` },
+  { kind: "title", label: (n) => `${n} Conference titles` },
+  { kind: "region", label: (n) => `${n}× All-Region` },
+  { kind: "conf", label: (n) => `${n}× All-Conference` },
+  { kind: "own", label: (n) => `${n} awards` },
+];
+
+const AwardChip = ({ award }: { award: Award }) => {
+  const { Icon, cls } = AWARD_ICON[award.kind];
+  return (
+    <li className="chip">
+      <Icon className={`h-3.5 w-3.5 shrink-0 ${cls}`} aria-hidden />
+      {award.text}
+    </li>
+  );
+};
+
+/** Titles, records, All-Americans and the rest from the results, then the
+ *  athlete's own awards. A kind with one award shows it; a kind with more is
+ *  one chip with a count that opens the list. */
 const AwardsList = ({ awards }: { awards: Award[] }) => {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<Award["kind"] | null>(null);
   if (awards.length === 0) return null;
-  const shown = open ? awards : awards.slice(0, AWARDS_SHOWN);
+  const groups = AWARD_GROUPS.map((g) => ({ ...g, items: awards.filter((a) => a.kind === g.kind) })).filter(
+    (g) => g.items.length > 0
+  );
+  const shown = groups.find((g) => g.kind === open);
   return (
     <div className="mt-4">
       <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-fg-muted">
         Awards
       </h2>
       <ul className="flex flex-wrap gap-2">
-        {shown.map((award, i) => {
-          const { Icon, cls } = AWARD_ICON[award.kind];
+        {groups.map((g) => {
+          if (g.items.length === 1 || g.kind === "own")
+            return g.items.map((award, i) => <AwardChip key={`${g.kind}-${i}`} award={award} />);
+          const { Icon, cls } = AWARD_ICON[g.kind];
           return (
-            <li key={i} className="chip">
-              <Icon className={`h-3.5 w-3.5 shrink-0 ${cls}`} aria-hidden />
-              {award.text}
+            <li key={g.kind}>
+              <button
+                type="button"
+                aria-expanded={open === g.kind}
+                onClick={() => setOpen((k) => (k === g.kind ? null : g.kind))}
+                className="chip transition-colors hover:border-link hover:text-fg aria-expanded:border-brand aria-expanded:text-fg"
+              >
+                <Icon className={`h-3.5 w-3.5 shrink-0 ${cls}`} aria-hidden />
+                {g.label(g.items.length)}
+                <ChevronDown
+                  className={`h-3.5 w-3.5 shrink-0 text-fg-subtle transition-transform ${open === g.kind ? "rotate-180" : ""}`}
+                  aria-hidden
+                />
+              </button>
             </li>
           );
         })}
-        {awards.length > AWARDS_SHOWN && (
-          <li>
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              className="chip text-link hover:border-link"
-            >
-              {open ? "Show fewer" : `+${awards.length - AWARDS_SHOWN} more`}
-            </button>
-          </li>
-        )}
       </ul>
+      {shown && (
+        <ul className="mt-2 flex flex-wrap gap-2 rounded-card border border-border bg-surface p-2">
+          {shown.items.map((award, i) => (
+            <AwardChip key={i} award={award} />
+          ))}
+        </ul>
+      )}
     </div>
   );
 };

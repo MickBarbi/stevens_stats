@@ -62,7 +62,11 @@ export type Honors = {
 
 export type HonorLine = { kind: "national" | "record" | "aa" | "title" | "ncaa"; text: string };
 
-type AwardKind = "national" | "record" | "aa" | "title" | "own";
+/** What an award is; the profile groups its Awards by this (a kind with
+ *  several awards folds into one chip): national title, school record,
+ *  All-American, regional title ("rtitle"), conference title, All-Region,
+ *  All-Conference ("conf"), and the athlete's own (athletes.json). */
+type AwardKind = "national" | "record" | "aa" | "rtitle" | "title" | "region" | "conf" | "own";
 export type Award = { text: string; kind: AwardKind };
 
 const LEVEL_ORDER: Record<ChampLevel, number> = { national: 0, region: 1, conference: 2 };
@@ -285,7 +289,9 @@ const buildHonors = (id: number): Honors => {
   if (allAmericans.length === 1 && aaOnly.length === 1) add("aa", aaTitle(aaOnly[0]));
   else if (allAmericans.length > 1) {
     add("aa", `${allAmericans.length}× All-American`);
-    awards.push(...aaOnly.map((f) => ({ text: aaTitle(f), kind: "aa" as const })));
+    // every one, the national titles included, so Awards' count matches the
+    // honors row ("13× All-American")
+    awards.push(...allAmericans.map((f) => ({ text: aaTitle(f), kind: "aa" as const })));
   }
 
   const others = titles
@@ -302,7 +308,12 @@ const buildHonors = (id: number): Honors => {
       if (ts.length === 1) add("title", finishTitle(ts[0]));
       else {
         add("title", `${ts.length}× ${org} Champion`);
-        awards.push(...ts.map((t) => ({ text: finishTitle(t), kind: "title" as const })));
+        awards.push(
+          ...ts.map((t) => ({
+            text: finishTitle(t),
+            kind: t.meet.level === "region" ? ("rtitle" as const) : ("title" as const),
+          }))
+        );
       }
     }
 
@@ -315,7 +326,12 @@ const buildHonors = (id: number): Honors => {
   // cross country All-Region and All-Conference: spelled out in Awards,
   // unless the race was won (the title says more)
   const xcHonors = finishes.filter((f) => f.xc?.honor && f.xc.honor !== "All-American" && f.place > 1);
-  awards.push(...xcHonors.map((f) => ({ text: xcHonorTitle(f), kind: "aa" as const })));
+  awards.push(
+    ...xcHonors.map((f) => ({
+      text: xcHonorTitle(f),
+      kind: f.xc!.honor === "All-Region" ? ("region" as const) : ("conf" as const),
+    }))
+  );
   const xcRegion = xcHonors.some((f) => f.xc!.honor === "All-Region");
 
   // the athlete's own awards, unless the results already say them

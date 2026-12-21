@@ -253,6 +253,15 @@ Left for you, not blocking Phase 2:
     overrides in `data/xc_all_conference.json`. The 4 XC-only runners get
     pages and share cards. Honor text: "2025 MAC Cross Country Second Team
     All-Conference".
+  - Follow-ups (owner, Dec 21): course rows show the runner's place on that
+    course's Stevens list, best first, five then "+N more"; NCAA regional
+    titles group as "NCAA Regional"; `scraper/xc_status.csv` fixes a
+    TFRRS status (Shibles 2025 MAC: DNF, not ENR). Awards are grouped by
+    kind (national titles, records, All-Americans, regional and conference
+    titles, All-Region, All-Conference): a kind with one award shows it, a
+    kind with more is one chip with a count that opens its list; the
+    athlete's own awards always show. This changes the 26 track-only
+    profiles with several awards of a kind (owner's choice).
   - Size: XC runners' pages grow 15-23% (Amy Regan 194 → 239 KB), part of
     it the closed seasons' rows; trimming those is XC-4.2's job.
 - [x] **XC-3.2** **Meet page** for an XC meet (`/meet/xc-<id>-<name>`, same
