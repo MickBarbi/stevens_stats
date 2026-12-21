@@ -1,0 +1,58 @@
+// Cross country display helpers. Pure (no data imports), so client components
+// can use them; lib/data/xc.ts is the data side.
+//
+// A race's distance is the label TFRRS gives it, kept exactly as written
+// ("8k", "6k", "8.001k", "3.04mile"; docs/XC_PLAN.md D6): two races with
+// different labels are different distances. Folding near-identical ones
+// (8.001k into 8k) would be a change here only.
+
+const LABEL = /^(\d+(?:\.\d+)?)(k|mile|m)$/;
+
+/** "8k" -> 8, "4mile" -> 6.437, "3200m" -> 3.2; null when unreadable. */
+export const xcKm = (label: string): number | null => {
+  const m = LABEL.exec(label);
+  if (!m) return null;
+  const n = Number(m[1]);
+  return m[2] === "k" ? n : m[2] === "mile" ? n * 1.609344 : n / 1000;
+};
+
+/** "8k" -> "8K", "8.001k" -> "8.001K", "4mile" -> "4 Mile", "3200m" -> "3200m". */
+export const xcDistanceName = (label: string): string => {
+  const m = LABEL.exec(label);
+  if (!m) return label;
+  if (m[2] === "k") return `${m[1]}K`;
+  if (m[2] === "mile") return `${m[1]} Mile`;
+  return `${m[1]}m`;
+};
+
+/** Sort distances longest first (8K before 6K before 5K), unreadable last. */
+export const byXcDistance = (a: string, b: string): number =>
+  (xcKm(b) ?? -1) - (xcKm(a) ?? -1) || a.localeCompare(b);
+
+/** XC times as TFRRS prints them, to the tenth: 1541.3 -> "25:41.3",
+ *  3730 -> "1:02:10.0". */
+export const formatXcTime = (seconds: number | null | undefined): string => {
+  if (seconds == null || !Number.isFinite(seconds)) return "-";
+  const tenths = Math.round(seconds * 10);
+  const t = tenths % 600; // tenths within the minute
+  const minutes = Math.floor(tenths / 600);
+  const sec = `${Math.floor(t / 10).toString().padStart(2, "0")}.${t % 10}`;
+  if (minutes >= 60) {
+    return `${Math.floor(minutes / 60)}:${(minutes % 60).toString().padStart(2, "0")}:${sec}`;
+  }
+  return `${minutes}:${sec}`;
+};
+
+/** Average pace per mile, "5:14" (whole seconds), or null for an odd label. */
+export const xcMilePace = (seconds: number, label: string): string | null => {
+  const km = xcKm(label);
+  if (!km) return null;
+  const s = Math.round(seconds / (km / 1.609344));
+  return `${Math.floor(s / 60)}:${(s % 60).toString().padStart(2, "0")}`;
+};
+
+/** Cross country season: mid-August (the openers) through November. */
+export const isXcSeason = (d: Date = new Date()): boolean => {
+  const m = d.getMonth();
+  return (m === 7 && d.getDate() >= 15) || (m >= 8 && m <= 10);
+};

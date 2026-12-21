@@ -35,3 +35,6 @@ export { resultsLogForAthlete } from "./resultsLog";
 
 export type { FeedResult, RecapStandout, WeekendRecap } from "./home";
 export { latestResults, weekendRecap, weeklyRecaps } from "./home";
+
+export type { XcResult, XcTeamRow, XcRunner, XcRace, XcMeet, XcResultRow, XcBest, XcListEntry, XcCourseRecord, XcChampFinish, XcTeamFinish } from "./xc";
+export { xcResults, xcAthlete, xcOnlyAthletes, xcMeets, xcMeet, xcMeetBySlug, xcMeetSlug, xcYearOf, xcResultRows, xcResultsForAthlete, xcBestsForAthlete, xcAllTime, xcDistances, xcCourseRecords, xcChampFinishesFor, xcTeamChampFinishes } from "./xc";

@@ -31,3 +31,28 @@ export const championshipOf = (meetName: string, season: string): ChampMeet | nu
   const indoor = /\bindoor\b/i.test(meetName) || (!/\boutdoor\b/i.test(meetName) && season === "i");
   return { level: o.level, org: o.org, label: `${o.org} ${indoor ? "Indoor" : "Outdoor"}` };
 };
+
+/** The championship an XC meet is, from its name, or null for any other
+ *  meet. Labels: "MAC XC", "Empire 8 XC", "ECAC DIII XC", "NCAA DIII XC";
+ *  an NCAA regional ("… Atlantic / Metro Region …") is "NCAA Regional XC",
+ *  at region level. TFRRS names a few old meets loosely ("CTC's", 2009),
+ *  so XC_CHAMPIONSHIP_IDS names those by meet id. */
+export const xcChampionshipOf = (meetName: string, meetId?: number): ChampMeet | null => {
+  const byId = meetId != null ? XC_CHAMPIONSHIP_IDS[meetId] : undefined;
+  const name = byId ?? meetName;
+  if (!/champ/i.test(name) || NOT_A_CHAMPIONSHIP.test(name)) return null;
+  if (/\bNCAA\b/i.test(name) && /\bregion(al)?\b/i.test(name)) {
+    return { level: "region", org: "NCAA DIII", label: "NCAA Regional XC" };
+  }
+  const o = ORGS.find((x) => x.re.test(name));
+  if (!o) return null;
+  return { level: o.level, org: o.org, label: `${o.org} XC` };
+};
+
+// XC meets whose TFRRS name doesn't say what they are (id -> a name that does).
+const XC_CHAMPIONSHIP_IDS: Record<number, string> = {
+  2125: "CTC Cross Country Championships", // 2009, "CTC's"
+  // "Empire Eight" (spelled out): the shared ORGS pattern only knows
+  // "Empire 8", and widening it would also touch track meets.
+  4747: "Empire 8 Cross Country Championship", // 2012
+};

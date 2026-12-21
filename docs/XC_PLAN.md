@@ -186,38 +186,35 @@ out for now.
 
 Left for you, not blocking Phase 2:
 
-- [ ] **XC-1.11** Confirm the 12 track/XC pairs in `athlete_aliases.csv`
-  (uncomment the real ones).
-- [ ] **XC-1.12** Fill in `xc_courses.csv` for the 112 meets
-  (`python scraper/xc_meets.py` lists them with their venue text). Needed
-  for course records (Phase 3), not before. I can draft it from the venue
-  text and meet names for you to correct.
+- [x] **XC-1.11** The 12 track/XC pairs: all confirmed by you and merged
+  (a track profile always wins the fold, so no track athlete changed).
+- [ ] **XC-1.12** `xc_courses.csv`: drafted for all 112 meets (81 from the
+  venue text, 16 marked "GUESS from the meet name", 15 left blank). Waiting
+  on your review.
 
 ## Phase 2: Site data layer understands three seasons
 
-- [ ] **XC-2.1** Audit and widen every `"i" | "o"` assumption (`core.ts`,
-  `meets.ts`, `relays.ts`, `topTen.ts`, `resultsLog.ts`, the 8 files that
-  test `season === …`). Use a `Season` type with `"x"`, and give
-  `seasonName()` an "XC" label.
-  - **Rule:** track pages keep behaving exactly as now. XC rows are
-    filtered out wherever a page is track-only (Top 10, Events
-    qualifiers, relays).
-- [ ] **XC-2.2** `currentSeason()`: Sept–Nov returns XC. Check every caller
-  (2 today).
-- [ ] **XC-2.3** `champMeet.ts`: XC championships (MAC XC, NCAA Regionals /
-  Mideast or Atlantic, NCAA DIII XC), labelled "MAC XC" etc. Teach
-  `lib/championships.ts` XC All-Americans (NCAA DIII XC top 40).
-- [ ] **XC-2.4** `lib/data/xc.ts`:
-  - meets with team scores;
-  - course list and course bests;
-  - distance lists (D1);
-  - helpers the pages share.
-- [ ] **XC-2.5** Competitive-year grouping: fall XC belongs to the same year
-  as the following indoor/outdoor (fall 2024 → 2024-25). Matches the
-  meets-by-season pages.
-- [ ] **XC-2.6** Run the existing scripts (`fn.js`, `ev2.js`, `prof.js`,
-  `three_*.js`) against live. Every track page must be **identical** before
-  any XC UI goes in.
+- [x] **XC-2.1** Audit: nothing to widen. XC lives in its own files
+  (`xc_results.json`, `xc_meets.json`), so `performances.json` and every
+  `"i" | "o"` type stay track-only, and no track page can pick up an XC row.
+  The one track-side change is `core.ts` hiding `xc_only` athletes.
+- [x] **XC-2.2** `currentSeason()` is unchanged. `isXcSeason()` (Aug 15 to
+  Nov, `lib/xc.ts`) is there for the fall home page; wiring it waits for D5.
+- [x] **XC-2.3** `xcChampionshipOf()` in `champMeet.ts`: "MAC XC",
+  "NCAA Regional XC", "NCAA DIII XC" etc. CTC and Empire 8 XC by meet id so
+  the shared track regex isn't widened. XC All-Americans (top 40 at NCAA DIII)
+  and All-Region (top 35 at the regional) are computed in `lib/data/xc.ts`;
+  `championships.ts` picks them up in Phase 3.
+- [x] **XC-2.4** `lib/data/xc.ts` (re-exported from `lib/data`): meets with
+  team scores and slugs, an athlete's results with PB / SB / course-best
+  flags and team place, bests per distance with team rank, all-time lists
+  per sex and distance, course records, championship finishes (individual
+  and team). Pure helpers (distance names, tenths formatting, mile pace) in
+  `lib/xc.ts`.
+- [x] **XC-2.5** `xcYearOf()` uses `seasonYearOf`: fall 2024 → 2024-25.
+- [x] **XC-2.6** Built master and this branch and compared every
+  prerendered page: all 1,505 HTML files identical (only the `.ics`
+  timestamp differs).
 
 ## Phase 3: Pages (after D1, D2, D5)
 
