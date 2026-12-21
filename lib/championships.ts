@@ -323,16 +323,37 @@ const buildHonors = (id: number): Honors => {
     add("ncaa", n > 1 ? `${n}× NCAA Qualifier` : `${first.year} NCAA Qualifier · ${first.event}`);
   }
 
+  // A runner whose only honors are cross country All-Region / All-Conference
+  // gets them in the honors row too, so it isn't empty: one spelled out
+  // ("2022 NCAA Regional Cross Country All-Region", then not repeated in
+  // Awards), more counted ("3× XC All-Conference").
+  const spelled = new Set<ChampFinish>();
+  if (summary.length === 0) {
+    for (const [honor, re] of [
+      ["All-Region", /^All-Region$/],
+      ["All-Conference", /All-Conference$/],
+    ] as const) {
+      const fs = finishes.filter((f) => f.xc?.honor && re.test(f.xc.honor));
+      if (fs.length === 1) {
+        add("aa", xcHonorTitle(fs[0]));
+        spelled.add(fs[0]);
+      }
+      else if (fs.length > 1) add("aa", `${fs.length}× XC ${honor}`);
+    }
+  }
+
   // cross country All-Region and All-Conference: spelled out in Awards,
   // unless the race was won (the title says more)
-  const xcHonors = finishes.filter((f) => f.xc?.honor && f.xc.honor !== "All-American" && f.place > 1);
+  const xcHonors = finishes.filter(
+    (f) => f.xc?.honor && f.xc.honor !== "All-American" && f.place > 1 && !spelled.has(f)
+  );
   awards.push(
     ...xcHonors.map((f) => ({
       text: xcHonorTitle(f),
       kind: f.xc!.honor === "All-Region" ? ("region" as const) : ("conf" as const),
     }))
   );
-  const xcRegion = xcHonors.some((f) => f.xc!.honor === "All-Region");
+  const xcRegion = finishes.some((f) => f.xc?.honor === "All-Region");
 
   // the athlete's own awards, unless the results already say them
   const said = new Set(

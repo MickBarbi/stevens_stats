@@ -100,6 +100,9 @@ const sameDistance = (a: string, b: string | null) => {
   return x != null && y != null && Math.abs(x - y) / y < 0.01;
 };
 
+/** "a 5K", "an 8K", "an 11K" */
+const withArticle = (name: string) => `${/^(8|11|18)/.test(name) ? "an" : "a"} ${name}`;
+
 /** A race is shown if Stevens was scored in it or someone finished it. */
 const ranIn = (race: XcRace) => race.stevens?.place != null || race.runners.some((u) => u.time != null);
 
@@ -127,12 +130,22 @@ function Race({ race, meet }: { race: XcRace; meet: XcMeet }) {
           <>Stevens ran without a team score</>
         )}
         {race.finishers > 0 && <> · {race.finishers} finishers</>}
-        {/* a real correction gets a note; a label folded into its distance
-            (8.001k counted as 8K) doesn't */}
-        {race.tfrrs_distance && !sameDistance(race.tfrrs_distance, race.distance) && (
+        {/* scraper/xc_distances.csv: say what TFRRS has, a fold of a near-
+            identical label (8.001k counted as 8K) worded apart from a real
+            correction */}
+        {race.tfrrs_distance && (
           <span className="block text-xs text-fg-subtle">
-            TFRRS lists this race as {xcDistanceName(race.tfrrs_distance)}; it was a{" "}
-            {xcDistanceName(race.distance ?? "")}.
+            {sameDistance(race.tfrrs_distance, race.distance) ? (
+              <>
+                TFRRS records this race as {xcDistanceName(race.tfrrs_distance)}; counted here as{" "}
+                {withArticle(xcDistanceName(race.distance ?? ""))}.
+              </>
+            ) : (
+              <>
+                TFRRS lists this race as {xcDistanceName(race.tfrrs_distance)}; it was{" "}
+                {withArticle(xcDistanceName(race.distance ?? ""))}.
+              </>
+            )}
           </span>
         )}
       </p>
