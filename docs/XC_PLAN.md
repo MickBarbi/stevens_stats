@@ -255,9 +255,9 @@ Left for you, not blocking Phase 2:
   - TFRRS lists every entrant, so no-time rows are mostly DNS: only rows
     TFRRS marks "DNF" show. The scraper now keeps that word (`status`) and
     counts only real finishers.
-  - **Follow-up:** re-fetch all 112 meets once (a workflow run) so the
-    stored `finishers` counts and DNF statuses are right; the page shows
-    neither until then.
+  - All 112 meets were re-fetched (`xc_meets.py --all`, one workflow run)
+    so the stored `finishers` counts and statuses are right; the race
+    header shows the finisher count.
 - [x] **XC-3.3** **Meets list:** XC meets in each competitive-year page,
   with Stevens' team places ("Men 4th of 15 · Women 4th of 14"), and an
   XC count on season cards. Late-August openers count for the fall season

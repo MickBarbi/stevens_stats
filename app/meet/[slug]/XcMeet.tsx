@@ -119,6 +119,7 @@ function Race({ race, meet }: { race: XcRace; meet: XcMeet }) {
         ) : (
           <>Stevens ran without a team score</>
         )}
+        {race.finishers > 0 && <> · {race.finishers} finishers</>}
         {race.tfrrs_distance && (
           <span className="block text-xs text-fg-subtle">
             TFRRS lists this race as {xcDistanceName(race.tfrrs_distance)}; it was a{" "}
