@@ -347,8 +347,7 @@ Left for you, not blocking Phase 2:
   any course, all-time list place, progression chart, and a "same course"
   list of the courses both ran at that distance (each one's best there),
   under a "courses differ" note; XC-only athletes can be picked.
-  /compare-data.json grows 370 -> 543 KB (78 -> 110 KB gzipped), about
-  20 KB gz of it repeated course names (Phase 4: index them). Left for the
+  The compare data is now a file per athlete (XC-4.1). Left for the
   layout pass: the share card (/api/og/compare) is track-only, and the
   header's headline can pick a modest XC rank (#30) for a runner with no
   track top-10.
@@ -376,14 +375,27 @@ Left for you, not blocking Phase 2:
 
 ## Phase 4: Performance budget
 
-- [ ] **XC-4.1** Measure HTML size before and after for:
-  - home, `/meet`, a season page;
-  - the 5 heaviest athletes;
-  - roster and events.
-  - **Budget:** no track-only page grows more than 5%. Athlete pages for
-    XC runners grow only by what's visible when the page opens.
-- [ ] **XC-4.2** Anything heavy loads on demand, like the alumni roster and
-  the archives index.
+- [x] **XC-4.1** Measured (Dec 21) against the live build, raw / gzipped:
+  - home 123.9 -> 123.0 KB (the next-meet card gets only meets not over
+    at build, so it's a little smaller than live);
+  - `/meet` 95 -> 138 KB (+25% gz), seasons +9-19%: the XC meets and the
+    XC schedule rows, all visible content;
+  - roster +1%, events +8% (+5% gz: the XC season's rows), search index
+    +9% gz;
+  - track-only athlete pages: at most +0.5%; the 5 heaviest pages +0-4%;
+  - XC runners' pages: median +13%, max +66% (a 31-race runner with one
+    track event), down from +17% / +85%. What's left is visible: the XC
+    bests tiles (most of it, ~4 KB of HTML a tile), Championships, Awards
+    and the closed seasons' header rows. The tiles are for the layout
+    pass.
+  - Compare: was one 72 KB-gzipped file of every athlete (106 KB with
+    XC); now a file per athlete (/compare-data/<id>, 0.4 KB gz on
+    average, 1.3 KB at most), fetched for the two picked.
+- [x] **XC-4.2** On demand: the profile's XC log and tiles are packed
+  (`packXc` in lib/athletePageData.ts: meets and courses once, races and
+  tiles as short arrays; 60% smaller, checked to unpack identically for
+  all 204 runners), closed XC seasons are drawn when opened (as track),
+  and Compare fetches per athlete.
 
 ## Phase 5: Verification
 

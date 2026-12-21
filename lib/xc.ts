@@ -107,6 +107,15 @@ export const xcRaceName = (race: RaceLike, all: RaceLike[], meetName = ""): stri
   return q ? `${base} (${q})` : base;
 };
 
+/** An XC meet's page slug: "xc-26485-2025-middle-atlantic-conference-..."
+ *  (XC and track meet ids overlap, hence the prefix). */
+export const xcMeetSlug = (meetId: number, name: string): string =>
+  `xc-${meetId}-${name
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")}`;
+
 /** A meet's results page on TFRRS. */
 export const xcMeetUrl = (meetId: number): string => `https://www.tfrrs.org/results/xc/${meetId}/`;
 

@@ -17,7 +17,7 @@ import xcMeetsJson from "@/data/xc_meets.json";
 import xcResultsJson from "@/data/xc_results.json";
 import { type ChampMeet, xcChampionshipOf } from "../champMeet";
 import { seasonYearOf } from "../season";
-import { byXcDistance, hasXcList } from "../xc";
+import { byXcDistance, hasXcList, xcMeetSlug } from "../xc";
 import type { Athlete } from "./core";
 
 // ---- Raw files ----------------------------------------------------------------
@@ -98,12 +98,7 @@ export type XcMeet = {
   races: XcRace[];
 };
 
-export const xcMeetSlug = (meetId: number, name: string): string =>
-  `xc-${meetId}-${name
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")}`;
+export { xcMeetSlug } from "../xc"; // pure: the profile rebuilds slugs in the browser
 
 /** Competitive year of an XC race: fall counts for the next year, like
  *  lib/season.ts, but from August (late-August openers belong to the fall

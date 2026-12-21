@@ -8,7 +8,8 @@
 //
 //   /search-index.json   ⌘K palette: athletes, meets, news posts, clippings,
 //                        CPR club records
-//   /compare-data.json   /compare: per-athlete best-mark lines + PBs + ranks
+//   /compare-data/<id>   /compare: one athlete's best-mark lines + PBs + ranks
+//                        (a file each, so a comparison fetches just its two)
 //   /calendar.json       home "on this day": one headline per year per MM-DD
 //                        (plus a Stute clipping from that date, if any)
 //   /progression.json    /events/progression: the team's best per season
@@ -165,7 +166,7 @@ export const buildSearchIndex = () => {
   return { athletes: athleteRows, meets: meetRows, posts: postRows, clips: clipRows, records: clubRecords };
 };
 
-// ---- /compare-data.json ---------------------------------------------------
+// ---- /compare-data/<id> -----------------------------------------------------
 
 export const buildCompareData = () => {
   const byAthlete = new Map<number, Map<string, Performance[]>>();
@@ -257,6 +258,13 @@ export const buildCompareData = () => {
   }
   return out.sort((a, b) => a.n.localeCompare(b.n));
 };
+
+let _compare: Map<number, ReturnType<typeof buildCompareData>[number]> | null = null;
+/** One athlete's compare row (/compare-data/<id>), or null. */
+export const compareRow = (id: number) =>
+  (_compare ??= new Map(buildCompareData().map((r) => [r.id, r]))).get(id) ?? null;
+/** The athletes with a compare file. */
+export const compareIds = () => buildCompareData().map((r) => r.id);
 
 // ---- /calendar.json -------------------------------------------------------
 

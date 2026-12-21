@@ -1,7 +1,7 @@
 "use client";
 
 import ShareButton from "@/components/ui/ShareButton";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
 import Link from "@/components/ui/Link";
@@ -25,7 +25,7 @@ const CompareChart = dynamic(() => import("./CompareChart"), {
   loading: () => <div className="h-[190px] animate-pulse rounded-card bg-surface" />,
 });
 
-// ---- data shapes (/compare-data.json, built by lib/publicData.ts) ----------
+// ---- data shapes (/compare-data/<id>, built by lib/publicData.ts) ----------
 type EvRow = {
   e: number; // event_id
   s: "i" | "o" | "x"; // season ("x": cross country, e is a stand-in id)
@@ -314,29 +314,34 @@ export default function CompareClient({
   const router = useRouter();
   const params = useSearchParams();
 
-  const [data, setData] = useState<Row[] | null>(null);
+  // each athlete's data is its own small file (/compare-data/<id>), fetched
+  // when picked: id -> row, or null for an athlete with no results
+  const [rows, setRows] = useState<ReadonlyMap<number, Row | null>>(new Map());
   const [aId, setAId] = useState<number | null>(() => numOrNull(params.get("a")));
   const [bId, setBId] = useState<number | null>(() => numOrNull(params.get("b")));
 
+  const requested = useRef(new Set<number>());
   useEffect(() => {
-    let live = true;
-    fetch("/compare-data.json")
-      .then((r) => r.json())
-      .then((d: Row[]) => live && setData(d))
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, []);
+    for (const id of [aId, bId]) {
+      if (id == null || requested.current.has(id)) continue;
+      requested.current.add(id);
+      fetch(`/compare-data/${id}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+        .then((row: Row | null) => setRows((m) => new Map(m).set(id, row)));
+    }
+  }, [aId, bId]);
 
   const pickerById = useMemo(
     () => new Map(athletes.map((a) => [a.athlete_id, a])),
     [athletes]
   );
   const rowById = useMemo(
-    () => new Map((data ?? []).map((r) => [r.id, r])),
-    [data]
+    () => new Map([...rows].filter((e): e is [number, Row] => e[1] != null)),
+    [rows]
   );
+  // both picked athletes' files are in (a missing one counts: no results)
+  const data = aId != null && bId != null && rows.has(aId) && rows.has(bId);
 
   const setPair = useCallback(
     (na: number | null, nb: number | null) => {

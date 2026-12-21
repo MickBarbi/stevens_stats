@@ -11,8 +11,10 @@
 // Championship finishes work the same way: an individual finish points at
 // its result (relays aren't performances, so they travel whole), and only
 // the parts of the honors the page shows are sent. Cross country (its log
-// and bests tiles) travels as built: those rows aren't performances. Only a
-// runner with XC results has the `xc` key, so track-only pages are unchanged.
+// and bests tiles) is packed the same way: each meet and course travels
+// once, in a table, and races and tiles are short arrays pointing into it.
+// Only a runner with XC results has the `xc` key, so track-only pages are
+// unchanged.
 //
 // No data imports (type-only), so the client profile can use it.
 
@@ -26,11 +28,100 @@ import type {
   ProgressionPerformance,
   ResultsLog,
   XcBestTile,
+  XcLogRow,
   XcLogSeason,
 } from "@/lib/data";
+import { xcMeetSlug } from "@/lib/xc";
 
 /** an athlete's cross country, when they have any */
 export type AthleteXc = { seasons: XcLogSeason[]; bests: XcBestTile[] };
+
+type BestState = XcLogRow["pb"];
+const STATE: BestState[] = [null, "current", "past"];
+const stateCode = (b: BestState) => STATE.indexOf(b);
+
+/** meet id -> [name, championship, date, course (index, -1 none), has a page] */
+type PackedXcMeet = [string, string | null, string, number, 0 | 1];
+/** result id, meet id, distance, time, place, pb, pb gain, sb, off pb, date (when not the meet's) */
+type PackedXcRow = [number, number, string, number, number | null, number, number | null, number, number | null, string?];
+/** distance, pb, meet id, date, rank, races, spark, courses [course, time, meet id, rank] */
+type PackedXcTile = [string, number, number, string, number | null, number, number[], [number, number, number, number][]];
+type PackedXc = {
+  meets: Record<number, PackedXcMeet>;
+  courses: string[];
+  seasons: [number, number, PackedXcRow[]][]; // year, pb count, rows (newest first)
+  bests: PackedXcTile[];
+};
+
+const packXc = (xc: AthleteXc): PackedXc => {
+  const courses: string[] = [];
+  const courseIdx = (c: string | null) => {
+    if (c == null) return -1;
+    const i = courses.indexOf(c);
+    return i >= 0 ? i : courses.push(c) - 1;
+  };
+  const meets: PackedXc["meets"] = {};
+  const seasons = xc.seasons.map((s): PackedXc["seasons"][number] => {
+    const year = Number(s.key.slice(0, 4));
+    // the profile labels and keys a season by its year; fail the build if
+    // that stops being true rather than ship a page that differs
+    if (s.key !== `${year}-x` || s.label !== `Cross Country ${year - 1}`)
+      throw new Error(`XC season ${s.key} "${s.label}" doesn't pack`);
+    const rows = s.rows.map((r): PackedXcRow => {
+      if (!meets[r.meet_id])
+        meets[r.meet_id] = [r.meet_name, r.champ, r.date, courseIdx(r.course), r.meet_slug ? 1 : 0];
+      const m = meets[r.meet_id];
+      if (m[3] !== courseIdx(r.course) || (m[4] === 1) !== (r.meet_slug != null))
+        throw new Error(`XC meet ${r.meet_id} differs between rows`);
+      const row: PackedXcRow = [r.result_id, r.meet_id, r.distance, r.mark, r.place, stateCode(r.pb), r.pb_delta, stateCode(r.sb), r.off_pb];
+      if (r.date !== m[2]) row.push(r.date);
+      return row;
+    });
+    return [year, s.pb_count, rows];
+  });
+  const bests = xc.bests.map((b): PackedXcTile => [
+    b.distance, b.mark, b.meet_id, b.date, b.rank, b.races, b.spark,
+    b.courses.map((c) => [courseIdx(c.course), c.mark, c.meet_id, c.rank]),
+  ]);
+  return { meets, courses, seasons, bests };
+};
+
+const unpackXc = (x: PackedXc): AthleteXc => ({
+  seasons: x.seasons.map(([year, pb_count, rows]) => ({
+    key: `${year}-x`,
+    label: `Cross Country ${year - 1}`,
+    rows: rows.map(([result_id, meet_id, distance, mark, place, pb, pb_delta, sb, off_pb, date]) => {
+      const [meet_name, champ, meetDate, course, page] = x.meets[meet_id];
+      return {
+        result_id,
+        meet_id,
+        meet_name,
+        meet_slug: page ? xcMeetSlug(meet_id, meet_name) : null,
+        champ,
+        date: date ?? meetDate,
+        distance,
+        course: course >= 0 ? x.courses[course] : null,
+        mark,
+        place,
+        pb: STATE[pb],
+        pb_delta,
+        sb: STATE[sb],
+        off_pb,
+      };
+    }),
+    pb_count,
+  })),
+  bests: x.bests.map(([distance, mark, meet_id, date, rank, races, spark, courses]) => ({
+    distance,
+    mark,
+    meet_id,
+    date,
+    rank,
+    races,
+    spark,
+    courses: courses.map(([c, m, id, r]) => ({ course: x.courses[c], mark: m, meet_id: id, rank: r })),
+  })),
+});
 
 type PackedRow = Omit<LogRow, "event_id" | "event_name" | "mark" | "result_link">;
 type PackedFinish =
@@ -48,7 +139,7 @@ export type AthletePageData = {
   events: Record<number, [string, boolean]>;
   log: { seasons: PackedSeason[]; events: ResultsLog["events"] };
   honors: Omit<PageHonors, "finishes"> & { finishes: PackedFinish[] };
-  xc?: AthleteXc;
+  xc?: PackedXc;
 };
 
 /** Server side: pack the progression, log and honors for the page. */
@@ -93,7 +184,7 @@ export const packAthletePage = (
     events,
     log: { seasons, events: log.events },
     honors: { summary: honors.summary, awards: honors.awards, finishes },
-    ...(xc ? { xc } : {}),
+    ...(xc ? { xc: packXc(xc) } : {}),
   };
 };
 
@@ -149,6 +240,6 @@ export const unpackAthletePage = (
     progression,
     log: { seasons, events: data.log.events },
     honors: { ...data.honors, finishes },
-    xc: data.xc ?? null,
+    xc: data.xc ? unpackXc(data.xc) : null,
   };
 };
