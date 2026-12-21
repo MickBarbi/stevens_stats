@@ -1,12 +1,14 @@
 import Link from "@/components/ui/Link";
 import { CalendarClock } from "lucide-react";
-import { latestResults, relayResults, type FeedResult, type RelayResult } from "@/lib/data";
-import { formatMark, markKind } from "@/lib/format";
+import { allMeets, latestResults, relayResults, type FeedResult, type RelayResult } from "@/lib/data";
+import { formatMark, markKind, ordinal } from "@/lib/format";
 import Badge from "@/components/ui/Badge";
 import AllTimeBadge from "@/components/AllTimeBadge";
 import Place from "@/components/ui/Place";
 import EmptyState from "@/components/ui/EmptyState";
 import RelayName from "@/components/ui/RelayName";
+import { xcLatestResults, type XcFeedMeet, type XcFeedRow } from "@/lib/xcHome";
+import { formatXcTime, xcDistanceName } from "@/lib/xc";
 
 // Each meet opens on its highlights: up to this many athletes, the most
 // notable first (the weekend recap's scoring: records, titles, top-10 marks,
@@ -15,6 +17,8 @@ import RelayName from "@/components/ui/RelayName";
 // lists every result; the home page carries only the preview (the full lists
 // were most of its size, and Vercel bills reads by the 8 KB).
 const PREVIEW = 10;
+
+const latestTrackDate = () => allMeets()[0]?.date ?? "";
 
 const dateLabel = (iso: string, withYear = true) =>
   new Date(iso + "T00:00:00").toLocaleDateString(undefined, {
@@ -124,10 +128,105 @@ function ResultRow({ r }: { r: FeedResult }) {
   );
 }
 
-export default function LatestResults() {
-  const results = latestResults();
+/** A cross country runner, on the same grid as ResultRow. */
+function XcRow({ r }: { r: XcFeedRow }) {
+  const pbCtx =
+    !r.pb && r.pb_mark != null ? (
+      <span className="whitespace-nowrap text-xs text-fg-subtle">PB {formatXcTime(r.pb_mark)}</span>
+    ) : null;
+  return (
+    <li
+      className={`grid grid-cols-[minmax(0,1fr)_auto_auto] items-baseline gap-x-3 gap-y-0.5 border-b border-border px-4 py-2.5 last:border-0 @xl:col-span-full @xl:grid-cols-subgrid @xl:gap-x-4 @xl:gap-y-0 ${
+        r.pb ? "feed-pb" : ""
+      }`}
+    >
+      <Link href={`/athlete/${r.athlete_id}`} className="min-w-0 truncate font-medium text-fg hover:text-link">
+        {r.name}
+      </Link>
+      <span className="whitespace-nowrap text-sm text-fg-muted @xl:text-right">{xcDistanceName(r.distance)}</span>
+      <span className="font-mono tabular-nums text-fg @xl:text-right">
+        <a
+          href={r.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-fg no-underline hover:text-brand-ink hover:underline"
+        >
+          {formatXcTime(r.mark)}
+        </a>
+      </span>
+      <span className="col-span-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 @xl:col-span-1 @xl:flex-nowrap">
+        <Place place={r.place} />
+        <AllTimeBadge rank={r.rank} pending={false} />
+        {r.pb && <Badge kind="pb" />}
+        {r.sb && <Badge kind="sb" />}
+        <span className="hidden @xl:inline">{pbCtx}</span>
+      </span>
+      <span className="text-xs @xl:hidden">{pbCtx}</span>
+    </li>
+  );
+}
 
-  if (results.length === 0) {
+/** A cross country meet: each race's team place, then its first runners. */
+function XcGroup({ g }: { g: XcFeedMeet }) {
+  const total = g.races.reduce((n, r) => n + r.runners, 0);
+  const shown = g.races.reduce((n, r) => n + r.preview.length, 0);
+  return (
+    <div className="@container min-w-0">
+      <h3 className="mb-2 flex flex-wrap items-baseline gap-x-2 text-xs font-semibold uppercase tracking-wide text-fg-subtle">
+        <span>{dateLabel(g.date)}</span>
+        <span aria-hidden className="opacity-60">
+          ·
+        </span>
+        <Link
+          href={`/meet/${g.meet.slug}`}
+          className="font-medium normal-case text-fg-muted hover:text-brand-ink hover:underline"
+        >
+          {g.meet.name}
+        </Link>
+      </h3>
+      <div className="space-y-3">
+        {g.races.map((race) => (
+          <div key={race.name}>
+            <p className="mb-1 text-sm text-fg-muted">
+              <span className="font-medium text-fg">{race.name}</span>
+              {race.place != null ? (
+                <>
+                  {" · "}team {ordinal(race.place)} of {race.teams}
+                  {race.score != null && ` · ${race.score} pts`}
+                </>
+              ) : (
+                race.runners > 1 && " · not scored as a team"
+              )}
+            </p>
+            <ul className={LIST}>
+              {race.preview.map((r) => (
+                <XcRow key={r.result_id} r={r} />
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      {total > shown && (
+        <Link
+          href={`/meet/${g.meet.slug}`}
+          className="mt-2 inline-flex min-h-6 items-center text-sm text-link hover:underline"
+        >
+          Show all {total} Stevens runners →
+        </Link>
+      )}
+    </div>
+  );
+}
+
+export default function LatestResults() {
+  // the two newest meets of either sport: cross country in the fall, until
+  // indoor track starts (then one of each for a weekend or two)
+  const xc = xcLatestResults(2);
+  const trackMeets = 2 - xc.filter((m) => m.date >= latestTrackDate()).length;
+  const xcShown = xc.slice(0, 2 - trackMeets);
+  const results = trackMeets > 0 ? latestResults(trackMeets) : [];
+
+  if (results.length === 0 && xcShown.length === 0) {
     return (
       <EmptyState icon={CalendarClock} title="No results in yet">
         Marks show up here as soon as the season gets going — check back after
@@ -161,8 +260,15 @@ export default function LatestResults() {
     g.relays = relays.filter((r) => r.meet_slug === g.meet.slug);
   }
 
+  // newest first: XC meets ahead of the track ones when they're newer
+  const xcFirst = xcShown.filter((m) => !groups[0] || m.date >= groups[0].last);
+  const xcAfter = xcShown.filter((m) => !xcFirst.includes(m));
+
   return (
-    <div className={groups.length > 1 ? "grid gap-x-6 gap-y-8 lg:grid-cols-2" : ""}>
+    <div className={groups.length + xcShown.length > 1 ? "grid gap-x-6 gap-y-8 lg:grid-cols-2" : ""}>
+      {xcFirst.map((g) => (
+        <XcGroup key={g.meet.slug} g={g} />
+      ))}
       {groups.map((g) => (
         <div key={g.meet.slug} className="@container min-w-0">
           <h3 className="mb-2 flex flex-wrap items-baseline gap-x-2 text-xs font-semibold uppercase tracking-wide text-fg-subtle">
@@ -230,6 +336,9 @@ export default function LatestResults() {
             </ul>
           )}
         </div>
+      ))}
+      {xcAfter.map((g) => (
+        <XcGroup key={g.meet.slug} g={g} />
       ))}
     </div>
   );

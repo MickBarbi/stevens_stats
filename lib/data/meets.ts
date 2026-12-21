@@ -4,9 +4,11 @@
 
 import meetTracksJson from "@/data/meet_tracks.json";
 import scheduleJson from "@/data/schedule.json";
-import { type LinkedMeet, type Schedule } from "../schedule";
+import xcScheduleJson from "@/data/xc_schedule.json";
+import { type LinkedMeet, type Schedule, type ScheduleMeet } from "../schedule";
 import { type Performance, athletes, eventNameById, higherIsBetterById, performances, seasonName } from "./core";
 import { allTimeOf, teamRank } from "./topTen";
+import { xcMeets } from "./xc";
 
 // ---- Indoor track type (banked / flat) ---------------------------------------
 // data/meet_tracks.json, written by scraper/track_types.py from the "200m
@@ -237,12 +239,13 @@ export const shiftDay = (iso: string, n: number) => {
   return d.toISOString().slice(0, 10);
 };
 
-let _linked: LinkedMeet[] | null = null;
-
-export const linkedSchedule = (): LinkedMeet[] => {
-  if (_linked) return _linked;
-  const out: LinkedMeet[] = schedule.meets.map((m) => ({ ...m, results: [] }));
-  for (const meet of allMeets()) {
+/** Each finished meet onto the schedule meet it belongs to. */
+const linkTo = (
+  sched: ScheduleMeet[],
+  finished: { name: string; date: string; slug: string }[]
+): LinkedMeet[] => {
+  const out: LinkedMeet[] = sched.map((m) => ({ ...m, results: [] }));
+  for (const meet of finished) {
     const near = out.filter(
       (m) => meet.date >= shiftDay(m.start, -1) && meet.date <= shiftDay(m.end, 1)
     );
@@ -260,6 +263,24 @@ export const linkedSchedule = (): LinkedMeet[] => {
           : null;
     pick?.results.push({ name: meet.name, slug: meet.slug });
   }
-  _linked = out;
   return out;
 };
+
+let _linked: LinkedMeet[] | null = null;
+
+export const linkedSchedule = (): LinkedMeet[] =>
+  (_linked ??= linkTo(schedule.meets, allMeets()));
+
+// Cross country has its own schedule page on stevensducks.com
+// (data/xc_schedule.json, same shape), linked to the XC meet pages.
+export const xcSchedule = xcScheduleJson as unknown as Schedule;
+
+let _linkedXc: LinkedMeet[] | null = null;
+
+export const linkedXcSchedule = (): LinkedMeet[] =>
+  (_linkedXc ??= linkTo(xcSchedule.meets.map((m) => ({ ...m, xc: true })), xcMeets()));
+
+/** Both schedules in one list, by start date (the home page's next meet, the
+ *  meets page): XC in the fall, then track. */
+export const fullSchedule = (): LinkedMeet[] =>
+  [...linkedXcSchedule(), ...linkedSchedule()].sort((a, b) => a.start.localeCompare(b.start));

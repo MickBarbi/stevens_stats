@@ -3,6 +3,7 @@ import { Trophy } from "lucide-react";
 import { currentSeason, seasonHighlights, type SeasonRecord } from "@/lib/data";
 import { recordsHref } from "@/lib/recordsPath";
 import RelayName from "@/components/ui/RelayName";
+import { xcIsLatest, xcSeasonHighlights } from "@/lib/xcHome";
 
 const fmtDate = (iso: string) =>
   new Date(iso + "T00:00:00").toLocaleDateString(undefined, {
@@ -10,7 +11,12 @@ const fmtDate = (iso: string) =>
     day: "numeric",
   });
 
-function Athletes({ r }: { r: SeasonRecord }) {
+// a cross country record sits in the same list, with season "xc"
+type StripRecord = Omit<SeasonRecord, "season"> & { season: SeasonRecord["season"] | "xc" };
+
+const SEASON_LABEL = { indoor: "Indoor", outdoor: "Outdoor", xc: "Cross Country" };
+
+function Athletes({ r }: { r: StripRecord }) {
   if (r.relay && r.members) {
     return (
       <>
@@ -43,7 +49,18 @@ function Athletes({ r }: { r: SeasonRecord }) {
  *  longest and highest marks in program history, so it gets its own
  *  brand-lit panel. Renders nothing between seasons. */
 export default function RecordsStrip() {
-  const { seasonYear, records, topTenCount } = seasonHighlights();
+  const track = seasonHighlights();
+  const { seasonYear } = track;
+  const xc = xcSeasonHighlights(seasonYear);
+  const records: StripRecord[] = [
+    ...track.records,
+    ...xc.records.map((r) => ({ ...r, season: "xc" as const, relay: false, members: null })),
+  ].sort(
+    (a, b) =>
+      (b.date ?? "").localeCompare(a.date ?? "") ||
+      a.event_name.localeCompare(b.event_name)
+  );
+  const topTenCount = track.topTenCount + xc.topTenCount;
   if (records.length === 0) return null;
 
   const label = `${seasonYear - 1}–${String(seasonYear).slice(-2)}`;
@@ -73,7 +90,7 @@ export default function RecordsStrip() {
                   {" · "}
                   {r.gender === "m" ? "Men" : "Women"}
                   {" · "}
-                  {r.season === "indoor" ? "Indoor" : "Outdoor"}
+                  {SEASON_LABEL[r.season]}
                 </span>
               </p>
 
@@ -105,8 +122,9 @@ export default function RecordsStrip() {
       </div>
 
       <p className="mt-3 text-sm">
-        {/* open the board on the season in progress (indoor Sept–Feb) */}
-        <Link href={recordsHref(currentSeason())} className="text-link hover:underline">
+        {/* open the board on the season in progress (cross country in the
+            fall, then indoor until Feb) */}
+        <Link href={recordsHref(xcIsLatest() ? "xc" : currentSeason())} className="text-link hover:underline">
           {records.length} school record{records.length === 1 ? "" : "s"} ·{" "}
           {topTenCount} top-10 mark{topTenCount === 1 ? "" : "s"} this season — see
           the all-time board →

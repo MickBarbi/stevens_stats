@@ -310,8 +310,22 @@ Left for you, not blocking Phase 2:
     all-time list).
   - Roster (owner): the "last result was a PB" dot counts XC too, the
     latest race across track and XC.
-- [ ] **XC-3.7** **Home** (D5): fall recap with team place/score as the lead
-  stat.
+- [x] **XC-3.7** **Home** (D5), Dec 21 (`lib/xcHome.ts`): the cards show
+  whichever sport raced most recently (no date switch), so XC leads from
+  the first fall meet until indoor starts:
+  - weekend recap: Stevens' team place and score per race as the lead,
+    then runners, honors (All-American, All-Region, All-Conference), PBs,
+    SBs, top-10 times; standouts ranked record > title > All-American >
+    top-10 > All-Region/Conference > PB (by %), and at a championship every
+    finish (a lone national qualifier); Stevens Athletics recap links;
+  - latest results: the two newest meets of either sport; an XC meet shows
+    each race's team place and its first 5 Stevens runners in finish order;
+  - next meet and the /meet schedule merge the XC schedule
+    (`fullSchedule()`), tagged "Cross country"; the calendar feed
+    (schedule.ics) is unchanged for now;
+  - school records strip: XC list records and top-10 times from the same
+    competitive year count too (today's strip: 13 -> 22 top-10 marks); its
+    link opens the XC board while XC is the newest.
 - [ ] **XC-3.8** **Compare:** XC distances compared only when both athletes
   ran the same course, or by distance with a note.
 - [ ] **XC-3.9** **Search** index: XC meets and courses.

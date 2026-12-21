@@ -25,7 +25,7 @@ export type { TopTenEntry, TopTenList, PendingTop10, SeasonRecord } from "./topT
 export { topTen, teamRank, pendingTop10, seasonHighlights } from "./topTen";
 
 export type { MeetResult, Meet } from "./meets";
-export { parseMeetLink, allMeets, meetBySlug, schedule, linkedSchedule } from "./meets";
+export { parseMeetLink, allMeets, meetBySlug, schedule, linkedSchedule, xcSchedule, linkedXcSchedule, fullSchedule, shiftDay } from "./meets";
 
 export type { RelayResult, RelayBest } from "./relays";
 export { relayList, relayResults, relaysForMeet, relaysForAthlete, relayBestsFor } from "./relays";

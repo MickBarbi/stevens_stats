@@ -7,7 +7,7 @@ import {
   dateRange,
   nextMeet,
   placeLabel,
-  teamsLabel,
+  teamsSportLabel,
   todayIso,
   type ScheduleMeet,
 } from "@/lib/schedule";
@@ -53,7 +53,7 @@ export default function NextMeet({
               {placeLabel(m)}
             </p>
           )}
-          <p className="text-sm text-fg-subtle">{teamsLabel(m.teams)}</p>
+          <p className="text-sm text-fg-subtle">{teamsSportLabel(m)}</p>
           {m.info && (
             <a
               href={m.info}

@@ -17,6 +17,7 @@ export type ScheduleMeet = {
   info: string | null; // the meet's own page (host site)
   recaps: ScheduleRecap[]; // Stevens Athletics stories, once it's done
   done: boolean;
+  xc?: boolean; // from the cross country schedule (lib/data fullSchedule)
 };
 
 export type Schedule = {
@@ -43,6 +44,10 @@ export const dateRange = (start: string, end: string): string => {
 
 export const teamsLabel = (teams: Team[]): string =>
   teams.length === 2 ? "Men & women" : teams[0] === "m" ? "Men" : "Women";
+
+/** "Men & women", or "Men & women · Cross country" for an XC meet. */
+export const teamsSportLabel = (m: Pick<ScheduleMeet, "teams" | "xc">): string =>
+  m.xc ? `${teamsLabel(m.teams)} · Cross country` : teamsLabel(m.teams);
 
 export const placeLabel = (m: Pick<ScheduleMeet, "city" | "venue">): string =>
   [m.venue, m.city].filter(Boolean).join(", ");

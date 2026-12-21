@@ -1,12 +1,12 @@
 import Link from "@/components/ui/Link";
 import { CalendarPlus, ExternalLink } from "lucide-react";
-import { linkedSchedule, schedule } from "@/lib/data";
+import { fullSchedule, schedule } from "@/lib/data";
 import { SITE_URL, pageMetadata } from "@/lib/site";
 import {
   dateRange,
   placeLabel,
   recapLinks,
-  teamsLabel,
+  teamsSportLabel,
   todayIso,
   type LinkedMeet,
 } from "@/lib/schedule";
@@ -43,7 +43,7 @@ function ScheduleRow({ m, today }: { m: LinkedMeet; today: string }) {
       <span className="min-w-0 flex-1">
         <span className={over ? "text-fg-muted" : "font-medium text-fg"}>{m.name}</span>
         <span className="block text-xs text-fg-subtle">
-          {[placeLabel(m), teamsLabel(m.teams), !over && m.time].filter(Boolean).join(" · ")}
+          {[placeLabel(m), teamsSportLabel(m), !over && m.time].filter(Boolean).join(" · ")}
         </span>
       </span>
       <span className="flex flex-wrap gap-x-3 gap-y-0.5 text-sm sm:justify-end">
@@ -82,7 +82,7 @@ export default function MeetsIndexPage() {
   const seasons = meetSeasons();
   const total = seasons.reduce((n, s) => n + s.meets.length, 0);
   const [latest, ...earlier] = seasons;
-  const upcoming = linkedSchedule();
+  const upcoming = fullSchedule();
   const today = todayIso();
 
   return (
@@ -122,6 +122,20 @@ export default function MeetsIndexPage() {
             >
               Stevens Athletics schedule
             </a>
+            {upcoming.some((m) => m.xc) && (
+              <>
+                {" "}(and the{" "}
+                <a
+                  href="https://stevensducks.com/sports/mens-cross-country/schedule"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-link hover:underline"
+                >
+                  cross country one
+                </a>
+                )
+              </>
+            )}
             , checked three times a week.
           </p>
         </section>

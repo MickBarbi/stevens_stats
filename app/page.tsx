@@ -1,5 +1,5 @@
 import Link from "@/components/ui/Link";
-import { allMeets, schedule, sortedPosts } from "@/lib/data";
+import { allMeets, fullSchedule, sortedPosts } from "@/lib/data";
 import { todayIso } from "@/lib/schedule";
 import { SITE_DESCRIPTION, pageMetadata } from "@/lib/site";
 import Card from "@/components/ui/Card";
@@ -19,6 +19,8 @@ export const metadata = pageMetadata({
 export default function HomePage() {
   const posts = sortedPosts();
   const meetCount = allMeets().length;
+  // the next-meet card needs only the schedule itself, not our meet links
+  const meets = fullSchedule().map(({ results, ...m }) => (void results, m));
 
   return (
     <div className="space-y-10">
@@ -31,7 +33,7 @@ export default function HomePage() {
       {/* what's next and how the latest meets went */}
       <div className="grid gap-4 lg:grid-cols-5">
         <div className="lg:col-span-2">
-          <NextMeet meets={schedule.meets} builtOn={todayIso()} />
+          <NextMeet meets={meets} builtOn={todayIso()} />
         </div>
         <div className="lg:col-span-3">
           <WeekendRecap />
