@@ -352,7 +352,12 @@ Left for you, not blocking Phase 2:
   layout pass: the share card (/api/og/compare) is track-only, and the
   header's headline can pick a modest XC rank (#30) for a runner with no
   track top-10.
-- [ ] **XC-3.9** **Search** index: XC meets and courses.
+- [x] **XC-3.9** **Search** (Dec 21): XC meets ("Nov 1, 2025 · Cross
+  country · <course>"), findable by venue ("holmdel", not its town) and a
+  championship's short name ("mac xc 2025"); the XC-only runners, and any
+  athlete with no track results, known by their most-raced distance ("5K
+  XC"); a "Cross country records" page. /search-index.json 41.6 -> 45 KB
+  gzipped. No course pages: a course finds the meets run on it.
 - [ ] **XC-3.10** `/xc` landing page (D2), if chosen.
 
 ## Later (owner, to come back to)

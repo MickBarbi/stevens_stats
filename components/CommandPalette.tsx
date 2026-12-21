@@ -26,7 +26,7 @@ import { genderSlug, recordsHref, RECORDS_DEFAULT } from "@/lib/recordsPath";
 
 // /search-index.json — built at build time by lib/publicData.ts.
 type AthleteRow = { id: number; name: string; sub: string; alt?: string; alum?: 1 };
-type MeetRow = { slug: string; name: string; sub: string };
+type MeetRow = { slug: string; name: string; sub: string; w?: string }; // w: extra words (an XC course)
 type PostRow = { id: number; name: string; sub: string };
 type ClipRow = { id: string; name: string; sub: string; w: string };
 type IndexPayload = {
@@ -54,6 +54,11 @@ const PAGES: { name: string; sub: string; href: string }[] = [
   { name: "Progression", sub: "Team best by year, event by event", href: "/events/progression" },
   { name: "Meets", sub: "Every meet, newest first", href: "/meet" },
   { name: "Top 10", sub: "All-time top-ten board, indoor & outdoor", href: RECORDS_DEFAULT },
+  {
+    name: "Cross country records",
+    sub: "All-time lists by distance, and course records",
+    href: recordsHref("xc", "men"),
+  },
   {
     name: "CPR club records",
     sub: "Castle Point Racing, the alumni club",
@@ -160,7 +165,7 @@ async function loadIndex() {
       href: `/meet/${r.slug}`,
       // move a leading "2025 " year to the end so "tcnj" still matches the
       // first real word of "2025 TCNJ Invite" — the year stays searchable too
-      _words: words(r.name.replace(/^(\d{4})\s+(.+)$/, "$2 $1")),
+      _words: words(r.name.replace(/^(\d{4})\s+(.+)$/, "$2 $1"), r.w ?? ""),
     })),
     posts: data.posts.map((r) => ({
       kind: "post",

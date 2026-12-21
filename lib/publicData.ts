@@ -28,10 +28,11 @@ import {
   topTen,
   type Performance,
   xcAllTime,
+  xcMeets,
   xcOnlyAthletes,
   xcResultsForAthlete,
 } from "./data";
-import { hasXcList, xcEventId } from "./xc";
+import { hasXcList, xcDistanceName, xcEventId } from "./xc";
 import { alumniLabel, isFormerAthlete } from "./athlete";
 import { clippings, isHighlight } from "./archives";
 import { formatMark, listMarkValue, markKind } from "./format";
@@ -80,13 +81,21 @@ export const buildSearchIndex = () => {
   const byName = (a: { last_name: string; first_name: string }, b: typeof a) =>
     a.last_name.localeCompare(b.last_name) || a.first_name.localeCompare(b.first_name);
 
-  const athleteRows = [...athletes]
+  // cross country: an XC-only runner is known by their most-raced distance
+  const xcTop = (id: number): string | null => {
+    const n = new Map<string, number>();
+    for (const r of xcResultsForAthlete(id)) n.set(r.distance, (n.get(r.distance) ?? 0) + 1);
+    const top = [...n].sort((a, b) => b[1] - a[1])[0];
+    return top ? `${xcDistanceName(top[0])} XC` : null;
+  };
+
+  const athleteRows = [...athletes, ...xcOnlyAthletes()]
     .sort(
       (a, b) => Number(isFormerAthlete(a)) - Number(isFormerAthlete(b)) || byName(a, b)
     )
     .map((a) => {
       const former = isFormerAthlete(a);
-      const ev = topEvent(a.athlete_id);
+      const ev = topEvent(a.athlete_id) ?? xcTop(a.athlete_id);
       // main event; alumni also get their class year; a status word for the
       // few with no results
       const sub = ev
@@ -109,11 +118,33 @@ export const buildSearchIndex = () => {
 
   // Distinct athletes per meet, counted over every result (allMeets() keeps
   // one row per athlete per event, which has the same athletes).
-  const meetRows = allMeets().map((m) => ({
+  const trackMeetRows = allMeets().map((m) => ({
+    date: m.date,
     slug: m.slug,
     name: m.name,
     sub: `${shortDate(m.date)} · ${m.athlete_count} ${m.athlete_count === 1 ? "athlete" : "athletes"}`,
   }));
+  // cross country meets, findable by course too ("holmdel", "van cortlandt")
+  const xcMeetRows = xcMeets().map((m) => {
+    const runners = new Set(
+      m.races.flatMap((r) => r.runners.filter((u) => u.time != null).map((u) => u.tfrrs_id ?? u.name))
+    ).size;
+    const row: { date: string; slug: string; name: string; sub: string; w?: string } = {
+      date: m.date,
+      slug: m.slug,
+      name: m.name,
+      sub: `${shortDate(m.date)} · Cross country · ${m.course ?? `${runners} ${runners === 1 ? "runner" : "runners"}`}`,
+    };
+    // the venue (not its town: "gallo" shouldn't find Galloway, NJ meets),
+    // and a championship's short name ("MAC XC" for the Middle Atlantic
+    // Conference one)
+    row.w = ["xc", "cross country", m.course?.split(",")[0] ?? "", m.championship?.label ?? ""].join(" ").trim();
+    return row;
+  });
+  // newest first, as before (a stable sort keeps each list's own order on a date)
+  const meetRows = [...trackMeetRows, ...xcMeetRows]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map(({ date, ...r }) => (void date, r));
 
   const postRows = sortedPosts().map((p) => ({
     id: p.post_id,
