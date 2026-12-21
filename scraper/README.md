@@ -21,6 +21,7 @@ load.py     the two files above  ────► data/athletes.csv  data/events.
                                        data/performances.csv  + ../data/*.json
                                        (cross country -> ../data/xc_results.json)
 xc_meets.py XC meet pages ──────────► ../data/xc_meets.json      (team scores, cached)
+weather.py  Open-Meteo archive ─────► ../data/weather.json       (race-day weather, cached)
             (--push) ───────────────► SQL Server (the site's database)
 ```
 
@@ -438,6 +439,35 @@ as "ENR"); `xc_meets.py` applies it every run, keeping TFRRS's as
 Before 2012 there are no XC rosters. `--add-runners` appends Stevens runners
 found on meet pages to `roster_raw.csv`; then `history.py --missing`,
 `load.py`, and `xc_meets.py --add-runners` again, until it adds no one.
+
+## Weather
+
+`weather.py` keeps the race-day weather for every XC meet and every outdoor
+track meet in `../data/weather.json`, from Open-Meteo's historical archive
+(archive-api.open-meteo.com: free, no key, hourly back to 1940 from the ERA5
+reanalysis). The meet pages show it as one line under the header.
+
+```bash
+python weather.py                    # what's missing (new venues, then days)
+python weather.py --max-minutes 8    # stop after 8 minutes (the weekly run)
+python weather.py --meet 26485       # forget a meet and fetch it again
+```
+
+- **Where:** an XC meet's course (`xc_courses.csv`); a track meet's venue is
+  read once from its TFRRS header. `venue_coords.csv` maps each venue text to
+  coordinates (town or campus is close enough: the model's grid is several
+  miles across). A venue missing from it is listed at the end of the run;
+  add it and the next run fetches its meets. Fixed a venue's coordinates?
+  `--meet` its meets to refetch them.
+- **When:** the scheduled start (this season's stevensducks.com schedule,
+  stored with the day so it survives the season roll-over) for 3 hours (XC)
+  or 6 (track); otherwise a typical race window, XC 10 AM-1 PM, track
+  11 AM-5 PM. The page says which.
+- **Cached:** each race day is fetched once, when it's 6+ days old (the
+  archive lags ~5 days), so a meet's weather shows up on the second weekly
+  run after it. A run that hits Open-Meteo's free request limit, or its time
+  budget, keeps what it has and the next run continues. The weekly run
+  never fails on it.
 
 ## If TFRRS changes its HTML
 

@@ -366,12 +366,13 @@ Left for you, not blocking Phase 2:
 
 - Awards overlap: a group chip's count repeats the honors row above it
   ("8 School records" under "8 School Records"). Left as is for now.
-- Weather for each race (owner's friend): Open-Meteo's historical API
-  (archive-api.open-meteo.com, no key, hourly back to 1940, ERA5
-  reanalysis) by venue coordinates and race time, fetched once per meet by
-  the scraper into data/, shown on XC and outdoor meet pages. Needs a
-  lat/lon per venue (a hand file or geocoding) and the host allowed.
-  Not started.
+- Weather for each race (owner's friend): DONE (Dec 21), ahead of the
+  review. scraper/weather.py + venue_coords.csv -> data/weather.json, one
+  line under the header of XC and outdoor track meet pages (owner's picks:
+  both sports; the scheduled start where known, else a typical race window;
+  a one-line summary). Backfilled by a temporary branch workflow
+  (weather-backfill.yml, delete before the launch); the weekly refresh adds
+  new days. Venue coordinates drafted at town level, for the owner to skim.
 
 ## Phase 4: Performance budget
 
