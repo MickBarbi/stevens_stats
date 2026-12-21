@@ -2,6 +2,8 @@
 
     python scraper/dedupe_scan.py                 # print the clusters
     python scraper/dedupe_scan.py --write         # (re)generate athlete_aliases.csv
+    python scraper/dedupe_scan.py --xc            # track/XC pairs to review
+    python scraper/dedupe_scan.py --xc --write    # append them, commented out
 
 TFRRS splits a career across ids at re-registration (and did a mass split around
 2012), so one person shows up as id-A (2009-2012) + id-B (2012-2013), same
@@ -12,6 +14,14 @@ gap or heavy overlap -- those might be two different people, review by hand.
 load.py reads athlete_aliases.csv and folds every alias id into its canonical
 (performances remapped before flags/ids, alias gets no athletes.json entry,
 manual fields inherited). Re-run this after a roster backfill.
+
+--xc: TFRRS also gave some runners a separate cross country id (batches in
+2018 and 2022: Mick Barbi's track id has no XC, his XC id has no track). Those
+show up as an `xc_only` athlete with the same name as a track athlete. This
+mode lists only clusters with an XC-only member, track id as canonical, and
+--write APPENDS them to athlete_aliases.csv commented out under a REVIEW
+heading -- nothing is folded until you uncomment a line. Pairs already in the
+file (commented or not) aren't added again. It never rewrites the rest.
 """
 
 from __future__ import annotations
@@ -36,8 +46,10 @@ def _year(d: str) -> int:
 def clusters():
     A = json.loads((ROOT / "data" / "athletes.json").read_text("utf-8"))
     P = json.loads((ROOT / "data" / "performances.json").read_text("utf-8"))
+    xc_path = ROOT / "data" / "xc_results.json"
+    X = json.loads(xc_path.read_text("utf-8")) if xc_path.exists() else []
     marks: dict[int, list] = collections.defaultdict(list)
-    for p in P:
+    for p in [*P, *X]:
         marks[p["athlete_id"]].append(p["date"])
 
     by_last: dict[str, list] = collections.defaultdict(list)
@@ -90,10 +102,45 @@ def review_reason(members, marks) -> str:
     return ""
 
 
+def xc_pairs(write: bool) -> int:
+    """Clusters with an XC-only member: print them, and append them commented out."""
+    cs, marks = clusters()
+    have = ALIASES_CSV.read_text("utf-8") if ALIASES_CSV.exists() else ""
+    listed = {ln.lstrip("# ").split(",")[0] for ln in have.splitlines() if "," in ln}
+    lines = []
+    for c in cs:
+        if not any(a.get("xc_only") for a in c):
+            continue
+        # canonical: a track athlete (most marks among them), else the first
+        track = [a for a in c if not a.get("xc_only")]
+        canon = (track or c)[0]
+        name = f"{canon['first_name']} {canon['last_name']}"
+        print(f"--- {name}")
+        for a in c:
+            ds = marks[a["athlete_id"]]
+            span = f"{min(ds)[:4]}-{max(ds)[:4]}" if ds else "no marks"
+            kind = "XC-only" if a.get("xc_only") else "track  "
+            print(f"    {kind} id={a['athlete_id']:>9}  {a['first_name']} {a['last_name']:<20}"
+                  f" results={len(ds):>3}  {span}")
+        new = [a for a in c if a is not canon and str(a["athlete_id"]) not in listed]
+        for a in new:
+            lines.append(f"# {a['athlete_id']},{canon['athlete_id']},{name} (XC id; REVIEW)")
+    print(f"\n{len(lines)} new track/XC pair(s)")
+    if write and lines:
+        block = ["", "# --- track/XC pairs (dedupe_scan.py --xc) -- REVIEW: uncomment the ones",
+                 "# --- that are one person; the XC id folds into the track id", *lines]
+        ALIASES_CSV.write_text(have.rstrip() + "\n" + "\n".join(block) + "\n", "utf-8")
+        print(f"appended to {ALIASES_CSV}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--write", action="store_true", help=f"write {ALIASES_CSV.name}")
+    ap.add_argument("--xc", action="store_true", help="track/XC id pairs only (appends)")
     args = ap.parse_args(argv)
+    if args.xc:
+        return xc_pairs(args.write)
 
     cs, marks = clusters()
     cs.sort(key=lambda c: (review_reason(c, marks) == "", -len(c), c[0]["last_name"]))
