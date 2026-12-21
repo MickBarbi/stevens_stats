@@ -400,7 +400,7 @@
   "meet": "University of Delaware Cross Country Invitational #1",
   "date": "2009-09-19",
   "venue": null,
-  "course": null,
+  "course": "University of Delaware, Newark, DE",
   "races": [
    {
     "title": "Men 8k Run CC",
@@ -806,7 +806,7 @@
   "meet": "Delaware Invitational Cross Country Meet",
   "date": "2010-09-18",
   "venue": null,
-  "course": null,
+  "course": "University of Delaware, Newark, DE",
   "races": [
    {
     "title": "Men's 8k",
@@ -1474,7 +1474,7 @@
   "meet": "Rochester Yellowjacket Cross Country Invitational",
   "date": "2012-09-15",
   "venue": null,
-  "course": null,
+  "course": "University of Rochester, Rochester, NY",
   "races": [
    {
     "title": "MEN",
@@ -2676,7 +2676,7 @@
   "meet": "2012 Saratoga Invitational",
   "date": "2012-10-06",
   "venue": null,
-  "course": null,
+  "course": "Saratoga Spa State Park, Saratoga Springs, NY",
   "races": [
    {
     "title": "Women's 3.04 Mile Run",
@@ -3723,7 +3723,7 @@
   "meet": "2nd Annual Roadrunner XC Invitational",
   "date": "2013-09-14",
   "venue": null,
-  "course": null,
+  "course": "Ramapo College, Mahwah, NJ",
   "races": [
    {
     "title": "men",
@@ -4171,7 +4171,7 @@
   "meet": "Vassar Ron Stonitsch Invitational",
   "date": "2013-09-07",
   "venue": null,
-  "course": null,
+  "course": "Vassar Farm, Poughkeepsie, NY",
   "races": [
    {
     "title": "Men's 6k",
@@ -5755,7 +5755,7 @@
   "meet": "Conn College Cross Country Invitational",
   "date": "2013-10-19",
   "venue": null,
-  "course": null,
+  "course": "Harkness Memorial State Park, Waterford, CT",
   "races": [
    {
     "title": "Men's 8k",
@@ -6371,7 +6371,7 @@
   "meet": "Lehigh's Paul Short Run",
   "date": "2013-10-05",
   "venue": null,
-  "course": null,
+  "course": "Goodman Campus (Lehigh), Bethlehem, PA",
   "races": [
    {
     "title": "Mens Open 8000 METER RUN",
@@ -8922,7 +8922,7 @@
   "meet": "NJAIAW Champs/Osprey Open XC",
   "date": "2014-09-20",
   "venue": null,
-  "course": null,
+  "course": "Stockton University, Galloway, NJ",
   "races": [
    {
     "title": "Women's 6k",
@@ -10318,7 +10318,7 @@
   "meet": "2014 Conn College XC Invite",
   "date": "2014-10-18",
   "venue": null,
-  "course": null,
+  "course": "Harkness Memorial State Park, Waterford, CT",
   "races": [
    {
     "title": "Women's 6k",
@@ -10850,7 +10850,7 @@
   "meet": "Ron Stonitsch Invitational",
   "date": "2014-09-06",
   "venue": null,
-  "course": null,
+  "course": "Vassar Farm, Poughkeepsie, NY",
   "races": [
    {
     "title": "Men's 6k",
@@ -11313,7 +11313,7 @@
   "meet": "Saratoga Invitational",
   "date": "2014-09-13",
   "venue": null,
-  "course": null,
+  "course": "Saratoga Spa State Park, Saratoga Springs, NY",
   "races": [
    {
     "title": "Women's 5k",
@@ -12521,7 +12521,7 @@
   "meet": "Lehigh Paul Short Run",
   "date": "2014-10-04",
   "venue": null,
-  "course": null,
+  "course": "Goodman Campus (Lehigh), Bethlehem, PA",
   "races": [
    {
     "title": "Women's Brown Race Division 1 Scoring",
@@ -13390,7 +13390,7 @@
   "meet": "Haverford Invitational",
   "date": "2014-10-24",
   "venue": null,
-  "course": null,
+  "course": "Haverford College, Haverford, PA",
   "races": [
    {
     "title": "Women's 3 Mile Run",
@@ -14338,7 +14338,7 @@
   "meet": "Rowan Interregional Border Battle",
   "date": "2015-10-17",
   "venue": "Rowan College @ Gloucester County Sicklerville, NJ 08080",
-  "course": null,
+  "course": "Rowan College at Gloucester County, Sewell, NJ",
   "races": [
    {
     "title": "Women 6k Run CC DIII",
@@ -15025,7 +15025,7 @@
   "meet": "Empire 8 Championships",
   "date": "2015-10-31",
   "venue": "Houghton College Houghton, NY 14744",
-  "course": null,
+  "course": "Field of Dreams, Houghton, NY",
   "races": [
    {
     "title": "Mens Race 8000 Meters",
@@ -15452,7 +15452,7 @@
   "meet": "ECAC Division III Championship",
   "date": "2015-11-07",
   "venue": "Mt. Greylock HS, Williamstown, Ma 1781 Cold Spring Road Williamstown, MA 01267",
-  "course": null,
+  "course": "Mount Greylock High School, Williamstown, MA",
   "races": [
    {
     "title": "Women 6k Run CC",
@@ -16143,7 +16143,7 @@
   "meet": "Saratoga Invitational",
   "date": "2015-09-12",
   "venue": "Saratoga State Park Saratoga, NY 12866",
-  "course": null,
+  "course": "Saratoga Spa State Park, Saratoga Springs, NY",
   "races": [
    {
     "title": "Mens Race 6000 Meters",
@@ -16705,7 +16705,7 @@
   "meet": "Geneseo Mike Woods Invitational",
   "date": "2015-10-03",
   "venue": "Letchworth State Park Mt. Morris, NY 14454",
-  "course": null,
+  "course": "Letchworth State Park, Mount Morris, NY",
   "races": [
    {
     "title": "Mens Race 8000 Meters",
@@ -17417,7 +17417,7 @@
   "meet": "SUNY New Paltz Season Open",
   "date": "2015-09-01",
   "venue": "SUNY New Paltz New Paltz, NY 12345",
-  "course": null,
+  "course": "SUNY New Paltz, New Paltz, NY",
   "races": [
    {
     "title": "Men's 3200 Meters",
@@ -17601,7 +17601,7 @@
   "meet": "Vassar Ron Stonitsch",
   "date": "2015-09-05",
   "venue": "Vassar Farms Poughkeepsie, NY 10604",
-  "course": null,
+  "course": "Vassar Farm, Poughkeepsie, NY",
   "races": [
    {
     "title": "Men's 6000 Meters",
@@ -18019,7 +18019,7 @@
   "meet": "Williams College Purple Valley Classic",
   "date": "2015-09-26",
   "venue": "Mt. Greylock High School WILLIAMSTOWN, MA",
-  "course": null,
+  "course": "Mount Greylock High School, Williamstown, MA",
   "races": [
    {
     "title": "Mens 8K",
@@ -18837,7 +18837,7 @@
   "meet": "NCAA Division III Atlantic Region Cross Country Championships",
   "date": "2015-11-14",
   "venue": "Letchworth State Park Mt. Morris, NY 14454",
-  "course": null,
+  "course": "Letchworth State Park, Mount Morris, NY",
   "races": [
    {
     "title": "Mens Race 8000 Meters",
@@ -19489,7 +19489,7 @@
   "meet": "NCAA Division III Cross Country Championships",
   "date": "2015-11-21",
   "venue": "Lake Breeze Golf Club Winneconne, WI 12345",
-  "course": null,
+  "course": "Lake Breeze Golf Club, Winneconne, WI",
   "races": [
    {
     "title": "Men's Division III 8K",
@@ -19921,7 +19921,7 @@
   "meet": "Louisville Classic",
   "date": "2016-10-01",
   "venue": "E.P. Tom Sawyer State Park Louisville, KY 40241",
-  "course": null,
+  "course": "E.P. \"Tom\" Sawyer State Park, Louisville, KY",
   "races": [
    {
     "title": "Women 6k Run CC SILVER",
@@ -20615,7 +20615,7 @@
   "meet": "ECAC DIII Cross Country Championships",
   "date": "2016-11-05",
   "venue": "Hudson Valley Sports Dome , NY",
-  "course": null,
+  "course": "Hudson Valley Sports Dome, Milton, NY",
   "races": [
    {
     "title": "Women's 6000 Meters",
@@ -21063,7 +21063,7 @@
   "meet": "Vassar Ron Stonitsch Invitational 2016",
   "date": "2016-09-10",
   "venue": "Vassar Farms Poughkeepsie, NY 12604",
-  "course": null,
+  "course": "Vassar Farm, Poughkeepsie, NY",
   "races": [
    {
     "title": "Women's 5000 Meters",
@@ -21538,7 +21538,7 @@
   "meet": "Rowan University Border Battle",
   "date": "2016-10-15",
   "venue": "Rowan Glassboro, NJ 08028",
-  "course": null,
+  "course": "Rowan University, Glassboro, NJ",
   "races": [
    {
     "title": "Women's Open Race - 6000 Meters",
@@ -22649,7 +22649,7 @@
   "meet": "Vassar - New Paltz - Steven Inst. Triangular",
   "date": "2016-09-01",
   "venue": "Vassar College Vassar Farms Poughkeepsie, NY 12604",
-  "course": null,
+  "course": "Vassar Farm, Poughkeepsie, NY",
   "races": [
    {
     "title": "Men's 4000 Meters",
@@ -22872,7 +22872,7 @@
   "meet": "Oneonta Airfield Invitational",
   "date": "2016-09-17",
   "venue": "Fortin Park Oneonta, NY 13820",
-  "course": null,
+  "course": "Fortin Park, Oneonta, NY",
   "races": [
    {
     "title": "Mens Race 6000 Meters",
@@ -23230,7 +23230,7 @@
   "meet": "2016 Empire 8 Cross Country Championships",
   "date": "2016-10-29",
   "venue": "Fortin Park Oneonta, NY",
-  "course": null,
+  "course": "Fortin Park, Oneonta, NY",
   "races": [
    {
     "title": "Mens Race 8000 Meters",
@@ -23624,7 +23624,7 @@
   "meet": "NCAA Division III Atlantic Region Cross Country Championships",
   "date": "2016-11-12",
   "venue": "Rowan Glassboro,NJ Glassboro , NJ 08028",
-  "course": null,
+  "course": "Rowan University, Glassboro, NJ",
   "races": [
    {
     "title": "Mens Race - 8000 Meters",
@@ -24330,7 +24330,7 @@
   "meet": "NCAA Division III Cross Country Championships",
   "date": "2016-11-19",
   "venue": "EP \"Tom\" Sawyer State Park 3000 Freys Hill Rd Louisville, KY 40241",
-  "course": null,
+  "course": "E.P. \"Tom\" Sawyer State Park, Louisville, KY",
   "races": [
    {
     "title": "Women's 6000 Meters",
@@ -24618,7 +24618,7 @@
   "meet": "Bill Fritz Invitational",
   "date": "2017-09-16",
   "venue": "Rowan University Glassboro, NJ 08028",
-  "course": null,
+  "course": "Rowan University, Glassboro, NJ",
   "races": [
    {
     "title": "Men 8k Run CC",
@@ -25090,7 +25090,7 @@
   "meet": "Highlander Invitational: NCAA Atlantic Regional Preview",
   "date": "2017-10-07",
   "venue": "Field of Dreams XC Course Houghton, NY 14744",
-  "course": null,
+  "course": "Field of Dreams, Houghton, NY",
   "races": [
    {
     "title": "Men's Race 8000 Meters",
@@ -25574,7 +25574,7 @@
   "meet": "Vassar College XC Opener",
   "date": "2017-09-01",
   "venue": "Vassar College Vassar Farms Poughkeepsie, NY 12604",
-  "course": null,
+  "course": "Vassar Farm, Poughkeepsie, NY",
   "races": [
    {
     "title": "Men's 4000 Meters",
@@ -25797,7 +25797,7 @@
   "meet": "Ron Stonitsch Vassar Invitational",
   "date": "2017-09-09",
   "venue": "Vassar College Poughkeepsie, NY 12404",
-  "course": null,
+  "course": "Vassar Farm, Poughkeepsie, NY",
   "races": [
    {
     "title": "Men's 6000 Meters",
@@ -26197,7 +26197,7 @@
   "meet": "Empire 8 Cross Country Championships",
   "date": "2017-10-28",
   "venue": "Parkview Fairways Victor , NY",
-  "course": null,
+  "course": "Parkview Fairways, Victor, NY",
   "races": [
    {
     "title": "Men's Race - 8000 Meters",
@@ -26576,7 +26576,7 @@
   "meet": "2017 Saratoga Invitational",
   "date": "2017-09-30",
   "venue": "Saratoga State Park Saratoga, NY 12866",
-  "course": null,
+  "course": "Saratoga Spa State Park, Saratoga Springs, NY",
   "races": [
    {
     "title": "Mens Race 8000 Meters",
@@ -27078,7 +27078,7 @@
   "meet": "NCAA Division III Atlantic Region Cross Country Championships",
   "date": "2017-11-11",
   "venue": "Field Of Dreams XC Course Houghton , NY 14744",
-  "course": null,
+  "course": "Field of Dreams, Houghton, NY",
   "races": [
    {
     "title": "Men's Race - 8000 Meters",
@@ -27760,7 +27760,7 @@
   "meet": "Bill Fritz Invitational",
   "date": "2018-09-15",
   "venue": "Rowan University Glassboro, NJ 08028",
-  "course": null,
+  "course": "Rowan University, Glassboro, NJ",
   "races": [
    {
     "title": "Men 8k Run CC",
@@ -28232,7 +28232,7 @@
   "meet": "NJAIAW/Osprey Open",
   "date": "2018-09-22",
   "venue": "Stockton University Pomona, NJ 08205",
-  "course": null,
+  "course": "Stockton University, Galloway, NJ",
   "races": [
    {
     "title": "Women 6k Run CC",
@@ -28779,7 +28779,7 @@
   "meet": "Vassar Ron Stonitsch Invitational 2018",
   "date": "2018-09-08",
   "venue": "Vassar Farm Poughkeepsie, NY 12404",
-  "course": null,
+  "course": "Vassar Farm, Poughkeepsie, NY",
   "races": [
    {
     "title": "Men's 6000 Meters",
@@ -29104,7 +29104,7 @@
   "meet": "Connecticut College Cross Country Invitational",
   "date": "2018-10-13",
   "venue": "Harkness Memorial State Park Waterford, CT 6385",
-  "course": null,
+  "course": "Harkness Memorial State Park, Waterford, CT",
   "races": [
    {
     "title": "Men 8k",
@@ -29681,7 +29681,7 @@
   "meet": "Vassar College Season Opener",
   "date": "2018-08-31",
   "venue": "Vassar Farm 51 Vassar Farm Ln Poughkeepsie, NY 12604",
-  "course": null,
+  "course": "Vassar Farm, Poughkeepsie, NY",
   "races": [
    {
     "title": "Women 3k Run CC",
@@ -29991,7 +29991,7 @@
   "meet": "2018 Saratoga Invitational",
   "date": "2018-09-29",
   "venue": "Saratoga State Park Saratoga, NY 12866",
-  "course": null,
+  "course": "Saratoga Spa State Park, Saratoga Springs, NY",
   "races": [
    {
     "title": "Mens Race 8000 Meters",
@@ -30448,7 +30448,7 @@
   "meet": "NCAA Division III Atlantic Region Cross Country Championships",
   "date": "2018-11-10",
   "venue": "DREAM Park Logan Twp, NJ 08085",
-  "course": null,
+  "course": "DREAM Park, Logan Township, NJ",
   "races": [
    {
     "title": "Women's 6k",
@@ -31208,7 +31208,7 @@
   "meet": "2018 Empire 8 XC Championships",
   "date": "2018-10-27",
   "venue": "Alfred University 1 Saxon Drive Alfred, NY 14802",
-  "course": null,
+  "course": "Alfred University, Alfred, NY",
   "races": [
    {
     "title": "Women 6k Run CC",
@@ -31566,7 +31566,7 @@
   "meet": "2019 Middle Atlantic Conference Cross Country Championships",
   "date": "2019-11-02",
   "venue": "Hood College at Utica District Park Frederick, MD 21701",
-  "course": null,
+  "course": "Utica District Park, Frederick, MD",
   "races": [
    {
     "title": "Men 8k Championships",
@@ -31993,7 +31993,7 @@
   "meet": "Ramapo College XC Season Opener 2019",
   "date": "2019-08-30",
   "venue": "Ramapo College Mahwah, NJ 07430",
-  "course": null,
+  "course": "Ramapo College, Mahwah, NJ",
   "races": [
    {
     "title": "Women's 5000 Meters",
@@ -32393,7 +32393,7 @@
   "meet": "NJAIAW/Osprey Open",
   "date": "2019-09-21",
   "venue": "Stockton University Pomona, NJ 08205",
-  "course": null,
+  "course": "Stockton University, Galloway, NJ",
   "races": [
    {
     "title": "Women 6k Run CC",
@@ -32940,7 +32940,7 @@
   "meet": "Vassar Ron Stonitsch XC Invitational 2019",
   "date": "2019-09-07",
   "venue": "Vassar Farm Poughkeepsie, NY 12404",
-  "course": null,
+  "course": "Vassar Farm, Poughkeepsie, NY",
   "races": [
    {
     "title": "Men's 6K",
@@ -33319,7 +33319,7 @@
   "meet": "Lehigh Paul Short Run (College)",
   "date": "2019-10-05",
   "venue": "Lehigh Bethlehem, PA 18015",
-  "course": null,
+  "course": "Goodman Campus (Lehigh), Bethlehem, PA",
   "races": [
    {
     "title": "Open Women's 6k",
@@ -33599,7 +33599,7 @@
   "meet": "Suffolk University Cross Country Invitational",
   "date": "2019-10-19",
   "venue": "Franklin Park Boston, MA",
-  "course": null,
+  "course": "Franklin Park, Boston, MA",
   "races": [
    {
     "title": "Men's 8000 Meters",
@@ -34161,7 +34161,7 @@
   "meet": "NCAA Division III Atlantic Region Cross Country Championships",
   "date": "2019-11-16",
   "venue": "St. Lawrence University Canton, NY 13617",
-  "course": null,
+  "course": "St. Lawrence University, Canton, NY",
   "races": [
    {
     "title": "Men's Race - 8000 Meters",
@@ -34825,7 +34825,7 @@
   "meet": "LVC Dutchmen XC Invite",
   "date": "2021-09-11",
   "venue": "Union Canal Tunnel Park Lebanon, PA 17042",
-  "course": null,
+  "course": "Union Canal Tunnel Park, Lebanon, PA",
   "races": [
    {
     "title": "College Women",
@@ -35279,7 +35279,7 @@
   "meet": "Rowan Inter-Regional Border Battle",
   "date": "2021-10-16",
   "venue": "Dream Park Logan Township, NJ 08085",
-  "course": null,
+  "course": "DREAM Park, Logan Township, NJ",
   "races": [
    {
     "title": "Men 8k Championship",
@@ -35922,7 +35922,7 @@
   "meet": "Lehigh Paul Short Run (college)",
   "date": "2021-10-01",
   "venue": "Lehigh Goodman Campus XC Course Bethlehem, PA 18015",
-  "course": null,
+  "course": "Goodman Campus (Lehigh), Bethlehem, PA",
   "races": [
    {
     "title": "Open Men's 8k",
@@ -36571,7 +36571,7 @@
   "meet": "2021 Middle Atlantic Conference Cross Country Championships",
   "date": "2021-10-30",
   "venue": "DeSales Center Valley, PA 18034",
-  "course": null,
+  "course": "DeSales University, Center Valley, PA",
   "races": [
    {
     "title": "Women 6k",
@@ -36983,7 +36983,7 @@
   "meet": "DeSales Cross Country Invitational",
   "date": "2021-10-09",
   "venue": "DeSales Center Valley, PA 18034",
-  "course": null,
+  "course": "DeSales University, Center Valley, PA",
   "races": [
    {
     "title": "Women's 6000 Meters",
@@ -37455,7 +37455,7 @@
   "meet": "NCAA Division III Metro Region Cross Country Championships",
   "date": "2021-11-13",
   "venue": "Dream Park Glassboro, NJ 08028",
-  "course": null,
+  "course": "DREAM Park, Logan Township, NJ",
   "races": [
    {
     "title": "6k Women",
@@ -37909,7 +37909,7 @@
   "meet": "LVC Dutchmen XC Invite",
   "date": "2022-09-10",
   "venue": "Union Canal Tunnel Park Lebanon, PA 17042",
-  "course": null,
+  "course": "Union Canal Tunnel Park, Lebanon, PA",
   "races": [
    {
     "title": "College Women",
@@ -38468,7 +38468,7 @@
   "meet": "DeSales Cross Country Invitational",
   "date": "2022-10-08",
   "venue": "DeSales University Center Valley, PA 18034",
-  "course": null,
+  "course": "DeSales University, Center Valley, PA",
   "races": [
    {
     "title": "Men 8k Run CC",
@@ -38904,7 +38904,7 @@
   "meet": "Connecticut College Invitational",
   "date": "2022-10-15",
   "venue": "Harkness Memorial State Park 275 Great Neck Road Waterford, CT 06385",
-  "course": null,
+  "course": "Harkness Memorial State Park, Waterford, CT",
   "races": [
    {
     "title": "Men 8k Run CC Blue",
@@ -39219,7 +39219,7 @@
   "meet": "Vassar Season Starter",
   "date": "2022-09-01",
   "venue": "Vassar Farm Poughkeepsie, NY 12404",
-  "course": null,
+  "course": "Vassar Farm, Poughkeepsie, NY",
   "races": [
    {
     "title": "Women's 3K",
@@ -39502,7 +39502,7 @@
   "meet": "Purple Valley XC Classic",
   "date": "2022-10-01",
   "venue": "MT GREYLOCK HS WILLIAMSTOWN, MA",
-  "course": null,
+  "course": "Mount Greylock High School, Williamstown, MA",
   "races": [
    {
     "title": "Womens 6K",
@@ -39863,7 +39863,7 @@
   "meet": "2022 Middle Atlantic Conference Cross Country Championships",
   "date": "2022-10-29",
   "venue": "LV annville, PA 17003",
-  "course": null,
+  "course": "Union Canal Tunnel Park, Lebanon, PA",
   "races": [
    {
     "title": "Women's 6000 Meters",
@@ -40302,7 +40302,7 @@
   "meet": "NCAA Division III Metro Region Cross Country Championships",
   "date": "2022-11-12",
   "venue": "DeSales University Center Valley, PA 18034",
-  "course": null,
+  "course": "DeSales University, Center Valley, PA",
   "races": [
    {
     "title": "Women's 6000 meters",
@@ -40771,7 +40771,7 @@
   "meet": "Misericordia University Cougar Classic",
   "date": "2023-09-16",
   "venue": "Letterkenny Field 17 East 42nd Street Dallas, PA 18612",
-  "course": null,
+  "course": "Letterkenny Field, Dallas, PA",
   "races": [
    {
     "title": "Women 6k",
@@ -41147,7 +41147,7 @@
   "meet": "NCAA DIII Pre-Nationals",
   "date": "2023-10-07",
   "venue": "Big Spring HS Newville, PA 17013",
-  "course": null,
+  "course": "Big Spring High School, Newville, PA",
   "races": [
    {
     "title": "Men's 8K",
@@ -41847,7 +41847,7 @@
   "meet": "Rowan Interregional Border Battle",
   "date": "2023-10-14",
   "venue": "Dream Park Glassboro, NJ 08028",
-  "course": null,
+  "course": "DREAM Park, Logan Township, NJ",
   "races": [
    {
     "title": "Women 6k Champ DIII",
@@ -42475,7 +42475,7 @@
   "meet": "Vassar Season Starter Invitational",
   "date": "2023-09-01",
   "venue": "Vassar Farm & Ecological Preserve Poughkeepsie, NY 12404",
-  "course": null,
+  "course": "Vassar Farm, Poughkeepsie, NY",
   "races": [
    {
     "title": "Women's 3000 Meters",
@@ -42809,7 +42809,7 @@
   "meet": "NCAA Division III Metro Region Cross Country Championships",
   "date": "2023-11-11",
   "venue": "Dream Park Logan, NJ 08028",
-  "course": null,
+  "course": "DREAM Park, Logan Township, NJ",
   "races": [
    {
     "title": "6k Women Champ",
@@ -43302,7 +43302,7 @@
   "meet": "2023 Middle Atlantic Conference Cross Country Championships",
   "date": "2023-10-28",
   "venue": "Misericordia Dallas, PA",
-  "course": null,
+  "course": "Letterkenny Field, Dallas, PA",
   "races": [
    {
     "title": "Women's 6000 Meters",
@@ -43693,7 +43693,7 @@
   "meet": "Osprey Open",
   "date": "2024-09-14",
   "venue": "Stockton University Galloway, NJ 08033",
-  "course": null,
+  "course": "Stockton University, Galloway, NJ",
   "races": [
    {
     "title": "Men 8k Run CC Championship CHAMPIONSHIP",
@@ -44217,7 +44217,7 @@
   "meet": "Interregional Border Battle",
   "date": "2024-10-19",
   "venue": "Dream Park Glassboro, NJ 08028",
-  "course": null,
+  "course": "DREAM Park, Logan Township, NJ",
   "races": [
    {
     "title": "Men 8k Champ DIII",
@@ -44884,7 +44884,7 @@
   "meet": "Vassar Season Starter 2024",
   "date": "2024-08-30",
   "venue": "Vassar Farm & Ecological Preserve Poughkeepsie, NY 12404",
-  "course": null,
+  "course": "Vassar Farm, Poughkeepsie, NY",
   "races": [
    {
     "title": "Women's 3K",
@@ -45269,7 +45269,7 @@
   "meet": "Lehigh Paul Short Run (College)",
   "date": "2024-10-05",
   "venue": "Goodman Campus XC Course Bethlehem, PA 18015",
-  "course": null,
+  "course": "Goodman Campus (Lehigh), Bethlehem, PA",
   "races": [
    {
     "title": "Women's College White Race - 6000 Meters",
@@ -46711,7 +46711,7 @@
   "meet": "2024 Messiah XC Invitational",
   "date": "2024-09-28",
   "venue": "Messiah University Mechanicsburg, PA 17055",
-  "course": null,
+  "course": "Messiah University, Mechanicsburg, PA",
   "races": [
    {
     "title": "Women's 6000 Meters",
@@ -47126,7 +47126,7 @@
   "meet": "2024 Middle Atlantic Conference Cross Country Championships",
   "date": "2024-11-02",
   "venue": "Messiah College Grantham, PA 17027",
-  "course": null,
+  "course": "Messiah University, Mechanicsburg, PA",
   "races": [
    {
     "title": "Women's 6000 Meters",
@@ -47574,7 +47574,7 @@
   "meet": "NCAA Division III Metro Region Cross Country Championships",
   "date": "2024-11-16",
   "venue": "Stockton College Galloway, NJ 08240",
-  "course": null,
+  "course": "Stockton University, Galloway, NJ",
   "races": [
    {
     "title": "8k Men Champ",
@@ -48097,7 +48097,7 @@
   "meet": "Aggie Invite",
   "date": "2025-09-20",
   "venue": "Delaware Valley University 700 E. Butler Ave. Dolyestown, PA 18901",
-  "course": null,
+  "course": "Delaware Valley University, Doylestown, PA",
   "races": [
    {
     "title": "Men 8k Run CC",
@@ -48512,7 +48512,7 @@
   "meet": "Stevens 'Back to the Bowl' Invitational",
   "date": "2025-09-06",
   "venue": "Holmdel Park Holmdel, NJ 07733",
-  "course": null,
+  "course": "Holmdel Park, Holmdel, NJ",
   "races": [
    {
     "title": "Women 5k Run CC",
@@ -48924,7 +48924,7 @@
   "meet": "Forty-Second Annual DeSales University Cross Country Invitational",
   "date": "2025-10-11",
   "venue": "DeSales University Center Valley, PA 18034",
-  "course": null,
+  "course": "DeSales University, Center Valley, PA",
   "races": [
    {
     "title": "Men 8k Run CC",
@@ -49339,7 +49339,7 @@
   "meet": "24th Annual LHU XC Open/Invitational",
   "date": "2025-09-27",
   "venue": "Lock Haven University Thomas Fieldhouse Lock Haven, PA 17745",
-  "course": null,
+  "course": "Lock Haven University, Lock Haven, PA",
   "races": [
    {
     "title": "Men 8k Run CC Crimson",
@@ -50043,7 +50043,7 @@
   "meet": "Interregional Border Battle",
   "date": "2025-10-18",
   "venue": "Dream Park Glassboro, NJ 08028",
-  "course": null,
+  "course": "DREAM Park, Logan Township, NJ",
   "races": [
    {
     "title": "Women 6k DIII Champ",
@@ -51340,7 +51340,7 @@
   "meet": "2025 Middle Atlantic Conference Cross Country Championships",
   "date": "2025-11-01",
   "venue": "Delaware Valley Uniersity 700 E Butler Ave Doylestown, PA 18901",
-  "course": null,
+  "course": "Delaware Valley University, Doylestown, PA",
   "races": [
    {
     "title": "Women's 6000 Meters",
@@ -51770,7 +51770,7 @@
   "meet": "NCAA Division III Metro Region Cross Country Championships",
   "date": "2025-11-15",
   "venue": "Gloucester County Dream Park Logan Township, NJ 08085",
-  "course": null,
+  "course": "DREAM Park, Logan Township, NJ",
   "races": [
    {
     "title": "8k Men Champ",
@@ -52266,7 +52266,7 @@
   "meet": "2026 LVC Last Chance Run Fast Invite",
   "date": "2026-10-23",
   "venue": "Union Canal Tunnel Park Lebanon, PA",
-  "course": null,
+  "course": "Union Canal Tunnel Park, Lebanon, PA",
   "races": [
    {
     "title": "Men's 8000 Meters",
@@ -52347,7 +52347,7 @@
   "meet": "2nd Annual Stevens 'Back to the Bowl' Invitational",
   "date": "2026-09-12",
   "venue": "Stevens Tech Hoboken, NJ 07030",
-  "course": null,
+  "course": "Holmdel Park, Holmdel, NJ",
   "races": [
    {
     "title": "Men's 5000 Meters",
@@ -52840,7 +52840,7 @@
   "meet": "Interregional Border Battle",
   "date": "2026-10-17",
   "venue": "Dream Park Glassboro, NJ 08028",
-  "course": null,
+  "course": "DREAM Park, Logan Township, NJ",
   "races": [
    {
     "title": "Women 6k Champ",
@@ -53538,7 +53538,7 @@
   "meet": "Lehigh Paul Short Run (College)",
   "date": "2026-10-02",
   "venue": "Goodman Campus XC Course Bethlehem, PA 18015",
-  "course": null,
+  "course": "Goodman Campus (Lehigh), Bethlehem, PA",
   "races": [
    {
     "title": "Men's Open Race - 8000 Meters",
@@ -53692,7 +53692,7 @@
   "meet": "2026 Middle Atlantic Conference Cross Country Championships",
   "date": "2026-10-31",
   "venue": "Stevenson University 1525 Greenspring Valley Road Stevenson, MD 21153",
-  "course": null,
+  "course": "Stevenson University, Owings Mills, MD",
   "races": [
    {
     "title": "Women's 6000 Meters",
@@ -54152,7 +54152,7 @@
   "meet": "Stevenson Invitational/MAC Preview Cross Country Meet",
   "date": "2026-09-18",
   "venue": "Stevenson University 1525 Greenspring Valley Road Stevenson, MD 21727",
-  "course": null,
+  "course": "Stevenson University, Owings Mills, MD",
   "races": [
    {
     "title": "Women 6k Run CC",
@@ -54564,7 +54564,7 @@
   "meet": "NCAA Division III Metro Region Cross Country Championships",
   "date": "2026-11-14",
   "venue": "Goodman Cross Country Course Bethlehem, PA 18018",
-  "course": null,
+  "course": "Goodman Campus (Lehigh), Bethlehem, PA",
   "races": [
    {
     "title": "Men's 8K",
@@ -55036,7 +55036,7 @@
   "meet": "22nd Annual NJIT XC Invitational",
   "date": "2026-10-10",
   "venue": "Branchbrook Park , AR",
-  "course": null,
+  "course": "Branch Brook Park, Newark, NJ",
   "races": [
    {
     "title": "Open Women - 22nd Annual NJIT XC Invitational",
@@ -55734,7 +55734,7 @@
   "meet": "NCAA Division III Cross Country Championships",
   "date": "2026-11-21",
   "venue": "Carleton College Northfield, MN 55057",
-  "course": null,
+  "course": "Carleton College, Northfield, MN",
   "races": [
    {
     "title": "Women's Race - 6000 Meters",
