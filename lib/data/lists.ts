@@ -6,8 +6,8 @@ import { currentSeasonYear } from "../season";
 import { type Athlete, type EventInfo, type Performance, activeAthletes, athletes, byName, eventNameById, events, higherIsBetterById, performances } from "./core";
 import { isBanked } from "./meets";
 import { teamRank } from "./topTen";
-import { xcBestsForAthlete, xcOnlyAthletes } from "./xc";
-import { hasXcList, xcEventId } from "../xc";
+import { type XcResultRow, xcAllTime, xcBestsForAthlete, xcOnlyAthletes, xcResultsForAthlete } from "./xc";
+import { XC_LIST_DISTANCES, hasXcList, xcDistanceName, xcEventId, xcMeetUrl } from "../xc";
 
 // ---- Roster cards -----------------------------------------------------------
 // One entry per athlete, carrying just what the roster card needs: the
@@ -68,10 +68,16 @@ export const rosterEntries = (): RosterEntry[] => {
 
     // "on a high note" — a current athlete whose most recent result was a
     // lifetime PB. Not meaningful for alumni (their career already ended).
+    // Cross country counts too: the latest XC race was a PB at its distance.
     let recentBest = false;
-    if (!isFormerAthlete(athlete) && ps.length) {
-      const latest = ps.reduce((a, b) => (b.date > a.date ? b : a));
-      recentBest = latest.is_personal_best;
+    const xcRows = xcResultsForAthlete(athlete.athlete_id); // newest first
+    if (!isFormerAthlete(athlete) && (ps.length || xcRows.length)) {
+      const latest = ps.length ? ps.reduce((a, b) => (b.date > a.date ? b : a)) : null;
+      const xcLatest = xcRows[0];
+      recentBest =
+        xcLatest && (!latest || xcLatest.date > latest.date)
+          ? xcLatest.is_pb
+          : !!latest?.is_personal_best;
     }
 
     const { athlete_id, first_name, last_name, nickname, image_path, sex, year, active, status, graduation_year } = athlete;
@@ -229,6 +235,54 @@ export const eventLeaderboard = (): LeaderboardEvent[] => {
       row.rank_indoor = teamRank(row.athlete_id, group.event_id, "indoor", row.sex);
       row.rank_outdoor = teamRank(row.athlete_id, group.event_id, "outdoor", row.sex);
     }
+  }
+  return out;
+};
+
+// ---- Cross country on the events page ----------------------------------------
+// The XC list distances (XC_LIST_DISTANCES) as events with event_season "XC",
+// for the current team: in the leaderboard row's outdoor fields, the season
+// best is this competitive year's (fall 2026 counts for 2027, like the indoor
+// and outdoor seasons after it) and the all-time best the PB; rank_outdoor is
+// the all-time list place. Event ids are xcEventId's stand-ins ("8k" -> -8000).
+export const xcLeaderboard = (): LeaderboardEvent[] => {
+  const year = currentSeasonYear();
+  const out: LeaderboardEvent[] = [];
+  const distances = [...new Set([...XC_LIST_DISTANCES.m, ...XC_LIST_DISTANCES.f])];
+  for (const distance of distances) {
+    const rows: LeaderboardRow[] = [];
+    for (const a of activeAthletes()) {
+      if (!hasXcList(a.sex, distance)) continue;
+      const rs = xcResultsForAthlete(a.athlete_id).filter((r) => r.distance === distance);
+      const pb = rs.find((r) => r.is_pb);
+      if (!pb) continue;
+      const sb = rs.find((r) => r.is_sb && r.year === year);
+      const cellOf = (r: XcResultRow): BestCell => ({ mark: r.mark, date: r.date, result_link: xcMeetUrl(r.meet_id) });
+      const pbCell = cellOf(pb);
+      rows.push({
+        athlete_id: a.athlete_id,
+        first_name: a.first_name,
+        last_name: a.last_name,
+        nickname: a.nickname,
+        sex: a.sex,
+        indoor_best: null,
+        outdoor_best: pbCell,
+        indoor_season_best: null,
+        outdoor_season_best: sb ? (sb === pb ? pbCell : cellOf(sb)) : null,
+        personal_best: pbCell,
+        rank_indoor: null,
+        rank_outdoor: xcAllTime(a.sex!, distance).find((e) => e.athlete_id === a.athlete_id)?.rank ?? null,
+        indoor_split: null,
+      });
+    }
+    if (rows.length)
+      out.push({
+        event_id: xcEventId(distance),
+        event_name: xcDistanceName(distance),
+        event_season: "XC",
+        higher_is_better: false,
+        rows,
+      });
   }
   return out;
 };

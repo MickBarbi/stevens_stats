@@ -17,7 +17,7 @@ export type { Athlete, EventInfo, Performance, QualifyingStandard, BlogPost, Coa
 export { athletes, events, performances, clubRecords, qualifyingStandards, blogPosts, coaches, notableAlumni, latestMarkDate, activeAthletes, getAthlete, athletePickerList, adjacentActiveAthletes, progressionForAthlete, seasonName, currentSeason } from "./core";
 
 export type { RosterEntry, BestCell, LeaderboardRow, LeaderboardEvent } from "./lists";
-export { rosterEntries, eventLeaderboard } from "./lists";
+export { rosterEntries, eventLeaderboard, xcLeaderboard } from "./lists";
 
 export { sortedPosts, getPost, sortedCoaches, sortedAlumni } from "./content";
 

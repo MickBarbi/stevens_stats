@@ -297,9 +297,14 @@ Left for you, not blocking Phase 2:
   XC"); the event filter has a "Cross Country" group (8K XC, 6K XC, 5K XC:
   the list distances) that ranks by XC PB, through stand-in event ids
   (`xcEventId`, "8k" -> -8000). /roster grows 1.9 KB (under 1%).
-- [ ] **XC-3.6** **Events page:** decide whether XC distances appear (they have
-  no qualifying standards). *Default:* yes, under an "XC" season filter,
-  no qualifier colouring.
+- [x] **XC-3.6** **Events page** (Dec 21, the default): an "XC" season
+  beside Indoor and Outdoor, with the list distances (8K, 6K, 5K) for the
+  current team: this season's best or the PB, the PB beside a slower
+  season best, the all-time list place; no qualifying standards. XC is the
+  default mid-August to November (D5). `xcLeaderboard()` in
+  lib/data/lists.ts. /events 358 -> 379 KB.
+  - Roster (owner): the "last result was a PB" dot counts XC too, the
+    latest race across track and XC.
 - [ ] **XC-3.7** **Home** (D5): fall recap with team place/score as the lead
   stat.
 - [ ] **XC-3.8** **Compare:** XC distances compared only when both athletes

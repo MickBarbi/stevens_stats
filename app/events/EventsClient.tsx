@@ -10,6 +10,7 @@ import type {
 } from "@/lib/data";
 import { CalendarOff, TrendingUp } from "lucide-react";
 import { formatMark, markKind, type MarkKind } from "@/lib/format";
+import { formatXcTime } from "@/lib/xc";
 import PageHeader from "@/components/ui/PageHeader";
 import EmptyState from "@/components/ui/EmptyState";
 import { unpackEventsPage, type EventsPageData } from "@/lib/eventsPageData";
@@ -17,6 +18,9 @@ import { unpackEventsPage, type EventsPageData } from "@/lib/eventsPageData";
 type SexFilter = "" | "m" | "f";
 type SortKey = "rank" | "name";
 type Scope = "season" | "alltime";
+// the page's seasons: the track halves, and cross country (event_season "XC",
+// its marks in the rows' outdoor fields: lib/data/lists.ts xcLeaderboard)
+type PageSeason = Season | "xc";
 
 const num = (c: BestCell) => (c ? Number(c.mark) : null);
 
@@ -71,12 +75,14 @@ const MarkStat = ({
   kind,
   muted,
   className = "",
+  xc = false,
 }: {
   label?: string;
   cell: BestCell;
   kind: MarkKind;
   muted?: boolean;
   className?: string;
+  xc?: boolean; // a cross country time, to the tenth
 }) => (
   <span
     className={`relative font-mono text-sm tabular-nums ${muted ? "text-fg-muted" : "text-fg"} ${className}`}
@@ -89,10 +95,10 @@ const MarkStat = ({
         rel="noopener noreferrer"
         className="hover:underline"
       >
-        {formatMark(cell.mark, kind)}
+        {xc ? formatXcTime(cell.mark) : formatMark(cell.mark, kind)}
       </a>
     ) : cell ? (
-      formatMark(cell.mark, kind)
+      xc ? formatXcTime(cell.mark) : formatMark(cell.mark, kind)
     ) : (
       "—"
     )}
@@ -132,10 +138,11 @@ const EventsClient = ({
 }: {
   data: EventsPageData;
   standards: QualifyingStandard[];
-  defaultSeason: Season;
+  defaultSeason: PageSeason;
 }) => {
   const events = useMemo(() => unpackEventsPage(data), [data]);
-  const [season, setSeason] = useState<Season>(defaultSeason);
+  const [season, setSeason] = useState<PageSeason>(defaultSeason);
+  const xc = season === "xc";
   const [scope, setScope] = useState<Scope>("season");
   const [sex, setSex] = useState<SexFilter>("");
   const [sort, setSort] = useState<SortKey>("rank");
@@ -167,6 +174,7 @@ const EventsClient = ({
   const hasRow = (r: LeaderboardRow) => (sex === "" || r.sex === sex) && bestOf(r) != null;
 
   const visibleEvents = events.filter((e) => {
+    if (xc !== (e.event_season === "XC")) return false;
     if (season === "indoor" && e.event_season === "Outdoor") return false;
     if (season === "outdoor" && e.event_season === "Indoor") return false;
     return e.rows.some(hasRow);
@@ -197,6 +205,7 @@ const EventsClient = ({
           value={season}
           onChange={setSeason}
           options={[
+            { value: "xc", label: "XC" },
             { value: "indoor", label: "Indoor" },
             { value: "outdoor", label: "Outdoor" },
           ]}
@@ -365,7 +374,7 @@ const EventsClient = ({
                 <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <h2 className="section-title text-brand-ink">{event.event_name}</h2>
                   <span className="text-xs uppercase tracking-wide text-fg-subtle">
-                    {season === "indoor" ? "Indoor" : "Outdoor"}
+                    {xc ? "Cross Country" : season === "indoor" ? "Indoor" : "Outdoor"}
                     {" · "}
                     {scope === "season" ? "this season" : "all-time"}
                   </span>
@@ -429,6 +438,7 @@ const EventsClient = ({
                               <MarkStat
                                 cell={best}
                                 kind={kind}
+                                xc={xc}
                                 className="inline-block w-18 shrink-0 text-right"
                               />
                               {showQual && (
@@ -441,12 +451,15 @@ const EventsClient = ({
                               )}
                               {best &&
                                 row.personal_best &&
-                                formatMark(row.personal_best.mark, kind) !==
-                                  formatMark(best.mark, kind) && (
+                                (xc
+                                  ? row.personal_best.mark !== best.mark
+                                  : formatMark(row.personal_best.mark, kind) !==
+                                    formatMark(best.mark, kind)) && (
                                   <MarkStat
                                     label="PB"
                                     cell={row.personal_best}
                                     kind={kind}
+                                    xc={xc}
                                     muted
                                   />
                                 )}
