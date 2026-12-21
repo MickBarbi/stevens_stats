@@ -4,7 +4,19 @@
     python roster.py --extra-urls FILE    # ALSO scrape the historical roster
                                           # pages listed in FILE (alumni)
 
-Output columns: athlete_id, first_name, last_name, class_year, sex, active
+Output columns: athlete_id, first_name, last_name, class_year, sex, active, sport,
+xc_active
+
+Cross country: the current XC team pages are read too, and XC roster URLs
+(/teams/xc/...) can go in the extra-URLs file like track ones. An XC roster
+only ever ADDS athletes: someone already known from a track roster is left
+exactly as the track pages have them (class year, active). Anyone seen only
+on XC rosters gets `sport` = "xc" (blank otherwise) and is active when on
+the current XC page; load.py turns that into `xc_only` (or drops the id if
+it has no results at all). Seeing them on a track page later makes them a
+track athlete. `xc_active` is 1 for anyone on the current XC page, track
+athletes included, so history.py re-reads them during the XC season even
+before the indoor roster is up (it never changes `active`).
 
 `active` is 1 for anyone on a current team page, 0 otherwise. `history.py` then
 scrapes the athletes in roster_raw.csv (by default only the active ones); `load.py`
@@ -78,8 +90,10 @@ def _scrape(url: str, sex: str) -> list[tfrrs.RosterEntry]:
     return entries
 
 
-def _read_existing(path: pathlib.Path) -> dict[int, tfrrs.RosterEntry]:
-    """Reconstruct RosterEntry rows from a previously written roster_raw.csv."""
+def _read_existing(path: pathlib.Path, xc_ids: set[int] | None = None
+                   ) -> dict[int, tfrrs.RosterEntry]:
+    """Reconstruct RosterEntry rows from a previously written roster_raw.csv.
+    Ids whose `sport` is "xc" are added to `xc_ids` when given."""
     out: dict[int, tfrrs.RosterEntry] = {}
     if not path.exists():
         return out
@@ -88,6 +102,8 @@ def _read_existing(path: pathlib.Path) -> dict[int, tfrrs.RosterEntry]:
             if not r.get("athlete_id"):
                 continue
             aid = int(r["athlete_id"])
+            if xc_ids is not None and (r.get("sport") or "").strip() == "xc":
+                xc_ids.add(aid)
             out[aid] = tfrrs.RosterEntry(
                 aid,
                 (r.get("first_name") or "").strip(),
@@ -153,6 +169,8 @@ def main(argv: list[str] | None = None) -> int:
 
     pool: dict[int, tfrrs.RosterEntry] = {}
     current_ids: set[int] = set()
+    xc_pool: dict[int, tfrrs.RosterEntry] = {}
+    xc_current: set[int] = set()
 
     if not args.no_current:
         for sex, url in tfrrs.TEAM_PAGES.items():
@@ -160,12 +178,19 @@ def main(argv: list[str] | None = None) -> int:
             for e in _scrape(url, sex):
                 _keep_better(pool, e)
                 current_ids.add(e.athlete_id)
+        for sex, url in tfrrs.XC_TEAM_PAGES.items():
+            print(f"[current XC {sex}] {url}")
+            for e in _scrape(url, sex):
+                _keep_better(xc_pool, e)
+                xc_current.add(e.athlete_id)
 
     if args.extra_urls.exists():
         for sex, url in _read_extra(args.extra_urls):
-            print(f"[archive {sex}] {url}")
+            xc = "/teams/xc/" in url
+            print(f"[archive {'XC ' if xc else ''}{sex}] {url}")
             for e in _scrape(url, sex):
-                _keep_better(pool, e)  # senior-most class year across all rosters wins
+                # senior-most class year across all rosters wins
+                _keep_better(xc_pool if xc else pool, e)
     elif args.extra_urls != DEFAULT_EXTRA:
         sys.exit(f"--extra-urls file not found: {args.extra_urls}")
 
@@ -178,14 +203,31 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     n_scraped = len(pool)
+    known_xc: set[int] = set()
     if not args.no_merge:
         kept = 0
-        for _aid, e in _read_existing(args.out).items():
+        for _aid, e in _read_existing(args.out, known_xc).items():
+            if e.athlete_id in known_xc:
+                _keep_better(xc_pool, e)  # XC-only so far: re-judged below
+                continue
             if e.athlete_id not in pool:
                 kept += 1
             _keep_better(pool, e)  # also lifts a stale low year back to a known higher one
         if kept:
             print(f"[merge] kept {kept} athlete(s) from the existing {args.out.name}")
+
+    # XC rosters only add people no track roster has (see the docstring).
+    xc_only: set[int] = set()
+    for aid, e in xc_pool.items():
+        if aid in pool:
+            continue
+        pool[aid] = e
+        xc_only.add(aid)
+        if aid in xc_current:
+            current_ids.add(aid)
+    if xc_only:
+        print(f"[xc] {len(xc_only)} athlete(s) only on XC rosters "
+              f"({len(xc_only & xc_current)} on the current XC page)")
 
     if not pool:
         print("No athletes scraped; leaving any existing file untouched.", file=sys.stderr)
@@ -195,7 +237,8 @@ def main(argv: list[str] | None = None) -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["athlete_id", "first_name", "last_name", "class_year", "sex", "active"])
+        w.writerow(["athlete_id", "first_name", "last_name", "class_year", "sex", "active",
+                    "sport", "xc_active"])
         for e in rows:
             w.writerow(
                 [
@@ -205,6 +248,8 @@ def main(argv: list[str] | None = None) -> int:
                     e.class_year or "",
                     e.sex,
                     1 if e.athlete_id in current_ids else 0,
+                    "xc" if e.athlete_id in xc_only else "",
+                    1 if e.athlete_id in xc_current else "",
                 ]
             )
 

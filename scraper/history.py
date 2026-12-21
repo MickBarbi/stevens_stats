@@ -3,8 +3,9 @@
 `performances_raw.csv` is a persistent cache: each run re-scrapes only the
 athletes that might have new results and splices them back into the file.
 
-    python history.py                 # only active athletes (roster_raw.csv active=1,
-                                      #   or active_override in ../data/athletes.json)
+    python history.py                 # only active athletes (roster_raw.csv active=1 or
+                                      #   xc_active=1, or active_override in
+                                      #   ../data/athletes.json)
     python history.py --all           # every athlete in roster_raw.csv (full sweep)
     python history.py --missing       # + anyone with no cached rows yet (backfill)
     python history.py --stale 90      # + anyone not scraped in the last 90 days
@@ -71,7 +72,9 @@ def _read_roster(path: pathlib.Path) -> list[tuple[int, bool]]:
                 continue
             aid = int(r["athlete_id"])
             active = str(r.get("active", "1")).strip().lower() not in ("0", "false", "no", "")
-            out.append((aid, overrides.get(aid, active)))
+            # on the current XC page (roster.py): re-read during the XC season too
+            xc_active = str(r.get("xc_active") or "").strip() == "1"
+            out.append((aid, overrides.get(aid, active) or xc_active))
     return out
 
 

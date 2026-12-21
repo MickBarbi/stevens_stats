@@ -34,6 +34,13 @@ TEAM_PAGES = {
     "F": f"{TFRRS_BASE}/teams/tf/NJ_college_f_Stevens.html",
 }
 
+# Cross country team pages. Their default season is the latest XC season;
+# past seasons are ?config_hnd=<n> (the dropdown mixes track and XC seasons).
+XC_TEAM_PAGES = {
+    "M": f"{TFRRS_BASE}/teams/xc/NJ_college_m_Stevens.html",
+    "F": f"{TFRRS_BASE}/teams/xc/NJ_college_f_Stevens.html",
+}
+
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/122.0 Safari/537.36"

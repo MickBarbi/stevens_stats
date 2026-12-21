@@ -113,3 +113,37 @@ https://www.tfrrs.org/teams/tf/NJ_college_m_Stevens.html?config_hnd=7
 https://www.tfrrs.org/teams/tf/NJ_college_m_Stevens.html?config_hnd=3
 https://www.tfrrs.org/teams/tf/NJ_college_f_Stevens.html?config_hnd=7
 https://www.tfrrs.org/teams/tf/NJ_college_f_Stevens.html?config_hnd=3
+# --- cross country (roster.py treats /teams/xc/ pages as XC rosters) ---
+# TFRRS has Stevens XC rosters 2012-2026 (none for 2020); the current season
+# is read every run, so only past ones go here. config_hnd numbers come from
+# the XC team page's season dropdown.
+m  https://www.tfrrs.org/teams/xc/NJ_college_m_Stevens.html?config_hnd=398  # 2025
+f  https://www.tfrrs.org/teams/xc/NJ_college_f_Stevens.html?config_hnd=398  # 2025
+m  https://www.tfrrs.org/teams/xc/NJ_college_m_Stevens.html?config_hnd=350  # 2024
+f  https://www.tfrrs.org/teams/xc/NJ_college_f_Stevens.html?config_hnd=350  # 2024
+m  https://www.tfrrs.org/teams/xc/NJ_college_m_Stevens.html?config_hnd=305  # 2023
+f  https://www.tfrrs.org/teams/xc/NJ_college_f_Stevens.html?config_hnd=305  # 2023
+m  https://www.tfrrs.org/teams/xc/NJ_college_m_Stevens.html?config_hnd=266  # 2022
+f  https://www.tfrrs.org/teams/xc/NJ_college_f_Stevens.html?config_hnd=266  # 2022
+m  https://www.tfrrs.org/teams/xc/NJ_college_m_Stevens.html?config_hnd=224  # 2021
+f  https://www.tfrrs.org/teams/xc/NJ_college_f_Stevens.html?config_hnd=224  # 2021
+m  https://www.tfrrs.org/teams/xc/NJ_college_m_Stevens.html?config_hnd=197  # 2020 (no season)
+f  https://www.tfrrs.org/teams/xc/NJ_college_f_Stevens.html?config_hnd=197  # 2020 (no season)
+m  https://www.tfrrs.org/teams/xc/NJ_college_m_Stevens.html?config_hnd=169  # 2019
+f  https://www.tfrrs.org/teams/xc/NJ_college_f_Stevens.html?config_hnd=169  # 2019
+m  https://www.tfrrs.org/teams/xc/NJ_college_m_Stevens.html?config_hnd=140  # 2018
+f  https://www.tfrrs.org/teams/xc/NJ_college_f_Stevens.html?config_hnd=140  # 2018
+m  https://www.tfrrs.org/teams/xc/NJ_college_m_Stevens.html?config_hnd=117  # 2017
+f  https://www.tfrrs.org/teams/xc/NJ_college_f_Stevens.html?config_hnd=117  # 2017
+m  https://www.tfrrs.org/teams/xc/NJ_college_m_Stevens.html?config_hnd=98   # 2016
+f  https://www.tfrrs.org/teams/xc/NJ_college_f_Stevens.html?config_hnd=98   # 2016
+m  https://www.tfrrs.org/teams/xc/NJ_college_m_Stevens.html?config_hnd=80   # 2015
+f  https://www.tfrrs.org/teams/xc/NJ_college_f_Stevens.html?config_hnd=80   # 2015
+m  https://www.tfrrs.org/teams/xc/NJ_college_m_Stevens.html?config_hnd=63   # 2014
+f  https://www.tfrrs.org/teams/xc/NJ_college_f_Stevens.html?config_hnd=63   # 2014
+m  https://www.tfrrs.org/teams/xc/NJ_college_m_Stevens.html?config_hnd=45   # 2013
+f  https://www.tfrrs.org/teams/xc/NJ_college_f_Stevens.html?config_hnd=45   # 2013
+m  https://www.tfrrs.org/teams/xc/NJ_college_m_Stevens.html?config_hnd=27   # 2012
+f  https://www.tfrrs.org/teams/xc/NJ_college_f_Stevens.html?config_hnd=27   # 2012
+# XC runners from before 2012 (no roster) are found from meet pages:
+# xc_meets.py --add-runners.
