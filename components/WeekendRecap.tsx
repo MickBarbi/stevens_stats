@@ -3,7 +3,7 @@ import { ExternalLink, Sparkles } from "lucide-react";
 import { weekendRecap, type RecapStandout } from "@/lib/data";
 import { formatMark, improvementLabel, markKind, ordinal } from "@/lib/format";
 import { xcIsLatest, xcWeekendRecap, type XcRecapStandout } from "@/lib/xcHome";
-import { formatXcTime, xcDistanceName } from "@/lib/xc";
+import { formatXcTime, xcDistanceName, xcGap } from "@/lib/xc";
 import Place from "@/components/ui/Place";
 import { dateRange, recapLinks } from "@/lib/schedule";
 import Badge from "@/components/ui/Badge";
@@ -102,7 +102,7 @@ function XcStandout({ s }: { s: XcRecapStandout }) {
         {s.pb_delta != null && (
           <>
             <Badge kind="pb" />
-            <span className="text-xs font-medium text-pb">{improvementLabel(s.pb_delta, "time")}</span>
+            <span className="text-xs font-medium text-pb">−{xcGap(s.pb_delta)}</span>
           </>
         )}
       </span>

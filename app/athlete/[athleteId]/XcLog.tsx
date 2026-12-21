@@ -10,7 +10,7 @@ import Link from "@/components/ui/Link";
 import Place from "@/components/ui/Place";
 import Badge from "@/components/ui/Badge";
 import type { XcLogRow, XcLogSeason } from "@/lib/data";
-import { formatXcTime, xcDistanceName, xcMeetUrl, xcMilePace } from "@/lib/xc";
+import { formatXcTime, xcDistanceName, xcGap, xcMeetUrl, xcMilePace } from "@/lib/xc";
 
 const dateLabel = (iso: string) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", {
@@ -20,7 +20,6 @@ const dateLabel = (iso: string) =>
   });
 
 /** A gap between two times: "21.5", or "1:02.3" past a minute. */
-export const xcGap = (d: number): string => (d < 60 ? d.toFixed(1) : formatXcTime(d));
 
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 

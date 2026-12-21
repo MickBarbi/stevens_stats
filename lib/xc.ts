@@ -43,6 +43,9 @@ export const formatXcTime = (seconds: number | null | undefined): string => {
   return `${minutes}:${sec}`;
 };
 
+/** A gap between two times: "29.3" under a minute, else "1:02.4". */
+export const xcGap = (d: number): string => (d < 60 ? d.toFixed(1) : formatXcTime(d));
+
 /** Average pace per mile, "5:14" (whole seconds), or null for an odd label. */
 export const xcMilePace = (seconds: number, label: string): string | null => {
   const km = xcKm(label);
