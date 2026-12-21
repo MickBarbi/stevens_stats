@@ -330,9 +330,15 @@ Left for you, not blocking Phase 2:
     (silver/bronze already mean places);
   - the XC meet page uses the same chips, "at the time" (`xcRunsByResult`),
     under a PB / SB / CB key;
+  - owner, Dec 21: track meet pages and the home feed's track rows also
+    badge PB / SB as of the meet (`meetLogRows`, the results log), with the
+    PB's gain and a key; on phones a result's mark stays top right with
+    the chips beneath (track and XC); the records strip's season rolls
+    over Aug 1 (`xcYearOf`), not Sept 1; schedule.ics carries the XC meets
+    ("Stevens XC: ...") and is named "Stevens Track & Field and Cross
+    Country";
   - next meet and the /meet schedule merge the XC schedule
-    (`fullSchedule()`), tagged "Cross country"; the calendar feed
-    (schedule.ics) is unchanged for now;
+    (`fullSchedule()`), tagged "Cross country";
   - school records strip: XC list records and top-10 times from the same
     competitive year count too (today's strip: 13 -> 22 top-10 marks); its
     link opens the XC board while XC is the newest.

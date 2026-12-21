@@ -24,6 +24,12 @@ export type FeedResult = Performance & {
   highlight: number; // how notable, for the home preview (highlightScore)
 };
 
+/** A result's PB / SB flags as of its meet, when the log has it. */
+const atTheTime = (p: Performance, log: LogRow | undefined) =>
+  log
+    ? { is_personal_best: log.pb != null, is_season_best: log.pb == null && log.sb != null }
+    : { is_personal_best: p.is_personal_best, is_season_best: p.is_season_best };
+
 /** The home feed: every active-athlete mark from the last `meetCount` meets the
  *  team competed at (so a full-squad meet isn't cut off at an arbitrary count),
  *  with prelim + final collapsed to the athlete's best mark in each event. */
@@ -81,12 +87,12 @@ export const latestResults = (meetCount = 2): FeedResult[] => {
     best.set(k, better ? keep(p, cur) : keep(cur, p));
   }
 
+  const recentRows = rowsAt(allMeets().filter((m) => recent.has(m.meet_id)));
   const scoreOf = new Map(
-    rowsAt(allMeets().filter((m) => recent.has(m.meet_id))).map((r) => [
-      `${r.athlete_id}|${r.event_id}|${r.meet_id}`,
-      highlightScore(r),
-    ])
+    recentRows.map((r) => [`${r.athlete_id}|${r.event_id}|${r.meet_id}`, highlightScore(r)])
   );
+  // PB / SB as of the meet (the results log), like the meet pages
+  const logOf = new Map(recentRows.map((r) => [`${r.athlete_id}|${r.event_id}|${r.meet_id}`, r]));
 
   return [...best.values()]
     // newest day first, then the usual meet event order, best mark first
@@ -108,6 +114,7 @@ export const latestResults = (meetCount = 2): FeedResult[] => {
         pb_mark: pbByKey.get(`${p.athlete_id}|${p.event_id}`) ?? null,
         team_rank: teamRank(p.athlete_id, p.event_id, seasonName(p.season), a.sex),
         ...allTimeOf(p, a.sex),
+        ...atTheTime(p, meet ? logOf.get(`${p.athlete_id}|${p.event_id}|${meet.meetId}`) : undefined),
         meet: meet ? { name: meet.name, slug: meet.slug } : null,
         highlight: (meet && scoreOf.get(`${p.athlete_id}|${p.event_id}|${meet.meetId}`)) || 0,
       };
@@ -225,6 +232,12 @@ const rowsAt = (meets: Meet[]): MeetRow[] => {
   }
   return rows;
 };
+
+/** A meet's results "as of the meet", from the results log: whether each
+ *  was a PB or SB that day (and the PB's gain), keyed "athlete|event". The
+ *  meet page badges these, like the XC meet page. */
+export const meetLogRows = (meet: Meet): Map<string, LogRow> =>
+  new Map(rowsAt([meet]).map((r) => [`${r.athlete_id}|${r.event_id}`, r]));
 
 /** How notable a result is: bigger = more. Tiers keep the order SR > title >
  *  top 10 > first qualifier > PB, and within a tier better rank / bigger %

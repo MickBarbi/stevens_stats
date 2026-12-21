@@ -278,9 +278,10 @@ const entrySeasonYear = (e: TopTenEntry): number | null => {
  *  plus a count of every top-10 mark from the same season. Both are empty
  *  between seasons — the Home strip hides itself then. */
 export const seasonHighlights = (
-  now: Date = new Date()
+  now: Date = new Date(),
+  year?: number // the competitive year, when the caller rolls it over itself
 ): { seasonYear: number; records: SeasonRecord[]; topTenCount: number } => {
-  const yr = currentSeasonYear(now);
+  const yr = year ?? currentSeasonYear(now);
   const records: SeasonRecord[] = [];
   let topTenCount = 0;
 

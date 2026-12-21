@@ -1,6 +1,6 @@
 import Link from "@/components/ui/Link";
 import { Trophy } from "lucide-react";
-import { currentSeason, seasonHighlights, type SeasonRecord } from "@/lib/data";
+import { currentSeason, seasonHighlights, xcYearOf, type SeasonRecord } from "@/lib/data";
 import { recordsHref } from "@/lib/recordsPath";
 import RelayName from "@/components/ui/RelayName";
 import { xcIsLatest, xcSeasonHighlights } from "@/lib/xcHome";
@@ -49,7 +49,9 @@ function Athletes({ r }: { r: StripRecord }) {
  *  longest and highest marks in program history, so it gets its own
  *  brand-lit panel. Renders nothing between seasons. */
 export default function RecordsStrip() {
-  const track = seasonHighlights();
+  // the season rolls over Aug 1, not Sept 1, so a record at a late-August
+  // XC opener shows straight away (xcYearOf: Aug+ is next year's)
+  const track = seasonHighlights(new Date(), xcYearOf(new Date().toISOString().slice(0, 10)));
   const { seasonYear } = track;
   const xc = xcSeasonHighlights(seasonYear);
   const records: StripRecord[] = [

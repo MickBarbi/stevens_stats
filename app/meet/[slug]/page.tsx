@@ -5,13 +5,14 @@ import { ExternalLink } from "lucide-react";
 import {
   allMeets,
   meetBySlug,
+  meetLogRows,
   relaysForMeet,
   xcMeetBySlug,
   xcMeets,
   type MeetResult,
   type RelayResult,
 } from "@/lib/data";
-import { formatMark, markKind } from "@/lib/format";
+import { formatMark, improvementLabel, markKind } from "@/lib/format";
 import { SITE_URL, TEAM_NAME, pageMetadata } from "@/lib/site";
 import PageHeader from "@/components/ui/PageHeader";
 import ShareButton from "@/components/ui/ShareButton";
@@ -158,6 +159,7 @@ export default async function MeetPage({
   if (!meet) notFound();
 
   const groups = groupResults(meet.results);
+  const logRows = meetLogRows(meet);
   const relays = groupRelays(relaysForMeet(meet.meet_id));
   const season = seasonWord(meet.results);
   const showSexHeadings = (g: EventGroup) => g.bySex.length > 1;
@@ -211,6 +213,17 @@ export default async function MeetPage({
         </a>
       </p>
 
+      {/* the badges, for fans who don't know them */}
+      <p className="-mt-5 mb-8 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-fg-muted">
+        <span className="inline-flex items-center gap-1.5">
+          <Badge kind="pb" /> Personal best
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <Badge kind="sb" /> Season best
+        </span>
+        <span className="text-fg-subtle">As of this meet</span>
+      </p>
+
       <div className="space-y-8">
         {groups.map((g) => {
           const kind = markKind(g.event_id);
@@ -226,22 +239,30 @@ export default async function MeetPage({
                       </h3>
                     )}
                     <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised">
-                      {rows.map((r) => (
+                      {rows.map((r) => {
+                        // PB / SB as of this meet (the results log), as on
+                        // the XC meet page and the profile
+                        const log = logRows.get(`${r.athlete_id}|${r.event_id}`);
+                        const pb = log ? log.pb != null : r.is_personal_best;
+                        const sb = log ? !pb && log.sb != null : !pb && r.is_season_best;
+                        const gain = pb && log?.pb_delta != null && log.pb_delta > 0 ? log.pb_delta : null;
+                        return (
+                        // phones: name and mark on the first line, the chips
+                        // under them; wider: one line, as before
                         <li
                           key={r.performance_id}
-                          className={`flex flex-wrap items-baseline gap-x-2.5 gap-y-1 px-4 py-2.5 ${
-                            r.is_personal_best ? "feed-pb" : ""
+                          className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 px-4 py-2.5 sm:flex sm:flex-wrap sm:gap-x-2.5 ${
+                            pb ? "feed-pb" : ""
                           }`}
                         >
                           <Link
                             href={`/athlete/${r.athlete_id}`}
-                            className="font-medium text-fg hover:text-link"
+                            className="min-w-0 font-medium text-fg hover:text-link sm:order-1"
                           >
                             {r.athlete_name}
                           </Link>
-                          <Place place={r.place} prelim={r.prelim} />
 
-                          <span className="ml-auto font-mono tabular-nums text-fg">
+                          <span className="col-start-2 row-start-1 text-right font-mono tabular-nums text-fg sm:order-3 sm:ml-auto">
                             {r.result_link ? (
                               <a
                                 href={r.result_link}
@@ -256,21 +277,30 @@ export default async function MeetPage({
                             )}
                           </span>
 
-                          <AllTimeBadge
-                            rank={r.all_time_rank}
-                            pending={r.all_time_pending}
-                          />
-                          {r.is_personal_best && <Badge kind="pb" />}
-                          {!r.is_personal_best && r.is_season_best && (
-                            <Badge kind="sb" />
-                          )}
-                          {!r.is_personal_best && r.pb_mark != null && (
-                            <span className="text-xs text-fg-subtle">
-                              PB {formatMark(r.pb_mark, kind)}
+                          <span className="col-span-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:contents">
+                            <span className="sm:order-2">
+                              <Place place={r.place} prelim={r.prelim} />
                             </span>
-                          )}
+                            <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:order-4">
+                              <AllTimeBadge
+                                rank={r.all_time_rank}
+                                pending={r.all_time_pending}
+                              />
+                              {pb && <Badge kind="pb" />}
+                              {gain != null && (
+                                <span className="text-xs font-medium text-pb">{improvementLabel(gain, kind)}</span>
+                              )}
+                              {sb && <Badge kind="sb" />}
+                              {!pb && r.pb_mark != null && (
+                                <span className="text-xs text-fg-subtle">
+                                  PB {formatMark(r.pb_mark, kind)}
+                                </span>
+                              )}
+                            </span>
+                          </span>
                         </li>
-                      ))}
+                        );
+                      })}
                     </ul>
                   </div>
                 ))}

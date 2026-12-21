@@ -271,6 +271,22 @@ export default function LatestResults() {
   const xcAfter = xcShown.filter((m) => !xcFirst.includes(m));
 
   return (
+    <>
+    {/* the badges, for fans who don't know them */}
+    <p className="-mt-2 mb-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-fg-muted">
+      <span className="inline-flex items-center gap-1.5">
+        <Badge kind="pb" /> Personal best
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <Badge kind="sb" /> Season best
+      </span>
+      {xcShown.length > 0 && (
+        <span className="inline-flex items-center gap-1.5">
+          <Badge kind="cb" /> Course best: faster than their earlier runs there
+        </span>
+      )}
+      <span className="text-fg-subtle">As of that meet</span>
+    </p>
     <div className={groups.length + xcShown.length > 1 ? "grid gap-x-6 gap-y-8 lg:grid-cols-2" : ""}>
       {xcFirst.map((g) => (
         <XcGroup key={g.meet.slug} g={g} />
@@ -347,5 +363,6 @@ export default function LatestResults() {
         <XcGroup key={g.meet.slug} g={g} />
       ))}
     </div>
+    </>
   );
 }
