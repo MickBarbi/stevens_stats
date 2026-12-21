@@ -1,4 +1,5 @@
-# TEMPORARY: fetch the race-day weather for every past meet once
+# TEMPORARY: fetch the race-day weather for every past meet (rerun by
+# editing this file until nothing is missing)
 # (scraper/weather.py; the session's own network is over Open-Meteo's free
 # daily limit). Runs on pushes to the XC branch that touch this file; never
 # on master. Commits data/weather.json to the branch. Delete afterwards.
