@@ -54019,9 +54019,10 @@
       "name": "Ryan Shibles",
       "place": null,
       "time": null,
-      "status": "ENR",
+      "status": "DNF",
       "team_place": null,
-      "year": "FR-1"
+      "year": "FR-1",
+      "tfrrs_status": "ENR"
      }
     ]
    }

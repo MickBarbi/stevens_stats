@@ -1,0 +1,7 @@
+# Cross country runners TFRRS gives the wrong status (no time: DNF, DNS,
+# ENR = entered, SCR = scratched). Only DNF shows on a meet page, so a runner
+# who started and dropped out but is listed "ENR" needs a row here.
+# meet_id = the TFRRS XC meet id, tfrrs_id = the runner's TFRRS id, status = the real one.
+#
+# meet_id,tfrrs_id,status,note
+26485,9205119,DNF,2025 MAC: Ryan Shibles started and did not finish (owner); TFRRS lists ENR

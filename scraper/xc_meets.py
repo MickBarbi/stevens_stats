@@ -30,6 +30,7 @@ has it, typos and all; null on old meets).
 Reads   ../data/xc_results.json    (the meet ids)
         athlete_aliases.csv         (old TFRRS ids -> the profile they merge into)
         xc_courses.csv              (meet id -> course; re-applied every run)
+        xc_status.csv               (a runner's real DNF/DNS; re-applied every run)
 Writes  ../data/xc_meets.json      {meet_id: {...}}
 
 Like relays.json, the file is a committed cache: a meet is fetched once. A meet
@@ -71,6 +72,7 @@ SITE_DIR = HERE.parent / "data"
 RESULTS = SITE_DIR / "xc_results.json"
 OUT = SITE_DIR / "xc_meets.json"
 COURSES_CSV = HERE / "xc_courses.csv"
+STATUS_CSV = HERE / "xc_status.csv"
 ROSTER = HERE / "data" / "roster_raw.csv"
 
 _STEVENS_TEAM = re.compile(r"/teams/xc/NJ_college_([mf])_Stevens\.html", re.I)
@@ -232,6 +234,19 @@ def load_courses(path: pathlib.Path) -> dict[str, str]:
     return out
 
 
+def load_statuses(path: pathlib.Path) -> dict[tuple[str, int], str]:
+    """(meet id, TFRRS id) -> status, from xc_status.csv (`meet_id,tfrrs_id,status,note`)."""
+    out: dict[tuple[str, int], str] = {}
+    if not path.exists():
+        return out
+    rows = (ln for ln in path.read_text("utf-8").splitlines() if ln.strip() and not ln.startswith("#"))
+    for r in csv.DictReader(rows, fieldnames=["meet_id", "tfrrs_id", "status", "note"]):
+        mid, tid, st = r["meet_id"].strip(), (r["tfrrs_id"] or "").strip(), (r["status"] or "").strip().upper()
+        if mid.isdigit() and tid.isdigit() and st:
+            out[(mid, int(tid))] = st
+    return out
+
+
 def add_runners(meets: dict[str, dict], roster: pathlib.Path) -> int:
     """Append Stevens runners with unknown TFRRS ids to roster_raw.csv (sport=xc)."""
     if not roster.exists():
@@ -313,6 +328,7 @@ def main(argv: list[str] | None = None) -> int:
     courses = load_courses(COURSES_CSV)
     owners = load_owners(OWNERS_CSV)
     distances = load_xc_distances(XC_DISTANCES_CSV)
+    statuses = load_statuses(STATUS_CSV)
     for mid, meet in meets.items():
         meet["course"] = courses.get(mid)
         link = owner_link(f"/results/xc/{mid}/")
@@ -327,6 +343,12 @@ def main(argv: list[str] | None = None) -> int:
                 tid = r.get("tfrrs_id")
                 if not tid:
                     continue
+                # xc_status.csv; TFRRS's own status is kept beside a fix
+                tfrrs_status = r.pop("tfrrs_status", None) or r.get("status")
+                fix = statuses.get((mid, tid)) if r["time"] is None else None
+                r["status"] = fix or tfrrs_status
+                if fix and fix != tfrrs_status:
+                    r["tfrrs_status"] = tfrrs_status
                 owner = owners.get((tid, link, mark_key(r["time"]))) if r["time"] else None
                 aid = owner or tid
                 r["athlete_id"] = aliases.get(aid, aid)

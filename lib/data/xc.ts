@@ -41,7 +41,8 @@ export type XcRunner = {
   time: number | null;
   team_place: number | null; // place among scoring teams' runners (TFRRS "SCORE")
   year: string | null;
-  status?: string | null; // TFRRS's "DNF"/"DNS" when time is null (meets fetched since Dec 2026)
+  status?: string | null; // "DNF"/"DNS"/"ENR"/"SCR" when time is null: TFRRS's, or scraper/xc_status.csv's fix
+  tfrrs_status?: string | null; // TFRRS's own, only where xc_status.csv corrected it
 };
 
 export type XcRace = {
@@ -446,7 +447,19 @@ export type XcBestTile = {
   rank: number | null; // all-time list place (XC_LIST_DISTANCES only)
   races: number;
   spark: number[]; // each new best, oldest first (the tile's trend line)
-  courses: { course: string; mark: number; meet_id: number }[]; // best per course, fastest first
+  /** best per course, with its place among Stevens runners there at this
+   *  distance (xcCourseRecords): best place first, then fastest */
+  courses: { course: string; mark: number; meet_id: number; rank: number }[];
+};
+
+let _courseRank: Map<string, number> | null = null;
+/** "athlete|course|distance" -> place on that course's Stevens list. */
+const courseRank = (): Map<string, number> => {
+  if (_courseRank) return _courseRank;
+  _courseRank = new Map();
+  for (const c of xcCourseRecords())
+    for (const e of c.entries) _courseRank.set(`${e.athlete_id}|${c.course}|${c.distance}`, e.rank);
+  return _courseRank;
 };
 
 /** A tile per distance for the profile's Bests: the PB, its all-time place,
@@ -467,8 +480,13 @@ export const xcBestTilesForAthlete = (id: number): XcBestTile[] => {
       spark,
       courses: at
         .filter((r) => r.is_course_best && r.course)
-        .sort(faster)
-        .map((r) => ({ course: r.course!, mark: r.mark, meet_id: r.meet_id })),
+        .map((r) => ({
+          course: r.course!,
+          mark: r.mark,
+          meet_id: r.meet_id,
+          rank: courseRank().get(`${id}|${r.course}|${r.distance}`) ?? 0,
+        }))
+        .sort((x, y) => x.rank - y.rank || x.mark - y.mark),
     };
   });
 };

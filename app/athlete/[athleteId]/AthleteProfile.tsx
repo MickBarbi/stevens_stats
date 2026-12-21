@@ -251,52 +251,70 @@ const RelayTile = ({ b }: { b: RelayBest }) => {
   );
 };
 
+const XC_COURSES_SHOWN = 5;
+
 /** A cross country distance's tile in Bests: the PB, its all-time place, and
- *  the best time on each course raced at that distance. */
-const XcTile = ({ t }: { t: XcBestTile }) => (
-  <Card className="p-4">
-    <div className="flex items-start justify-between gap-2">
-      <h3 className="font-semibold text-fg">{xcDistanceName(t.distance)}</h3>
-      {t.rank === 1 && <Badge kind="sr" />}
-    </div>
-    <div className="mt-1 flex items-end justify-between gap-3">
-      <a
-        href={xcMeetUrl(t.meet_id)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="font-mono text-2xl font-semibold tabular-nums text-fg hover:text-link"
-      >
-        {formatXcTime(t.mark)}
-      </a>
-      <Sparkline points={t.spark} />
-    </div>
-    <p className="mt-0.5 text-xs uppercase tracking-wide text-fg-subtle">
-      Personal Best · {t.races} {t.races === 1 ? "race" : "races"}
-    </p>
-    <dl className="mt-3 space-y-1 border-t border-border pt-3 text-sm">
-      {t.rank != null && (
-        <div className="flex items-baseline justify-between gap-3">
-          <dt className="text-fg-muted">All-time</dt>
-          <dd className={`font-mono tabular-nums ${t.rank === 1 ? "font-semibold text-brand-ink" : "text-fg-subtle"}`}>
-            #{t.rank}
-          </dd>
-        </div>
+ *  the best time on each course raced at that distance with its place on
+ *  that course's Stevens list (best places first; a long list folds). */
+const XcTile = ({ t }: { t: XcBestTile }) => {
+  const [open, setOpen] = useState(false);
+  const courses = open ? t.courses : t.courses.slice(0, XC_COURSES_SHOWN);
+  return (
+    <Card className="p-4">
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="font-semibold text-fg">{xcDistanceName(t.distance)}</h3>
+        {t.rank === 1 && <Badge kind="sr" />}
+      </div>
+      <div className="mt-1 flex items-end justify-between gap-3">
+        <a
+          href={xcMeetUrl(t.meet_id)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-mono text-2xl font-semibold tabular-nums text-fg hover:text-link"
+        >
+          {formatXcTime(t.mark)}
+        </a>
+        <Sparkline points={t.spark} />
+      </div>
+      <p className="mt-0.5 text-xs uppercase tracking-wide text-fg-subtle">
+        Personal Best · {t.races} {t.races === 1 ? "race" : "races"}
+      </p>
+      <dl className="mt-3 space-y-1 border-t border-border pt-3 text-sm">
+        {t.rank != null && (
+          <div className="flex items-baseline justify-between gap-3">
+            <dt className="text-fg-muted">All-time</dt>
+            <dd className={`font-mono tabular-nums ${t.rank === 1 ? "font-semibold text-brand-ink" : "text-fg-subtle"}`}>
+              #{t.rank}
+            </dd>
+          </div>
+        )}
+        {courses.map((c) => (
+          <div key={c.course} className="flex items-baseline justify-between gap-3">
+            <dt className="min-w-0 truncate text-fg-muted" title={c.course}>
+              {c.course.split(",")[0]}
+            </dt>
+            <dd className="flex shrink-0 items-baseline gap-2 font-mono tabular-nums">
+              <a href={xcMeetUrl(c.meet_id)} target="_blank" rel="noopener noreferrer" className="text-fg hover:text-link">
+                {formatXcTime(c.mark)}
+              </a>
+              <span
+                className={c.rank === 1 ? "font-semibold text-brand-ink" : "text-fg-subtle"}
+                title={`#${c.rank} among Stevens runners on this course`}
+              >
+                #{c.rank}
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {t.courses.length > XC_COURSES_SHOWN && (
+        <button type="button" onClick={() => setOpen((v) => !v)} className="mt-2 text-sm text-link hover:underline">
+          {open ? "Show fewer courses" : `+${t.courses.length - XC_COURSES_SHOWN} more courses`}
+        </button>
       )}
-      {t.courses.map((c) => (
-        <div key={c.course} className="flex items-baseline justify-between gap-3">
-          <dt className="min-w-0 truncate text-fg-muted" title={c.course}>
-            {c.course.split(",")[0]}
-          </dt>
-          <dd className="font-mono tabular-nums">
-            <a href={xcMeetUrl(c.meet_id)} target="_blank" rel="noopener noreferrer" className="text-fg hover:text-link">
-              {formatXcTime(c.mark)}
-            </a>
-          </dd>
-        </div>
-      ))}
-    </dl>
-  </Card>
-);
+    </Card>
+  );
+};
 
 /** The XC distance to headline a runner with no track marks: their best
  *  all-time place, else their most-raced distance. */

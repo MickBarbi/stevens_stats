@@ -191,7 +191,13 @@ const buildHonors = (id: number): Honors => {
       key: `xc|${r.meet_id}`,
       date: r.date,
       year,
-      meet: { ...x.meet, label: x.meet.label.replace(/ XC$/, "") },
+      // an NCAA regional groups apart from the nationals in the honors row
+      // ("2× NCAA Regional Champion", not "2× NCAA DIII Champion")
+      meet: {
+        ...x.meet,
+        org: x.meet.level === "region" && x.meet.org === "NCAA DIII" ? "NCAA Regional" : x.meet.org,
+        label: x.meet.label.replace(/ XC$/, ""),
+      },
       meet_slug: r.meet_slug,
       event: "Cross Country",
       relay: false,

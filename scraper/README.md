@@ -429,6 +429,11 @@ and `xc_meets.py` to the race (keeping TFRRS's label as `tfrrs_distance`).
 Today: the 2013 Empire 8 women's race, labelled 6k but a 5K (Empire 8
 women ran 5K until 2017).
 
+Wrong statuses: `xc_status.csv` (`meet_id,tfrrs_id,status,note`) gives a
+runner with no time their real status where TFRRS's is wrong (a DNF listed
+as "ENR"); `xc_meets.py` applies it every run, keeping TFRRS's as
+`tfrrs_status`. Meet pages show only DNF rows.
+
 Before 2012 there are no XC rosters. `--add-runners` appends Stevens runners
 found on meet pages to `roster_raw.csv`; then `history.py --missing`,
 `load.py`, and `xc_meets.py --add-runners` again, until it adds no one.
