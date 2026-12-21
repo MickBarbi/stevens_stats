@@ -1389,7 +1389,22 @@
  "12445": {
   "sport": "xc",
   "venue": "Saratoga Spa State Park, Saratoga Springs, NY",
-  "days": {}
+  "days": {
+   "2017-09-30": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 51,
+    "hi": 52,
+    "hum": 77,
+    "wind": 11,
+    "dir": "NNE",
+    "gust": 25,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 46
+   }
+  }
  },
  "13030": {
   "sport": "xc",
@@ -1787,7 +1802,22 @@
  "15874": {
   "sport": "xc",
   "venue": "Goodman Campus (Lehigh), Bethlehem, PA",
-  "days": {}
+  "days": {
+   "2019-10-05": {
+    "from": "10:00",
+    "to": "13:00",
+    "timed": false,
+    "lo": 52,
+    "hi": 58,
+    "hum": 42,
+    "wind": 6,
+    "dir": "ESE",
+    "gust": 17,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 54
+   }
+  }
  },
  "15984": {
   "sport": "xc",
@@ -3932,7 +3962,22 @@
  "41717": {
   "sport": "track",
   "venue": "Yale - New Haven, CT",
-  "days": {}
+  "days": {
+   "2016-05-01": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 45,
+    "hi": 46,
+    "hum": 87,
+    "wind": 6,
+    "dir": "SE",
+    "gust": 18,
+    "precip": 0.14,
+    "sky": "drizzle",
+    "feels": 42
+   }
+  }
  },
  "41757": {
   "sport": "track",
@@ -4017,27 +4062,99 @@
  "46109": {
   "sport": "track",
   "venue": "Houghton - Houghton, NY",
-  "days": {}
+  "days": {
+   "2016-04-23": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 49,
+    "hi": 53,
+    "hum": 46,
+    "wind": 8,
+    "dir": "N",
+    "gust": 25,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 49
+   }
+  }
  },
  "46132": {
   "sport": "track",
   "venue": "Vassar - Poughkeepsie, NY",
-  "days": {}
+  "days": {
+   "2016-05-06": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 50,
+    "hi": 54,
+    "hum": 94,
+    "wind": 8,
+    "dir": "ENE",
+    "gust": 30,
+    "precip": 0.15,
+    "sky": "drizzle"
+   }
+  }
  },
  "46385": {
   "sport": "track",
   "venue": "Penn Franklin Field - Philadelphia, PA",
-  "days": {}
+  "days": {
+   "2016-04-30": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 56,
+    "hi": 58,
+    "hum": 60,
+    "wind": 3,
+    "dir": "SSE",
+    "gust": 13,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 55
+   }
+  }
  },
  "46592": {
   "sport": "track",
   "venue": "Wartburg (Eastern Deadline) - Waverly, IA",
-  "days": {}
+  "days": {
+   "2016-05-28": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 70,
+    "hi": 74,
+    "hum": 71,
+    "wind": 11,
+    "dir": "SSW",
+    "gust": 28,
+    "precip": 0.24,
+    "sky": "rain"
+   }
+  }
  },
  "46655": {
   "sport": "track",
   "venue": "Westfield State (O) - Westfield, MA",
-  "days": {}
+  "days": {
+   "2016-05-19": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 64,
+    "hi": 67,
+    "hum": 49,
+    "wind": 2,
+    "dir": "WNW",
+    "gust": 13,
+    "precip": 0.02,
+    "sky": "drizzle"
+   }
+  }
  },
  "46872": {
   "sport": "track",
@@ -4610,7 +4727,22 @@
  "59162": {
   "sport": "track",
   "venue": "VCU - Richmond, VA",
-  "days": {}
+  "days": {
+   "2019-03-23": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 50,
+    "hi": 56,
+    "hum": 30,
+    "wind": 11,
+    "dir": "WNW",
+    "gust": 26,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 48
+   }
+  }
  },
  "59680": {
   "sport": "track",
@@ -4733,7 +4865,21 @@
  "62573": {
   "sport": "track",
   "venue": "SPIRE Institute - Geneva, OH",
-  "days": {}
+  "days": {
+   "2019-05-25": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 76,
+    "hi": 84,
+    "hum": 64,
+    "wind": 12,
+    "dir": "SW",
+    "gust": 37,
+    "precip": 0.02,
+    "sky": "drizzle"
+   }
+  }
  },
  "67753": {
   "sport": "track",
@@ -4758,7 +4904,22 @@
  "67910": {
   "sport": "track",
   "venue": "Rowan - Glassboro, NJ",
-  "days": {}
+  "days": {
+   "2021-04-17": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 55,
+    "hi": 57,
+    "hum": 44,
+    "wind": 9,
+    "dir": "NW",
+    "gust": 24,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 50
+   }
+  }
  },
  "67938": {
   "sport": "track",
@@ -4821,7 +4982,22 @@
  "69136": {
   "sport": "track",
   "venue": "Widener - Chester, PA",
-  "days": {}
+  "days": {
+   "2021-05-08": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 52,
+    "hi": 58,
+    "hum": 53,
+    "wind": 8,
+    "dir": "W",
+    "gust": 24,
+    "precip": 0.0,
+    "sky": "cloudy",
+    "feels": 52
+   }
+  }
  },
  "69322": {
   "sport": "track",
@@ -4866,7 +5042,22 @@
  "70007": {
   "sport": "track",
   "venue": "College of NJ - Ewing, NJ",
-  "days": {}
+  "days": {
+   "2021-05-13": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 66,
+    "hi": 68,
+    "hum": 24,
+    "wind": 7,
+    "dir": "NNW",
+    "gust": 22,
+    "precip": 0.0,
+    "sky": "clear",
+    "feels": 65
+   }
+  }
  },
  "70059": {
   "sport": "track",
@@ -5597,7 +5788,22 @@
  "85814": {
   "sport": "track",
   "venue": "King's College - Wilkes-Barre, PA",
-  "days": {}
+  "days": {
+   "2024-04-27": {
+    "from": "11:00",
+    "to": "17:00",
+    "timed": false,
+    "lo": 51,
+    "hi": 56,
+    "hum": 58,
+    "wind": 10,
+    "dir": "S",
+    "gust": 26,
+    "precip": 0.06,
+    "sky": "drizzle",
+    "feels": 48
+   }
+  }
  },
  "86526": {
   "sport": "track",
