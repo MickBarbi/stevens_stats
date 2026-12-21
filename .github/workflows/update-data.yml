@@ -100,7 +100,7 @@ jobs:
       - name: Race-day weather for meets a week old
         # Open-Meteo's archive (no key). Cached in data/weather.json: each race
         # day is fetched once, when it's 6+ days old. Never fails the run.
-        run: python scraper/weather.py || echo "::warning::weather.py failed; the cached weather stays"
+        run: python -u scraper/weather.py --max-minutes 8 || echo "::warning::weather.py failed; the cached weather stays"
 
       - name: Safety check (nothing is published if this fails)
         # Compares the new data with what's committed: fails if athletes or

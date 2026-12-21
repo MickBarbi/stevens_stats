@@ -19,7 +19,7 @@ concurrency:
 jobs:
   backfill:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -28,9 +28,10 @@ jobs:
       - run: pip install "requests>=2.31" "beautifulsoup4>=4.12"
 
       - name: Fetch the weather
-        run: python scraper/weather.py
+        run: python -u scraper/weather.py --max-minutes 20
 
       - name: Commit to the branch
+        if: always()
         run: |
           git add data/weather.json
           git diff --cached --stat

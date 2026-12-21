@@ -202,7 +202,11 @@ def fetch_day(lat: float, lon: float, date: str) -> dict | None:
     }
     for attempt in range(1, 4):
         try:
-            r = requests.get(API, params=params, timeout=30)
+            t = time.monotonic()
+            r = requests.get(API, params=params, timeout=20)
+            took = time.monotonic() - t
+            if took > 5:
+                print(f"    (slow answer: {took:.0f}s)")
         except requests.RequestException as exc:
             print(f"    ! {exc.__class__.__name__} (try {attempt}/3)")
             time.sleep(5 * attempt)
@@ -249,11 +253,18 @@ def summarize(hourly: dict, lo: int, hi: int, timed: bool) -> dict | None:
     return out
 
 
+def save(cache: dict) -> None:
+    OUT.write_text(json.dumps(dict(sorted(cache.items(), key=lambda kv: int(kv[0]))),
+                              indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 # ---------------------------------------------------------------------------
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--limit", type=int, default=0, help="at most N new meets")
     ap.add_argument("--meet", action="append", default=[], help="refetch this meet id")
+    ap.add_argument("--max-minutes", type=float, default=0,
+                    help="stop fetching after this long (what's fetched is kept)")
     args = ap.parse_args(argv)
 
     cache: dict = json.loads(OUT.read_text("utf-8")) if OUT.exists() else {}
@@ -266,8 +277,9 @@ def main(argv: list[str] | None = None) -> int:
     meets = {**{k: {**v, "sport": "track"} for k, v in outdoor_meets().items()},
              **{k: {**v, "sport": "xc"} for k, v in xc_meets().items()}}
     no_coords: dict[str, list[str]] = {}
-    new = 0
+    new = fetched = 0
     stopped = False
+    t0 = time.monotonic()
     for mid, m in sorted(meets.items(), key=lambda kv: min(kv[1]["days"])):
         if stopped:
             break
@@ -294,6 +306,10 @@ def main(argv: list[str] | None = None) -> int:
         for day in sorted(m["days"]):
             if day in entry["days"] or day > cutoff:
                 continue
+            if args.max_minutes and time.monotonic() - t0 > args.max_minutes * 60:
+                print(f"  time budget ({args.max_minutes:g} min) used; the rest waits for the next run")
+                stopped = True
+                break
             lo, hi, timed = window(m["sport"], day, starts)
             try:
                 hourly = fetch_day(lat, lon, day)
@@ -306,11 +322,15 @@ def main(argv: list[str] | None = None) -> int:
             s = summarize(hourly, lo, hi, timed)
             if s:
                 entry["days"][day] = s
+                fetched += 1
+                if fetched % 25 == 0:
+                    save(cache)
                 print(f"  {mid} {day} {m['name'][:40]}: {s['lo']}-{s['hi']}F "
                       f"{s['sky']}, wind {s['wind']} {s['dir']}")
 
-    OUT.write_text(json.dumps(dict(sorted(cache.items(), key=lambda kv: int(kv[0]))),
-                              indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    save(cache)
+    print(f"\n{fetched} day(s) fetched in {time.monotonic() - t0:.0f}s"
+          f"{' (stopped early; the next run continues)' if stopped else ''}")
     if no_coords:
         print(f"\n{len(no_coords)} venue(s) with no coordinates in venue_coords.csv:")
         for venue, ms in sorted(no_coords.items()):
