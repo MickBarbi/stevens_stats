@@ -111,6 +111,10 @@ New decision from recon:
   has it (`8.001k`, `3.2k`, …) for now, and revisit depending on how
   common the odd ones turn out to be. The data stores the raw label, so
   folding later is a change on the site side only.
+  - Dec 21 follow-up: Empire 8 women's championships were 5K until 2017
+    (first 6K in 2017), so a pre-2017 Empire 8 women's "6k" is wrong. Only
+    2013 (meet 6145) says 6k; it's corrected in `scraper/xc_distances.csv`.
+    2015 Williams (slow, hilly course) and the others stay as TFRRS has them.
 
 ## Phase 1: Scraper collects XC (data only, site unchanged)
 
@@ -224,6 +228,21 @@ Left for you, not blocking Phase 2:
   - XC bests tiles (distance PB plus best per course run);
   - XC finishes in Championships;
   - XC All-American in honors.
+  - **All-Conference** (researched Dec 21, from Stevens and Empire 8
+    releases), by place at the conference meet:
+    - MAC (2019–): top 30; first team 1–10, second 11–20, third 21–30
+      (owner; matches every Stevens recap 2019–2026).
+    - Empire 8, 2017–2018: first team 1–10, second 11–20 (stated in the
+      2017 recaps; 2018 matches).
+    - Empire 8, up to 2015: first team 1–7, second 8–14 (2009 Empire 8
+      release; the 2014 and 2015 women's recaps match).
+    - Empire 8, 2012 and 2016: no release says; 2016's men's recap names
+      15th-place Catalano for nothing, which fits 7/7.
+    - CTC (2009, 2012): unknown. ECAC is not a conference: no honors.
+    - Caveat: the honor goes by place among conference runners, and TFRRS's
+      place can count others (2013: Stengel, 16th on TFRRS, was second team;
+      2018: Tantillo, 4th on TFRRS, was "second" in the recap). A computed
+      honor needs an override file for those.
   - Packed through `athletePageData.ts`, so no duplicate data.
 - [ ] **XC-3.2** **Meet page** for an XC meet:
   - the team scores table (Stevens highlighted, scoring five and

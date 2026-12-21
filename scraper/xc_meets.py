@@ -62,7 +62,8 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 
 import tfrrs
-from load import ALIASES_CSV, OWNERS_CSV, load_aliases, load_owners, mark_key, owner_link
+from load import (ALIASES_CSV, OWNERS_CSV, XC_DISTANCES_CSV, load_aliases, load_owners,
+                  load_xc_distances, mark_key, owner_link)
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE_DIR = HERE.parent / "data"
@@ -303,10 +304,17 @@ def main(argv: list[str] | None = None) -> int:
 
     courses = load_courses(COURSES_CSV)
     owners = load_owners(OWNERS_CSV)
+    distances = load_xc_distances(XC_DISTANCES_CSV)
     for mid, meet in meets.items():
         meet["course"] = courses.get(mid)
         link = owner_link(f"/results/xc/{mid}/")
         for race in meet["races"]:
+            # xc_distances.csv; TFRRS's own label is kept beside a corrected one
+            # so the fix is re-applied (or undone) cleanly on cached meets
+            label = race.pop("tfrrs_distance", None) or race["distance"]
+            race["distance"] = distances.get((mid, label), label)
+            if race["distance"] != label:
+                race["tfrrs_distance"] = label
             for r in race["runners"]:
                 tid = r.get("tfrrs_id")
                 if not tid:

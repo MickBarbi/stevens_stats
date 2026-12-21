@@ -1,0 +1,7 @@
+# Cross country races TFRRS labels with the wrong distance.
+# meet_id = the TFRRS XC meet id (/results/xc/<id>/), tfrrs = the label TFRRS
+# shows for the race ("6k"), distance = the real one, in the same style.
+# Applied to xc_results.json (load.py) and xc_meets.json (xc_meets.py) on
+# every refresh. Only add a row with evidence; otherwise TFRRS's label stands.
+meet_id,tfrrs,distance,note
+6145,6k,5k,2013 Empire 8 women: Empire 8 women's championships were 5K until 2017 (owner); every Stevens time ~19% faster than 6K pace

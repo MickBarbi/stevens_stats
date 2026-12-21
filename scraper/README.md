@@ -421,6 +421,13 @@ Courses: `xc_courses.csv` (`meet_id,course,note`), by hand, because TFRRS's
 venue text is typo'd or missing. `xc_meets.py` copies it into
 `xc_meets.json` every run and lists the meets without one.
 
+Wrong distances: `xc_distances.csv` (`meet_id,tfrrs,distance,note`) gives a
+race its real distance where TFRRS's label is wrong (only with evidence;
+otherwise TFRRS's label stands). `load.py` applies it to `xc_results.json`
+and `xc_meets.py` to the race (keeping TFRRS's label as `tfrrs_distance`).
+Today: the 2013 Empire 8 women's race, labelled 6k but a 5K (Empire 8
+women ran 5K until 2017).
+
 Before 2012 there are no XC rosters. `--add-runners` appends Stevens runners
 found on meet pages to `roster_raw.csv`; then `history.py --missing`,
 `load.py`, and `xc_meets.py --add-runners` again, until it adds no one.

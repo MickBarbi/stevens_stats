@@ -25,7 +25,7 @@ export type XcResult = {
   result_id: number;
   athlete_id: number;
   meet_id: number;
-  distance: string; // TFRRS label: "8k", "6k", "8.001k", "3.04mile"
+  distance: string; // TFRRS label ("8k", "6k", "8.001k", "3.04mile"), or its xc_distances.csv fix
   mark: number; // seconds
   date: string; // YYYY-MM-DD
   place: number | null; // overall place in the race
@@ -47,6 +47,7 @@ export type XcRace = {
   title: string;
   sex: "m" | "f";
   distance: string | null;
+  tfrrs_distance?: string; // TFRRS's own label, only where xc_distances.csv corrected it
   teams: XcTeamRow[]; // every scored team, in order; incomplete teams have no place
   stevens: {
     place: number | null;

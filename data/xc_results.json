@@ -534,7 +534,7 @@
     "result_id": 60,
     "athlete_id": 2672028,
     "meet_id": 6145,
-    "distance": "6k",
+    "distance": "5k",
     "mark": 1157.6,
     "date": "2013-11-02",
     "place": 23
@@ -1992,7 +1992,7 @@
     "result_id": 222,
     "athlete_id": 4173535,
     "meet_id": 6145,
-    "distance": "6k",
+    "distance": "5k",
     "mark": 1241.9,
     "date": "2013-11-02",
     "place": 53
@@ -2118,7 +2118,7 @@
     "result_id": 236,
     "athlete_id": 4173541,
     "meet_id": 6145,
-    "distance": "6k",
+    "distance": "5k",
     "mark": 1179.9,
     "date": "2013-11-02",
     "place": 33
@@ -2226,7 +2226,7 @@
     "result_id": 248,
     "athlete_id": 4173542,
     "meet_id": 6145,
-    "distance": "6k",
+    "distance": "5k",
     "mark": 1214.7,
     "date": "2013-11-02",
     "place": 50
@@ -2424,7 +2424,7 @@
     "result_id": 270,
     "athlete_id": 4173547,
     "meet_id": 6145,
-    "distance": "6k",
+    "distance": "5k",
     "mark": 1231.8,
     "date": "2013-11-02",
     "place": 52
@@ -2622,7 +2622,7 @@
     "result_id": 292,
     "athlete_id": 4173551,
     "meet_id": 6145,
-    "distance": "6k",
+    "distance": "5k",
     "mark": 1188.3,
     "date": "2013-11-02",
     "place": 39
@@ -2775,7 +2775,7 @@
     "result_id": 309,
     "athlete_id": 4173556,
     "meet_id": 6145,
-    "distance": "6k",
+    "distance": "5k",
     "mark": 1131.4,
     "date": "2013-11-02",
     "place": 12
@@ -3054,7 +3054,7 @@
     "result_id": 340,
     "athlete_id": 4173561,
     "meet_id": 6145,
-    "distance": "6k",
+    "distance": "5k",
     "mark": 1049.0,
     "date": "2013-11-02",
     "place": 1
@@ -3324,7 +3324,7 @@
     "result_id": 370,
     "athlete_id": 4173586,
     "meet_id": 6145,
-    "distance": "6k",
+    "distance": "5k",
     "mark": 1348.8,
     "date": "2013-11-02",
     "place": 80
@@ -3531,7 +3531,7 @@
     "result_id": 393,
     "athlete_id": 4506423,
     "meet_id": 6145,
-    "distance": "6k",
+    "distance": "5k",
     "mark": 1141.9,
     "date": "2013-11-02",
     "place": 18
@@ -3810,7 +3810,7 @@
     "result_id": 424,
     "athlete_id": 4506424,
     "meet_id": 6145,
-    "distance": "6k",
+    "distance": "5k",
     "mark": 1268.9,
     "date": "2013-11-02",
     "place": 62
@@ -3873,7 +3873,7 @@
     "result_id": 431,
     "athlete_id": 4506425,
     "meet_id": 6145,
-    "distance": "6k",
+    "distance": "5k",
     "mark": 1167.5,
     "date": "2013-11-02",
     "place": 25
@@ -4125,7 +4125,7 @@
     "result_id": 459,
     "athlete_id": 4506426,
     "meet_id": 6145,
-    "distance": "6k",
+    "distance": "5k",
     "mark": 1282.6,
     "date": "2013-11-02",
     "place": 65
@@ -5871,7 +5871,7 @@
     "result_id": 653,
     "athlete_id": 4506456,
     "meet_id": 6145,
-    "distance": "6k",
+    "distance": "5k",
     "mark": 1834.5,
     "date": "2013-11-02",
     "place": 92
@@ -5889,7 +5889,7 @@
     "result_id": 655,
     "athlete_id": 4577260,
     "meet_id": 6145,
-    "distance": "6k",
+    "distance": "5k",
     "mark": 1306.2,
     "date": "2013-11-02",
     "place": 74

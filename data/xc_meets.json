@@ -8026,7 +8026,7 @@
    {
     "title": "Women's 6k",
     "sex": "f",
-    "distance": "6k",
+    "distance": "5k",
     "teams": [
      {
       "place": 1,
@@ -8229,7 +8229,8 @@
       "team_place": null,
       "year": "FR-1"
      }
-    ]
+    ],
+    "tfrrs_distance": "6k"
    },
    {
     "title": "Men's 8k",

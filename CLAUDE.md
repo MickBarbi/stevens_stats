@@ -47,7 +47,8 @@ knowing the events). See `README.md` for the full picture.
   safety net), builds, and commits to `master`. By hand: `npm run data`.
 - TFRRS corrections live in hand-maintained files that every refresh applies:
   `scraper/athlete_aliases.csv`, `performance_owners.csv`, `meet_seasons.csv`,
-  `list_marks.csv` (see `scraper/README.md`).
+  `list_marks.csv`, and for cross country `xc_courses.csv`,
+  `xc_distances.csv` (see `scraper/README.md`).
 
 ## Where things stand
 

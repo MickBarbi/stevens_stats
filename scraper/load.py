@@ -51,6 +51,7 @@ ALIASES_CSV = pathlib.Path(__file__).resolve().parent / "athlete_aliases.csv"
 OWNERS_CSV = pathlib.Path(__file__).resolve().parent / "performance_owners.csv"
 LIST_MARKS_CSV = pathlib.Path(__file__).resolve().parent / "list_marks.csv"
 MEET_SEASONS_CSV = pathlib.Path(__file__).resolve().parent / "meet_seasons.csv"
+XC_DISTANCES_CSV = pathlib.Path(__file__).resolve().parent / "xc_distances.csv"
 _MEET_ID = re.compile(r"/results/(?:xc/)?(\d+)/")
 
 # Athlete fields the scraper owns vs. fields a human edits through/for the site.
@@ -184,6 +185,21 @@ def load_meet_seasons(path: pathlib.Path) -> dict[str, str]:
         if season not in ("i", "o"):
             sys.exit(f"{path.name}: season must be i or o, got {season!r} ({r})")
         out[r["meet_id"].strip()] = season
+    return out
+
+
+def load_xc_distances(path: pathlib.Path) -> dict[tuple[str, str], str]:
+    """(XC meet id, TFRRS label) -> the race's real distance (xc_distances.csv)."""
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8") as fh:
+        lines = [ln for ln in fh if not ln.lstrip().startswith("#")]
+    out: dict[tuple[str, str], str] = {}
+    for r in csv.DictReader(lines):
+        fixed = r["distance"].strip()
+        if xc_km(fixed) is None:
+            sys.exit(f"{path.name}: unreadable distance {fixed!r} ({r})")
+        out[(r["meet_id"].strip(), r["tfrrs"].strip())] = fixed
     return out
 
 
@@ -371,8 +387,11 @@ def xc_km(label: str | None) -> float | None:
     return {"k": n, "mile": n * 1.609344, "m": n / 1000}[m.group(2)]
 
 
-def split_xc(performances: list[dict]) -> tuple[list[dict], list[dict]]:
+def split_xc(performances: list[dict],
+             distances: dict[tuple[str, str], str] | None = None) -> tuple[list[dict], list[dict]]:
     """(track rows, cross country rows) from load_performances().
+
+    `distances` (xc_distances.csv) corrects races TFRRS labels wrong.
 
     XC rows with an impossible time are dropped: TFRRS has phantom copies
     of some results (the 2013 Conn College Invitational lists each runner a
@@ -380,15 +399,22 @@ def split_xc(performances: list[dict]) -> tuple[list[dict], list[dict]]:
     one. Anything faster than 2:20 or slower than 10:00 per km goes.
     """
     track = [p for p in performances if p["season"] != "x"]
-    xc, bad = [], 0
+    xc, bad, fixed = [], 0, 0
     for p in performances:
         if p["season"] != "x":
             continue
+        m = _MEET_ID.search(p.get("result_link") or "")
+        real = (distances or {}).get((m.group(1), p.get("distance"))) if m else None
+        if real:
+            p = {**p, "distance": real}
+            fixed += 1
         km = xc_km(p.get("distance"))
         if km is None or not XC_PACE[0] <= float(p["mark"]) / km <= XC_PACE[1]:
             bad += 1
             continue
         xc.append(p)
+    if fixed:
+        print(f"  {fixed} XC result(s) given their real distance (xc_distances.csv)")
     if bad:
         print(f"  {bad} XC result(s) with an impossible time left out (TFRRS phantom rows)")
     return track, xc
@@ -883,7 +909,7 @@ def main(argv: list[str] | None = None) -> int:
     performances, xc = split_xc(load_performances(
         args.data_dir / "performances_raw.csv", known, aliases, windows, owners,
         load_meet_seasons(MEET_SEASONS_CSV),
-    ))
+    ), load_xc_distances(XC_DISTANCES_CSV))
     athletes = mark_xc_only(athletes, performances, xc)
     xc_results = xc_result_rows(xc)
     n_list = add_list_marks(performances, load_list_marks(LIST_MARKS_CSV), known, aliases,
