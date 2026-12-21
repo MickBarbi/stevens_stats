@@ -51,44 +51,80 @@ Status key: `[ ]` to do, `[~]` in progress, `[x]` done, `[?]` needs your call.
   home page lead with XC (latest meet, team score, standouts) the way it
   leads with track in spring? *Recommend yes.*
 
-## Phase 0: Recon (no site changes)
+## Phase 0: Recon (done Dec 21)
 
-We can't see TFRRS from here, so first we look at real pages through the
-Action.
+- [x] **XC-0.1** A temporary workflow (`xc-recon.yml` + `scraper/xc_recon.py`,
+  both now deleted; git history has them) ran in two passes. It saved:
+  - all 15 XC rosters per gender;
+  - 22 athlete pages;
+  - 7 XC meets, from 2010 to the 2026 NCAA meet.
+- [x] **XC-0.2** Findings:
+  - **Event names** in an athlete's event history are bare distances with
+    no season tag: `3.2k`, `4k`, `5k`, `6k`, `8k`, and odd measured ones
+    such as `8.001k`.
+    - The table's CSS class says `indoor`, so it can't be trusted. An XC
+      result is one whose link is `/results/xc/<meet>/…`.
+    - Today `parse_history` drops them only because `EVENT_IDS` doesn't
+      know the names.
+    - With the names added, Mick's XC page gives 21 results, all with
+      places (`"105th"`, no round). Marks parse as seconds already.
+  - **Result links** are per meet, not per race: `/results/xc/26485/Meet_Name`.
+    A meet page holds both genders, so a result is keyed by (meet, athlete).
+  - **Meet page:** one `h3` per race, e.g. "Men's 8000 Meters Team Results
+    (8k)" and "… Individual Results (8k)". The distance is in the
+    parentheses.
+    - Team table: `PL | Team | Total Time | Avg. Time | Score | 1–7`
+      (team-scoring places of runners 1–7).
+    - Individual table: `PL | NAME | YEAR | TEAM | Avg. Mile | TIME |
+      SCORE`, sometimes with split columns. `SCORE` is the team-scoring
+      place, blank for runners who don't score.
+    - The header has the date and, from about 2014, the venue address.
+      It's typo'd ("Delaware Valley Uniersity", "Dolyestown"), and the
+      2010 meet has no venue at all. So the course map (XC-1.5) has to be
+      keyed by meet id with the venue as a hint, not by venue text.
+    - Team names: match `Stevens` exactly ("Wis.-Stevens Point" is at
+      NCAAs; one old meet is "Steven's Tech Season Opener").
+    - At NCAAs a Stevens individual qualifier has no team row.
+  - **Team pages:** the XC page's year dropdown mixes track and XC seasons.
+    - XC rosters exist for 2012–2026 (none for 2020; 2012 has 2 names).
+    - The page's meet list isn't per year: it shows the latest meets of
+      both sports. Meets have to be found through athlete pages, as for
+      track today.
+    - Results go back further than the rosters: a 2012 track athlete has
+      XC results from 2010.
+  - **Ids:** the XC rosters list 226 ids. 191 are already on the site
+    (track and XC on one id, like Ben Adamo, so XC appears with no
+    linking). The other 35:
+    - **Split profiles** from two re-registration batches, 2018
+      (`68775xx`/`68826xx`) and 2022 (`82623xx`). One of them is Mick
+      Barbi: XC id `8262353`, 21 results 2022–25; track id `8327859`
+      has no XC. Most of the 2018 batch are **empty placeholders** with no
+      results at all.
+    - **Real XC-only runners**, e.g. Brianna Gallo (2014, 5 meets) and
+      Vincent Schlenker (2018–19, 9 meets). They need adding as athletes.
+    - Name matching found 13 of the splits. It needs to cope with
+      "Agaliotis , Victoria" (space before the comma) and swapped names
+      ("Jeremy, Simoes").
+- [x] **XC-0.3** Go. Nothing harder than expected. The recon files are deleted.
 
-- [ ] **XC-0.1** Add a throwaway recon workflow that runs on push to the side
-  branch, not `workflow_dispatch`, which needs the file on master. It
-  fetches and uploads as an artifact:
-  - both XC team pages (`/teams/xc/NJ_college_[mf]_Stevens.html`), current
-    year plus two old `config_hnd` years;
-  - about 6 athlete pages: one track+XC linked, one split (Mick), one
-    XC-only, one old (pre-2010), one woman, one man;
-  - 3 XC meet result pages: a dual or invitational, a conference
-    championship, and NCAA Regionals.
-- [ ] **XC-0.2** Read the saved HTML and write down in this file:
-  - the XC event-name strings ("8K (XC)", "6K (XC)", "5K (XC)",
-    "4 Mile (XC)"…);
-  - how XC rows look in `event-history` and `meet-results` (place format,
-    any round);
-  - whether the meet page shows the course/venue;
-  - the team-scores table layout (place, team, score, 1–5 runners, 6–7
-    displacers);
-  - how the XC team page roster differs from tf;
-  - how a split profile shows on each side.
-- [ ] **XC-0.3** Delete the recon workflow. This is the go/no-go point: if
-  anything is much harder than expected, we stop and re-plan here.
+New decision from recon (add to the list above when we get there):
+
+- [?] **D6. Odd distances.** TFRRS labels some races `8.001k`, `3.2k`, `4k`.
+  Fold measured oddities into the nearest standard distance (8.001k → 8k)
+  and keep genuinely short races (3.2k, 4k) as their own distances, or keep
+  every label as TFRRS has it?
 
 ## Phase 1: Scraper collects XC (data only, site unchanged)
 
 - [ ] **XC-1.1** `tfrrs.py`:
-  - teach `normalize_event_name` / `EVENT_IDS` the XC event names. New
-    event ids start at 40 (8K, 6K, 5K, 10K, 4 Mile, other), with
-    `event_season: "XC"`.
-  - Season code `"x"`.
+  - an XC result is one with a `/results/xc/` link. Give it season `"x"`
+    and map its bare distance (`5k`, `8k`, …; D6 for the odd ones) to new
+    event ids from 40, with `event_season: "XC"`.
 - [ ] **XC-1.2** Marks: XC times parse like track times (already handled).
   Add unit tests for "25:41.3", "1:02:10" and DNF.
-- [ ] **XC-1.3** `roster.py`: also read the `xc` team pages so XC-only
-  athletes get ids, names, sex and class.
+- [ ] **XC-1.3** `roster.py`: also read the XC rosters (config_hnd per XC
+  season, 2012–2026) so XC-only athletes get ids, names, sex and class.
+  Skip ids whose page has no results (the empty 2018 placeholders).
 - [ ] **XC-1.4** New `scraper/xc_meets.py`, the XC counterpart of `relays.py`
   and cached per meet the same way. For each XC meet Stevens ran, read:
   - meet name and date;
@@ -98,10 +134,10 @@ Action.
   - the race distance per gender.
 
   Writes `data/xc_meets.json`.
-- [ ] **XC-1.5** Course names: TFRRS venue text varies ("Van Cortlandt Park",
-  "Van Cortlandt Park, Bronx NY"). Add a hand-kept `scraper/xc_courses.csv`
-  (meet id or venue text → canonical course name), like
-  `meet_seasons.csv`. `xc_meets.py` reports any venue it can't map.
+- [ ] **XC-1.5** Course names: venue text is typo'd and missing on old meets.
+  Add a hand-kept `scraper/xc_courses.csv` (meet id → canonical course
+  name), like `meet_seasons.csv`. `xc_meets.py` lists any unmapped meet with
+  its venue text as a hint.
 - [ ] **XC-1.6** `dedupe_scan.py`: add a track-id ↔ XC-id pass. Same name, same
   sex, overlapping years, one side XC-only. It writes candidates under
   `# REVIEW` in `athlete_aliases.csv` for you to confirm (D3).
