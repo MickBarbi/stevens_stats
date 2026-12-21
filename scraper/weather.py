@@ -57,6 +57,7 @@ import pathlib
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import requests
 
@@ -263,6 +264,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--limit", type=int, default=0, help="at most N new meets")
     ap.add_argument("--meet", action="append", default=[], help="refetch this meet id")
+    ap.add_argument("--workers", type=int, default=4, help="days fetched at once")
     ap.add_argument("--max-minutes", type=float, default=0,
                     help="stop fetching after this long (what's fetched is kept)")
     args = ap.parse_args(argv)
@@ -280,9 +282,8 @@ def main(argv: list[str] | None = None) -> int:
     new = fetched = 0
     stopped = False
     t0 = time.monotonic()
+    jobs: list[tuple] = []
     for mid, m in sorted(meets.items(), key=lambda kv: min(kv[1]["days"])):
-        if stopped:
-            break
         entry = cache.get(mid)
         if entry is None:
             if args.limit and new >= args.limit:
@@ -304,29 +305,38 @@ def main(argv: list[str] | None = None) -> int:
             continue
         lat, lon = coords[venue]
         for day in sorted(m["days"]):
-            if day in entry["days"] or day > cutoff:
-                continue
+            if day not in entry["days"] and day <= cutoff:
+                jobs.append((mid, day, lat, lon, m["sport"], m["name"]))
+
+    # Fetch a few days at a time (the archive can take many seconds to answer
+    # one), checking the time budget and request limit between batches.
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        for i in range(0, len(jobs), args.workers * 2):
             if args.max_minutes and time.monotonic() - t0 > args.max_minutes * 60:
                 print(f"  time budget ({args.max_minutes:g} min) used; the rest waits for the next run")
                 stopped = True
                 break
-            lo, hi, timed = window(m["sport"], day, starts)
-            try:
-                hourly = fetch_day(lat, lon, day)
-            except QuotaError as exc:
-                print(f"  ! Open-Meteo request limit: {exc}; the rest waits for the next run")
-                stopped = True
+            batch = jobs[i:i + args.workers * 2]
+            futures = {pool.submit(fetch_day, lat, lon, day): (mid, day, sport, name)
+                       for mid, day, lat, lon, sport, name in batch}
+            for fut, (mid, day, sport, name) in futures.items():
+                try:
+                    hourly = fut.result()
+                except QuotaError as exc:
+                    print(f"  ! Open-Meteo request limit: {exc}; the rest waits for the next run")
+                    stopped = True
+                    continue
+                if hourly is None:
+                    continue
+                s = summarize(hourly, *window(sport, day, starts))
+                if s:
+                    cache[mid]["days"][day] = s
+                    fetched += 1
+                    print(f"  {mid} {day} {name[:40]}: {s['lo']}-{s['hi']}F "
+                          f"{s['sky']}, wind {s['wind']} {s['dir']}")
+            save(cache)
+            if stopped:
                 break
-            if hourly is None:
-                continue
-            s = summarize(hourly, lo, hi, timed)
-            if s:
-                entry["days"][day] = s
-                fetched += 1
-                if fetched % 25 == 0:
-                    save(cache)
-                print(f"  {mid} {day} {m['name'][:40]}: {s['lo']}-{s['hi']}F "
-                      f"{s['sky']}, wind {s['wind']} {s['dir']}")
 
     save(cache)
     print(f"\n{fetched} day(s) fetched in {time.monotonic() - t0:.0f}s"

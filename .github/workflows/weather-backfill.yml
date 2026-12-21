@@ -28,7 +28,7 @@ jobs:
       - run: pip install "requests>=2.31" "beautifulsoup4>=4.12"
 
       - name: Fetch the weather
-        run: python -u scraper/weather.py --max-minutes 20
+        run: python -u scraper/weather.py --max-minutes 25 --workers 6
 
       - name: Commit to the branch
         if: always()
