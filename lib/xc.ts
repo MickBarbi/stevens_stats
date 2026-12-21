@@ -56,3 +56,17 @@ export const isXcSeason = (d: Date = new Date()): boolean => {
   const m = d.getMonth();
   return (m === 7 && d.getDate() >= 15) || (m >= 8 && m <= 10);
 };
+
+/**
+ * The distances that get an all-time list, per sex (decision D1). To add
+ * one (say men's 5K), add its label here: the lists, the records page and
+ * each runner's team rank all read this. Every other distance still shows
+ * on profiles, meet pages and course records.
+ */
+export const XC_LIST_DISTANCES: Record<"m" | "f", readonly string[]> = {
+  m: ["8k"],
+  f: ["6k", "5k"],
+};
+
+export const hasXcList = (sex: string | null | undefined, distance: string): boolean =>
+  (sex === "m" || sex === "f") && XC_LIST_DISTANCES[sex].includes(distance);

@@ -17,7 +17,7 @@ import xcMeetsJson from "@/data/xc_meets.json";
 import xcResultsJson from "@/data/xc_results.json";
 import { type ChampMeet, xcChampionshipOf } from "../champMeet";
 import { seasonYearOf } from "../season";
-import { byXcDistance } from "../xc";
+import { byXcDistance, hasXcList } from "../xc";
 import type { Athlete } from "./core";
 
 // ---- Raw files ----------------------------------------------------------------
@@ -201,7 +201,7 @@ export type XcBest = {
   distance: string;
   result: XcResultRow; // the PB
   races: number; // races at that distance
-  team_rank: number | null; // place on the all-time list for the distance (see xcAllTime)
+  team_rank: number | null; // place on the all-time list, if the distance has one (XC_LIST_DISTANCES)
 };
 
 /** An athlete's personal best at each distance, longest distance first. */
@@ -214,7 +214,7 @@ export const xcBestsForAthlete = (id: number): XcBest[] => {
       distance: r.distance,
       result: r,
       races: rows.filter((x) => x.distance === r.distance).length,
-      team_rank: a?.sex
+      team_rank: a?.sex && hasXcList(a.sex, r.distance)
         ? (xcAllTime(a.sex, r.distance).find((e) => e.athlete_id === id)?.rank ?? null)
         : null,
     }))

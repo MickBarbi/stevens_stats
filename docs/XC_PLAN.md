@@ -27,27 +27,27 @@ Status key: `[ ]` to do, `[~]` in progress, `[x]` done, `[?]` needs your call.
 - Already XC-aware: CPR club records (road / track / XC) and the *Stute*
   archives (XC clippings).
 
-## Decisions for you (answer before Phase 3)
+## Decisions (all answered)
 
-- [?] **D1. All-time lists.** XC courses differ, so an 8K at one course isn't
-  an 8K at another. Options:
-  - (a) Per-course records only.
-  - (b) A per-distance list (men 8K, women 6K) with a "courses differ" note.
-  - (c) Both.
-  - *Recommend (c):* the distance list is what people look for first, and
-    course records give the fair comparison.
-- [?] **D2. Where XC lives in the nav.** Options:
-  - a third season everywhere (filters gain "XC" next to Indoor/Outdoor);
-  - a separate `/xc` section;
-  - *recommend* both: XC as a season in the existing pages, plus an `/xc`
-    landing page (latest meet, team scores, distance lists).
+- [x] **D1. All-time lists.** Decided Dec 21: both. A distance list per
+  sex with a "courses differ" note, plus course records. Lists for men's
+  8K, women's 6K and women's 5K (the Empire 8 women's distance through
+  2016). Adding one later (men's 5K, say) must stay a one-line change:
+  `XC_LIST_DISTANCES` in `lib/xc.ts`, which the lists, the records page
+  and every runner's team rank read. Other distances still show on
+  profiles, meet pages and course records.
+- [x] **D2. Where XC lives.** Decided Dec 21: mostly XC is a third season
+  inside the existing pages (filters gain "XC" next to Indoor/Outdoor),
+  no big divide. An `/xc` page for the lists and latest meet is fine, but
+  details are worked out when we get there.
 - [x] **D3. Linking split profiles.** Built that way: `dedupe_scan.py --xc`
   appends each track/XC pair to `athlete_aliases.csv` commented out, and
   nothing folds until you uncomment it.
 - [x] **D4. How far back.** Decided Dec 21: everything TFRRS has, like track.
-- [?] **D5. Home page in the fall.** During XC season (Sept–Nov), should the
-  home page lead with XC (latest meet, team score, standouts) the way it
-  leads with track in spring? *Recommend yes.*
+- [x] **D5. Home page in the fall.** Decided Dec 21: yes, lead with XC
+  from Aug 15 to the end of November (`isXcSeason`). Not a rework: the
+  same home page, with XC info in place of the track content. Details in
+  XC-3.7.
 
 ## Phase 0: Recon (done Dec 21)
 
@@ -220,7 +220,7 @@ Left for you, not blocking Phase 2:
   prerendered page: all 1,505 HTML files identical (only the `.ics`
   timestamp differs).
 
-## Phase 3: Pages (after D1, D2, D5)
+## Phase 3: Pages
 
 - [ ] **XC-3.1** **Athlete profile:**
   - XC results in the results log as their own season, opened only when
