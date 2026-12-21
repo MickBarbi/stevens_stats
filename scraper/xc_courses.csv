@@ -1,0 +1,12 @@
+# Which course each cross country meet was run on.
+#
+# meet_id,course,note
+#
+# TFRRS's venue text is typo'd ("Delaware Valley Uniersity") and missing on
+# old meets, so the course is set here by meet id. xc_meets.py copies it
+# into data/xc_meets.json on every run and lists the meets that have no
+# course yet, with their venue text as a hint. Use one spelling per course
+# (it's what course records group by). Leave a meet out if you don't know.
+#
+# e.g.
+# 26485,Delaware Valley University,2025 MAC Championships
