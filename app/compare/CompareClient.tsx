@@ -386,9 +386,10 @@ function Tally({ title, note, a, b, ties, names }: {
   names: [string, string];
 }) {
   return (
-    <div>
+    // centred in its column on wider screens
+    <div className="sm:text-center">
       <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">{title}</h3>
-      <p className="mt-1 flex items-baseline gap-3 font-mono text-4xl font-bold tabular-nums">
+      <p className="mt-1 flex items-baseline gap-3 font-mono text-4xl font-bold tabular-nums sm:justify-center">
         <span style={{ color: SIDE[0].color }}>{a}</span>
         <span className="text-2xl text-fg-subtle">–</span>
         <span style={{ color: SIDE[1].color }}>{b}</span>
@@ -456,20 +457,28 @@ function HeadToHead({ a, b, shared, meta, names }: {
             {open ? "Hide the races" : `Show the ${plural(races.length, "race")}`}
           </button>
           {open && (
-            <ul className="mt-2 divide-y divide-border text-sm">
+            // a tile per race, tinted the winner's colour with their edge
+            // down the left (a tie stays plain); two or three across
+            <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
               {races.map((r) => (
-                // phones: the date over the event, the two marks beside;
-                // wider: one line
                 <li
                   key={`${r.date}-${r.e}`}
-                  className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-baseline gap-x-3 py-1.5"
+                  className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 rounded-md border border-border border-l-4 px-3 py-1.5"
+                  style={
+                    r.winner == null
+                      ? undefined
+                      : {
+                          borderLeftColor: SIDE[r.winner].color,
+                          backgroundColor: `color-mix(in srgb, ${SIDE[r.winner].color} 9%, transparent)`,
+                        }
+                  }
                 >
-                  <span className="min-w-0 sm:flex sm:gap-3">
-                    <span className="block text-xs text-fg-subtle sm:w-28 sm:shrink-0 sm:text-sm">{dayDate(r.date)}</span>
-                    <span className="text-fg">{meta[r.e]?.name ?? r.e}</span>
+                  <span className="min-w-0">
+                    <span className="block text-xs text-fg-subtle">{dayDate(r.date)}</span>
+                    <span className="block truncate font-medium text-fg">{meta[r.e]?.name ?? r.e}</span>
                   </span>
                   {[r.a, r.b].map((v, i) => (
-                    <span key={i} className="inline-flex items-baseline justify-end gap-1.5 sm:w-24">
+                    <span key={i} className="inline-flex items-baseline justify-end gap-1.5">
                       <span className={`h-2 w-2 shrink-0 self-center rounded-full ${SIDE[i].dot}`} aria-hidden />
                       <span
                         className={`font-mono tabular-nums ${r.winner === i ? "font-semibold text-fg" : "text-fg-muted"}`}

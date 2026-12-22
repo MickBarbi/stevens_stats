@@ -255,7 +255,6 @@ export const buildCompareData = () => {
     const heads: [string, number, number][] = [
       ...[...groups.values()]
         .flat()
-        .filter((p) => p.source !== "list") // a list mark's meet isn't on TFRRS
         .map((p): [string, number, number] => [p.date, p.event_id, p.mark]),
       ...xc.map((r): [string, number, number] => [r.date, xcEventId(r.distance), r.mark]),
     ];
