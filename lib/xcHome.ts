@@ -57,20 +57,20 @@ export type XcRun = XcLogRow & {
   honor: string | null;
   cb: boolean; // beat the runner's earlier times on this course at this distance
   cb_delta: number | null; // by how much
-  cb_mark: number | null; // their best on this course at this distance, today
+  cb_prev: number | null; // their best on this course at this distance before this race
 };
 
 /** Course best at the time (a first run on a course isn't one: the PB badge
- *  already marks a first race), and the best there today. */
-const courseBest = (id: number, r: XcLogRow): { cb: boolean; cb_delta: number | null; cb_mark: number | null } => {
-  if (!r.course) return { cb: false, cb_delta: null, cb_mark: null };
+ *  already marks a first race), and the best there before this race. */
+const courseBest = (id: number, r: XcLogRow): { cb: boolean; cb_delta: number | null; cb_prev: number | null } => {
+  if (!r.course) return { cb: false, cb_delta: null, cb_prev: null };
   const there = xcResultsForAthlete(id).filter((x) => x.course === r.course && x.distance === r.distance);
   const before = there.filter((x) => x.date < r.date).map((x) => x.mark);
   const prev = before.length > 0 ? Math.min(...before) : null;
   return {
     cb: prev != null && r.mark < prev,
     cb_delta: prev != null && r.mark < prev ? Math.round((prev - r.mark) * 10) / 10 : null,
-    cb_mark: Math.min(...there.map((x) => x.mark)),
+    cb_prev: prev,
   };
 };
 
@@ -251,7 +251,7 @@ export type XcFeedRow = {
   cb_delta: number | null;
   // under the time, the best to compare with: the course best, or the PB
   // when this run is the course best
-  ref: { label: "Course best" | "PB"; mark: number } | null;
+  ref: { label: "Course best"; mark: number } | null;
   link: string;
 };
 
@@ -299,13 +299,9 @@ export const xcLatestResults = (count = 2): XcFeedMeet[] =>
               sb: !r!.pb && r!.sb != null,
               cb: !r!.pb && r!.cb,
               cb_delta: !r!.pb && r!.cb ? r!.cb_delta : null,
-              ref: r!.pb
-                ? null
-                : r!.cb_mark != null && r!.cb_mark < r!.mark - 0.05
-                  ? { label: "Course best", mark: r!.cb_mark }
-                  : r!.off_pb != null
-                    ? { label: "PB", mark: r!.mark - r!.off_pb }
-                    : null,
+              // always the course best (owner's call): the runner's best here
+              // before this race; nothing on a first run on the course
+              ref: r!.cb_prev != null ? { label: "Course best", mark: r!.cb_prev } : null,
               link: xcMeetUrl(m.meet_id),
             }));
           return {

@@ -8,7 +8,7 @@ import Place from "@/components/ui/Place";
 import EmptyState from "@/components/ui/EmptyState";
 import RelayName from "@/components/ui/RelayName";
 import { xcLatestResults, type XcFeedMeet, type XcFeedRow } from "@/lib/xcHome";
-import { formatXcTime, xcDistanceName, xcGap } from "@/lib/xc";
+import { formatXcTime, xcGap } from "@/lib/xc";
 import XcHonorChip from "@/components/XcHonorChip";
 
 // Each meet opens on its highlights: up to this many athletes, the most
@@ -136,17 +136,18 @@ function XcRow({ r }: { r: XcFeedRow }) {
       {r.ref.label} {formatXcTime(r.ref.mark)}
     </span>
   ) : null;
+  // the race heading gives the distance, so a row is name | time, the chips
+  // under; a chip and its gain stay together when the chips wrap
   return (
     <li
-      className={`grid grid-cols-[minmax(0,1fr)_auto_auto] items-baseline gap-x-3 gap-y-0.5 border-b border-border px-4 py-2.5 last:border-0 @xl:col-span-full @xl:grid-cols-subgrid @xl:gap-x-4 @xl:gap-y-0 ${
+      className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-0.5 border-b border-border px-4 py-2.5 last:border-0 @xl:col-span-full @xl:grid-cols-subgrid @xl:gap-x-4 @xl:gap-y-0 ${
         r.pb ? "feed-pb" : ""
       }`}
     >
       <Link href={`/athlete/${r.athlete_id}`} className="min-w-0 truncate font-medium text-fg hover:text-link">
         {r.name}
       </Link>
-      <span className="whitespace-nowrap text-sm text-fg-muted @xl:text-right">{xcDistanceName(r.distance)}</span>
-      <span className="font-mono tabular-nums text-fg @xl:text-right">
+      <span className="text-right font-mono tabular-nums text-fg">
         <a
           href={r.link}
           target="_blank"
@@ -156,18 +157,25 @@ function XcRow({ r }: { r: XcFeedRow }) {
           {formatXcTime(r.mark)}
         </a>
       </span>
-      <span className="col-span-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 @xl:col-span-1">
+      <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <Place place={r.place} />
         {r.honor && <XcHonorChip honor={r.honor} />}
         <AllTimeBadge rank={r.rank} pending={false} />
-        {r.pb && <Badge kind="pb" />}
-        {r.pb_delta != null && <span className="text-xs font-medium text-pb">−{xcGap(r.pb_delta)}</span>}
+        {r.pb && (
+          <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+            <Badge kind="pb" />
+            {r.pb_delta != null && <span className="text-xs font-medium text-pb">−{xcGap(r.pb_delta)}</span>}
+          </span>
+        )}
         {r.sb && <Badge kind="sb" />}
-        {r.cb && <Badge kind="cb" />}
-        {r.cb_delta != null && <span className="text-xs font-medium text-cb">−{xcGap(r.cb_delta)}</span>}
-        <span className="hidden @xl:inline">{ref}</span>
+        {r.cb && (
+          <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+            <Badge kind="cb" />
+            {r.cb_delta != null && <span className="text-xs font-medium text-cb">−{xcGap(r.cb_delta)}</span>}
+          </span>
+        )}
       </span>
-      <span className="text-xs @xl:hidden">{ref}</span>
+      <span className="text-right @xl:text-left">{ref}</span>
     </li>
   );
 }
