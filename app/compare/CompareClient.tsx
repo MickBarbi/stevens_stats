@@ -440,13 +440,14 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
 /** A big "12 – 3" (or "3 – 4 – 2") in the athletes' colours, who leads,
  *  and a note. */
-function Tally({ title, note, counts, slots, ties, names }: {
+function Tally({ title, note, counts, slots, ties, names, small = false }: {
   title: string;
   note: string;
   counts: number[]; // by slot
   slots: Slot[];
   ties: number;
   names: string[];
+  small?: boolean; // three athletes: the size of the head-to-head numbers
 }) {
   const top = Math.max(...slots.map((i) => counts[i]));
   const leaders = slots.filter((i) => counts[i] === top);
@@ -454,7 +455,9 @@ function Tally({ title, note, counts, slots, ties, names }: {
     // centred in its column on wider screens
     <div className="sm:text-center">
       <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">{title}</h3>
-      <p className="mt-1 flex items-baseline gap-3 font-mono text-4xl font-bold tabular-nums sm:justify-center">
+      <p
+        className={`mt-1 flex items-baseline gap-3 font-mono font-bold tabular-nums sm:justify-center ${small ? "text-3xl" : "text-4xl"}`}
+      >
         {slots.map((i, n) => (
           <span key={i} className="contents">
             {n > 0 && <span className="text-2xl text-fg-subtle">–</span>}
@@ -484,7 +487,9 @@ function PairTallies({ races, slots, names, meta }: { races: Meeting[]; slots: S
   return (
     <div className="sm:text-center">
       <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Head to head</h3>
-      <ul className="mt-2 space-y-1.5">
+      {/* one grid for the three rows, so the columns line up: left on a
+          phone, centred on wider screens */}
+      <ul className="mt-2 grid w-fit grid-cols-[auto_auto_auto_auto_auto] items-baseline gap-x-2.5 gap-y-1 text-sm sm:mx-auto sm:grid-cols-[auto_auto_auto_auto_auto_auto]">
         {pairs.map(([i, j]) => {
           const both = races.filter((r) => r.marks[i] != null && r.marks[j] != null);
           let wi = 0;
@@ -496,35 +501,32 @@ function PairTallies({ races, slots, names, meta }: { races: Meeting[]; slots: S
           }
           return (
             // name, score – score, name, races: lined up row to row
-            <li
-              key={`${i}${j}`}
-              className="grid grid-cols-[minmax(0,1fr)_2.5rem_auto_2.5rem_minmax(0,1fr)] items-baseline gap-x-2 text-sm sm:grid-cols-[minmax(0,1fr)_2.5rem_auto_2.5rem_minmax(0,1fr)_4rem]"
-            >
+            <li key={`${i}${j}`} className="contents">
               <span className="truncate text-right text-fg-muted" title={names[i]}>
                 <span className="sm:hidden">{names[i].split(" ")[0]}</span>
                 <span className="hidden sm:inline">{names[i]}</span>
               </span>
-              <span className="text-right font-mono text-2xl font-bold tabular-nums" style={{ color: SIDE[i].color }}>{wi}</span>
+              <span className="text-right font-mono text-3xl font-bold tabular-nums" style={{ color: SIDE[i].color }}>{wi}</span>
               <span className="text-fg-subtle">–</span>
-              <span className="font-mono text-2xl font-bold tabular-nums" style={{ color: SIDE[j].color }}>{wj}</span>
+              <span className="font-mono text-3xl font-bold tabular-nums" style={{ color: SIDE[j].color }}>{wj}</span>
               <span className="truncate text-left text-fg-muted" title={names[j]}>
                 <span className="sm:hidden">{names[j].split(" ")[0]}</span>
                 <span className="hidden sm:inline">{names[j]}</span>
               </span>
               {/* the count is the sum, so phones go without it */}
-              <span className="hidden text-right text-xs text-fg-subtle sm:block">{plural(both.length, "race")}</span>
+              <span className="hidden pl-3 text-right text-xs text-fg-subtle sm:block">{plural(both.length, "race")}</span>
             </li>
           );
         })}
       </ul>
       {all3.length > 0 && (
         // the races all three ran: who won each
-        <div className="mt-3 border-t border-border pt-3">
-          <p className="flex items-baseline gap-2 font-mono text-3xl font-bold tabular-nums sm:justify-center">
-            <span className="mr-1 font-sans text-xs font-semibold uppercase tracking-wide text-fg-muted">All three</span>
+        <div className="mt-4 border-t border-border pt-4">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">All three</h3>
+          <p className="mt-1 flex items-baseline gap-3 font-mono text-3xl font-bold tabular-nums sm:justify-center">
             {slots.map((k, n) => (
               <span key={k} className="contents">
-                {n > 0 && <span className="text-xl text-fg-subtle">–</span>}
+                {n > 0 && <span className="text-2xl text-fg-subtle">–</span>}
                 <span style={{ color: SIDE[k].color }}>{wins3[k]}</span>
               </span>
             ))}
@@ -586,6 +588,7 @@ function HeadToHead({ rows, slots, shared, meta, names, keep }: {
             slots={slots}
             ties={pbs.ties}
             names={names}
+            small={three}
           />
         )}
       </div>
