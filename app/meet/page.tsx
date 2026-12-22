@@ -1,5 +1,5 @@
 import Link from "@/components/ui/Link";
-import { CalendarPlus, ExternalLink } from "lucide-react";
+import { CalendarPlus, ChevronDown, ExternalLink } from "lucide-react";
 import { fullSchedule, schedule } from "@/lib/data";
 import { SITE_URL, pageMetadata } from "@/lib/site";
 import {
@@ -28,8 +28,11 @@ const CALENDAR = `webcal://${SITE_URL.replace(/^https?:\/\//, "")}/schedule.ics`
 
 /** One schedule row. Finished meets link to our results and the Stevens
  *  Athletics write-ups; upcoming ones to the meet's own page. */
+/** "2026-11-21" -> a string that sorts the later dates first */
+const invert = (iso: string) => iso.replace(/\d/g, (d) => String(9 - Number(d)));
+
 function ScheduleRow({ m, today }: { m: LinkedMeet; today: string }) {
-  const over = m.done || m.end < today || m.results.length > 0;
+  const over = isOver(m, today);
   const recaps = recapLinks(m.recaps);
   return (
     <li className="flex flex-col gap-0.5 px-4 py-2.5 sm:flex-row sm:items-baseline sm:gap-4">
@@ -78,12 +81,76 @@ function ScheduleRow({ m, today }: { m: LinkedMeet; today: string }) {
   );
 }
 
+const isOver = (m: LinkedMeet, today: string) => m.done || m.end < today || m.results.length > 0;
+
+const LIST = "divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised";
+const SUMMARY =
+  "flex cursor-pointer list-none items-center gap-1.5 px-4 py-2.5 text-sm text-link hover:underline [&::-webkit-details-marker]:hidden";
+
+/** One sport's schedule. It opens on the next meet: the meets already run
+ *  fold behind one line, all but the latest (last weekend's results stay a
+ *  tap away). A sport whose season is over folds to a single line. */
+function SportSchedule({ label, meets, today }: { label: string; meets: LinkedMeet[]; today: string }) {
+  const done = meets.filter((m) => isOver(m, today));
+  const row = (m: LinkedMeet) => <ScheduleRow key={`${m.start}-${m.name}`} m={m} today={today} />;
+  const heading = <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-fg-muted">{label}</h3>;
+  if (done.length === meets.length)
+    return (
+      <details className={`group ${LIST}`}>
+        <summary className={SUMMARY}>
+          <span className="font-semibold uppercase tracking-wide text-fg-muted">{label}</span>
+          <span className="text-fg-subtle">
+            · {meets.length} {meets.length === 1 ? "meet" : "meets"} · season complete
+          </span>
+          <ChevronDown className="ml-auto h-4 w-4 text-fg-subtle transition-transform group-open:rotate-180" aria-hidden />
+        </summary>
+        <ul className="divide-y divide-border border-t border-border">{meets.map(row)}</ul>
+      </details>
+    );
+  const folded = done.slice(0, -1);
+  const shown = meets.slice(folded.length);
+  return (
+    <div>
+      {heading}
+      <div className={LIST}>
+        {folded.length > 0 && (
+          <details className="group">
+            <summary className={SUMMARY}>
+              <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden />
+              <span className="group-open:hidden">
+                Show {folded.length} earlier {folded.length === 1 ? "meet" : "meets"}
+              </span>
+              <span className="hidden group-open:inline">Hide the earlier meets</span>
+            </summary>
+            <ul className="divide-y divide-border border-t border-border">{folded.map(row)}</ul>
+          </details>
+        )}
+        <ul className={`divide-y divide-border ${folded.length > 0 ? "border-t border-border" : ""}`}>
+          {shown.map(row)}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export default function MeetsIndexPage() {
   const seasons = meetSeasons();
   const total = seasons.reduce((n, s) => n + s.meets.length, 0);
   const [latest, ...earlier] = seasons;
   const upcoming = fullSchedule();
   const today = todayIso();
+  // a section per sport, the one still racing first: whichever has the
+  // soonest meet to come, else the one that raced last
+  const sports = [
+    { label: "Track & Field", meets: upcoming.filter((m) => !m.xc) },
+    { label: "Cross Country", meets: upcoming.filter((m) => m.xc) },
+  ]
+    .filter((sp) => sp.meets.length > 0)
+    .map((sp) => {
+      const next = sp.meets.find((m) => !isOver(m, today));
+      return { ...sp, key: next ? `0${next.start}` : `1${invert(sp.meets.at(-1)!.end)}` };
+    })
+    .sort((a, b) => a.key.localeCompare(b.key));
 
   return (
     <div>
@@ -107,11 +174,11 @@ export default function MeetsIndexPage() {
               Subscribe in your calendar
             </a>
           </div>
-          <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised">
-            {upcoming.map((m) => (
-              <ScheduleRow key={`${m.start}-${m.name}`} m={m} today={today} />
+          <div className="space-y-5">
+            {sports.map((sp) => (
+              <SportSchedule key={sp.label} label={sp.label} meets={sp.meets} today={today} />
             ))}
-          </ul>
+          </div>
           <p className="mt-2 text-xs text-fg-subtle">
             From the{" "}
             <a
