@@ -96,14 +96,22 @@ const deriveSpecialties = (prog: Perf[], ranks: EventRankMap): Specialty[] => {
       rank: evRanks.length ? Math.min(...evRanks) : null,
     });
   }
-  specs.sort((a, b) => {
-    if (a.rank != null && b.rank != null) return a.rank - b.rank || b.count - a.count;
-    if (a.rank != null) return -1;
-    if (b.rank != null) return 1;
-    return b.count - a.count;
-  });
+  specs.sort(bySpecialty);
   return specs;
 };
+
+/** Ranked first (best rank, then most raced), then the most raced. */
+const bySpecialty = (
+  a: { rank: number | null; count: number },
+  b: { rank: number | null; count: number }
+): number => {
+  if (a.rank != null && b.rank != null) return a.rank - b.rank || b.count - a.count;
+  if (a.rank != null) return -1;
+  if (b.rank != null) return 1;
+  return b.count - a.count;
+};
+
+type Chip = { key: string; label: string; rank: number | null; count: number };
 
 // Keep only the results that were a best-to-date, so the line only ever moves
 // in the improving direction (down for races, up for jumps/throws/multis).
@@ -455,6 +463,19 @@ const AthleteProfile = ({
   const headlinePB = xcLeads ? null : trackPB;
   const xcTop = xcLeads ? xcBest : null;
   const hasResults = log.seasons.length > 0 || !!xc;
+  // the other events they're known for, track and XC distances together
+  // (the headline's is just above): ranked ones first by rank, then the
+  // most raced; four at most. The men's 5K stays off, as in the headline.
+  const chips: Chip[] = [
+    ...specialties
+      .filter((sp) => sp.event_id !== (headlinePB ? headline?.event_id : null))
+      .map((sp) => ({ key: `t${sp.event_id}`, label: shortEventName(sp.event_name), rank: sp.rank, count: sp.count })),
+    ...(xc?.bests ?? [])
+      .filter((t) => t !== xcTop && !(athlete.sex === "m" && xcDistanceName(t.distance) === "5K"))
+      .map((t) => ({ key: `x${t.distance}`, label: `${xcDistanceName(t.distance)} XC`, rank: t.rank, count: t.races })),
+  ]
+    .sort(bySpecialty)
+    .slice(0, 4);
   // cross country's bests lead while it's their latest season (the fall)
   const latest = (keys: string[]) => Math.max(-Infinity, ...keys.map(seasonOrder));
   const xcFirst = !!xc && latest(xc.seasons.map((x) => x.key)) > latest(log.seasons.map((t) => t.key));
@@ -587,12 +608,12 @@ const AthleteProfile = ({
           )}
 
           {/* the other events they're known for (the headline's is just above) */}
-          {specialties.length > (headlinePB ? 1 : 0) && (
+          {chips.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-2">
-              {specialties.slice(headlinePB ? 1 : 0, headlinePB ? 5 : 4).map((s) => (
-                <span key={s.event_id} className="chip">
-                  {shortEventName(s.event_name)}
-                  {s.rank != null && <span className="text-fg-subtle">#{s.rank}</span>}
+              {chips.map((c) => (
+                <span key={c.key} className="chip">
+                  {c.label}
+                  {c.rank != null && <span className="text-fg-subtle">#{c.rank}</span>}
                 </span>
               ))}
             </div>
