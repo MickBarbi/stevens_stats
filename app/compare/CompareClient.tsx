@@ -15,7 +15,7 @@ import { ArrowLeftRight, ChevronsUpDown, Search, X } from "lucide-react";
 import type { PickerAthlete } from "@/lib/data";
 import { isFormerAthlete } from "@/lib/athlete";
 import { formatMark, markKind } from "@/lib/format";
-import { formatXcTime, isXcEventId, xcGap } from "@/lib/xc";
+import { formatXcTime, isXcEventId, xcEventId, xcGap } from "@/lib/xc";
 import AthletePhoto from "@/components/ui/AthletePhoto";
 import Card from "@/components/ui/Card";
 
@@ -44,6 +44,7 @@ type Row = {
   st?: string; // status
   ev: EvRow[];
   c?: [string, number, number, string][]; // XC course bests: course, event id, time, date
+  h?: [string, number, number][]; // every result: date, event id, mark
 };
 type EventMeta = Record<number, { name: string; hib: boolean }>;
 
@@ -53,6 +54,22 @@ const SIDE = [
 ] as const;
 
 // ---- helpers ---------------------------------------------------------------
+
+const XC_5K = xcEventId("5k");
+
+/** Cross country cards: the list distances first (8K, 6K, then 5K), then
+ *  the rest, longest first. */
+const XC_ORDER = ["8k", "6k", "5k"].map(xcEventId);
+const xcOrd = (e: number) => {
+  const i = XC_ORDER.indexOf(e);
+  return i >= 0 ? i : XC_ORDER.length - e / 1e5; // e is minus the metres
+};
+
+/** Aug through Nov: cross country's cards lead. */
+const inXcSeason = () => {
+  const m = new Date().getMonth();
+  return m >= 7 && m <= 10;
+};
 
 const numOrNull = (s: string | null): number | null => {
   const n = Number(s);
@@ -190,12 +207,17 @@ function AthleteHeader({
 }) {
   const name = `${picker.nickname ? picker.nickname : picker.first_name} ${picker.last_name}`;
 
-  // headline = best rank, else most progression points, else lowest event id
+  // headline = best rank (a tie goes to track), else most progression
+  // points, else lowest event id. The men's 5K XC never headlines (it reads
+  // slow next to the 8K) unless it's all they have, as on the profile.
   const headline = useMemo(() => {
     if (!row || row.ev.length === 0) return null;
-    return [...row.ev].sort(
+    const men5k = (e: EvRow) => row.x === "m" && e.e === XC_5K;
+    const pool = row.ev.some((e) => !men5k(e)) ? row.ev.filter((e) => !men5k(e)) : row.ev;
+    return [...pool].sort(
       (x, y) =>
         (x.r ?? 99) - (y.r ?? 99) ||
+        Number(x.s === "x") - Number(y.s === "x") ||
         y.p.length - x.p.length ||
         x.e - y.e
     )[0];
@@ -263,10 +285,17 @@ function SameCourse({
   b: Row["c"];
   names: [string, string];
 }) {
+  const [all, setAll] = useState(false);
   const bOn = new Map((b ?? []).filter((x) => x[1] === e).map((x) => [x[0], x]));
+  // the most recently raced first (either runner's best there)
   const both = (a ?? [])
     .filter((x) => x[1] === e && bOn.has(x[0]))
-    .map((x) => ({ course: x[0], a: x[2], b: bOn.get(x[0])![2] }));
+    .map((x) => {
+      const y = bOn.get(x[0])!;
+      return { course: x[0], a: x[2], b: y[2], last: x[3] > y[3] ? x[3] : y[3] };
+    })
+    .sort((x, y) => y.last.localeCompare(x.last));
+  const shown = all ? both : both.slice(0, COURSES_SHOWN);
   return (
     <div className="mt-3 text-sm">
       <p className="text-xs text-fg-subtle">
@@ -275,11 +304,15 @@ function SameCourse({
       </p>
       {both.length > 0 && (
         <ul className="mt-1.5 divide-y divide-border overflow-hidden rounded-md border border-border">
-          {both.map((c) => {
+          {shown.map((c) => {
             const aBetter = c.a < c.b;
             return (
               <li key={c.course} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-3 py-1.5">
-                <span className="min-w-0 flex-1 text-fg-muted">{c.course}</span>
+                <span className="min-w-0 flex-1 text-fg-muted" title={c.course}>
+                  {/* phones: the course without its town */}
+                  <span className="sm:hidden">{c.course.split(",")[0]}</span>
+                  <span className="hidden sm:inline">{c.course}</span>
+                </span>
                 {[c.a, c.b].map((t, i) => (
                   <span key={i} className="inline-flex items-baseline gap-1.5">
                     <span className={`h-2 w-2 shrink-0 self-center rounded-full ${SIDE[i].dot}`} aria-hidden />
@@ -298,7 +331,161 @@ function SameCourse({
           })}
         </ul>
       )}
+      {both.length > COURSES_SHOWN && (
+        <button type="button" onClick={() => setAll((v) => !v)} className="mt-1.5 text-xs text-link hover:underline">
+          {all ? "Show fewer courses" : `Show all ${both.length} courses`}
+        </button>
+      )}
     </div>
+  );
+}
+
+const COURSES_SHOWN = 3;
+
+// ---- head to head ------------------------------------------------------
+
+/** "Nov 14, 2026" */
+const dayDate = (iso: string) =>
+  new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+type Meeting = { date: string; e: number; a: number; b: number; winner: 0 | 1 | null };
+
+/** Every time the two were in the same event on the same day (each one's
+ *  best mark there that day), and who was better. */
+const meetings = (a: Row, b: Row, meta: EventMeta): Meeting[] => {
+  const hib = (e: number) => meta[e]?.hib ?? false;
+  const bestOf = (r: Row) => {
+    const m = new Map<string, number>();
+    for (const [d, e, v] of r.h ?? []) {
+      const k = `${d}|${e}`;
+      const cur = m.get(k);
+      if (cur == null || (hib(e) ? v > cur : v < cur)) m.set(k, v);
+    }
+    return m;
+  };
+  const am = bestOf(a);
+  const bm = bestOf(b);
+  const out: Meeting[] = [];
+  for (const [k, av] of am) {
+    const bv = bm.get(k);
+    if (bv == null) continue;
+    const [date, e] = [k.slice(0, 10), Number(k.slice(11))];
+    const winner = av === bv ? null : (hib(e) ? av > bv : av < bv) ? 0 : 1;
+    out.push({ date, e, a: av, b: bv, winner });
+  }
+  return out.sort((x, y) => y.date.localeCompare(x.date));
+};
+
+/** A big "12 – 3" with the names under, the side colours on the numbers. */
+function Tally({ title, note, a, b, ties, names }: {
+  title: string;
+  note: string;
+  a: number;
+  b: number;
+  ties: number;
+  names: [string, string];
+}) {
+  return (
+    <div>
+      <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">{title}</h3>
+      <p className="mt-1 flex items-baseline gap-3 font-mono text-4xl font-bold tabular-nums">
+        <span style={{ color: SIDE[0].color }}>{a}</span>
+        <span className="text-2xl text-fg-subtle">–</span>
+        <span style={{ color: SIDE[1].color }}>{b}</span>
+        {ties > 0 && <span className="font-sans text-sm font-normal text-fg-subtle">{ties} tied</span>}
+      </p>
+      <p className="mt-1 text-sm text-fg-muted">
+        {a === b ? "Even" : `${names[a > b ? 0 : 1]} leads`} · {note}
+      </p>
+    </div>
+  );
+}
+
+function HeadToHead({ a, b, shared, meta, names }: {
+  a: Row;
+  b: Row;
+  shared: { a: EvRow; b: EvRow }[];
+  meta: EventMeta;
+  names: [string, string];
+}) {
+  const [open, setOpen] = useState(false);
+  const races = useMemo(() => meetings(a, b, meta), [a, b, meta]);
+  const count = (xs: (0 | 1 | null)[]) => [xs.filter((w) => w === 0).length, xs.filter((w) => w === 1).length, xs.filter((w) => w == null).length];
+  const [ra, rb, rt] = count(races.map((r) => r.winner));
+  // personal bests: in each shared event, whose is better
+  const [pa, pb, pt] = count(
+    shared.map(({ a: x, b: y }) => {
+      if (x.pb === y.pb) return null;
+      const hib = meta[x.e]?.hib ?? false;
+      return (hib ? x.pb > y.pb : x.pb < y.pb) ? 0 : 1;
+    })
+  );
+  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  return (
+    <Card className="p-5">
+      <div className="grid gap-6 sm:grid-cols-2">
+        {races.length > 0 ? (
+          <Tally
+            title="Head to head"
+            note={`${plural(races.length, "race")} against each other`}
+            a={ra}
+            b={rb}
+            ties={rt}
+            names={names}
+          />
+        ) : (
+          <div>
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Head to head</h3>
+            <p className="mt-2 text-sm text-fg-muted">They haven&apos;t raced the same event on the same day.</p>
+          </div>
+        )}
+        {shared.length > 0 && (
+          <Tally
+            title="Personal bests"
+            note={`the better PB in ${plural(shared.length, "shared event")}`}
+            a={pa}
+            b={pb}
+            ties={pt}
+            names={names}
+          />
+        )}
+      </div>
+      {races.length > 0 && (
+        <div className="mt-4 border-t border-border pt-3">
+          <button type="button" onClick={() => setOpen((v) => !v)} className="text-sm text-link hover:underline">
+            {open ? "Hide the races" : `Show the ${plural(races.length, "race")}`}
+          </button>
+          {open && (
+            <ul className="mt-2 divide-y divide-border text-sm">
+              {races.map((r) => (
+                // phones: the date over the event, the two marks beside;
+                // wider: one line
+                <li
+                  key={`${r.date}-${r.e}`}
+                  className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-baseline gap-x-3 py-1.5"
+                >
+                  <span className="min-w-0 sm:flex sm:gap-3">
+                    <span className="block text-xs text-fg-subtle sm:w-28 sm:shrink-0 sm:text-sm">{dayDate(r.date)}</span>
+                    <span className="text-fg">{meta[r.e]?.name ?? r.e}</span>
+                  </span>
+                  {[r.a, r.b].map((v, i) => (
+                    <span key={i} className="inline-flex items-baseline justify-end gap-1.5 sm:w-24">
+                      <span className={`h-2 w-2 shrink-0 self-center rounded-full ${SIDE[i].dot}`} aria-hidden />
+                      <span
+                        className={`font-mono tabular-nums ${r.winner === i ? "font-semibold text-fg" : "text-fg-muted"}`}
+                        title={names[i]}
+                      >
+                        {fmtMark(r.e, v)}
+                      </span>
+                    </span>
+                  ))}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </Card>
   );
 }
 
@@ -381,8 +568,10 @@ export default function CompareClient({
       else onlyA.push(e);
     }
     for (const [k, e] of bMap) if (!aMap.has(k)) onlyB.push(e);
-    // track by event, indoor before outdoor; cross country last, shortest first
-    const ord = (e: EvRow) => (e.s === "x" ? 1e6 - e.e : e.e * 2 + (e.s === "i" ? 0 : 1));
+    // track by event, indoor before outdoor; cross country after it (before
+    // it through the fall), 8K, 6K, 5K, then the rest
+    const xcBase = inXcSeason() ? -1e7 : 1e7;
+    const ord = (e: EvRow) => (e.s === "x" ? xcBase + xcOrd(e.e) : e.e * 2 + (e.s === "i" ? 0 : 1));
     shared.sort((x, y) => ord(x.a) - ord(y.a));
     onlyA.sort((x, y) => ord(x) - ord(y));
     onlyB.sort((x, y) => ord(x) - ord(y));
@@ -449,6 +638,9 @@ export default function CompareClient({
 
       {bothPicked && data && (
         <>
+          {aRow && bRow && (
+            <HeadToHead a={aRow} b={bRow} shared={shared} meta={eventMeta} names={names} />
+          )}
           <section>
             <h2 className="section-title mb-4">
               Shared events{" "}

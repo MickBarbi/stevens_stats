@@ -188,6 +188,7 @@ export const buildCompareData = () => {
     x: string | null;
     ev: Ev[];
     c?: [string, number, number, string][]; // XC course bests: course, event id, time, date
+    h?: [string, number, number][]; // every result, for head to head: date, event id, mark
     alt?: string;
     f?: 1;
     gy?: number;
@@ -249,6 +250,16 @@ export const buildCompareData = () => {
 
     const row: (typeof out)[number] = { id: a.athlete_id, n: displayName(a), x: a.sex, ev: evOut };
     if (courses.length) row.c = courses;
+    // every mark, track and cross country, for the head-to-head count (two
+    // athletes in the same event on the same day)
+    const heads: [string, number, number][] = [
+      ...[...groups.values()]
+        .flat()
+        .filter((p) => p.source !== "list") // a list mark's meet isn't on TFRRS
+        .map((p): [string, number, number] => [p.date, p.event_id, p.mark]),
+      ...xc.map((r): [string, number, number] => [r.date, xcEventId(r.distance), r.mark]),
+    ];
+    if (heads.length) row.h = heads.sort((x, y) => x[0].localeCompare(y[0]));
     const alt = altName(a);
     if (alt) row.alt = alt;
     if (isFormerAthlete(a)) {
