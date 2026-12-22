@@ -296,7 +296,8 @@ export const buildCalendar = () => {
   type CalRow = Row | TeamRow;
   // One headline per year ("on this day, N years ago" reads best as a spread
   // across the program's history): the day's most notable mark that year,
-  //   school record > all-time top-10 mark > lifetime best > PB > SB > anything.
+  //   school record > all-time top-10 mark > lifetime best > PB > SB; a day
+  //   with nothing notable that year gets no row for it.
   const out: Record<string, CalRow[]> = {};
   const byDayYear = new Map<string, Map<number, { t: number; row: CalRow }>>();
   for (const [day, list] of byDay) {
@@ -320,7 +321,10 @@ export const buildCalendar = () => {
               ? 3
               : p.is_season_best
                 ? 4
-                : 5;
+                : null;
+      // a result that's none of those doesn't earn the slot (owner: a row
+      // should mean something, not just that someone competed)
+      if (t == null) continue;
       const year = Number(p.date.slice(0, 4));
       const cur = byYear.get(year);
       if (cur && cur.t <= t) continue;
