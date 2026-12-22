@@ -44,7 +44,8 @@ type Row = {
   st?: string; // status
   ev: EvRow[];
   c?: [string, number, number, string][]; // XC course bests: course, event id, time, date
-  h?: [string, number, number][]; // every result: date, event id, mark
+  h?: ([string, number, number] | [string, number, number, number])[]; // every result: date, event id, mark, meet (index into mt)
+  mt?: [string, string][]; // the meets in h: name, page slug
 };
 type EventMeta = Record<number, { name: string; hib: boolean }>;
 
@@ -351,11 +352,32 @@ const SPORTS: { value: Sport; label: string }[] = [
 
 // ---- head to head ------------------------------------------------------
 
+/** A meet's name made to fit a race tile: the year (the tile has the date)
+ *  and the long conference and sport words go. */
+const shortMeet = (name: string) =>
+  name
+    .replace(/\b(19|20)\d\d\b/g, "")
+    .replace(/Middle Atlantic Conference/g, "MAC")
+    .replace(/Eastern College Athletic Conference/g, "ECAC")
+    .replace(/NCAA Division III/g, "NCAA DIII")
+    .replace(/Track & Field/g, "T&F")
+    .replace(/Cross Country/g, "XC")
+    .replace(/Championships?/g, "Champs")
+    .replace(/\s+/g, " ")
+    .trim();
+
 /** "Nov 14, 2026" */
 const dayDate = (iso: string) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
-type Meeting = { date: string; e: number; a: number; b: number; winner: 0 | 1 | null };
+type Meeting = {
+  date: string;
+  e: number;
+  a: number;
+  b: number;
+  winner: 0 | 1 | null;
+  meet: [string, string] | null; // name, page slug
+};
 
 /** Every time the two were in the same event on the same day (each one's
  *  best mark there that day), and who was better. */
@@ -363,12 +385,14 @@ const meetings = (a: Row, b: Row, meta: EventMeta): Meeting[] => {
   const hib = (e: number) => meta[e]?.hib ?? false;
   const bestOf = (r: Row) => {
     const m = new Map<string, number>();
-    for (const [d, e, v] of r.h ?? []) {
+    const meet = new Map<string, [string, string]>();
+    for (const [d, e, v, mi] of r.h ?? []) {
       const k = `${d}|${e}`;
       const cur = m.get(k);
       if (cur == null || (hib(e) ? v > cur : v < cur)) m.set(k, v);
+      if (mi != null && r.mt?.[mi] && !meet.has(k)) meet.set(k, r.mt[mi]);
     }
-    return m;
+    return Object.assign(m, { meet });
   };
   const am = bestOf(a);
   const bm = bestOf(b);
@@ -378,7 +402,7 @@ const meetings = (a: Row, b: Row, meta: EventMeta): Meeting[] => {
     if (bv == null) continue;
     const [date, e] = [k.slice(0, 10), Number(k.slice(11))];
     const winner = av === bv ? null : (hib(e) ? av > bv : av < bv) ? 0 : 1;
-    out.push({ date, e, a: av, b: bv, winner });
+    out.push({ date, e, a: av, b: bv, winner, meet: am.meet.get(k) ?? bm.meet.get(k) ?? null });
   }
   return out.sort((x, y) => y.date.localeCompare(x.date));
 };
@@ -496,6 +520,15 @@ function HeadToHead({ a, b, shared, meta, names, keep }: {
                       </span>
                     </span>
                   ))}
+                  {r.meet && (
+                    <Link
+                      href={`/meet/${r.meet[1]}`}
+                      className="col-span-3 truncate text-xs text-fg-muted hover:text-link hover:underline"
+                      title={r.meet[0]}
+                    >
+                      {shortMeet(r.meet[0])}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

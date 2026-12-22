@@ -188,7 +188,8 @@ export const buildCompareData = () => {
     x: string | null;
     ev: Ev[];
     c?: [string, number, number, string][]; // XC course bests: course, event id, time, date
-    h?: [string, number, number][]; // every result, for head to head: date, event id, mark
+    h?: ([string, number, number] | [string, number, number, number])[]; // every result, for head to head: date, event id, mark, meet (index into mt)
+    mt?: [string, string][]; // the meets in h: name, page slug
     alt?: string;
     f?: 1;
     gy?: number;
@@ -252,13 +253,25 @@ export const buildCompareData = () => {
     if (courses.length) row.c = courses;
     // every mark, track and cross country, for the head-to-head count (two
     // athletes in the same event on the same day)
-    const heads: [string, number, number][] = [
-      ...[...groups.values()]
-        .flat()
-        .map((p): [string, number, number] => [p.date, p.event_id, p.mark]),
-      ...xc.map((r): [string, number, number] => [r.date, xcEventId(r.distance), r.mark]),
+    const meetIdx = new Map<string, number>();
+    const meetList: [string, string][] = [];
+    const meetRef = (name: string, slug: string) => {
+      let k = meetIdx.get(slug);
+      if (k == null) meetIdx.set(slug, (k = meetList.push([name, slug]) - 1));
+      return k;
+    };
+    type Head = NonNullable<(typeof out)[number]["h"]>[number];
+    const heads: Head[] = [
+      ...[...groups.values()].flat().map((p): Head => {
+        const m = parseMeetLink(p.result_link); // none for a list mark
+        return m ? [p.date, p.event_id, p.mark, meetRef(m.name, m.slug)] : [p.date, p.event_id, p.mark];
+      }),
+      ...xc.map((r): Head =>
+        r.meet_slug ? [r.date, xcEventId(r.distance), r.mark, meetRef(r.meet_name, r.meet_slug)] : [r.date, xcEventId(r.distance), r.mark]
+      ),
     ];
     if (heads.length) row.h = heads.sort((x, y) => x[0].localeCompare(y[0]));
+    if (meetList.length) row.mt = meetList;
     const alt = altName(a);
     if (alt) row.alt = alt;
     if (isFormerAthlete(a)) {
