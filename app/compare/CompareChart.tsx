@@ -18,8 +18,9 @@ import { formatMark, markKind } from "@/lib/format";
 import { formatXcTime, isXcEventId } from "@/lib/xc";
 
 const SIDE = [
-  { key: "a", color: "var(--brand)", dot: "bg-brand" },
-  { key: "b", color: "var(--link)", dot: "bg-(--link)" },
+  { key: "a", color: "var(--brand)" },
+  { key: "b", color: "var(--link)" },
+  { key: "c", color: "var(--pb)" },
 ] as const;
 
 // rounded [min,max] + tick list that reads cleanly on a T&F axis
@@ -70,15 +71,13 @@ const monthTicks = (tsMin: number, tsMax: number): number[] => {
 export default function CompareChart({
   eventId,
   eventName,
-  a,
-  b,
+  series,
   names,
 }: {
   eventId: number;
   eventName: string;
-  a: [string, number][] | null;
-  b: [string, number][] | null;
-  names: [string, string];
+  series: ([string, number][] | null)[]; // by athlete (a, b, c); null: not in it
+  names: string[];
 }) {
   const kind = markKind(eventId);
   // XC times (stand-in ids) to the tenth, like everywhere else
@@ -86,33 +85,30 @@ export default function CompareChart({
 
   // A side needs 2+ improvements to draw a trend line; a side with a single
   // mark gets a dashed reference line at that mark instead of a lonely dot.
-  const aLine = (a?.length ?? 0) >= 2;
-  const bLine = (b?.length ?? 0) >= 2;
-  const aRef = !aLine && a && a.length ? a[a.length - 1][1] : null;
-  const bRef = !bLine && b && b.length ? b[b.length - 1][1] : null;
+  const isLine = series.map((p) => (p?.length ?? 0) >= 2);
+  const refs = series.map((p, i) => (!isLine[i] && p && p.length ? p[p.length - 1][1] : null));
 
   const merged = useMemo(() => {
-    const m = new Map<number, { ts: number; a?: number; b?: number }>();
-    const add = (pts: [string, number][] | null, key: "a" | "b") => {
+    const m = new Map<number, { ts: number; a?: number; b?: number; c?: number }>();
+    series.forEach((pts, i) => {
+      if (!isLine[i]) return;
       for (const [d, v] of pts ?? []) {
         const ts = new Date(d + "T00:00:00").getTime();
         const row = m.get(ts) ?? { ts };
-        row[key] = v;
+        row[SIDE[i].key] = v;
         m.set(ts, row);
       }
-    };
-    if (aLine) add(a, "a");
-    if (bLine) add(b, "b");
+    });
     return [...m.values()].sort((x, y) => x.ts - y.ts);
-  }, [a, b, aLine, bLine]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [series]);
 
   // nothing to plot unless at least one side has a real trend line
-  if (!aLine && !bLine) return null;
+  if (!isLine.some(Boolean)) return null;
 
   const marks = [
-    ...merged.flatMap((r) => [r.a, r.b].filter((v): v is number => v != null)),
-    ...(aRef != null ? [aRef] : []),
-    ...(bRef != null ? [bRef] : []),
+    ...merged.flatMap((r) => [r.a, r.b, r.c].filter((v): v is number => v != null)),
+    ...refs.filter((v): v is number => v != null),
   ];
   const yd = niceDomain(Math.min(...marks), Math.max(...marks));
   const tsMin = merged[0].ts;
@@ -123,7 +119,7 @@ export default function CompareChart({
     pts && pts.length ? fmt(pts[pts.length - 1][1]) : "no mark";
   const chartLabel =
     `${eventName} best-mark progression. ` +
-    `${names[0]}: best ${best(a)}. ${names[1]}: best ${best(b)}.`;
+    series.flatMap((p, i) => (p ? [`${names[i]}: best ${best(p)}.`] : [])).join(" ");
 
   return (
     <div role="img" aria-label={chartLabel}>
@@ -177,57 +173,39 @@ export default function CompareChart({
           }}
           labelStyle={{ color: "var(--fg-muted)" }}
         />
-        {aRef != null && (
-          <ReferenceLine
-            y={aRef}
-            stroke={SIDE[0].color}
-            strokeDasharray="4 4"
-            label={{
-              value: `${names[0]} ${fmt(aRef)}`,
-              position: "insideTopLeft",
-              fontSize: 11,
-              fill: SIDE[0].color,
-            }}
-          />
+        {refs.map(
+          (v, i) =>
+            v != null && (
+              <ReferenceLine
+                key={`ref${i}`}
+                y={v}
+                stroke={SIDE[i].color}
+                strokeDasharray="4 4"
+                label={{
+                  value: `${names[i]} ${fmt(v)}`,
+                  position: i === 1 ? "insideBottomLeft" : i === 2 ? "insideTopRight" : "insideTopLeft",
+                  fontSize: 11,
+                  fill: SIDE[i].color,
+                }}
+              />
+            )
         )}
-        {bRef != null && (
-          <ReferenceLine
-            y={bRef}
-            stroke={SIDE[1].color}
-            strokeDasharray="4 4"
-            label={{
-              value: `${names[1]} ${fmt(bRef)}`,
-              position: "insideBottomLeft",
-              fontSize: 11,
-              fill: SIDE[1].color,
-            }}
-          />
-        )}
-        {aLine && (
-          <Line
-            type="linear"
-            dataKey="a"
-            stroke={SIDE[0].color}
-            strokeWidth={2}
-            dot={{ r: 3, fill: SIDE[0].color, strokeWidth: 0 }}
-            activeDot={{ r: 5 }}
-            connectNulls
-            isAnimationActive={false}
-            name={names[0]}
-          />
-        )}
-        {bLine && (
-          <Line
-            type="linear"
-            dataKey="b"
-            stroke={SIDE[1].color}
-            strokeWidth={2}
-            dot={{ r: 3, fill: SIDE[1].color, strokeWidth: 0 }}
-            activeDot={{ r: 5 }}
-            connectNulls
-            isAnimationActive={false}
-            name={names[1]}
-          />
+        {series.map(
+          (_, i) =>
+            isLine[i] && (
+              <Line
+                key={SIDE[i].key}
+                type="linear"
+                dataKey={SIDE[i].key}
+                stroke={SIDE[i].color}
+                strokeWidth={2}
+                dot={{ r: 3, fill: SIDE[i].color, strokeWidth: 0 }}
+                activeDot={{ r: 5 }}
+                connectNulls
+                isAnimationActive={false}
+                name={names[i]}
+              />
+            )
         )}
       </LineChart>
      </ResponsiveContainer>

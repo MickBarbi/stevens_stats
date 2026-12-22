@@ -44,7 +44,7 @@ const nameOf = (id: number | null): string | null => {
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: Promise<{ a?: string; b?: string }>;
+  searchParams: Promise<{ a?: string; b?: string; c?: string }>;
 }): Promise<Metadata> {
   const sp = await searchParams;
   const aId = idParam(sp.a);
@@ -53,12 +53,16 @@ export async function generateMetadata({
   const bName = nameOf(bId);
   if (!aName || !bName) return FALLBACK;
 
-  const title = `${aName} vs ${bName}`;
+  // an optional third athlete joins the title; the share card stays the
+  // first two
+  const cId = idParam(sp.c);
+  const cName = nameOf(cId);
+  const title = cName ? `${aName} vs ${bName} vs ${cName}` : `${aName} vs ${bName}`;
   const social = `${title} — Stevens Track & Field`;
   const description =
-    `${aName} vs ${bName}: career bests, all-time team ranks and ` +
+    `${title}: career bests, all-time team ranks and ` +
     `progression, event by event, for Stevens track & field.`;
-  const path = `/compare?a=${aId}&b=${bId}`;
+  const path = `/compare?a=${aId}&b=${bId}${cName ? `&c=${cId}` : ""}`;
   const image = {
     url: `/api/og/compare?a=${aId}&b=${bId}`,
     width: 1200,

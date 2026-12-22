@@ -11,7 +11,7 @@ import {
   ComboboxOption,
   ComboboxOptions,
 } from "@headlessui/react";
-import { ArrowLeftRight, ChevronsUpDown, Search, X } from "lucide-react";
+import { ArrowLeftRight, ChevronsUpDown, Search, UserPlus, X } from "lucide-react";
 import type { PickerAthlete } from "@/lib/data";
 import { isFormerAthlete } from "@/lib/athlete";
 import { formatMark, markKind } from "@/lib/format";
@@ -49,10 +49,14 @@ type Row = {
 };
 type EventMeta = Record<number, { name: string; hib: boolean }>;
 
+// the athletes' colours, in picking order: red, blue, and green for an
+// optional third
 const SIDE = [
   { key: "a", color: "var(--brand)", dot: "bg-brand" },
   { key: "b", color: "var(--link)", dot: "bg-(--link)" },
+  { key: "c", color: "var(--pb)", dot: "bg-(--pb)" },
 ] as const;
+const SLOTS = ["a", "b", "c"] as const;
 
 // ---- helpers ---------------------------------------------------------------
 
@@ -121,7 +125,7 @@ function AthleteCombobox({
 }: {
   athletes: PickerAthlete[];
   value: PickerAthlete | null;
-  exclude: number | null;
+  exclude: number[];
   onChange: (a: PickerAthlete | null) => void;
   placeholder: string;
 }) {
@@ -131,7 +135,7 @@ function AthleteCombobox({
 
   const options = useMemo(() => {
     const q = fold(query.trim());
-    const pool = athletes.filter((a) => a.athlete_id !== exclude);
+    const pool = athletes.filter((a) => !exclude.includes(a.athlete_id));
     if (!q) return pool.slice(0, 8);
     return pool
       .filter((a) => fold(`${a.first_name} ${a.nickname ?? ""} ${a.last_name}`).includes(q))
@@ -271,32 +275,68 @@ function AthleteHeader({
   );
 }
 
+// ---- shared helpers ------------------------------------------------------
+
+/** The slots with a value, as their indexes (0 a, 1 b, 2 c). */
+type Slot = 0 | 1 | 2;
+
+/** The slot holding the best value among those given, or null when the top
+ *  is tied (or fewer than two are there). */
+const bestSlot = (vals: (number | null | undefined)[], hib: boolean): Slot | null => {
+  const there = vals.flatMap((v, i) => (v == null ? [] : [{ v, i: i as Slot }]));
+  if (there.length < 2) return null;
+  there.sort((x, y) => (hib ? y.v - x.v : x.v - y.v));
+  return there[0].v === there[1].v ? null : there[0].i;
+};
+
+/** A mark, or a dash where that athlete has none. */
+function Mark({ slot, v, e, best, name }: { slot: Slot; v: number | null | undefined; e: number; best: boolean; name: string }) {
+  return (
+    <span className="inline-flex items-baseline justify-end gap-1.5">
+      <span className={`h-2 w-2 shrink-0 self-center rounded-full ${SIDE[slot].dot}`} aria-hidden />
+      <span
+        className={`font-mono tabular-nums ${v == null ? "text-fg-subtle" : best ? "font-semibold text-fg" : "text-fg-muted"}`}
+        title={name}
+      >
+        {v == null ? "—" : fmtMark(e, v)}
+      </span>
+    </span>
+  );
+}
+
 // ---- cross country: same-course times -------------------------------------
 
 /** Courses differ, so a distance's times across all courses aren't like for
- *  like: the courses both ran at this distance, each one's best there. */
+ *  like: the courses at least two of them ran at this distance, each one's
+ *  best there. */
 function SameCourse({
   e,
-  a,
-  b,
+  slots,
+  courses,
   names,
 }: {
   e: number;
-  a: Row["c"];
-  b: Row["c"];
-  names: [string, string];
+  slots: Slot[];
+  courses: Row["c"][]; // by slot
+  names: string[];
 }) {
   const [all, setAll] = useState(false);
-  const bOn = new Map((b ?? []).filter((x) => x[1] === e).map((x) => [x[0], x]));
-  // the most recently raced first (either runner's best there)
-  const both = (a ?? [])
-    .filter((x) => x[1] === e && bOn.has(x[0]))
-    .map((x) => {
-      const y = bOn.get(x[0])!;
-      return { course: x[0], a: x[2], b: y[2], last: x[3] > y[3] ? x[3] : y[3] };
-    })
+  const byCourse = new Map<string, { t: (number | null)[]; last: string }>();
+  for (const i of slots)
+    for (const [course, ev, t, d] of courses[i] ?? []) {
+      if (ev !== e) continue;
+      const c = byCourse.get(course) ?? { t: [null, null, null], last: "" };
+      c.t[i] = t;
+      if (d > c.last) c.last = d;
+      byCourse.set(course, c);
+    }
+  // the most recently raced first (anyone's best there)
+  const both = [...byCourse]
+    .filter(([, c]) => c.t.filter((t) => t != null).length >= 2)
+    .map(([course, c]) => ({ course, ...c }))
     .sort((x, y) => y.last.localeCompare(x.last));
   const shown = all ? both : both.slice(0, COURSES_SHOWN);
+  const many = slots.length > 2;
   return (
     <div className="mt-3 text-sm">
       <p className="text-xs text-fg-subtle">
@@ -306,26 +346,19 @@ function SameCourse({
       {both.length > 0 && (
         <ul className="mt-1.5 divide-y divide-border overflow-hidden rounded-md border border-border">
           {shown.map((c) => {
-            const aBetter = c.a < c.b;
+            const best = bestSlot(c.t, false);
             return (
-              <li key={c.course} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-3 py-1.5">
-                <span className="min-w-0 flex-1 text-fg-muted" title={c.course}>
+              <li
+                key={c.course}
+                className={`gap-x-3 gap-y-0.5 px-3 py-1.5 ${many ? "grid grid-cols-3 sm:flex sm:items-baseline" : "flex flex-wrap items-baseline"}`}
+              >
+                <span className={`min-w-0 flex-1 text-fg-muted ${many ? "col-span-3" : ""}`} title={c.course}>
                   {/* phones: the course without its town */}
                   <span className="sm:hidden">{c.course.split(",")[0]}</span>
                   <span className="hidden sm:inline">{c.course}</span>
                 </span>
-                {[c.a, c.b].map((t, i) => (
-                  <span key={i} className="inline-flex items-baseline gap-1.5">
-                    <span className={`h-2 w-2 shrink-0 self-center rounded-full ${SIDE[i].dot}`} aria-hidden />
-                    <span
-                      className={`font-mono tabular-nums ${
-                        (i === 0 ? aBetter : !aBetter && c.a !== c.b) ? "font-semibold text-fg" : "text-fg-muted"
-                      }`}
-                      title={names[i]}
-                    >
-                      {formatXcTime(t)}
-                    </span>
-                  </span>
+                {slots.map((i) => (
+                  <Mark key={i} slot={i} v={c.t[i]} e={e} best={best === i} name={names[i]} />
                 ))}
               </li>
             );
@@ -373,112 +406,159 @@ const dayDate = (iso: string) =>
 type Meeting = {
   date: string;
   e: number;
-  a: number;
-  b: number;
-  winner: 0 | 1 | null;
+  marks: (number | null)[]; // by slot
+  winner: Slot | null;
   meet: [string, string] | null; // name, page slug
 };
 
-/** Every time the two were in the same event on the same day (each one's
- *  best mark there that day), and who was better. */
-const meetings = (a: Row, b: Row, meta: EventMeta): Meeting[] => {
+/** Every time two or more of them were in the same event on the same day
+ *  (each one's best mark there that day), and who was best. */
+const meetings = (rows: (Row | undefined)[], meta: EventMeta): Meeting[] => {
   const hib = (e: number) => meta[e]?.hib ?? false;
-  const bestOf = (r: Row) => {
-    const m = new Map<string, number>();
-    const meet = new Map<string, [string, string]>();
-    for (const [d, e, v, mi] of r.h ?? []) {
+  const marks = new Map<string, (number | null)[]>();
+  const meets = new Map<string, [string, string]>();
+  rows.forEach((r, i) => {
+    for (const [d, e, v, mi] of r?.h ?? []) {
       const k = `${d}|${e}`;
-      const cur = m.get(k);
-      if (cur == null || (hib(e) ? v > cur : v < cur)) m.set(k, v);
-      if (mi != null && r.mt?.[mi] && !meet.has(k)) meet.set(k, r.mt[mi]);
+      const m = marks.get(k) ?? [null, null, null];
+      const cur = m[i];
+      if (cur == null || (hib(e) ? v > cur : v < cur)) m[i] = v;
+      marks.set(k, m);
+      if (mi != null && r?.mt?.[mi] && !meets.has(k)) meets.set(k, r.mt[mi]);
     }
-    return Object.assign(m, { meet });
-  };
-  const am = bestOf(a);
-  const bm = bestOf(b);
+  });
   const out: Meeting[] = [];
-  for (const [k, av] of am) {
-    const bv = bm.get(k);
-    if (bv == null) continue;
-    const [date, e] = [k.slice(0, 10), Number(k.slice(11))];
-    const winner = av === bv ? null : (hib(e) ? av > bv : av < bv) ? 0 : 1;
-    out.push({ date, e, a: av, b: bv, winner, meet: am.meet.get(k) ?? bm.meet.get(k) ?? null });
+  for (const [k, m] of marks) {
+    if (m.filter((v) => v != null).length < 2) continue;
+    const e = Number(k.slice(11));
+    out.push({ date: k.slice(0, 10), e, marks: m, winner: bestSlot(m, hib(e)), meet: meets.get(k) ?? null });
   }
   return out.sort((x, y) => y.date.localeCompare(x.date));
 };
 
-/** A big "12 – 3" with the names under, the side colours on the numbers. */
-function Tally({ title, note, a, b, ties, names }: {
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+/** A big "12 – 3" (or "3 – 4 – 2") in the athletes' colours, who leads,
+ *  and a note. */
+function Tally({ title, note, counts, slots, ties, names }: {
   title: string;
   note: string;
-  a: number;
-  b: number;
+  counts: number[]; // by slot
+  slots: Slot[];
   ties: number;
-  names: [string, string];
+  names: string[];
 }) {
+  const top = Math.max(...slots.map((i) => counts[i]));
+  const leaders = slots.filter((i) => counts[i] === top);
   return (
     // centred in its column on wider screens
     <div className="sm:text-center">
       <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">{title}</h3>
       <p className="mt-1 flex items-baseline gap-3 font-mono text-4xl font-bold tabular-nums sm:justify-center">
-        <span style={{ color: SIDE[0].color }}>{a}</span>
-        <span className="text-2xl text-fg-subtle">–</span>
-        <span style={{ color: SIDE[1].color }}>{b}</span>
+        {slots.map((i, n) => (
+          <span key={i} className="contents">
+            {n > 0 && <span className="text-2xl text-fg-subtle">–</span>}
+            <span style={{ color: SIDE[i].color }}>{counts[i]}</span>
+          </span>
+        ))}
         {ties > 0 && <span className="font-sans text-sm font-normal text-fg-subtle">{ties} tied</span>}
       </p>
       <p className="mt-1 text-sm text-fg-muted">
-        {a === b ? "Even" : `${names[a > b ? 0 : 1]} leads`} · {note}
+        {leaders.length === 1 ? `${names[leaders[0]]} leads` : leaders.length === slots.length ? "Even" : "Tied at the top"} · {note}
       </p>
     </div>
   );
 }
 
-function HeadToHead({ a, b, shared, meta, names, keep }: {
-  a: Row;
-  b: Row;
-  shared: { a: EvRow; b: EvRow }[];
+/** Three athletes: each pair's record against each other. */
+function PairTallies({ races, slots, names, meta }: { races: Meeting[]; slots: Slot[]; names: string[]; meta: EventMeta }) {
+  const pairs: [Slot, Slot][] = [];
+  for (let x = 0; x < slots.length; x++) for (let y = x + 1; y < slots.length; y++) pairs.push([slots[x], slots[y]]);
+  return (
+    <div className="sm:text-center">
+      <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Head to head</h3>
+      <ul className="mt-2 space-y-1.5">
+        {pairs.map(([i, j]) => {
+          const both = races.filter((r) => r.marks[i] != null && r.marks[j] != null);
+          let wi = 0;
+          let wj = 0;
+          for (const r of both) {
+            const w = bestSlot([r.marks[i], r.marks[j]], meta[r.e]?.hib ?? false);
+            if (w === 0) wi++;
+            else if (w === 1) wj++;
+          }
+          return (
+            // name, score – score, name, races: lined up row to row
+            <li
+              key={`${i}${j}`}
+              className="grid grid-cols-[minmax(0,1fr)_2.5rem_auto_2.5rem_minmax(0,1fr)_4rem] items-baseline gap-x-2 text-sm"
+            >
+              <span className="truncate text-right text-fg-muted" title={names[i]}>
+                <span className="sm:hidden">{names[i].split(" ")[0]}</span>
+                <span className="hidden sm:inline">{names[i]}</span>
+              </span>
+              <span className="text-right font-mono text-2xl font-bold tabular-nums" style={{ color: SIDE[i].color }}>{wi}</span>
+              <span className="text-fg-subtle">–</span>
+              <span className="font-mono text-2xl font-bold tabular-nums" style={{ color: SIDE[j].color }}>{wj}</span>
+              <span className="truncate text-left text-fg-muted" title={names[j]}>
+                <span className="sm:hidden">{names[j].split(" ")[0]}</span>
+                <span className="hidden sm:inline">{names[j]}</span>
+              </span>
+              <span className="text-right text-xs text-fg-subtle">{plural(both.length, "race")}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function HeadToHead({ rows, slots, shared, meta, names, keep }: {
+  rows: (Row | undefined)[]; // by slot
+  slots: Slot[];
+  shared: SharedEvent[];
   meta: EventMeta;
-  names: [string, string];
+  names: string[];
   keep: (e: number) => boolean; // the sport toggle
 }) {
   const [open, setOpen] = useState(false);
-  const races = useMemo(() => meetings(a, b, meta).filter((r) => keep(r.e)), [a, b, meta, keep]);
-  const count = (xs: (0 | 1 | null)[]) => [xs.filter((w) => w === 0).length, xs.filter((w) => w === 1).length, xs.filter((w) => w == null).length];
-  const [ra, rb, rt] = count(races.map((r) => r.winner));
-  // personal bests: in each shared event, whose is better
-  const [pa, pb, pt] = count(
-    shared.map(({ a: x, b: y }) => {
-      if (x.pb === y.pb) return null;
-      const hib = meta[x.e]?.hib ?? false;
-      return (hib ? x.pb > y.pb : x.pb < y.pb) ? 0 : 1;
-    })
-  );
-  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  const races = useMemo(() => meetings(rows, meta).filter((r) => keep(r.e)), [rows, meta, keep]);
+  const three = slots.length > 2;
+  const count = (ws: (Slot | null)[]) => {
+    const c = [0, 0, 0];
+    for (const w of ws) if (w != null) c[w]++;
+    return { counts: c, ties: ws.filter((w) => w == null).length };
+  };
+  const h2h = count(races.map((r) => r.winner));
+  // personal bests: in each shared event, whose is best
+  const pbs = count(shared.map((ev) => bestSlot(ev.rows.map((r) => r?.pb), meta[ev.e]?.hib ?? false)));
   return (
     <Card className="p-5">
       <div className="grid gap-6 sm:grid-cols-2">
-        {races.length > 0 ? (
-          <Tally
-            title="Head to head"
-            note={`${plural(races.length, "race")} against each other`}
-            a={ra}
-            b={rb}
-            ties={rt}
-            names={names}
-          />
-        ) : (
+        {races.length === 0 ? (
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Head to head</h3>
             <p className="mt-2 text-sm text-fg-muted">They haven&apos;t raced the same event on the same day.</p>
           </div>
+        ) : three ? (
+          <PairTallies races={races} slots={slots} names={names} meta={meta} />
+        ) : (
+          <Tally
+            title="Head to head"
+            note={`${plural(races.length, "race")} against each other`}
+            counts={h2h.counts}
+            slots={slots}
+            ties={h2h.ties}
+            names={names}
+          />
         )}
         {shared.length > 0 && (
           <Tally
             title="Personal bests"
-            note={`the better PB in ${plural(shared.length, "shared event")}`}
-            a={pa}
-            b={pb}
-            ties={pt}
+            note={`the ${three ? "best" : "better"} PB in ${plural(shared.length, "shared event")}`}
+            counts={pbs.counts}
+            slots={slots}
+            ties={pbs.ties}
             names={names}
           />
         )}
@@ -495,7 +575,9 @@ function HeadToHead({ a, b, shared, meta, names, keep }: {
               {races.map((r) => (
                 <li
                   key={`${r.date}-${r.e}`}
-                  className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 rounded-md border border-border border-l-4 px-3 py-1.5"
+                  className={`grid items-center gap-x-3 rounded-md border border-border border-l-4 px-3 py-1.5 ${
+                    three ? "grid-cols-3" : "grid-cols-[minmax(0,1fr)_auto_auto]"
+                  }`}
                   style={
                     r.winner == null
                       ? undefined
@@ -505,20 +587,20 @@ function HeadToHead({ a, b, shared, meta, names, keep }: {
                         }
                   }
                 >
-                  <span className="min-w-0">
-                    <span className="block text-xs text-fg-subtle">{dayDate(r.date)}</span>
-                    <span className="block truncate font-medium text-fg">{meta[r.e]?.name ?? r.e}</span>
-                  </span>
-                  {[r.a, r.b].map((v, i) => (
-                    <span key={i} className="inline-flex items-baseline justify-end gap-1.5">
-                      <span className={`h-2 w-2 shrink-0 self-center rounded-full ${SIDE[i].dot}`} aria-hidden />
-                      <span
-                        className={`font-mono tabular-nums ${r.winner === i ? "font-semibold text-fg" : "text-fg-muted"}`}
-                        title={names[i]}
-                      >
-                        {fmtMark(r.e, v)}
-                      </span>
+                  {three ? (
+                    // three: the event and date over a row of the marks
+                    <span className="col-span-3 flex min-w-0 items-baseline justify-between gap-2">
+                      <span className="truncate font-medium text-fg">{meta[r.e]?.name ?? r.e}</span>
+                      <span className="shrink-0 text-xs text-fg-subtle">{dayDate(r.date)}</span>
                     </span>
+                  ) : (
+                    <span className="min-w-0">
+                      <span className="block text-xs text-fg-subtle">{dayDate(r.date)}</span>
+                      <span className="block truncate font-medium text-fg">{meta[r.e]?.name ?? r.e}</span>
+                    </span>
+                  )}
+                  {slots.map((i) => (
+                    <Mark key={i} slot={i} v={r.marks[i]} e={r.e} best={r.winner === i} name={names[i]} />
                   ))}
                   {r.meet && (
                     <Link
@@ -541,6 +623,9 @@ function HeadToHead({ a, b, shared, meta, names, keep }: {
 
 // ---- page --------------------------------------------------------------
 
+/** An event at least two of them have: each one's line in it, by slot. */
+type SharedEvent = { e: number; s: EvRow["s"]; rows: (EvRow | undefined)[] };
+
 export default function CompareClient({
   athletes,
   eventMeta,
@@ -554,12 +639,13 @@ export default function CompareClient({
   // each athlete's data is its own small file (/compare-data/<id>), fetched
   // when picked: id -> row, or null for an athlete with no results
   const [rows, setRows] = useState<ReadonlyMap<number, Row | null>>(new Map());
-  const [aId, setAId] = useState<number | null>(() => numOrNull(params.get("a")));
-  const [bId, setBId] = useState<number | null>(() => numOrNull(params.get("b")));
+  const [ids, setIdsState] = useState<(number | null)[]>(() => SLOTS.map((k) => numOrNull(params.get(k))));
+  // the third picker, open (an empty slot) or not
+  const [thirdOpen, setThirdOpen] = useState(() => numOrNull(params.get("c")) != null);
 
   const requested = useRef(new Set<number>());
   useEffect(() => {
-    for (const id of [aId, bId]) {
+    for (const id of ids) {
       if (id == null || requested.current.has(id)) continue;
       requested.current.add(id);
       fetch(`/compare-data/${id}`)
@@ -567,7 +653,7 @@ export default function CompareClient({
         .catch(() => null)
         .then((row: Row | null) => setRows((m) => new Map(m).set(id, row)));
     }
-  }, [aId, bId]);
+  }, [ids]);
 
   const pickerById = useMemo(
     () => new Map(athletes.map((a) => [a.athlete_id, a])),
@@ -577,71 +663,83 @@ export default function CompareClient({
     () => new Map([...rows].filter((e): e is [number, Row] => e[1] != null)),
     [rows]
   );
-  // both picked athletes' files are in (a missing one counts: no results)
-  const data = aId != null && bId != null && rows.has(aId) && rows.has(bId);
 
-  const setPair = useCallback(
-    (na: number | null, nb: number | null) => {
-      setAId(na);
-      setBId(nb);
+  const setIds = useCallback(
+    (next: (number | null)[]) => {
+      // a third athlete moves up when one of the first two is cleared
+      const n = [...next];
+      if (n[2] != null && (n[0] == null || n[1] == null)) {
+        n[n[0] == null ? 0 : 1] = n[2];
+        n[2] = null;
+        setThirdOpen(false);
+      }
+      setIdsState(n);
       const q = new URLSearchParams();
-      if (na) q.set("a", String(na));
-      if (nb) q.set("b", String(nb));
+      n.forEach((id, i) => id && q.set(SLOTS[i], String(id)));
       router.replace(q.toString() ? `/compare?${q}` : "/compare", {
         scroll: false,
       });
     },
     [router]
   );
+  const setSlot = (i: number, id: number | null) => setIds(ids.map((x, j) => (j === i ? id : x)));
 
-  const aPick = aId != null ? pickerById.get(aId) ?? null : null;
-  const bPick = bId != null ? pickerById.get(bId) ?? null : null;
-  const aRow = aId != null ? rowById.get(aId) : undefined;
-  const bRow = bId != null ? rowById.get(bId) : undefined;
-
-  const names: [string, string] = [
-    aPick ? `${aPick.nickname ?? aPick.first_name} ${aPick.last_name}` : "A",
-    bPick ? `${bPick.nickname ?? bPick.first_name} ${bPick.last_name}` : "B",
-  ];
+  const picks = ids.map((id) => (id != null ? pickerById.get(id) ?? null : null));
+  const slotRows = useMemo(() => ids.map((id) => (id != null ? rowById.get(id) : undefined)), [ids, rowById]);
+  const slots = useMemo(() => ([0, 1, 2] as Slot[]).filter((i) => ids[i] != null && pickerById.has(ids[i]!)), [ids, pickerById]);
+  const names = picks.map((p, i) => (p ? `${p.nickname ?? p.first_name} ${p.last_name}` : "ABC"[i]));
+  const bothPicked = picks[0] != null && picks[1] != null;
+  // every picked athlete's file is in (a missing one counts: no results)
+  const data = bothPicked && slots.every((i) => rows.has(ids[i]!));
+  const three = slots.length > 2;
 
   // Track / XC / All: which events, races and tallies show. Offered when
-  // the pair has both sports between them.
+  // the athletes have both sports between them.
   const [sport, setSport] = useState<Sport>("all");
   const hasBoth = useMemo(() => {
-    const ev = [...(aRow?.ev ?? []), ...(bRow?.ev ?? [])];
+    const ev = slots.flatMap((i) => slotRows[i]?.ev ?? []);
     return ev.some((e) => e.s === "x") && ev.some((e) => e.s !== "x");
-  }, [aRow, bRow]);
+  }, [slots, slotRows]);
   const shownSport: Sport = hasBoth ? sport : "all";
   const keep = useCallback(
     (e: number) => shownSport === "all" || (shownSport === "xc") === isXcEventId(e),
     [shownSport]
   );
 
-  // shared vs unique events, keyed by `${event_id}|${season}`
-  const { shared, onlyA, onlyB } = useMemo(() => {
+  // shared (two or more of them) vs one athlete's own events, keyed by
+  // `${event_id}|${season}`
+  const { shared, only } = useMemo(() => {
     const key = (e: EvRow) => `${e.e}|${e.s}`;
-    const aMap = new Map((aRow?.ev ?? []).filter((e) => keep(e.e)).map((e) => [key(e), e]));
-    const bMap = new Map((bRow?.ev ?? []).filter((e) => keep(e.e)).map((e) => [key(e), e]));
-    const shared: { a: EvRow; b: EvRow }[] = [];
-    const onlyA: EvRow[] = [];
-    const onlyB: EvRow[] = [];
-    for (const [k, e] of aMap) {
-      const be = bMap.get(k);
-      if (be) shared.push({ a: e, b: be });
-      else onlyA.push(e);
+    const byKey = new Map<string, (EvRow | undefined)[]>();
+    for (const i of slots)
+      for (const e of slotRows[i]?.ev ?? []) {
+        if (!keep(e.e)) continue;
+        const k = key(e);
+        const r = byKey.get(k) ?? [undefined, undefined, undefined];
+        r[i] = e;
+        byKey.set(k, r);
+      }
+    const shared: SharedEvent[] = [];
+    const only: EvRow[][] = [[], [], []];
+    for (const r of byKey.values()) {
+      const there = slots.filter((i) => r[i]);
+      const e = r[there[0]]!;
+      if (there.length >= 2) shared.push({ e: e.e, s: e.s, rows: r });
+      else only[there[0]].push(e);
     }
-    for (const [k, e] of bMap) if (!aMap.has(k)) onlyB.push(e);
     // track by event, indoor before outdoor; cross country after it (before
     // it through the fall), 8K, 6K, 5K, then the rest
     const xcBase = inXcSeason() ? -1e7 : 1e7;
-    const ord = (e: EvRow) => (e.s === "x" ? xcBase + xcOrd(e.e) : e.e * 2 + (e.s === "i" ? 0 : 1));
-    shared.sort((x, y) => ord(x.a) - ord(y.a));
-    onlyA.sort((x, y) => ord(x) - ord(y));
-    onlyB.sort((x, y) => ord(x) - ord(y));
-    return { shared, onlyA, onlyB };
-  }, [aRow, bRow, keep]);
+    const ord = (e: { e: number; s: EvRow["s"] }) =>
+      e.s === "x" ? xcBase + xcOrd(e.e) : e.e * 2 + (e.s === "i" ? 0 : 1);
+    shared.sort((x, y) => ord(x) - ord(y));
+    for (const l of only) l.sort((x, y) => ord(x) - ord(y));
+    return { shared, only };
+  }, [slots, slotRows, keep]);
 
-  const bothPicked = aPick && bPick;
+  // the picker columns: two, or three with a third athlete
+  const shownSlots = thirdOpen ? [0, 1, 2] : [0, 1];
+  const cols3 = "sm:grid-cols-2 lg:grid-cols-3";
 
   return (
     <div className="space-y-8">
@@ -650,50 +748,73 @@ export default function CompareClient({
         {bothPicked && (
           <div className="flex gap-2">
             <ShareButton title="Head to head — Stevens Stats" />
-            <button
-              type="button"
-              onClick={() => setPair(bId, aId)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm text-fg-muted transition-colors hover:border-(--border-hover) hover:text-fg"
-            >
-              <ArrowLeftRight className="h-4 w-4" aria-hidden />
-              Swap
-            </button>
+            {thirdOpen ? null : (
+              <button
+                type="button"
+                onClick={() => setThirdOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm text-fg-muted transition-colors hover:border-(--border-hover) hover:text-fg"
+              >
+                <UserPlus className="h-4 w-4" aria-hidden />
+                <span className="hidden sm:inline">Add athlete</span>
+                <span className="sm:hidden">Add</span>
+              </button>
+            )}
+            {!three && (
+              <button
+                type="button"
+                onClick={() => setIds([ids[1], ids[0], null])}
+                className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm text-fg-muted transition-colors hover:border-(--border-hover) hover:text-fg"
+              >
+                <ArrowLeftRight className="h-4 w-4" aria-hidden />
+                Swap
+              </button>
+            )}
           </div>
         )}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        {([["a", aId, aPick], ["b", bId, bPick]] as const).map(
-          ([side, id, pick]) => (
-            <div key={side} className="space-y-3">
-              <AthleteCombobox
-                athletes={athletes}
-                value={pick}
-                exclude={side === "a" ? bId : aId}
-                placeholder={side === "a" ? "First athlete…" : "Second athlete…"}
-                onChange={(a) =>
-                  side === "a"
-                    ? setPair(a?.athlete_id ?? null, bId)
-                    : setPair(aId, a?.athlete_id ?? null)
-                }
-              />
+      <div className={`grid gap-4 ${thirdOpen ? cols3 : "sm:grid-cols-2"}`}>
+        {shownSlots.map((i) => {
+          const pick = picks[i];
+          return (
+            <div key={i} className="space-y-3">
+              <div className="flex items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <AthleteCombobox
+                    athletes={athletes}
+                    value={pick}
+                    exclude={ids.filter((x, j): x is number => x != null && j !== i)}
+                    placeholder={["First athlete…", "Second athlete…", "Third athlete…"][i]}
+                    onChange={(a) => setSlot(i, a?.athlete_id ?? null)}
+                  />
+                </div>
+                {i === 2 && !pick && (
+                  <button
+                    type="button"
+                    onClick={() => setThirdOpen(false)}
+                    className="shrink-0 text-sm text-fg-subtle hover:text-fg"
+                  >
+                    Cancel
+                  </button>
+                )}
+              </div>
               {pick && (
-                <div className="border-l-2 pl-3" style={{ borderColor: SIDE[side === "a" ? 0 : 1].color }}>
+                <div className="border-l-2 pl-3" style={{ borderColor: SIDE[i].color }}>
                   <AthleteHeader
                     picker={pick}
-                    row={id != null ? rowById.get(id) : undefined}
+                    row={slotRows[i]}
                     eventMeta={eventMeta}
                   />
                 </div>
               )}
             </div>
-          )
-        )}
+          );
+        })}
       </div>
 
       {!bothPicked && (
         <p className="rounded-card border border-dashed border-border px-6 py-10 text-center text-sm text-fg-muted">
-          {aPick || bPick
+          {picks[0] || picks[1]
             ? "Pick a second athlete to see them side by side."
             : "Pick two athletes to compare their bests, ranks and progression."}
         </p>
@@ -710,9 +831,7 @@ export default function CompareClient({
               ))}
             </div>
           )}
-          {aRow && bRow && (
-            <HeadToHead a={aRow} b={bRow} shared={shared} meta={eventMeta} names={names} keep={keep} />
-          )}
+          <HeadToHead rows={slotRows} slots={slots} shared={shared} meta={eventMeta} names={names} keep={keep} />
           <section>
             <h2 className="section-title mb-4">
               Shared events{" "}
@@ -722,42 +841,41 @@ export default function CompareClient({
             </h2>
             {shared.length === 0 ? (
               <p className="rounded-card border border-dashed border-border px-6 py-8 text-center text-sm text-fg-muted">
-                {names[0]} and {names[1]} have no events in common.
+                {three ? "No two of them have" : `${names[0]} and ${names[1]} have no`} events in common.
               </p>
             ) : (
               <div className="space-y-5">
-                {shared.map(({ a, b }) => {
-                  const kind = markKind(a.e);
-                  const hib = eventMeta[a.e]?.hib ?? false;
-                  const aBetter = hib ? a.pb > b.pb : a.pb < b.pb;
-                  const diff = Math.abs(a.pb - b.pb);
+                {shared.map((ev) => {
+                  const kind = markKind(ev.e);
+                  const hib = eventMeta[ev.e]?.hib ?? false;
+                  const there = slots.filter((i) => ev.rows[i]);
+                  const best = bestSlot(ev.rows.map((r) => r?.pb), hib);
+                  // the gap from the best to the next
+                  const sorted = there.map((i) => ev.rows[i]!.pb).sort((x, y) => (hib ? y - x : x - y));
+                  const diff = Math.abs(sorted[0] - sorted[1]);
                   return (
-                    <Card key={`${a.e}|${a.s}`} className="p-4 sm:p-5">
+                    <Card key={`${ev.e}|${ev.s}`} className="p-4 sm:p-5">
                       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                         <h3 className="font-semibold text-fg">
-                          {eventMeta[a.e]?.name ?? a.e}
+                          {eventMeta[ev.e]?.name ?? ev.e}
                           <span className="font-normal text-fg-muted">
                             {" · "}
-                            {seasonLabel(a.s)}
+                            {seasonLabel(ev.s)}
                           </span>
                         </h3>
-                        {diff > 0 && (
+                        {best != null && (
                           <span className="text-xs text-fg-subtle">
-                            {aBetter ? names[0] : names[1]} by{" "}
+                            {names[best]} by{" "}
                             <span className="font-mono tabular-nums">
-                              {deltaText(diff, kind, a.s === "x")}
+                              {deltaText(diff, kind, ev.s === "x")}
                             </span>
                           </span>
                         )}
                       </div>
 
-                      <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
-                        {[
-                          { side: 0 as const, row: a },
-                          { side: 1 as const, row: b },
-                        ].map(({ side, row }) => {
-                          const best =
-                            side === 0 ? aBetter : !aBetter && diff > 0;
+                      <div className={`grid gap-x-6 gap-y-2 ${there.length > 2 ? "lg:grid-cols-3" : "sm:grid-cols-2"}`}>
+                        {there.map((side) => {
+                          const row = ev.rows[side]!;
                           return (
                             <div
                               key={side}
@@ -772,7 +890,7 @@ export default function CompareClient({
                               </span>
                               <span
                                 className={`font-mono tabular-nums ${
-                                  best ? "font-semibold text-fg" : "text-fg-muted"
+                                  best === side ? "font-semibold text-fg" : "text-fg-muted"
                                 }`}
                               >
                                 {fmtMark(row.e, row.pb)}
@@ -789,16 +907,15 @@ export default function CompareClient({
                         })}
                       </div>
 
-                      {a.s === "x" && (
-                        <SameCourse e={a.e} a={aRow?.c} b={bRow?.c} names={names} />
+                      {ev.s === "x" && (
+                        <SameCourse e={ev.e} slots={there} courses={slotRows.map((r) => r?.c)} names={names} />
                       )}
 
                       <div className="mt-3">
                         <CompareChart
-                          eventId={a.e}
-                          eventName={eventMeta[a.e]?.name ?? String(a.e)}
-                          a={a.p}
-                          b={b.p}
+                          eventId={ev.e}
+                          eventName={eventMeta[ev.e]?.name ?? String(ev.e)}
+                          series={ev.rows.map((r) => r?.p ?? null)}
                           names={names}
                         />
                       </div>
@@ -809,27 +926,24 @@ export default function CompareClient({
             )}
           </section>
 
-          {(onlyA.length > 0 || onlyB.length > 0) && (
+          {slots.some((i) => only[i].length > 0) && (
             <section>
               <h2 className="section-title mb-4">Other events</h2>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {[
-                  { side: 0 as const, list: onlyA, who: names[0] },
-                  { side: 1 as const, list: onlyB, who: names[1] },
-                ].map(({ side, list, who }) => (
+              <div className={`grid gap-4 ${three ? cols3 : "sm:grid-cols-2"}`}>
+                {slots.map((side) => (
                   <div key={side}>
                     <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-fg-subtle">
                       <span
                         className={`h-2 w-2 rounded-full ${SIDE[side].dot}`}
                         aria-hidden
                       />
-                      Only {who}
+                      Only {names[side]}
                     </p>
-                    {list.length === 0 ? (
+                    {only[side].length === 0 ? (
                       <p className="text-sm text-fg-subtle">—</p>
                     ) : (
                       <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised text-sm">
-                        {list.map((e) => (
+                        {only[side].map((e) => (
                           <li
                             key={`${e.e}|${e.s}`}
                             className="flex items-baseline justify-between gap-2 px-3 py-2"
