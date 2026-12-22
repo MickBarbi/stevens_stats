@@ -173,12 +173,26 @@ const EventsClient = ({
   // an event shows only if someone has a mark to rank under the current filters
   const hasRow = (r: LeaderboardRow) => (sex === "" || r.sex === sex) && bestOf(r) != null;
 
-  const visibleEvents = events.filter((e) => {
-    if (xc !== (e.event_season === "XC")) return false;
-    if (season === "indoor" && e.event_season === "Outdoor") return false;
-    if (season === "outdoor" && e.event_season === "Indoor") return false;
-    return e.rows.some(hasRow);
-  });
+  const visibleEvents = events
+    .filter((e) => {
+      if (xc !== (e.event_season === "XC")) return false;
+      if (season === "indoor" && e.event_season === "Outdoor") return false;
+      if (season === "outdoor" && e.event_season === "Indoor") return false;
+      return e.rows.some(hasRow);
+    })
+    // a cross country distance both teams race (the 5K) gets a card per
+    // team, men's first, rather than one list ranking them together
+    .flatMap((e) => {
+      if (!xc) return [e];
+      const sexes = (["m", "f"] as const).filter((g) => e.rows.some((r) => r.sex === g && hasRow(r)));
+      if (sexes.length < 2) return [e];
+      return sexes.map((g) => ({
+        ...e,
+        event_id: e.event_id * 10 - (g === "m" ? 1 : 2), // its own anchor and key
+        event_name: `${g === "m" ? "Men's" : "Women's"} ${e.event_name}`,
+        rows: e.rows.filter((r) => r.sex === g),
+      }));
+    });
 
   const scrollTo = (id: number) => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

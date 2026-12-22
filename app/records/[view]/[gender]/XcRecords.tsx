@@ -33,10 +33,14 @@ const COURSE_TOP = 5; // page.tsx sends this many per course
 const fmtDate = (iso: string, month: "long" | "short") =>
   new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", { month, day: "numeric", year: "numeric" });
 
-// Phones get "Oct 18, 2025" so the names keep room, like the track board.
+/** "Nov '16" */
+const shortDate = (iso: string) =>
+  `${new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", { month: "short" })} '${iso.slice(2, 4)}`;
+
+// Phones get "Nov '16" so the names keep room.
 const EntryDate = ({ iso }: { iso: string }) => (
   <>
-    <span className="sm:hidden">{fmtDate(iso, "short")}</span>
+    <span className="sm:hidden">{shortDate(iso)}</span>
     <span className="hidden sm:inline">{fmtDate(iso, "long")}</span>
   </>
 );
@@ -97,7 +101,11 @@ function DistanceList({
                 <td>
                   {nameLink(e)}
                   {e.course && (
-                    <span className="block font-sans text-xs text-fg-muted" title={e.course}>
+                    // one line on a phone, cut off with "…" (the whole name on hover)
+                    <span
+                      className="block max-w-[8rem] truncate font-sans text-xs text-fg-muted sm:max-w-none sm:whitespace-normal"
+                      title={e.course}
+                    >
                       {splitCourse(e.course)[0]}
                     </span>
                   )}
