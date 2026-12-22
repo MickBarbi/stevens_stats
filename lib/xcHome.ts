@@ -328,6 +328,7 @@ export type XcSeasonRecord = {
   mark: string;
   date: string;
   link: string;
+  meet: { name: string; slug: string } | null;
 };
 
 /** XC school records (list #1s) and top-10 list times from competitive year
@@ -350,6 +351,7 @@ export const xcSeasonHighlights = (year: number): { records: XcSeasonRecord[]; t
             mark: formatXcTime(e.result.mark),
             date: e.result.date,
             link: xcMeetUrl(e.result.meet_id),
+            meet: e.result.meet_slug ? { name: e.result.meet_name, slug: e.result.meet_slug } : null,
           });
       }
   return { records, topTenCount };

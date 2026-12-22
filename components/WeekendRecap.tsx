@@ -82,28 +82,29 @@ function Standout({ s }: { s: RecapStandout }) {
 }
 
 // Standouts share one grid, so each column lines up down the list whatever
-// the name or chip lengths. Phone: name | distance | time, then the chips on
-// a second line. Desktop: name | distance | time | place | honors.
+// the name or chip lengths. Phone: name | distance | time, then place and
+// honors on a second line. Desktop: name | honors | distance | time | place,
+// the honor next to the name (it matters more than the place).
 const XC_STANDOUTS =
-  "grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto_auto] sm:gap-x-4";
+  "grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto_auto] sm:gap-x-4";
 
 function XcStandout({ s }: { s: XcRecapStandout }) {
   return (
     <li className="col-span-3 grid grid-cols-subgrid items-baseline gap-y-0.5 py-2 sm:col-span-5">
-      <Link href={`/athlete/${s.athlete_id}`} className="min-w-0 truncate font-medium text-fg hover:text-link">
+      <Link href={`/athlete/${s.athlete_id}`} className="min-w-0 truncate font-medium text-fg hover:text-link sm:order-1">
         {s.name}
       </Link>
-      <span className="text-right text-sm text-fg-muted">{xcDistanceName(s.distance)}</span>
-      <span className="text-right font-mono tabular-nums text-fg">
+      <span className="text-right text-sm text-fg-muted sm:order-3">{xcDistanceName(s.distance)}</span>
+      <span className="text-right font-mono tabular-nums text-fg sm:order-4">
         <a href={s.link} target="_blank" rel="noopener noreferrer" className="hover:text-link hover:underline">
           {formatXcTime(s.mark)}
         </a>
       </span>
       <span className="col-span-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:contents">
-        <span className="sm:text-right">
+        <span className="sm:order-5 sm:text-right">
           <Place place={s.place} />
         </span>
-        <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:order-2">
           {s.title && <XcHonorChip honor={s.title} />}
           {s.rank != null && <AllTimeBadge rank={s.rank} pending={false} />}
           {s.pb_delta != null && (
