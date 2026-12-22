@@ -21,6 +21,12 @@ type Row = {
   meet: { name: string; slug: string } | null;
 };
 
+// desktop columns: ago · name · event · mark · badge · year and meet
+const ROW =
+  "sm:grid sm:grid-cols-[6.5rem_minmax(0,13rem)_minmax(0,8rem)_5.5rem_2.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-3";
+const AGO =
+  "w-fit shrink-0 rounded-full bg-brand-wash px-2 py-0.5 text-xs font-semibold text-brand-ink";
+
 const agoLabel = (n: number) =>
   n === 1 ? "1 year ago" : `${n} years ago`;
 
@@ -76,69 +82,71 @@ export default function OnThisDay() {
         </span>
       </h2>
 
+      {/* phone: two lines (who and the mark; then event, year, meet).
+          desktop: one line, every column lined up down the list */}
       <ul className="divide-y divide-border">
         {entries.map((r, i) => (
-          <li key={i} className="px-4 py-2.5">
-            <div className="flex items-baseline gap-x-2">
-              <span className="shrink-0 rounded-full bg-brand-wash px-2 py-0.5 text-xs font-semibold text-brand-ink">
-                {agoLabel(thisYear - r.y)}
-              </span>
+          <li key={i} className={`px-4 py-2.5 ${ROW}`}>
+            <div className="flex items-baseline gap-x-2 sm:contents">
+              <span className={`${AGO} sm:order-1`}>{agoLabel(thisYear - r.y)}</span>
               <Link
                 href={`/athlete/${r.id}`}
-                className="min-w-0 truncate font-medium text-fg hover:text-link"
+                className="min-w-0 truncate font-medium text-fg hover:text-link sm:order-2"
               >
                 {r.n}
               </Link>
-              <span className="ml-auto shrink-0 font-mono font-semibold tabular-nums text-fg">
+              <span className="ml-auto shrink-0 font-mono font-semibold tabular-nums text-fg sm:order-4 sm:ml-0 sm:text-right">
                 {r.m}
               </span>
-              {r.sr ? (
-                // a filled #1 next to the #N pills; "School record" would
-                // crowd the name in this row (the tooltip says it)
-                <Badge kind="sr" label="#1" />
-              ) : r.t10 ? (
-                <span
-                  title={`#${r.t10} all-time`}
-                  className="shrink-0 rounded-full border border-current px-1.5 text-2xs font-bold leading-4 text-brand-ink"
-                >
-                  #{r.t10}
-                </span>
-              ) : r.pb ? (
-                <Badge kind="pb" />
-              ) : null}
-            </div>
-            <div className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5 text-xs text-fg-subtle">
-              <span>{r.e}</span>
-              <span aria-hidden>·</span>
-              <span>{r.y}</span>
-              {r.meet && (
-                <>
-                  <span aria-hidden>·</span>
-                  <Link
-                    href={`/meet/${r.meet.slug}`}
-                    className="hover:text-brand-ink hover:underline"
+              <span className="shrink-0 sm:order-5">
+                {r.sr ? (
+                  // a filled #1 next to the #N pills; "School record" would
+                  // crowd the name in this row (the tooltip says it)
+                  <Badge kind="sr" label="#1" />
+                ) : r.t10 ? (
+                  <span
+                    title={`#${r.t10} all-time`}
+                    className="rounded-full border border-current px-1.5 text-2xs font-bold leading-4 text-brand-ink"
                   >
-                    {r.meet.name}
-                  </Link>
-                </>
-              )}
+                    #{r.t10}
+                  </span>
+                ) : r.pb ? (
+                  <Badge kind="pb" />
+                ) : null}
+              </span>
+            </div>
+            <div className="mt-0.5 text-xs text-fg-subtle sm:contents">
+              <span className="sm:order-3 sm:truncate sm:text-sm sm:text-fg-muted">{r.e}</span>
+              <span className="sm:order-6 sm:truncate">
+                <span aria-hidden className="sm:hidden"> · </span>
+                {r.y}
+                {r.meet && (
+                  <>
+                    {" · "}
+                    <Link
+                      href={`/meet/${r.meet.slug}`}
+                      className="hover:text-brand-ink hover:underline"
+                    >
+                      {r.meet.name}
+                    </Link>
+                  </>
+                )}
+              </span>
             </div>
           </li>
         ))}
         {clip && (
-          <li className="px-4 py-2.5">
-            <div className="flex items-baseline gap-x-2">
-              <span className="shrink-0 rounded-full bg-brand-wash px-2 py-0.5 text-xs font-semibold text-brand-ink">
-                {agoLabel(thisYear - clip.y)}
-              </span>
+          <li className={`px-4 py-2.5 ${ROW}`}>
+            <div className="flex items-baseline gap-x-2 sm:contents">
+              <span className={`${AGO} sm:order-1`}>{agoLabel(thisYear - clip.y)}</span>
               <Link
                 href={`/history/archives/${clip.a}`}
-                className="min-w-0 font-medium text-fg hover:text-link"
+                className="min-w-0 font-medium text-fg hover:text-link sm:order-2 sm:col-span-4"
               >
                 {clip.h}
               </Link>
             </div>
-            <div className="mt-0.5 text-xs text-fg-subtle">
+            <div className="mt-0.5 text-xs text-fg-subtle sm:order-6 sm:mt-0 sm:truncate">
               In the <i>Stute</i>, {clip.y} ·{" "}
               <Link href="/history/archives" className="hover:text-brand-ink hover:underline">
                 From the Archives

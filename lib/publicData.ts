@@ -31,9 +31,10 @@ import {
   xcAllTime,
   xcMeets,
   xcOnlyAthletes,
+  xcResultRows,
   xcResultsForAthlete,
 } from "./data";
-import { hasXcList, xcDistanceName, xcEventId } from "./xc";
+import { formatXcTime, hasXcList, xcDistanceName, xcEventId } from "./xc";
 import { alumniLabel, isFormerAthlete } from "./athlete";
 import { clippings, isHighlight } from "./archives";
 import { formatMark, listMarkValue, markKind } from "./format";
@@ -292,6 +293,7 @@ export const buildCalendar = () => {
   // across the program's history): the day's most notable mark that year,
   //   school record > all-time top-10 mark > lifetime best > PB > SB > anything.
   const out: Record<string, Row[]> = {};
+  const byDayYear = new Map<string, Map<number, { t: number; row: Row }>>();
   for (const [day, list] of byDay) {
     const byYear = new Map<number, { t: number; row: Row }>();
     for (const p of list) {
@@ -333,6 +335,46 @@ export const buildCalendar = () => {
         },
       });
     }
+    byDayYear.set(day, byYear);
+  }
+
+  // Cross country races compete for the same one-per-year slot, ranked the
+  // same way: a list #1 (school record at the distance), a top-10 time, the
+  // runner's best at the distance, a season best, anything.
+  const xcOnly = new Map(xcOnlyAthletes().map((a) => [a.athlete_id, a]));
+  for (const r of xcResultRows()) {
+    const a = athleteById.get(r.athlete_id) ?? xcOnly.get(r.athlete_id);
+    if (!a || r.mark == null) continue;
+    const day = r.date.slice(5);
+    const entry = a.sex && hasXcList(a.sex, r.distance)
+      ? xcAllTime(a.sex, r.distance).find((x) => x.result.result_id === r.result_id)
+      : undefined;
+    const rank = entry?.rank ?? null;
+    const isSR = rank === 1;
+    const isTop10 = rank != null && rank <= 10 && !isSR;
+    const t = isSR ? 0 : isTop10 ? 1 : r.is_pb ? 2 : r.is_sb ? 4 : 5;
+    const year = Number(r.date.slice(0, 4));
+    const byYear = byDayYear.get(day) ?? new Map<number, { t: number; row: Row }>();
+    byDayYear.set(day, byYear);
+    const cur = byYear.get(year);
+    if (cur && cur.t <= t) continue;
+    byYear.set(year, {
+      t,
+      row: {
+        y: year,
+        id: r.athlete_id,
+        n: displayName(a),
+        e: `${xcDistanceName(r.distance)} XC`,
+        m: formatXcTime(r.mark),
+        pb: r.is_pb ? 1 : 0,
+        sr: isSR ? 1 : 0,
+        t10: isTop10 ? rank! : 0,
+        meet: r.meet_slug ? { name: r.meet_name, slug: r.meet_slug } : null,
+      },
+    });
+  }
+
+  for (const [day, byYear] of byDayYear) {
     const rows = [...byYear.values()]
       .sort((a, b) => a.t - b.t || b.row.y - a.row.y) // the 6 most notable years
       .slice(0, 6)
