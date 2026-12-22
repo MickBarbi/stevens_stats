@@ -82,22 +82,24 @@ export default function RecordsStrip() {
           </h2>
         </div>
 
-        {/* rows */}
+        {/* rows: the athlete leads. Phone: the event, then the mark and the
+            name big, the date after. Desktop: one row, columns lined up. */}
         <ul className="divide-y divide-[color-mix(in_srgb,var(--brand)_16%,transparent)]">
           {records.map((r, i) => (
-            <li key={i} className="px-4 py-3">
-              <p className="text-2xs font-semibold uppercase tracking-wide text-fg-subtle">
+            <li
+              key={i}
+              className="px-4 py-3 sm:grid sm:grid-cols-[minmax(0,13rem)_auto_minmax(0,1fr)_auto] sm:items-baseline sm:gap-x-6 sm:py-3.5"
+            >
+              <p className="text-2xs font-semibold uppercase tracking-wide text-fg-subtle sm:text-xs">
                 {r.event_name}
-                <span className="text-fg-subtle">
-                  {" · "}
+                <span className="block sm:mt-0.5">
                   {r.gender === "m" ? "Men" : "Women"}
                   {" · "}
                   {SEASON_LABEL[r.season]}
                 </span>
               </p>
-
-              <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                <span className="font-mono text-2xl font-bold leading-none tracking-tight tabular-nums text-brand-ink">
+              <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 sm:contents">
+                <span className="font-mono text-2xl font-bold leading-none tracking-tight tabular-nums text-brand-ink sm:text-3xl">
                   {r.link ? (
                     <a
                       href={r.link}
@@ -111,12 +113,14 @@ export default function RecordsStrip() {
                     r.mark
                   )}
                 </span>
-                <span className="text-sm text-fg-muted">
+                <span className="min-w-0 text-lg font-semibold leading-tight text-fg sm:text-2xl">
                   <Athletes r={r} />
-                  {r.date && (
-                    <span className="text-fg-subtle"> · {fmtDate(r.date)}</span>
-                  )}
                 </span>
+                {r.date && (
+                  <span className="text-base font-medium text-fg-muted sm:text-xl">
+                    {fmtDate(r.date)}
+                  </span>
+                )}
               </div>
             </li>
           ))}
