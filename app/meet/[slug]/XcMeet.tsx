@@ -25,8 +25,11 @@ const longDate = (iso: string) =>
     year: "numeric",
   });
 
-// every runner with an athlete page (track athletes and the XC-only ones)
-const withPage = new Set([...athletes, ...xcOnlyAthletes()].map((a) => a.athlete_id));
+// every runner with an athlete page (track athletes and the XC-only ones),
+// by the name the site uses for them ("Izzy Gabay", not TFRRS's "Isabella")
+const profileName = new Map(
+  [...athletes, ...xcOnlyAthletes()].map((a) => [a.athlete_id, `${a.nickname || a.first_name} ${a.last_name}`])
+);
 
 /** "Men's 8K", "Men's 8K (Open)" when the meet had two (lib/xc.ts). */
 export const raceName = (r: XcRace, meet: XcMeet) => xcRaceName(r, meet.races, meet.name);
@@ -67,7 +70,17 @@ function TeamScores({ race, name }: { race: XcRace; name: string }) {
         </thead>
         <tbody>
           {top.map(row)}
-          {stevensBelow && row(stevensBelow)}
+          {stevensBelow && (
+            <>
+              {/* the places skipped between the top 10 and Stevens */}
+              <tr aria-hidden>
+                <td colSpan={3} className="py-0.5 text-center leading-none text-fg-subtle">
+                  ⋯
+                </td>
+              </tr>
+              {row(stevensBelow)}
+            </>
+          )}
         </tbody>
       </table>
       {rest > 0 && (
@@ -79,14 +92,30 @@ function TeamScores({ race, name }: { race: XcRace; name: string }) {
   );
 }
 
-/** "Scorer · 19 pts" for runners 1-5, "Displacer" for 6-7 (they score no
- *  points but push other teams' runners back). */
-const scoringNote = (i: number, r: XcRunner, scored: boolean): string | null => {
-  if (!scored || r.team_place == null) return null;
-  if (i < 5) return `${r.team_place} ${r.team_place === 1 ? "pt" : "pts"}`;
-  if (i < 7) return "Displacer";
-  return null;
-};
+/** "19 pts" for runners 1-5, a DISP chip for 6-7 (displacers: they score
+ *  no points but push other teams' runners back; the key explains it). */
+function ScoringNote({ i, r, scored }: { i: number; r: XcRunner; scored: boolean }) {
+  if (!scored || r.team_place == null || i >= 7) return null;
+  if (i < 5)
+    return (
+      <span className="whitespace-nowrap text-xs text-fg-subtle">
+        {r.team_place} {r.team_place === 1 ? "pt" : "pts"}
+      </span>
+    );
+  return <DispChip />;
+}
+
+/** The displacer chip, also used in the key. */
+export function DispChip() {
+  return (
+    <span
+      title="Displacer: a team's 6th or 7th runner. Scores no points, but pushes other teams' runners back."
+      className="inline-flex items-center whitespace-nowrap rounded-full border border-dashed border-fg-subtle px-1.5 py-px text-2xs font-bold uppercase leading-none tracking-wide text-fg-muted"
+    >
+      Disp
+    </span>
+  );
+}
 
 /** A row with no time is shown only when TFRRS says DNF: it lists every
  *  entrant, so most no-time rows are runners who never started (DNS), and a
@@ -154,53 +183,65 @@ function Race({ race, meet, runs }: { race: XcRace; meet: XcMeet; runs: Map<numb
         )}
       </p>
       <div className="grid gap-4 lg:grid-cols-[3fr_2fr] lg:items-start">
-        <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised">
+        {/* phones: name and time on the first line, the chips under them.
+            wider: one row in shared columns (name | place | honor | points |
+            badges | time), so each lines up down the list and the times
+            line up at the right */}
+        <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised sm:grid sm:grid-cols-[auto_auto_auto_auto_minmax(0,1fr)_auto] sm:gap-x-3">
           {runners.map((u, i) => {
             const res =
               u.athlete_id != null && u.time != null
                 ? rows.find((r) => r.athlete_id === u.athlete_id && Math.abs(r.mark - u.time!) < 0.05)
                 : undefined;
-            const note = scoringNote(i, u, scored);
             const run = res ? runs.get(res.result_id) : undefined;
+            const profile = u.athlete_id != null ? profileName.get(u.athlete_id) : undefined;
             return (
-              // phones: name and time on the first line, the chips under
-              // them (wrapping chips never push the time down); wider: one
-              // line, the time at the right ("contents" flattens the groups
-              // into the row, "order" places them)
               <li
                 key={`${u.tfrrs_id ?? u.name}-${i}`}
-                className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 px-4 py-2.5 sm:flex sm:flex-wrap sm:gap-x-2.5 ${run?.pb ? "feed-pb" : ""}`}
+                className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 px-4 py-2.5 sm:col-span-6 sm:grid-cols-subgrid ${run?.pb ? "feed-pb" : ""}`}
               >
-                {u.athlete_id != null && withPage.has(u.athlete_id) ? (
+                {profile ? (
                   <Link href={`/athlete/${u.athlete_id}`} className="min-w-0 font-medium text-fg hover:text-link sm:order-1">
-                    {u.name}
+                    {profile}
                   </Link>
                 ) : (
                   <span className="min-w-0 font-medium text-fg sm:order-1">{u.name}</span>
                 )}
-                <span className="col-start-2 row-start-1 text-right font-mono tabular-nums text-fg sm:order-3 sm:ml-auto">
+                <span className="col-start-2 row-start-1 text-right font-mono tabular-nums text-fg sm:col-start-auto sm:row-start-auto sm:order-6">
                   {u.time != null ? formatXcTime(u.time) : "DNF"}
                 </span>
                 <span className="col-span-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:contents">
-                  <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:order-2">
+                  <span className="sm:order-2">
                     <Place place={u.place} />
-                    {run?.honor && <XcHonorChip honor={run.honor} />}
-                    {note && <span className="text-xs text-fg-subtle">{note}</span>}
                   </span>
-                  {run && (
-                    <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:order-4">
-                      <AllTimeBadge rank={run.rank} pending={false} />
-                      {run.pb && <Badge kind="pb" />}
-                      {run.pb && run.pb_delta != null && run.pb_delta > 0 && (
-                        <span className="text-xs font-medium text-pb">−{xcGap(run.pb_delta)}</span>
-                      )}
-                      {!run.pb && run.sb && <Badge kind="sb" />}
-                      {!run.pb && run.cb && <Badge kind="cb" />}
-                      {!run.pb && run.cb_delta != null && (
-                        <span className="text-xs font-medium text-cb">−{xcGap(run.cb_delta)}</span>
-                      )}
-                    </span>
-                  )}
+                  <span className="sm:order-3">{run?.honor && <XcHonorChip honor={run.honor} />}</span>
+                  <span className="sm:order-4">
+                    <ScoringNote i={i} r={u} scored={scored} />
+                  </span>
+                  <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:order-5">
+                    {run && (
+                      <>
+                        <AllTimeBadge rank={run.rank} pending={false} />
+                        {run.pb && (
+                          <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+                            <Badge kind="pb" />
+                            {run.pb_delta != null && run.pb_delta > 0 && (
+                              <span className="text-xs font-medium text-pb">−{xcGap(run.pb_delta)}</span>
+                            )}
+                          </span>
+                        )}
+                        {!run.pb && run.sb && <Badge kind="sb" />}
+                        {!run.pb && run.cb && (
+                          <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+                            <Badge kind="cb" />
+                            {run.cb_delta != null && (
+                              <span className="text-xs font-medium text-cb">−{xcGap(run.cb_delta)}</span>
+                            )}
+                          </span>
+                        )}
+                      </>
+                    )}
+                  </span>
                 </span>
               </li>
             );
@@ -227,32 +268,33 @@ export default function XcMeetView({ meet }: { meet: XcMeet }) {
     <>
       <JsonLd data={jsonLd} />
       <PageHeader title={meet.name} share={<ShareButton title={`${meet.name} — Stevens Stats`} />} />
-      <p className="-mt-3 mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-muted">
-        {meet.championship && (
-          <span className="rounded-sm bg-brand px-1.5 py-px text-2xs font-semibold uppercase tracking-wide text-brand-fg">
-            {meet.championship.label} Championship
-          </span>
-        )}
-        <span>{longDate(meet.date)}</span>
-        <span aria-hidden>·</span>
-        <span>Cross country</span>
-        {meet.course && (
-          <>
-            <span aria-hidden>·</span>
-            <span>{meet.course}</span>
-          </>
-        )}
-        <span aria-hidden>·</span>
+      {/* phone: the badge and date, the course, the TFRRS link, each on its
+          own line; wider: one line with dots between */}
+      <div className="-mt-3 mb-8 flex flex-col gap-y-1 text-sm text-fg-muted sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2">
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          {meet.championship && (
+            <span className="rounded-sm bg-brand px-1.5 py-px text-2xs font-semibold uppercase tracking-wide text-brand-fg">
+              {meet.championship.label} Championship
+            </span>
+          )}
+          <span>{longDate(meet.date)}</span>
+        </span>
+        <span aria-hidden className="hidden sm:inline">·</span>
+        <span>
+          Cross country
+          {meet.course && <> · {meet.course}</>}
+        </span>
+        <span aria-hidden className="hidden sm:inline">·</span>
         <a
           href={meet.tfrrs_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-link hover:underline"
+          className="inline-flex w-fit items-center gap-1 text-link hover:underline"
         >
           Full results on TFRRS
           <ExternalLink className="h-3.5 w-3.5" aria-hidden />
         </a>
-      </p>
+      </div>
       <MeetWeather meetId={meet.meet_id} sport="xc" />
       {/* the badges, for fans who don't know them */}
       <p className="-mt-5 mb-8 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-fg-muted">
@@ -264,6 +306,9 @@ export default function XcMeetView({ meet }: { meet: XcMeet }) {
         </span>
         <span className="inline-flex items-center gap-1.5">
           <Badge kind="cb" /> Course best: faster than their earlier runs here
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <DispChip /> Displacer: 6th or 7th runner, no points but pushes other teams back
         </span>
         <span className="text-fg-subtle">As of this race</span>
       </p>
