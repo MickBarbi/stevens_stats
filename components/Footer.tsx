@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { latestMarkDate } from "@/lib/data";
+import { latestResultDate } from "@/lib/data";
 import { SITE_NAME } from "@/lib/site";
 import { RECORDS_DEFAULT } from "@/lib/recordsPath";
 
@@ -13,7 +13,7 @@ const LINKS = [
 ];
 
 export default function Footer() {
-  const last = latestMarkDate();
+  const last = latestResultDate();
   const asOf = last
     ? new Date(last + "T00:00:00").toLocaleDateString(undefined, {
         month: "long",

@@ -6,7 +6,7 @@ import meetTracksJson from "@/data/meet_tracks.json";
 import scheduleJson from "@/data/schedule.json";
 import xcScheduleJson from "@/data/xc_schedule.json";
 import { type LinkedMeet, type Schedule, type ScheduleMeet } from "../schedule";
-import { type Performance, athletes, eventNameById, higherIsBetterById, performances, seasonName } from "./core";
+import { type Performance, athletes, eventNameById, higherIsBetterById, latestMarkDate, performances, seasonName } from "./core";
 import { allTimeOf, teamRank } from "./topTen";
 import { xcMeets } from "./xc";
 
@@ -284,3 +284,11 @@ export const linkedXcSchedule = (): LinkedMeet[] =>
  *  meets page): XC in the fall, then track. */
 export const fullSchedule = (): LinkedMeet[] =>
   [...linkedXcSchedule(), ...linkedSchedule()].sort((a, b) => a.start.localeCompare(b.start));
+
+/** The date of the newest result on the site, track or cross country (the
+ * footer's "Results current as of", the sitemap's lastmod). */
+export const latestResultDate = (): string | null => {
+  const track = latestMarkDate();
+  const xc = xcMeets()[0]?.date ?? null;
+  return track && xc ? (track > xc ? track : xc) : track ?? xc;
+};
