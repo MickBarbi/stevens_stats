@@ -472,6 +472,13 @@ function Tally({ title, note, counts, slots, ties, names }: {
 
 /** Three athletes: each pair's record against each other. */
 function PairTallies({ races, slots, names, meta }: { races: Meeting[]; slots: Slot[]; names: string[]; meta: EventMeta }) {
+  // races all three were in, and who won each
+  const all3 = races.filter((r) => slots.every((k) => r.marks[k] != null));
+  const wins3 = [0, 0, 0];
+  for (const r of all3) if (r.winner != null) wins3[r.winner]++;
+  const ties3 = all3.filter((r) => r.winner == null).length;
+  const top3 = Math.max(...slots.map((k) => wins3[k]));
+  const lead3 = slots.filter((k) => wins3[k] === top3);
   const pairs: [Slot, Slot][] = [];
   for (let x = 0; x < slots.length; x++) for (let y = x + 1; y < slots.length; y++) pairs.push([slots[x], slots[y]]);
   return (
@@ -491,7 +498,7 @@ function PairTallies({ races, slots, names, meta }: { races: Meeting[]; slots: S
             // name, score – score, name, races: lined up row to row
             <li
               key={`${i}${j}`}
-              className="grid grid-cols-[minmax(0,1fr)_2.5rem_auto_2.5rem_minmax(0,1fr)_4rem] items-baseline gap-x-2 text-sm"
+              className="grid grid-cols-[minmax(0,1fr)_2.5rem_auto_2.5rem_minmax(0,1fr)] items-baseline gap-x-2 text-sm sm:grid-cols-[minmax(0,1fr)_2.5rem_auto_2.5rem_minmax(0,1fr)_4rem]"
             >
               <span className="truncate text-right text-fg-muted" title={names[i]}>
                 <span className="sm:hidden">{names[i].split(" ")[0]}</span>
@@ -504,11 +511,30 @@ function PairTallies({ races, slots, names, meta }: { races: Meeting[]; slots: S
                 <span className="sm:hidden">{names[j].split(" ")[0]}</span>
                 <span className="hidden sm:inline">{names[j]}</span>
               </span>
-              <span className="text-right text-xs text-fg-subtle">{plural(both.length, "race")}</span>
+              {/* the count is the sum, so phones go without it */}
+              <span className="hidden text-right text-xs text-fg-subtle sm:block">{plural(both.length, "race")}</span>
             </li>
           );
         })}
       </ul>
+      {all3.length > 0 && (
+        // the races all three ran: who won each
+        <div className="mt-3 border-t border-border pt-3">
+          <p className="flex items-baseline gap-2 font-mono text-3xl font-bold tabular-nums sm:justify-center">
+            <span className="mr-1 font-sans text-xs font-semibold uppercase tracking-wide text-fg-muted">All three</span>
+            {slots.map((k, n) => (
+              <span key={k} className="contents">
+                {n > 0 && <span className="text-xl text-fg-subtle">–</span>}
+                <span style={{ color: SIDE[k].color }}>{wins3[k]}</span>
+              </span>
+            ))}
+          </p>
+          <p className="mt-0.5 text-sm text-fg-muted">
+            {lead3.length === 1 ? `${names[lead3[0]]} wins most` : "Tied for the most wins"} ·{" "}
+            {plural(all3.length, "race")} all three ran{ties3 > 0 ? ` · ${ties3} tied` : ""}
+          </p>
+        </div>
+      )}
     </div>
   );
 }
