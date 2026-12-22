@@ -342,6 +342,13 @@ function SameCourse({
 
 const COURSES_SHOWN = 3;
 
+type Sport = "all" | "track" | "xc";
+const SPORTS: { value: Sport; label: string }[] = [
+  { value: "track", label: "Track" },
+  { value: "xc", label: "XC" },
+  { value: "all", label: "All" },
+];
+
 // ---- head to head ------------------------------------------------------
 
 /** "Nov 14, 2026" */
@@ -402,15 +409,16 @@ function Tally({ title, note, a, b, ties, names }: {
   );
 }
 
-function HeadToHead({ a, b, shared, meta, names }: {
+function HeadToHead({ a, b, shared, meta, names, keep }: {
   a: Row;
   b: Row;
   shared: { a: EvRow; b: EvRow }[];
   meta: EventMeta;
   names: [string, string];
+  keep: (e: number) => boolean; // the sport toggle
 }) {
   const [open, setOpen] = useState(false);
-  const races = useMemo(() => meetings(a, b, meta), [a, b, meta]);
+  const races = useMemo(() => meetings(a, b, meta).filter((r) => keep(r.e)), [a, b, meta, keep]);
   const count = (xs: (0 | 1 | null)[]) => [xs.filter((w) => w === 0).length, xs.filter((w) => w === 1).length, xs.filter((w) => w == null).length];
   const [ra, rb, rt] = count(races.map((r) => r.winner));
   // personal bests: in each shared event, whose is better
@@ -563,11 +571,24 @@ export default function CompareClient({
     bPick ? `${bPick.nickname ?? bPick.first_name} ${bPick.last_name}` : "B",
   ];
 
+  // Track / XC / All: which events, races and tallies show. Offered when
+  // the pair has both sports between them.
+  const [sport, setSport] = useState<Sport>("all");
+  const hasBoth = useMemo(() => {
+    const ev = [...(aRow?.ev ?? []), ...(bRow?.ev ?? [])];
+    return ev.some((e) => e.s === "x") && ev.some((e) => e.s !== "x");
+  }, [aRow, bRow]);
+  const shownSport: Sport = hasBoth ? sport : "all";
+  const keep = useCallback(
+    (e: number) => shownSport === "all" || (shownSport === "xc") === isXcEventId(e),
+    [shownSport]
+  );
+
   // shared vs unique events, keyed by `${event_id}|${season}`
   const { shared, onlyA, onlyB } = useMemo(() => {
     const key = (e: EvRow) => `${e.e}|${e.s}`;
-    const aMap = new Map((aRow?.ev ?? []).map((e) => [key(e), e]));
-    const bMap = new Map((bRow?.ev ?? []).map((e) => [key(e), e]));
+    const aMap = new Map((aRow?.ev ?? []).filter((e) => keep(e.e)).map((e) => [key(e), e]));
+    const bMap = new Map((bRow?.ev ?? []).filter((e) => keep(e.e)).map((e) => [key(e), e]));
     const shared: { a: EvRow; b: EvRow }[] = [];
     const onlyA: EvRow[] = [];
     const onlyB: EvRow[] = [];
@@ -585,7 +606,7 @@ export default function CompareClient({
     onlyA.sort((x, y) => ord(x) - ord(y));
     onlyB.sort((x, y) => ord(x) - ord(y));
     return { shared, onlyA, onlyB };
-  }, [aRow, bRow]);
+  }, [aRow, bRow, keep]);
 
   const bothPicked = aPick && bPick;
 
@@ -647,8 +668,17 @@ export default function CompareClient({
 
       {bothPicked && data && (
         <>
+          {hasBoth && (
+            <div className="segmented" role="group" aria-label="Sport">
+              {SPORTS.map((o) => (
+                <button key={o.value} type="button" aria-pressed={shownSport === o.value} onClick={() => setSport(o.value)}>
+                  {o.label}
+                </button>
+              ))}
+            </div>
+          )}
           {aRow && bRow && (
-            <HeadToHead a={aRow} b={bRow} shared={shared} meta={eventMeta} names={names} />
+            <HeadToHead a={aRow} b={bRow} shared={shared} meta={eventMeta} names={names} keep={keep} />
           )}
           <section>
             <h2 className="section-title mb-4">
