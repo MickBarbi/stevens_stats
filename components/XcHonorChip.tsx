@@ -1,3 +1,9 @@
+/** "First Team All-Conference" -> "1st Team All-Conf" */
+export const shortHonor = (honor: string): string =>
+  honor
+    .replace(/^(First|Second|Third) Team/, (_, w: string) => `${{ First: "1st", Second: "2nd", Third: "3rd" }[w]} Team`)
+    .replace(/All-Conference$/, "All-Conf");
+
 /** A cross country honor as a chip, all in gold so every one reads as an
  *  honor: titles, All-American, All-Region and First Team All-Conference
  *  filled; Second Team a pale gold wash; Third Team gold-outlined. The three
@@ -9,10 +15,7 @@ export default function XcHonorChip({ honor }: { honor: string }) {
     : /^Third Team/.test(honor)
       ? "border-gold-edge text-fg"
       : "border-gold-edge bg-gold text-gold-fg";
-  // "First Team All-Conference" -> "1st Team All-Conf" (the full name on hover)
-  const short = honor
-    .replace(/^(First|Second|Third) Team/, (_, w: string) => `${{ First: "1st", Second: "2nd", Third: "3rd" }[w]} Team`)
-    .replace(/All-Conference$/, "All-Conf");
+  const short = shortHonor(honor);
   return (
     <span
       title={honor}

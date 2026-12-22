@@ -35,7 +35,7 @@ import AthletePhoto from "@/components/ui/AthletePhoto";
 import ShareButton from "@/components/ui/ShareButton";
 import JumpLink from "@/components/ui/JumpLink";
 import EmptyState from "@/components/ui/EmptyState";
-import ResultsLog from "./ResultsLog";
+import ResultsLog, { seasonOrder } from "./ResultsLog";
 import Championships from "./Championships";
 
 // Recharts is the single biggest chunk of this page's JS and doesn't
@@ -321,12 +321,15 @@ const XcTile = ({ t, listHref }: { t: XcBestTile; listHref: string }) => {
   );
 };
 
-/** The XC distance to headline a runner with no track marks: their best
- *  all-time place, else their most-raced distance. */
-const xcHeadline = (tiles: XcBestTile[]): XcBestTile | null =>
-  [...tiles].sort(
+/** A runner's headline XC distance: their best all-time place, else their
+ *  most-raced distance. The men's 5K is left out (it reads slow next to
+ *  their 8K) unless it's all an XC-only runner has. */
+const xcHeadline = (tiles: XcBestTile[], sex: string | null, xcOnly: boolean): XcBestTile | null => {
+  const shown = tiles.filter((t) => !(sex === "m" && xcDistanceName(t.distance) === "5K"));
+  return [...(shown.length || !xcOnly ? shown : tiles)].sort(
     (a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity) || b.races - a.races
   )[0] ?? null;
+};
 
 const AWARD_ICON: Record<Award["kind"], { Icon: typeof Medal; cls: string }> = {
   national: { Icon: Trophy, cls: "text-gold-edge" },
@@ -439,12 +442,22 @@ const AthleteProfile = ({
   const specialties = deriveSpecialties(progression, ranks);
   const headline = specialties[0] ?? null;
   const cprRecords = clubRecordsFor(athlete.athlete_id);
-  const headlinePB = headline
+  const trackPB = headline
     ? progression.find((p) => p.event_id === headline.event_id && p.is_personal_best) ?? null
     : null;
-
-  const xcTop = headlinePB || !xc ? null : xcHeadline(xc.bests);
+  // the headline is the event they rank highest in all-time, track or cross
+  // country (an XC distance's list, not a course's); a tie goes to track.
+  // With no ranked mark, track leads and XC headlines only an XC-only runner.
+  const xcBest = xc ? xcHeadline(xc.bests, athlete.sex, !!athlete.xc_only) : null;
+  const xcLeads =
+    xcBest != null &&
+    (trackPB == null || (xcBest.rank != null && (headline?.rank == null || xcBest.rank < headline.rank)));
+  const headlinePB = xcLeads ? null : trackPB;
+  const xcTop = xcLeads ? xcBest : null;
   const hasResults = log.seasons.length > 0 || !!xc;
+  // cross country's bests lead while it's their latest season (the fall)
+  const latest = (keys: string[]) => Math.max(-Infinity, ...keys.map(seasonOrder));
+  const xcFirst = !!xc && latest(xc.seasons.map((x) => x.key)) > latest(log.seasons.map((t) => t.key));
 
   const rankOf = (season: "indoor" | "outdoor", eventId: number) =>
     ranks[eventId]?.[season] ?? null;
@@ -558,7 +571,7 @@ const AthleteProfile = ({
 
           {xcTop && (
             <p className="mt-3 text-lg text-fg">
-              <span className="font-semibold">{xcDistanceName(xcTop.distance)}</span>{" "}
+              <span className="font-semibold">{xcDistanceName(xcTop.distance)} XC</span>{" "}
               <span className="font-mono tabular-nums text-fg-muted">PB {formatXcTime(xcTop.mark)}</span>
               {xcTop.rank != null && (
                 <>
@@ -630,8 +643,11 @@ const AthleteProfile = ({
           )}
         </div>
         {bestsRows.length + relayBests.length + (xc?.bests.length ?? 0) > 0 ? (
-          <div className="space-y-8">
+          <div className="flex flex-col gap-8">
             {bestsRows.length + relayBests.length > 0 && (
+              <div>
+              {/* with cross country first, the track bests get a heading too */}
+              {xcFirst && <h3 className="mb-3 text-lg font-semibold text-fg">Track &amp; Field</h3>}
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {bestsRows.map((row) => {
                   const kind = markKind(row.event_id);
@@ -760,10 +776,11 @@ const AthleteProfile = ({
                   <RelayTile key={b.event} b={b} />
                 ))}
               </div>
+              </div>
             )}
 
             {xc && xc.bests.length > 0 && (
-              <div>
+              <div className={xcFirst ? "order-first" : undefined}>
                 <h3 className="mb-3 text-lg font-semibold text-fg">Cross Country</h3>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {xc.bests.map((t) => (
@@ -788,7 +805,7 @@ const AthleteProfile = ({
         )}
       </div>
 
-      {hasResults && <ResultsLog log={log} xc={xc?.seasons} />}
+      {hasResults && <ResultsLog log={log} xc={xc?.seasons} finishes={honors.finishes} />}
     </div>
   );
 };

@@ -8,11 +8,12 @@ import Card from "@/components/ui/Card";
 import { MEDAL_FILL as MEDAL } from "@/components/ui/Place";
 import RelayName from "@/components/ui/RelayName";
 import { xcDistanceName } from "@/lib/xc";
+import { shortHonor } from "@/components/XcHonorChip";
 
 const PlaceMark = ({ place, final = true }: { place: number; final?: boolean }) => (
   <span
     title={final ? `${ordinal(place)} place` : `${ordinal(place)} in the prelims`}
-    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-sm font-bold tabular-nums ${
+    className={`inline-flex h-9 min-w-9 shrink-0 items-center px-1 justify-center rounded-full border text-sm font-bold tabular-nums ${
       final && MEDAL[place] ? MEDAL[place] : "border-border bg-surface text-fg-muted"
     }`}
   >
@@ -50,7 +51,10 @@ export default function Championships({ finishes }: { finishes: ChampFinish[] })
       <Card className="divide-y divide-border">
         {shown.map((f) => (
           <div key={f.key} className="flex items-center gap-3 px-4 py-3">
-            <PlaceMark place={f.place} final={f.final} />
+            {/* a fixed slot, so a wide place ("183rd") doesn't shift the text */}
+            <span className="flex w-12 shrink-0 justify-center">
+              <PlaceMark place={f.place} final={f.final} />
+            </span>
             <div className="min-w-0 flex-1">
               <p className="font-semibold text-fg">
                 {f.event}
@@ -60,8 +64,10 @@ export default function Championships({ finishes }: { finishes: ChampFinish[] })
                   </span>
                 )}
                 {f.xc?.honor && f.place > 1 && (
-                  <span className="ml-2 text-xs font-bold uppercase tracking-wide text-brand-ink">
-                    {f.xc.honor}
+                  // written out on desktop, shortened on a phone
+                  <span className="block whitespace-nowrap text-xs font-bold uppercase tracking-wide text-brand-ink sm:ml-2 sm:inline-block">
+                    <span className="hidden sm:inline">{f.xc.honor}</span>
+                    <span className="sm:hidden">{shortHonor(f.xc.honor)}</span>
                   </span>
                 )}
                 {!f.xc && f.meet.level === "national" && f.final && f.place > 1 && f.place <= 8 && (

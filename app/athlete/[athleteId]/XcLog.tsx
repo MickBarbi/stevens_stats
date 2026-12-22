@@ -9,6 +9,8 @@ import { ChevronDown } from "lucide-react";
 import Link from "@/components/ui/Link";
 import Place from "@/components/ui/Place";
 import Badge from "@/components/ui/Badge";
+import XcHonorChip from "@/components/XcHonorChip";
+import { useHonors } from "./honorContext";
 import type { XcLogRow, XcLogSeason } from "@/lib/data";
 import { formatXcTime, xcDistanceName, xcGap, xcMeetUrl, xcMilePace } from "@/lib/xc";
 
@@ -25,6 +27,7 @@ const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 
 function Row({ r }: { r: XcLogRow }) {
   const pace = xcMilePace(r.mark, r.distance);
+  const honor = useHonors().xc.get(r.meet_id);
   return (
     <li className={`log-row ${r.pb === "current" ? "feed-pb" : ""}`}>
       <span className="log-event">{xcDistanceName(r.distance)}</span>
@@ -35,6 +38,7 @@ function Row({ r }: { r: XcLogRow }) {
       </span>
       <Place place={r.place} />
       <span className="log-extras">
+        {honor && <XcHonorChip honor={honor} />}
         {r.pb && (
           <Badge
             kind="pb"

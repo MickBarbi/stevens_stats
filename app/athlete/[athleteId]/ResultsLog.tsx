@@ -1,11 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "@/components/ui/Link";
 import { ChevronDown } from "lucide-react";
 import type { LogMeet, LogRelay, LogRow, LogSeason, ResultsLog as Log, XcLogSeason } from "@/lib/data";
 import Place from "@/components/ui/Place";
 import XcSeason, { xcMeetCount } from "./XcLog";
+import XcHonorChip from "@/components/XcHonorChip";
+import type { ChampFinish } from "@/lib/championships";
+import { buildHonors, HonorContext, useHonors } from "./honorContext";
 
 // "Relays" in the event filter (RELAYS_FILTER in lib/data; not imported, so
 // the client bundle doesn't pull in the data module)
@@ -15,7 +18,7 @@ const XC = -2;
 
 /** Newest first: a competitive year's outdoor, then indoor, then the cross
  *  country before them ("2026-o", "2026-i", "2026-x"). */
-const seasonOrder = (key: string) => {
+export const seasonOrder = (key: string) => {
   const [y, f] = key.split("-");
   return Number(y) * 3 + (f === "o" ? 2 : f === "i" ? 1 : 0);
 };
@@ -54,7 +57,9 @@ const plural = (n: number, one: string, many = `${one}s`) =>
 function Row({ r }: { r: LogRow }) {
   const kind = markKind(r.event_id);
   const mark = formatMark(r.mark, kind);
+  const honor = useHonors().perf.get(r.performance_id);
   const hasExtras =
+    !!honor ||
     r.all_time_rank != null ||
     r.pb ||
     r.sb ||
@@ -96,6 +101,7 @@ function Row({ r }: { r: LogRow }) {
       <Place place={r.place} prelim={r.prelim} />
       {hasExtras && (
         <span className="log-extras">
+          {honor && <XcHonorChip honor={honor} />}
           <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
           {r.pb && (
             <Badge
@@ -147,7 +153,8 @@ function Row({ r }: { r: LogRow }) {
 const LEG = ["", "1st", "2nd", "3rd", "4th"];
 
 /** One relay, from this athlete's side: the leg they ran and who with. */
-function RelayRow({ r }: { r: LogRelay }) {
+function RelayRow({ r, meetKey }: { r: LogRelay; meetKey: string }) {
+  const honor = useHonors().relay.get(`${meetKey}|${r.event}`);
   const detail = [r.leg > 0 && `${LEG[r.leg] ?? r.leg} leg`, r.team && `team ${r.team}`, r.round]
     .filter(Boolean)
     .join(" · ");
@@ -168,6 +175,7 @@ function RelayRow({ r }: { r: LogRelay }) {
       </span>
       <Place place={r.place} prelim={!!r.round && !/^f/i.test(r.round)} />
       <span className="log-extras lg:flex-1">
+        {honor && <XcHonorChip honor={honor} />}
         <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
         <span className="text-xs text-fg-subtle">
           {detail}
@@ -233,7 +241,7 @@ function Meet({ m }: { m: LogMeet }) {
           <Row key={r.performance_id} r={r} />
         ))}
         {m.relays.map((r) => (
-          <RelayRow key={r.key} r={r} />
+          <RelayRow key={r.key} r={r} meetKey={m.key} />
         ))}
       </ul>
     </div>
@@ -317,17 +325,25 @@ const onlyEvent = (seasons: LogSeason[], eventId: number): LogSeason[] =>
 type AnySeason = { track: LogSeason } | { xc: XcLogSeason };
 const keyOf = (s: AnySeason) => ("xc" in s ? s.xc.key : s.track.key);
 
-export default function ResultsLog({ log, xc = [] }: { log: Log; xc?: XcLogSeason[] }) {
+export default function ResultsLog({
+  log,
+  xc = [],
+  finishes = [],
+}: {
+  log: Log;
+  xc?: XcLogSeason[];
+  finishes?: ChampFinish[];
+}) {
+  const honors = useMemo(() => buildHonors(finishes), [finishes]);
   const [event, setEvent] = useState<number | null>(null);
   const track = event == null ? log.seasons : event === XC ? [] : onlyEvent(log.seasons, event);
   const seasons: AnySeason[] = [
     ...track.map((t) => ({ track: t })),
     ...(event == null || event === XC ? xc.map((x) => ({ xc: x })) : []),
   ].sort((a, b) => seasonOrder(keyOf(b)) - seasonOrder(keyOf(a)));
-  // what opens: the latest track season (cross country stays closed until
-  // clicked), or the latest of all when there's no track
-  const first = seasons.find((s) => "track" in s) ?? seasons[0];
-  const openKey = first ? keyOf(first) : null;
+  // what opens: the latest season of either sport (cross country in the
+  // fall, then indoor once it starts)
+  const openKey = seasons[0] ? keyOf(seasons[0]) : null;
   const meetCount =
     log.seasons.reduce((n, s) => n + s.meets.length, 0) + xc.reduce((n, s) => n + xcMeetCount(s), 0);
   const seasonCount = log.seasons.length + xc.length;
@@ -337,6 +353,7 @@ export default function ResultsLog({ log, xc = [] }: { log: Log; xc?: XcLogSeaso
   ];
 
   return (
+    <HonorContext.Provider value={honors}>
     <section id="results" className="scroll-mt-[calc(104px+env(safe-area-inset-top))]">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="section-title">Results</h2>
@@ -392,5 +409,6 @@ export default function ResultsLog({ log, xc = [] }: { log: Log; xc?: XcLogSeaso
         )}
       </div>
     </section>
+    </HonorContext.Provider>
   );
 }
