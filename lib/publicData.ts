@@ -37,7 +37,8 @@ import {
 import { formatXcTime, hasXcList, xcDistanceName, xcEventId } from "./xc";
 import { alumniLabel, isFormerAthlete } from "./athlete";
 import { clippings, isHighlight } from "./archives";
-import { formatMark, listMarkValue, markKind } from "./format";
+import { formatMark, listMarkValue, markKind, ordinal } from "./format";
+import { xcRunsByResult } from "./xcHome";
 import { seasonYearOf } from "./season";
 
 const eventName = new Map(events.map((e) => [e.event_id, e.event_name]));
@@ -287,15 +288,19 @@ export const buildCalendar = () => {
     pb: 0 | 1;
     sr: 0 | 1;
     t10: number;
+    hon?: string; // an XC honor at the race ("First Team All-Conference")
     meet: { name: string; slug: string } | null;
   };
+  // an XC meet with no notable race that year: the meet and the team places
+  type TeamRow = { y: number; tm: string; meet: { name: string; slug: string } };
+  type CalRow = Row | TeamRow;
   // One headline per year ("on this day, N years ago" reads best as a spread
   // across the program's history): the day's most notable mark that year,
   //   school record > all-time top-10 mark > lifetime best > PB > SB > anything.
-  const out: Record<string, Row[]> = {};
-  const byDayYear = new Map<string, Map<number, { t: number; row: Row }>>();
+  const out: Record<string, CalRow[]> = {};
+  const byDayYear = new Map<string, Map<number, { t: number; row: CalRow }>>();
   for (const [day, list] of byDay) {
-    const byYear = new Map<number, { t: number; row: Row }>();
+    const byYear = new Map<number, { t: number; row: CalRow }>();
     for (const p of list) {
       const a = athleteById.get(p.athlete_id);
       if (!a) continue;
@@ -338,10 +343,20 @@ export const buildCalendar = () => {
     byDayYear.set(day, byYear);
   }
 
-  // Cross country races compete for the same one-per-year slot, ranked the
-  // same way: a list #1 (school record at the distance), a top-10 time, the
-  // runner's best at the distance, a season best, anything.
+  // Cross country races compete for the same one-per-year slot, but only
+  // when they mean something: a list #1 (school record at the distance), a
+  // top-10 time, an honor (All-Conference, All-Region, a title...), the
+  // runner's best at the distance, or a season best. A day whose races hold
+  // none of those shows the meet itself, with how the teams placed.
   const xcOnly = new Map(xcOnlyAthletes().map((a) => [a.athlete_id, a]));
+  // the bigger honor wins a tie: a title, All-American, All-Region, then the
+  // All-Conference teams in order
+  const honorTier = (h: string): number =>
+    /Champion$/.test(h) ? 1.1 : /All-American/.test(h) ? 1.2 : /All-Region/.test(h) ? 1.3
+      : /^First Team/.test(h) ? 1.4 : /^Second Team/.test(h) ? 1.5 : 1.6;
+  const honorOf = new Map<number, string>();
+  for (const m of xcMeets())
+    for (const [rid, run] of xcRunsByResult(m)) if (run.honor) honorOf.set(rid, run.honor);
   for (const r of xcResultRows()) {
     const a = athleteById.get(r.athlete_id) ?? xcOnly.get(r.athlete_id);
     if (!a || r.mark == null) continue;
@@ -352,9 +367,11 @@ export const buildCalendar = () => {
     const rank = entry?.rank ?? null;
     const isSR = rank === 1;
     const isTop10 = rank != null && rank <= 10 && !isSR;
-    const t = isSR ? 0 : isTop10 ? 1 : r.is_pb ? 2 : r.is_sb ? 4 : 5;
+    const honor = honorOf.get(r.result_id) ?? null;
+    const t = isSR ? 0 : isTop10 ? 1 : honor ? honorTier(honor) : r.is_pb ? 2 : r.is_sb ? 4 : null;
+    if (t == null) continue;
     const year = Number(r.date.slice(0, 4));
-    const byYear = byDayYear.get(day) ?? new Map<number, { t: number; row: Row }>();
+    const byYear = byDayYear.get(day) ?? new Map<number, { t: number; row: CalRow }>();
     byDayYear.set(day, byYear);
     const cur = byYear.get(year);
     if (cur && cur.t <= t) continue;
@@ -369,7 +386,31 @@ export const buildCalendar = () => {
         pb: r.is_pb ? 1 : 0,
         sr: isSR ? 1 : 0,
         t10: isTop10 ? rank! : 0,
+        ...(honor ? { hon: honor } : {}),
         meet: r.meet_slug ? { name: r.meet_name, slug: r.meet_slug } : null,
+      },
+    });
+  }
+  // the meet itself, for a year with no notable race that day
+  for (const m of xcMeets()) {
+    const day = m.date.slice(5);
+    const year = Number(m.date.slice(0, 4));
+    const byYear = byDayYear.get(day) ?? new Map<number, { t: number; row: CalRow }>();
+    byDayYear.set(day, byYear);
+    if (byYear.has(year)) continue;
+    const teams = [...m.races.filter((r) => r.stevens?.place != null)]
+      .sort((a, b) => (a.sex === "m" ? 0 : 1) - (b.sex === "m" ? 0 : 1))
+      .map(
+      (r) =>
+        `${r.sex === "m" ? "Men" : "Women"} ${ordinal(r.stevens!.place!)} of ${r.teams.filter((x) => x.place != null).length}`
+    );
+    const runners = m.races.reduce((n, r) => n + r.runners.length, 0);
+    byYear.set(year, {
+      t: 4.5,
+      row: {
+        y: year,
+        tm: teams.length ? [...new Set(teams)].join(" · ") : `${runners} Stevens runner${runners === 1 ? "" : "s"}`,
+        meet: { name: m.name, slug: m.slug },
       },
     });
   }
