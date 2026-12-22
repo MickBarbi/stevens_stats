@@ -9,7 +9,10 @@ import { allMeets, seasonYearOf, xcMeets, type XcMeet } from "@/lib/data";
 import { xcRaceQualifier } from "@/lib/xc";
 
 /** One row of the list: a track meet or a cross country meet. */
-export type ListMeet = { slug: string; name: string; date: string; detail: string; xc: boolean };
+export type ListMeet = { slug: string; name: string; date: string; detail: string; kind: MeetKind };
+
+/** Which part of the year a meet is in: cross country, indoor or outdoor. */
+type MeetKind = "xc" | "indoor" | "outdoor";
 
 export type MeetSeason = { year: number; meets: ListMeet[]; xc: number; indoor: number; outdoor: number };
 
@@ -22,7 +25,9 @@ const xcDetail = (m: XcMeet): string => {
   const scored = races.filter((r) => r.stevens?.place != null);
   const parts = scored.map((r) => {
     const teams = r.teams.filter((t) => t.place != null).length;
-    const twin = m.races.some((x) => x !== r && x.sex === r.sex && x.distance === r.distance);
+    // the race's name ("Champ", "Open") only when Stevens had two scored
+    // teams of the same sex there
+    const twin = scored.some((x) => x !== r && x.sex === r.sex);
     const q = twin ? xcRaceQualifier(r.title, m.name) : null;
     return `${r.sex === "m" ? "Men" : "Women"}${q ? ` (${q})` : ""} ${ordinal(r.stevens!.place!)} of ${teams}`;
   });
@@ -47,14 +52,14 @@ export const meetSeasons = (): MeetSeason[] => {
       name: m.name,
       date: m.date,
       detail: `${plural(m.athlete_count, "athlete")} · ${plural(m.event_count, "event")}`,
-      xc: false,
+      kind: m.results[0]?.season === "i" ? "indoor" : "outdoor",
     });
     if (m.results[0]?.season === "i") s.indoor++;
     else s.outdoor++;
   }
   for (const m of xcMeets()) {
     const s = season(m.year);
-    s.meets.push({ slug: m.slug, name: m.name, date: m.date, detail: xcDetail(m), xc: true });
+    s.meets.push({ slug: m.slug, name: m.name, date: m.date, detail: xcDetail(m), kind: "xc" });
     s.xc++;
   }
   // newest first, by date (a stable sort keeps each source's own order on a
@@ -86,24 +91,43 @@ export const seasonCounts = (s: MeetSeason) =>
     .filter(Boolean)
     .join(" · ");
 
-/** One year's meets, newest first. */
+const GROUPS: { kind: MeetKind; label: string }[] = [
+  { kind: "outdoor", label: "Outdoor" },
+  { kind: "indoor", label: "Indoor" },
+  { kind: "xc", label: "Cross Country" },
+];
+
+/** One year's meets: outdoor, indoor, then cross country (the year's
+ *  parts, latest first), each newest first under its own heading. */
 export function MeetRows({ meets }: { meets: ListMeet[] }) {
   return (
-    // row styles live in .meet-rows (globals.css): written once, not on
-    // each link
-    <ul className="meet-rows divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised">
-      {meets.map((m) => (
-        <li key={m.slug}>
-          <Link href={`/meet/${m.slug}`}>
-            <span className="font-medium text-fg">{m.name}</span>
-            <span className="text-xs text-fg-subtle">
-              {longDate(m.date)} · {m.xc && "Cross country · "}
-              {m.detail}
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <div className="space-y-6">
+      {GROUPS.map(({ kind, label }) => {
+        const shown = meets.filter((m) => m.kind === kind);
+        if (shown.length === 0) return null;
+        return (
+          <section key={kind}>
+            <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-fg-muted">
+              {label} <span className="font-normal normal-case tracking-normal text-fg-subtle">· {shown.length}</span>
+            </h3>
+            {/* row styles live in .meet-rows (globals.css): written once,
+                not on each link */}
+            <ul className="meet-rows divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised">
+              {shown.map((m) => (
+                <li key={m.slug}>
+                  <Link href={`/meet/${m.slug}`}>
+                    <span className="font-medium text-fg">{m.name}</span>
+                    <span className="text-xs text-fg-subtle">
+                      {longDate(m.date)} · {m.detail}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
   );
 }
 
