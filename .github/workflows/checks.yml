@@ -1,6 +1,7 @@
 # Checks on every push (any branch) and pull request.
 #
-# - data: scraper/check_data.py — the data files agree with each other (top-10
+# - data: the scraper compiles and passes pyflakes (unused or undefined
+#   names), and scraper/check_data.py — the data files agree with each other (top-10
 #   links and rank order, the scraper fix files, linked athletes in the club
 #   records / coaches / alumni, sane result values). Catches a bad hand edit to
 #   top10.json or a fix file.
@@ -34,6 +35,12 @@ jobs:
         run: pip install -r scraper/requirements.txt
       - name: Data consistency
         run: python scraper/check_data.py
+      # a broken scraper shows up here, not at the next Sunday refresh
+      - name: Scraper compiles and lints
+        run: |
+          python -m compileall -q scraper
+          pip install pyflakes
+          python -m pyflakes scraper
 
   site:
     runs-on: ubuntu-latest
