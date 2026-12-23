@@ -44,6 +44,7 @@ from datetime import date
 from decimal import Decimal
 
 import tfrrs
+from fixcsv import bad, read_rows
 
 DATA_DIR = pathlib.Path(__file__).resolve().parent / "data"
 SITE_DATA_DIR = pathlib.Path(__file__).resolve().parent.parent / "data"
@@ -112,20 +113,13 @@ def class_year_to_int(token: str | None) -> int:
 def load_aliases(path: pathlib.Path) -> dict[int, int]:
     """alias athlete_id -> canonical athlete_id, with chains resolved.
 
-    File is `alias_id,canonical_id,note` per line; '#' and blank lines ignored.
+    File is `alias_id,canonical_id,note` per line, no header (fixcsv.py).
     """
     raw: dict[int, int] = {}
-    if path.exists():
-        with path.open(encoding="utf-8") as fh:
-            for ln in fh:
-                ln = ln.split("#", 1)[0].strip()
-                if not ln:
-                    continue
-                parts = [p.strip() for p in ln.split(",")]
-                if len(parts) < 2 or not parts[0].isdigit() or not parts[1].isdigit():
-                    print(f"  note: ignoring malformed alias line: {ln!r}")
-                    continue
-                raw[int(parts[0])] = int(parts[1])
+    for r in read_rows(path, ["alias_id", "canonical_id", "note"]):
+        if not (r["alias_id"].isdigit() and r["canonical_id"].isdigit()):
+            bad(path, "alias_id and canonical_id must be TFRRS ids", r)
+        raw[int(r["alias_id"])] = int(r["canonical_id"])
 
     resolved: dict[int, int] = {}
     for alias in raw:
@@ -160,11 +154,7 @@ def load_owners(path: pathlib.Path) -> dict[tuple[int, str, str], int]:
     people's rows under the same shared id.
     """
     out: dict[tuple[int, str, str], int] = {}
-    if not path.exists():
-        return out
-    lines = [ln for ln in path.read_text("utf-8").splitlines()
-             if ln.strip() and not ln.lstrip().startswith("#")]
-    for r in csv.DictReader(lines):
+    for r in read_rows(path):
         key = (int(r["tfrrs_athlete_id"]), owner_link(r["result_link"]),
                mark_key(Decimal(r["mark"])))
         if key in out and out[key] != int(r["owner_id"]):
@@ -175,31 +165,21 @@ def load_owners(path: pathlib.Path) -> dict[tuple[int, str, str], int]:
 
 def load_meet_seasons(path: pathlib.Path) -> dict[str, str]:
     """meet id -> "i"/"o" for meets TFRRS files under the wrong season."""
-    if not path.exists():
-        return {}
-    with path.open(encoding="utf-8") as fh:
-        lines = [ln for ln in fh if not ln.lstrip().startswith("#")]
     out: dict[str, str] = {}
-    for r in csv.DictReader(lines):
-        season = r["season"].strip()
-        if season not in ("i", "o"):
-            sys.exit(f"{path.name}: season must be i or o, got {season!r} ({r})")
-        out[r["meet_id"].strip()] = season
+    for r in read_rows(path):
+        if r["season"] not in ("i", "o"):
+            bad(path, "season must be i or o", r)
+        out[r["meet_id"]] = r["season"]
     return out
 
 
 def load_xc_distances(path: pathlib.Path) -> dict[tuple[str, str], str]:
     """(XC meet id, TFRRS label) -> the race's real distance (xc_distances.csv)."""
-    if not path.exists():
-        return {}
-    with path.open(encoding="utf-8") as fh:
-        lines = [ln for ln in fh if not ln.lstrip().startswith("#")]
     out: dict[tuple[str, str], str] = {}
-    for r in csv.DictReader(lines):
-        fixed = r["distance"].strip()
-        if xc_km(fixed) is None:
-            sys.exit(f"{path.name}: unreadable distance {fixed!r} ({r})")
-        out[(r["meet_id"].strip(), r["tfrrs"].strip())] = fixed
+    for r in read_rows(path):
+        if xc_km(r["distance"]) is None:
+            bad(path, "unreadable distance", r)
+        out[(r["meet_id"], r["tfrrs"])] = r["distance"]
     return out
 
 
@@ -485,23 +465,18 @@ def parse_list_mark(text: str) -> Decimal:
 def load_list_marks(path: pathlib.Path) -> list[dict]:
     """Rows of list_marks.csv: top-10 list marks from meets that are not on
     TFRRS, added as performances so profiles agree with the list."""
-    if not path.exists():
-        return []
     rows = []
-    with path.open(encoding="utf-8") as fh:
-        lines = [ln for ln in fh if not ln.lstrip().startswith("#")]
-    for r in csv.DictReader(lines):
-        season = r["season"].strip()
-        if season not in ("i", "o"):
-            sys.exit(f"{path.name}: season must be i or o, got {season!r} ({r})")
+    for r in read_rows(path):
+        if r["season"] not in ("i", "o"):
+            bad(path, "season must be i or o", r)
         rows.append({
             "athlete_id": int(r["athlete_id"]),
             "event_id": int(r["event_id"]),
-            "season": season,
-            "mark_text": r["mark"].strip(),
+            "season": r["season"],
+            "mark_text": r["mark"],
             "mark": parse_list_mark(r["mark"]),
-            "date": r["date"].strip(),
-            "label": f'{r.get("athlete", "").strip()} {r.get("event", "").strip()}'.strip(),
+            "date": r["date"],
+            "label": f'{r.get("athlete", "")} {r.get("event", "")}'.strip(),
         })
     return rows
 

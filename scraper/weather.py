@@ -49,7 +49,6 @@ venue's coordinates and use --meet to refetch its meets.
 from __future__ import annotations
 
 import argparse
-import csv
 import datetime as dt
 import json
 import math
@@ -62,6 +61,7 @@ from concurrent.futures import ThreadPoolExecutor
 import requests
 
 import tfrrs
+from fixcsv import read_rows
 
 HERE = pathlib.Path(__file__).resolve().parent
 DATA = HERE.parent / "data"
@@ -104,11 +104,7 @@ def xc_meets() -> dict[str, dict]:
 
 
 def load_coords() -> dict[str, tuple[float, float]]:
-    out = {}
-    with COORDS.open(newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(l for l in f if not l.startswith("#")):
-            out[row["venue"].strip()] = (float(row["lat"]), float(row["lon"]))
-    return out
+    return {r["venue"]: (float(r["lat"]), float(r["lon"])) for r in read_rows(COORDS)}
 
 
 def scheduled_starts() -> dict[tuple[str, str], str]:

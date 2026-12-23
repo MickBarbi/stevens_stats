@@ -64,6 +64,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 
 import tfrrs
+from fixcsv import bad, read_rows
 from load import (ALIASES_CSV, OWNERS_CSV, XC_DISTANCES_CSV, load_aliases, load_owners,
                   load_xc_distances, mark_key, owner_link)
 
@@ -225,25 +226,20 @@ def parse_meet(soup, aliases: dict[int, int]) -> dict:
 def load_courses(path: pathlib.Path) -> dict[str, str]:
     """meet id -> course name, from xc_courses.csv (`meet_id,course,note`)."""
     out: dict[str, str] = {}
-    if not path.exists():
-        return out
-    rows = (ln for ln in path.read_text("utf-8").splitlines() if ln.strip() and not ln.startswith("#"))
-    for r in csv.DictReader(rows, fieldnames=["meet_id", "course", "note"]):
-        if r["meet_id"].strip().isdigit() and (r["course"] or "").strip():
-            out[r["meet_id"].strip()] = r["course"].strip()
+    for r in read_rows(path):
+        if not (r["meet_id"].isdigit() and r["course"]):
+            bad(path, "needs a meet id and a course", r)
+        out[r["meet_id"]] = r["course"]
     return out
 
 
 def load_statuses(path: pathlib.Path) -> dict[tuple[str, int], str]:
     """(meet id, TFRRS id) -> status, from xc_status.csv (`meet_id,tfrrs_id,status,note`)."""
     out: dict[tuple[str, int], str] = {}
-    if not path.exists():
-        return out
-    rows = (ln for ln in path.read_text("utf-8").splitlines() if ln.strip() and not ln.startswith("#"))
-    for r in csv.DictReader(rows, fieldnames=["meet_id", "tfrrs_id", "status", "note"]):
-        mid, tid, st = r["meet_id"].strip(), (r["tfrrs_id"] or "").strip(), (r["status"] or "").strip().upper()
-        if mid.isdigit() and tid.isdigit() and st:
-            out[(mid, int(tid))] = st
+    for r in read_rows(path, ["meet_id", "tfrrs_id", "status", "note"]):
+        if not (r["meet_id"].isdigit() and r["tfrrs_id"].isdigit() and r["status"]):
+            bad(path, "needs a meet id, a TFRRS id and a status", r)
+        out[(r["meet_id"], int(r["tfrrs_id"]))] = r["status"].upper()
     return out
 
 
