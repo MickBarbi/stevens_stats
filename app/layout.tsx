@@ -11,6 +11,7 @@ import JsonLd from "../components/JsonLd";
 import { themeScript } from "@/lib/theme";
 import {
   SITE_URL,
+  TITLE_TEMPLATE,
   SITE_NAME,
   SITE_TITLE,
   SITE_DESCRIPTION,
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s — Stevens Stats",
+    template: TITLE_TEMPLATE,
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,

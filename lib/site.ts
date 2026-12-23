@@ -8,6 +8,10 @@ export const SITE_URL = (
 
 export const SITE_NAME = "Stevens Stats";
 
+/** A page's <title>: "%s" is the page's own title (app/layout.tsx; the
+ *  Compare share function fills it in the same way). */
+export const TITLE_TEMPLATE = "%s — Stevens Stats";
+
 export const SITE_TITLE =
   "Stevens Stats — Stevens Track & Field Results, Rosters & Records";
 
