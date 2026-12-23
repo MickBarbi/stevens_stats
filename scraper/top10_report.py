@@ -35,8 +35,13 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BUILT = ROOT / ".next/server/app/top10-pending.json.body"
-BUILT_RELAYS = ROOT / ".next/server/app/top10-pending-relays.json.body"
+# The lists the site's build writes: out/ since the site builds as static
+# files (docs/STATIC_PLAN.md), .next/server/app/ from an older server build.
+BUILT_PATHS = [
+    ROOT / "out/top10-pending.json",
+    ROOT / ".next/server/app/top10-pending.json.body",
+]
+BUILT = next((p for p in BUILT_PATHS if p.exists()), BUILT_PATHS[0])
 SITE = "https://stevens-stats.com"
 
 
@@ -133,7 +138,8 @@ def main() -> int:
         print(f"{args.file} not found: run `npm run build` first", file=sys.stderr)
         return 1
     pending = json.loads(args.file.read_text())
-    relays_file = args.file.with_name(BUILT_RELAYS.name)
+    # the relays' list sits beside it: top10-pending-relays.json(.body)
+    relays_file = args.file.with_name(args.file.name.replace("top10-pending", "top10-pending-relays", 1))
     relays = json.loads(relays_file.read_text()) if relays_file.exists() else []
 
     new: list[dict] = []
