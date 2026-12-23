@@ -126,6 +126,15 @@ well before the cutoff.
     instead.
 - Not checked: open menus and popups (the command palette, the athlete
   menu, the combobox lists). Axe can only scan what's on screen.
+- **Keyboard-only run (06:29):** the command palette works end to end
+  with the keyboard (Ctrl+K, type, Enter opens the athlete). On Compare,
+  all 13 tab stops before the first athlete box show a visible focus
+  ring, and an athlete can be picked with the arrow keys and Enter. After
+  picking, Tab goes to the clear button, then the athlete's name link,
+  then the next box, which is a sensible order. There are about a dozen
+  stops (the navbar) before reaching the first box, so a "skip to main
+  content" link would help keyboard users site-wide. **Not added;** your
+  call, since it's a small visible element on focus.
 
 ### Links and features
 - **Every internal link on every built page resolves**: 88,283 links
