@@ -208,8 +208,8 @@ Athlete photos come from Cloudinary.
   the URL) and its share image, `/api/og/compare`.
 - No database. A "career best" is a `data/performances.json` row with an
   `is_*_best` flag, recomputed by the scraper on every run.
-  `prisma/schema.prisma` is kept as a data-model reference (it's the table
-  layout `scraper/load.py --push` writes).
+  `prisma/schema.prisma` is kept as a data-model reference only (the old
+  database layout; the fields match the JSON).
 
 ## Project structure
 

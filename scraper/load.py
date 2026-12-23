@@ -13,21 +13,12 @@ Writes  ../data/athletes.json       what the static site imports at build time
         (../data/qualifying_standards.json and ../data/blog_posts.json are
          hand-maintained; created empty here only if missing)
 
-        data/athletes.csv  data/events.csv  data/performances.csv
-        (the same rows as CSV, for the optional SQL Server path below)
-
 There is no separate "bests" table. A career best is just a performances row
 with the matching is_*_best flag set, recomputed from the full list each run.
 
 Hand-maintained athlete fields (nickname, bio, image_path, graduation_year,
 awards) are preserved across re-scrapes; athletes no longer on the roster are
 kept in athletes.json with "active": false.
-
-Optional direct load into a SQL Server database (see prisma/schema.prisma):
-
-    python load.py --push
-        # connection from $STEVENS_DATABASE_URL (a Prisma sqlserver:// URL) or
-        # the $STEVENS_DB_* vars. MERGEs Events/Athletes/Performances.
 """
 
 from __future__ import annotations
@@ -35,7 +26,6 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import os
 import pathlib
 import re
 import sys
@@ -581,40 +571,6 @@ def flag_bests(performances: list[dict], season_start: str) -> int:
 
 
 # ---------------------------------------------------------------------------
-# CSV output
-# ---------------------------------------------------------------------------
-def _cell(value):
-    if value is None:
-        return ""
-    if value is True:
-        return 1
-    if value is False:
-        return 0
-    return value
-
-
-def _write(path: pathlib.Path, header: list[str], rows: list[dict]) -> None:
-    with path.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=header, extrasaction="ignore")
-        w.writeheader()
-        for row in rows:
-            w.writerow({k: _cell(row.get(k)) for k in header})
-    print(f"  wrote {len(rows):>5}  {path}")
-
-
-def write_csvs(out_dir: pathlib.Path, athletes, events, performances) -> None:
-    out_dir.mkdir(parents=True, exist_ok=True)
-    _write(out_dir / "athletes.csv",
-           ["athlete_id", "first_name", "last_name", "year", "sex", "active"], athletes)
-    _write(out_dir / "events.csv",
-           ["event_id", "event_name", "event_season"],
-           [{"event_id": e, "event_name": n, "event_season": s} for e, n, s in events])
-    _write(out_dir / "performances.csv",
-           ["performance_id", "athlete_id", "event_id", "mark", "season", "date",
-            "result_link", "place", "round", *_FLAGS], performances)
-
-
-# ---------------------------------------------------------------------------
 # JSON output — what the static site imports at build time
 # ---------------------------------------------------------------------------
 def _dump_json(path: pathlib.Path, data) -> None:
@@ -733,127 +689,10 @@ def write_site_json(site_dir: pathlib.Path, athletes, events, performances, alia
 
 
 # ---------------------------------------------------------------------------
-# Optional: push straight into the site's SQL Server database
-# ---------------------------------------------------------------------------
-def _sqlserver_conn_str() -> str:
-    url = os.environ.get("STEVENS_DATABASE_URL", "").strip()
-    driver = os.environ.get("STEVENS_DB_DRIVER", "ODBC Driver 17 for SQL Server")
-    if url.startswith("sqlserver://"):
-        body = url[len("sqlserver://"):]
-        head, *kvs = body.split(";")
-        params = {k.strip().lower(): v.strip()
-                  for k, v in (kv.split("=", 1) for kv in kvs if "=" in kv)}
-        server = head.replace(":", ",")  # host:port -> host,port for ODBC
-        parts = [f"DRIVER={{{driver}}}", f"SERVER={server}",
-                 f"DATABASE={params.get('database', '')}"]
-        if params.get("user"):
-            parts += [f"UID={params['user']}", f"PWD={params.get('password', '')}"]
-        if params.get("integratedsecurity", "").lower() == "true" or not params.get("user"):
-            parts.append("Trusted_Connection=yes")
-        parts.append("Encrypt=yes" if params.get("encrypt", "").lower() == "true" else "Encrypt=no")
-        parts.append("TrustServerCertificate=yes"
-                     if params.get("trustservercertificate", "").lower() == "true"
-                     else "TrustServerCertificate=no")
-        return ";".join(parts) + ";"
-
-    # Fall back to discrete env vars (local dev default matches the old tools).
-    server = os.environ.get("STEVENS_DB_SERVER", r"MICKLAPTOP\TEW_SQLEXPRESS")
-    database = os.environ.get("STEVENS_DB_NAME", "stevens_stats")
-    user = os.environ.get("STEVENS_DB_USER", "")
-    parts = [f"DRIVER={{{driver}}}", f"SERVER={server}", f"DATABASE={database}"]
-    if user:
-        parts += [f"UID={user}", f"PWD={os.environ.get('STEVENS_DB_PASSWORD', '')}",
-                  "Encrypt=yes", "TrustServerCertificate=yes"]
-    else:
-        parts.append("Trusted_Connection=yes")
-    return ";".join(parts) + ";"
-
-
-def push_to_sqlserver(athletes, events, performances) -> None:
-    try:
-        import pyodbc
-    except ModuleNotFoundError:
-        sys.exit("--push needs pyodbc:  pip install pyodbc")
-
-    conn = pyodbc.connect(_sqlserver_conn_str(), autocommit=False)
-    cur = conn.cursor()
-    cur.fast_executemany = True
-    print("  connected")
-
-    # Events (static reference data) --------------------------------------------
-    cur.executemany(
-        """MERGE Events AS t
-           USING (SELECT ? AS event_id, ? AS event_name, ? AS event_season) AS s
-           ON t.event_id = s.event_id
-           WHEN MATCHED THEN UPDATE SET event_name = s.event_name, event_season = s.event_season
-           WHEN NOT MATCHED THEN INSERT (event_id, event_name, event_season)
-                VALUES (s.event_id, s.event_name, s.event_season);""",
-        [(e, n, s) for e, n, s in events],
-    )
-    print(f"  events merged ({len(events)})")
-
-    # Athletes (leave nickname/bio/image_path/graduation_year alone) -----------
-    cur.executemany(
-        """MERGE Athletes AS t
-           USING (SELECT ? AS athlete_id, ? AS first_name, ? AS last_name,
-                         ? AS year, ? AS sex) AS s
-           ON t.athlete_id = s.athlete_id
-           WHEN MATCHED THEN UPDATE SET first_name = s.first_name,
-                                        last_name  = s.last_name,
-                                        year       = s.year,
-                                        sex        = s.sex,
-                                        active     = 1
-           WHEN NOT MATCHED THEN INSERT (athlete_id, first_name, last_name, year, sex, active)
-                VALUES (s.athlete_id, s.first_name, s.last_name, s.year, s.sex, 1);""",
-        [(a["athlete_id"], a["first_name"], a["last_name"], a["year"], a["sex"]) for a in athletes],
-    )
-    roster_ids = [a["athlete_id"] for a in athletes]
-    if roster_ids:
-        placeholders = ",".join("?" * len(roster_ids))
-        cur.execute(
-            f"UPDATE Athletes SET active = 0 WHERE athlete_id NOT IN ({placeholders})",
-            roster_ids,
-        )
-    print(f"  athletes merged ({len(athletes)}); off-roster athletes marked inactive")
-
-    # Performances: MERGE on the natural key, refreshing flags ----------------
-    cur.executemany(
-        """MERGE Performances AS t
-           USING (SELECT ? AS athlete_id, ? AS event_id, ? AS mark, ? AS season,
-                         ? AS date, ? AS result_link, ? AS ranking,
-                         ? AS is_personal_best, ? AS is_collegiate_best,
-                         ? AS is_overall_best, ? AS is_season_best) AS s
-           ON  t.athlete_id = s.athlete_id AND t.event_id = s.event_id
-           AND t.mark = s.mark AND t.season = s.season AND t.date = s.date
-           WHEN MATCHED THEN UPDATE SET
-               result_link        = s.result_link,
-               is_personal_best   = s.is_personal_best,
-               is_collegiate_best = s.is_collegiate_best,
-               is_overall_best    = s.is_overall_best,
-               is_season_best     = s.is_season_best
-           WHEN NOT MATCHED THEN INSERT
-               (athlete_id, event_id, mark, season, date, result_link, ranking,
-                is_personal_best, is_collegiate_best, is_overall_best, is_season_best)
-               VALUES (s.athlete_id, s.event_id, s.mark, s.season, s.date, s.result_link,
-                       s.ranking, s.is_personal_best, s.is_collegiate_best,
-                       s.is_overall_best, s.is_season_best);""",
-        [(p["athlete_id"], p["event_id"], p["mark"], p["season"], p["date"],
-          p["result_link"], p["place"],
-          int(p["is_personal_best"]), int(p["is_collegiate_best"]),
-          int(p["is_overall_best"]), int(p["is_season_best"])) for p in performances],
-    )
-    print(f"  performances merged ({len(performances)})")
-
-    conn.commit()
-    conn.close()
-    print("  committed")
-
-
-# ---------------------------------------------------------------------------
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data-dir", type=pathlib.Path, default=DATA_DIR,
-                    help="scratch dir for the raw + CSV files (default: scraper/data)")
+                    help="where roster.py / history.py write their files (default: scraper/data)")
     ap.add_argument("--site-dir", type=pathlib.Path, default=SITE_DATA_DIR,
                     help="where the site's JSON is written (default: stevens_stats/data)")
     ap.add_argument("--since", default=None,
@@ -861,7 +700,6 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-site-json", action="store_true", help="skip writing the site JSON")
     ap.add_argument("--aliases", type=pathlib.Path, default=ALIASES_CSV,
                     help="duplicate-athlete map (default: scraper/athlete_aliases.csv)")
-    ap.add_argument("--push", action="store_true", help="also write to the SQL Server database")
     args = ap.parse_args(argv)
 
     season_start = args.since or default_season_start()
@@ -899,14 +737,8 @@ def main(argv: list[str] | None = None) -> int:
           f"performances={len(performances)}  athlete-event groups={n_groups}  "
           f"xc results={len(xc_results)} ({sum(1 for a in athletes if a.get('xc_only'))} XC-only athletes)")
 
-    write_csvs(args.data_dir, athletes, events, performances)
-
     if not args.no_site_json:
         write_site_json(args.site_dir, athletes, events, performances, aliases, xc_results)
-
-    if args.push:
-        print("pushing to SQL Server ...")
-        push_to_sqlserver(athletes, events, performances)
 
     print("done")
     return 0

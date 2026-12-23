@@ -17,12 +17,10 @@ there's no reason to pull a few hundred alumni pages every week. Run
 roster.py   team pages (+ merge)  ───► data/roster_raw.csv        (track + XC rosters)
 history.py  active athletes' pages ──► data/performances_raw.csv   (a persistent cache)
                                        data/scrape_state.json
-load.py     the two files above  ────► data/athletes.csv  data/events.csv
-                                       data/performances.csv  + ../data/*.json
+load.py     the two files above  ────► ../data/athletes.json  events.json  performances.json
                                        (cross country -> ../data/xc_results.json)
 xc_meets.py XC meet pages ──────────► ../data/xc_meets.json      (team scores, cached)
 weather.py  Open-Meteo archive ─────► ../data/weather.json       (race-day weather, cached)
-            (--push) ───────────────► SQL Server (the site's database)
 ```
 
 A "career best" is not its own table: it's a `performances` row with an
@@ -84,7 +82,7 @@ byte-for-byte). Hand-edits to `data/athletes.json` survive as usual.
 ```bash
 cd scraper
 python -m venv .venv && .venv\Scripts\activate      # optional
-pip install -r requirements.txt                      # pyodbc only needed for --push
+pip install -r requirements.txt
 ```
 
 ## Run
@@ -96,8 +94,7 @@ output always lands in `scraper/data/`, which is git-ignored.
 python roster.py                 # ~90 current athletes + merges in known ids, a few sec
 python history.py                # active roster only, ~1.5 sec/page
 python history.py --all          # every athlete (full sweep — do this after each season)
-python load.py                   # writes the 3 import-ready CSVs + the site JSON
-python load.py --push            # also writes them into SQL Server
+python load.py                   # writes the site JSON (../data/*.json)
 ```
 
 `history.py` selection:
@@ -295,26 +292,24 @@ python photos_upload.py --only 8919566,9251050
 
 ## What the files contain
 
-`load.py` produces rows that match `stevens_stats/prisma/schema.prisma` exactly:
+`load.py` writes the site's JSON; the fields match the data model kept for
+reference in `stevens_stats/prisma/schema.prisma`:
 
-- **athletes.csv** — `athlete_id` is the TFRRS id. `year` is the class year as an
+- **athletes.json** — `athlete_id` is the TFRRS id. `year` is the class year as an
   int (FR=1 … 5); set `year_override` in `data/athletes.json` to pin it when
   TFRRS is wrong (e.g. a 5th-year still listed SO-2). `active` is 1 for the
   current roster, 0 otherwise (see *Backfilling alumni*). The scrape owns
   `first_name`, `last_name`, `year`, `sex`, `active`; everything else in
   `athletes.json` (`nickname`, `bio`, `image_path`, `graduation_year`, `awards`,
-  `status`, `year_override`, `active_override`) is hand-maintained and preserved across re-scrapes
-  and `--push`.
-- **events.csv** — the 33 reference rows, derived from the event map in
+  `status`, `year_override`, `active_override`) is hand-maintained and preserved across re-scrapes.
+- **events.json** — the 33 reference rows, derived from the event map in
   `tfrrs.py`. Static; only changes if you add an event.
-- **performances.csv** — one row per valid result, ever. `mark` is stored
+- **performances.json** — one row per valid result, ever. `mark` is stored
   unit-less: track = seconds (`1:56.98` → `116.98`), field = metres, multis =
   points. `performance_id` is assigned deterministically (sorted by athlete,
   event, date, mark) so re-runs are stable. The four `is_*_best` columns mark
   which rows are that athlete's best for the event (see schema.prisma for what
-  each means); indoor vs. outdoor is read from the row's own `season`. On
-  `--push`, rows are MERGEd on `(athlete_id, event_id, date, mark, season)` —
-  new rows inserted, existing rows' flags refreshed.
+  each means); indoor vs. outdoor is read from the row's own `season`.
 
 ### Season-best cutoff (`--since`)
 
@@ -322,20 +317,6 @@ python photos_upload.py --only 8919566,9251050
 of the current academic year**. A backfill run in the pre-season will
 legitimately set `is_season_best` on nothing — that's correct, the season hasn't
 started. Pass `--since YYYY-MM-DD` to override.
-
-## Database connection for `--push`
-
-`load.py` reads, in order:
-
-1. `STEVENS_DATABASE_URL` — a Prisma-style `sqlserver://…` URL.
-2. else `STEVENS_DB_SERVER` / `STEVENS_DB_NAME` / `STEVENS_DB_USER` /
-   `STEVENS_DB_PASSWORD` (defaults to the local `MICKLAPTOP\TEW_SQLEXPRESS`
-   instance the old tools used).
-
-`STEVENS_DB_DRIVER` defaults to `ODBC Driver 17 for SQL Server`.
-
-If you are not on SQL Server, skip `--push` and import the CSVs directly
-(`BULK INSERT`, `prisma db seed`, `\copy`, etc.) — the column names line up.
 
 ## Banked vs. flat (indoor)
 
@@ -479,7 +460,7 @@ Everything fragile is in `tfrrs.py`:
 - `parse_mark`, `parse_meet_date` — cell-text clean-up (wind readings, date
   ranges like `Feb 28-Mar 1, 2025`).
 - `parse_meet_track` — the "<size>m (Banked|Flat)" cell in a meet page's header.
-- `EVENT_IDS` — event name → the site's `event_id`. Add new events here; the
-  `Events` table is seeded from this map on `--push`.
+- `EVENT_IDS` — event name → the site's `event_id`. Add new events here;
+  `events.json` is written from this map.
 - `HIGHER_IS_BETTER_EVENTS` — which events score "bigger is better" (jumps,
   throws, multis). Used when flagging bests.
