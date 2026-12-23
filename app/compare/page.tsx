@@ -4,7 +4,7 @@ import { athletePickerList, events, getAthlete, toPicker, xcAthlete, xcDistances
 import { xcDistanceName, xcEventId } from "@/lib/xc";
 import { SITE_NAME, pageMetadata } from "@/lib/site";
 import { athleteSports } from "@/lib/ogCard";
-import { sportsOf } from "@/lib/ogParts";
+import { compareMeta, type CompareLookup } from "@/lib/compareMeta";
 import CompareClient from "./CompareClient";
 import { profileName } from "@/lib/athlete";
 
@@ -30,15 +30,11 @@ const FALLBACK = pageMetadata({
   description: DESCRIPTION,
 });
 
-const idParam = (v: string | undefined): number | null => {
-  const n = Number(v);
-  return v && Number.isFinite(n) && n > 0 ? n : null;
-};
-
-const nameOf = (id: number | null): string | null => {
-  if (id == null) return null;
+// What this athlete is called and which sports they've competed in, for
+// Compare's titles (lib/compareMeta.ts).
+const lookup: CompareLookup = (id) => {
   const a = getAthlete(id) ?? xcAthlete(id);
-  return a ? profileName(a) : null;
+  return a ? { name: profileName(a), ...athleteSports(id) } : null;
 };
 
 // A share of a specific comparison (?a=<id>&b=<id>) gets its own title and a
@@ -50,49 +46,25 @@ export async function generateMetadata({
 }: {
   searchParams: Promise<{ a?: string; b?: string; c?: string }>;
 }): Promise<Metadata> {
-  const sp = await searchParams;
-  const aId = idParam(sp.a);
-  const bId = idParam(sp.b);
-  const aName = nameOf(aId);
-  const bName = nameOf(bId);
-  if (!aName || !bName) return FALLBACK;
-
-  // an optional third athlete joins the title and the share card
-  const cId = idParam(sp.c);
-  const cName = nameOf(cId);
-  const title = cName ? `${aName} vs ${bName} vs ${cName}` : `${aName} vs ${bName}`;
-  // the sports these athletes have competed in, as the share card names them
-  const runs = [aId, bId, cName ? cId : null].filter((x): x is number => x != null).map(athleteSports);
-  const sport = sportsOf(runs.some((r) => r.track), runs.some((r) => r.xc));
-  const social = `${title} — Stevens ${sport}`;
-  const description =
-    `${title}: career bests, all-time team ranks and ` +
-    `progression, event by event, for Stevens ${sport.replace(" · ", " and ").toLowerCase()}.`;
-  const path = `/compare?a=${aId}&b=${bId}${cName ? `&c=${cId}` : ""}`;
-  const image = {
-    url: `/api/og/compare?a=${aId}&b=${bId}${cName ? `&c=${cId}` : ""}`,
-    width: 1200,
-    height: 630,
-    alt: `${title} — head-to-head comparison card`,
-  };
-
+  const m = compareMeta(await searchParams, lookup);
+  if (!m) return FALLBACK;
   return {
-    title,
-    description,
-    alternates: { canonical: path },
+    title: m.title,
+    description: m.description,
+    alternates: { canonical: m.path },
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
-      title: social,
-      description,
-      url: path,
-      images: [image],
+      title: m.social,
+      description: m.description,
+      url: m.path,
+      images: [m.image],
     },
     twitter: {
       card: "summary_large_image",
-      title: social,
-      description,
-      images: [image],
+      title: m.social,
+      description: m.description,
+      images: [m.image],
     },
   };
 }

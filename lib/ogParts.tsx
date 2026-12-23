@@ -10,10 +10,8 @@ export const INK = "#18181b";
 export const MUTED = "#52525b";
 export const NEWSPRINT = "#f6f1e6";
 
-/** The sports, as the cards name them. */
-export const BOTH_SPORTS = "Track & Field · Cross Country";
-export const sportsOf = (track: boolean, xc: boolean) =>
-  track && xc ? BOTH_SPORTS : xc ? "Cross Country" : "Track & Field";
+/** The sports, as the cards name them (lib/sports.ts). */
+export { BOTH_SPORTS, sportsOf } from "@/lib/sports";
 
 /** The nav logo, inlined so Satori can draw it at build time. */
 const LOGO = `data:image/jpeg;base64,${readFileSync(
