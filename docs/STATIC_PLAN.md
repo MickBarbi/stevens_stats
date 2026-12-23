@@ -181,33 +181,35 @@ Each step kept the server build working until ST-1.7 switched over.
   - Cold start from a fresh process: card 0.6 s (mostly drawing), page
     0.07 s.
 
-## Phase 3: Vercel's Build Output
+## Phase 3: Vercel's Build Output (done Dec 23)
 
-- [ ] **ST-3.1** `scripts/vercel-output.mjs` (runs after `next build`):
-  copies `out/` to `.vercel/output/static/`.
-- [ ] **ST-3.2** Overrides for every exported file:
-  - `x.html` served at `/x` (clean URLs), and `index.html` at `/`;
-  - `opengraph-image` files as `image/png`;
+- [x] **ST-3.1** `scripts/vercel-output.mjs` copies `out/` to
+  `.vercel/output/static/`, leaving out `compare-card-data.json` (the
+  functions bundle their own copy).
+- [x] **ST-3.2** Overrides:
+  - 1,624 pages at clean URLs; `index.html` is served at `/` by default;
+  - 1,581 share images as `image/png`;
+  - Compare's data files as JSON;
   - `schedule.ics` as `text/calendar`;
-  - `manifest.webmanifest` as `application/manifest+json`.
-- [ ] **ST-3.3** `config.json` routes, in order:
-  1. `/_next/static/*`: `Cache-Control: public, max-age=31536000, immutable`;
-  2. a trailing slash redirects (308) to the URL without it, as Next does now;
-  3. the redirects from `lib/routes.mjs` (`/home` 308, `/records` 307);
-  4. `/compare` with `a` in the query → the compare-page function;
-  5. files;
-  6. anything else → `404.html` with status 404.
-- [ ] **ST-3.4** The functions as `.vercel/output/functions/<name>.func/`
-  (`index.mjs`, its `@vercel/og` folder, `compare.html` and the card data,
-  `.vc-config.json` with `runtime: nodejs24.x`, `launcherType: Nodejs`).
-  The card's function sits at `api/og/compare.func`, so its URL is unchanged.
-- [ ] **ST-3.5** `vercel.json`: `framework: null`, `buildCommand:
-  "npm run build"`, keep `installCommand`. `package.json`: `build` =
-  `next build && node scripts/build-functions.mjs && node
-  scripts/vercel-output.mjs`. `.gitignore`: `.vercel/`, `out/`.
-- [ ] **ST-3.6** `npm start` → `scripts/serve.mjs`, a small local server
-  that follows `config.json` (overrides, routes, redirects, 404) and runs
-  the two functions. It's for local checks and `npm start`, not production.
+  - the manifest as `application/manifest+json`.
+- [x] **ST-3.3** `config.json`, 7 routes, in the planned order. `/records`
+  follows `BUILD_DAY`.
+- [x] **ST-3.4** The functions sit at `api/og/compare.func` (the old URL)
+  and `api/compare-page.func` (reached through the `/compare` rewrite), with
+  `nodejs24.x` and the Node launcher.
+- [x] **ST-3.5** `vercel.json`: `framework: null`. `npm run build` runs
+  `scripts/build.mjs`: next build, then build-functions, then
+  vercel-output, with one `BUILD_DAY` for all three (`next.config.mjs` reads
+  it). Locally it takes about 4 minutes; `.vercel/` and `/build` were already
+  git-ignored.
+- [x] **ST-3.6** `npm start` runs `scripts/serve.mjs`, which follows
+  `config.json` (routes, overrides, functions). Checked on 26 URLs covering
+  every rule: status, content type and redirect target as intended,
+  Compare's title swapped through the rewrite, the site's own 404 page,
+  and the year-long cache on `/_next/static`.
+- Vercel accepted it: the preview of `53df130` (the switch) reads
+  "Deployment has completed". This container can't reach preview
+  addresses, so how it behaves there is Phase 5's checklist.
 
 ## Phase 4: Local verification
 
