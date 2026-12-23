@@ -4,6 +4,7 @@ import { athletePickerList, events, getAthlete, toPicker, xcAthlete, xcDistances
 import { xcDistanceName, xcEventId } from "@/lib/xc";
 import { SITE_NAME, pageMetadata } from "@/lib/site";
 import CompareClient from "./CompareClient";
+import { profileName } from "@/lib/athlete";
 
 const eventMeta: Record<number, { name: string; hib: boolean }> = {
   ...Object.fromEntries(
@@ -34,7 +35,7 @@ const idParam = (v: string | undefined): number | null => {
 const nameOf = (id: number | null): string | null => {
   if (id == null) return null;
   const a = getAthlete(id) ?? xcAthlete(id);
-  return a ? `${a.nickname ?? a.first_name} ${a.last_name}` : null;
+  return a ? profileName(a) : null;
 };
 
 // A share of a specific comparison (?a=<id>&b=<id>) gets its own title and a

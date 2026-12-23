@@ -4,12 +4,9 @@ import { currentSeason, meetBySlug, parseMeetLink, seasonHighlights, xcYearOf, t
 import { recordsHref } from "@/lib/recordsPath";
 import RelayName from "@/components/ui/RelayName";
 import { xcIsLatest, xcSeasonHighlights } from "@/lib/xcHome";
+import { formatDay } from "@/lib/dates";
 
-const fmtDate = (iso: string) =>
-  new Date(iso + "T00:00:00").toLocaleDateString(undefined, {
-    month: "long",
-    day: "numeric",
-  });
+const fmtDate = (iso: string) => formatDay(iso, { month: "long", day: "numeric" });
 
 // a cross country record sits in the same list, with season "xc"
 type StripRecord = Omit<SeasonRecord, "season"> & {

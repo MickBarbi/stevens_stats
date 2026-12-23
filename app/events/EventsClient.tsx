@@ -14,6 +14,7 @@ import { formatXcTime } from "@/lib/xc";
 import PageHeader from "@/components/ui/PageHeader";
 import EmptyState from "@/components/ui/EmptyState";
 import { unpackEventsPage, type EventsPageData } from "@/lib/eventsPageData";
+import { profileName } from "@/lib/athlete";
 
 type SexFilter = "" | "m" | "f";
 type SortKey = "rank" | "name";
@@ -443,7 +444,7 @@ const EventsClient = ({
                               title={`${row.first_name} ${row.last_name}`}
                               className={`truncate font-medium hover:text-link ${nameClass(row)}`}
                             >
-                              {row.nickname ? row.nickname : row.first_name} {row.last_name}
+                              {profileName(row)}
                             </a>
                             {/* marks group — indented under the name on mobile,
                                 its own column on desktop. The primary mark has a

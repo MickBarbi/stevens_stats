@@ -19,6 +19,7 @@ import { type ChampMeet, xcChampionshipOf } from "../champMeet";
 import { seasonYearOf } from "../season";
 import { byXcDistance, hasXcList, xcMeetSlug } from "../xc";
 import type { Athlete } from "./core";
+import { profileName } from "../athlete";
 
 // ---- Raw files ----------------------------------------------------------------
 export type XcResult = {
@@ -82,7 +83,6 @@ const allAthletes = (rawAthletesJson as unknown as Athlete[]).map((a) => ({
 const athleteById = new Map(allAthletes.map((a) => [a.athlete_id, a]));
 export const xcAthlete = (id: number): Athlete | null => athleteById.get(id) ?? null;
 export const xcOnlyAthletes = (): Athlete[] => allAthletes.filter((a) => a.xc_only);
-const displayName = (a: Athlete) => `${a.nickname || a.first_name} ${a.last_name}`;
 
 // ---- Meets --------------------------------------------------------------------
 export type XcMeet = {
@@ -239,7 +239,7 @@ const rankEntries = (rows: XcResultRow[]): XcListEntry[] => {
     out.push({
       rank: prev && prev.result.mark === r.mark ? prev.rank : i + 1,
       athlete_id: r.athlete_id,
-      name: a ? displayName(a) : String(r.athlete_id),
+      name: a ? profileName(a) : String(r.athlete_id),
       result: r,
     });
   });

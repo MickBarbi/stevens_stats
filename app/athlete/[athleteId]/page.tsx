@@ -14,7 +14,7 @@ import {
   xcOnlyAthletes,
   xcResultsForAthlete,
 } from "@/lib/data";
-import { alumniLabel, isFormerAthlete, type EventRankMap } from "@/lib/athlete";
+import { profileName, alumniLabel, isFormerAthlete, type EventRankMap } from "@/lib/athlete";
 import { SITE_NAME, SITE_URL, TEAM_NAME } from "@/lib/site";
 import { honorsFor } from "@/lib/championships";
 import JsonLd from "@/components/JsonLd";
@@ -61,7 +61,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const a = athleteFor(Number((await params).athleteId));
   if (!a) return {};
-  const name = `${a.nickname ?? a.first_name} ${a.last_name}`;
+  const name = profileName(a);
   const team =
     a.sex === "f" ? "women's" : a.sex === "m" ? "men's" : "";
   const who = [standing(a), team, `${sportOf(a.athlete_id, !!a.xc_only)} at Stevens`]
@@ -132,7 +132,7 @@ export default async function AthletePage({
     };
   }
 
-  const name = `${athlete.nickname ?? athlete.first_name} ${athlete.last_name}`;
+  const name = profileName(athlete);
   // progression is sorted ascending; the XC log newest first
   const lastDate = [progression.at(-1)?.date, xcSeasons[0]?.rows[0]?.date]
     .filter((d): d is string => !!d)

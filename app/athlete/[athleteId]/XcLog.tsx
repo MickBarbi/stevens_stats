@@ -13,13 +13,9 @@ import XcHonorChip from "@/components/XcHonorChip";
 import { useHonors } from "./honorContext";
 import type { XcLogRow, XcLogSeason } from "@/lib/data";
 import { formatXcTime, xcDistanceName, xcGap, xcMeetUrl, xcMilePace } from "@/lib/xc";
+import { WEEKDAY_DAY, formatDay } from "@/lib/dates";
 
-const dateLabel = (iso: string) =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-  });
+const dateLabel = (iso: string) => formatDay(iso, WEEKDAY_DAY);
 
 /** A gap between two times: "21.5", or "1:02.3" past a minute. */
 

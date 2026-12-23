@@ -13,11 +13,12 @@ import {
 } from "@headlessui/react";
 import { ArrowLeftRight, ChevronsUpDown, Search, UserPlus, X } from "lucide-react";
 import type { PickerAthlete } from "@/lib/data";
-import { isFormerAthlete } from "@/lib/athlete";
+import { profileName, isFormerAthlete } from "@/lib/athlete";
 import { formatMark, markKind } from "@/lib/format";
 import { formatXcTime, isXcEventId, xcEventId, xcGap } from "@/lib/xc";
 import AthletePhoto from "@/components/ui/AthletePhoto";
 import Card from "@/components/ui/Card";
+import { DAY, MONTH_YEAR, formatDay } from "@/lib/dates";
 
 // Recharts is the biggest chunk of this page's JS and doesn't tree-shake
 // well — load it only once both athletes' summary cards have rendered.
@@ -101,11 +102,7 @@ const deltaText = (d: number, kind: ReturnType<typeof markKind>, xc = false) => 
   return `${d.toFixed(2)} s`;
 };
 
-const fmtDate = (iso: string) =>
-  new Date(iso + "T00:00:00").toLocaleDateString(undefined, {
-    month: "short",
-    year: "numeric",
-  });
+const fmtDate = (iso: string) => formatDay(iso, MONTH_YEAR);
 
 const standing = (r: Row): string => {
   if (!r.f) return "Current athlete";
@@ -130,8 +127,7 @@ function AthleteCombobox({
   placeholder: string;
 }) {
   const [query, setQuery] = useState("");
-  const label = (a: PickerAthlete) =>
-    `${a.nickname ? a.nickname : a.first_name} ${a.last_name}`;
+  const label = profileName;
 
   const options = useMemo(() => {
     const q = fold(query.trim());
@@ -210,7 +206,7 @@ function AthleteHeader({
   row: Row | undefined;
   eventMeta: EventMeta;
 }) {
-  const name = `${picker.nickname ? picker.nickname : picker.first_name} ${picker.last_name}`;
+  const name = profileName(picker);
 
   // headline = best rank (a tie goes to track), else most progression
   // points, else lowest event id. The men's 5K XC never headlines (it reads
@@ -400,8 +396,7 @@ const shortMeet = (name: string) =>
     .trim();
 
 /** "Nov 14, 2026" */
-const dayDate = (iso: string) =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+const dayDate = (iso: string) => formatDay(iso, DAY);
 
 type Meeting = {
   date: string;
@@ -716,7 +711,7 @@ export default function CompareClient({
   const picks = ids.map((id) => (id != null ? pickerById.get(id) ?? null : null));
   const slotRows = useMemo(() => ids.map((id) => (id != null ? rowById.get(id) : undefined)), [ids, rowById]);
   const slots = useMemo(() => ([0, 1, 2] as Slot[]).filter((i) => ids[i] != null && pickerById.has(ids[i]!)), [ids, pickerById]);
-  const names = picks.map((p, i) => (p ? `${p.nickname ?? p.first_name} ${p.last_name}` : "ABC"[i]));
+  const names = picks.map((p, i) => (p ? profileName(p) : "ABC"[i]));
   const bothPicked = picks[0] != null && picks[1] != null;
   // every picked athlete's file is in (a missing one counts: no results)
   const data = bothPicked && slots.every((i) => rows.has(ids[i]!));

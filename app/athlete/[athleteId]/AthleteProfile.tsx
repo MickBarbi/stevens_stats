@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import type { Award } from "@/lib/championships";
 import AthletePicker from "../AthletePicker";
-import { alumniLabel, isFormerAthlete, type EventRankMap } from "@/lib/athlete";
+import { firstName, profileName, alumniLabel, isFormerAthlete, type EventRankMap } from "@/lib/athlete";
 import { clubRecordsFor, surfaceLabel } from "@/lib/clubRecords";
 import { genderSlug, recordsHref } from "@/lib/recordsPath";
 import type {
@@ -52,7 +52,7 @@ const EventCharts = dynamic(() => import("./EventCharts"), {
 });
 
 const pickerLabel = (a: PickerAthlete) =>
-  `${a.nickname ? a.nickname : a.first_name} ${a.last_name}`;
+  profileName(a);
 
 type Perf = ProgressionPerformance;
 
@@ -444,7 +444,7 @@ const AthleteProfile = ({
     [data, athlete.athlete_id]
   );
   const bestsRows = buildBests(progression);
-  const displayName = athlete.nickname ? athlete.nickname : athlete.first_name;
+  const displayName = firstName(athlete);
   const fullName = `${displayName} ${athlete.last_name}`;
 
   const specialties = deriveSpecialties(progression, ranks);
@@ -820,7 +820,7 @@ const AthleteProfile = ({
           </div>
         ) : (
           <EmptyState icon={LineChart} title="No results on file yet">
-            Once {athlete.nickname ?? athlete.first_name} has marks in the
+            Once {firstName(athlete)} has marks in the
             system, bests and progression charts will show up here.
           </EmptyState>
         )}

@@ -9,6 +9,7 @@ import { type Meet, allMeets, linkedSchedule, parseMeetLink, shiftDay } from "./
 import { relayResults } from "./relays";
 import { type LogRow, resultsLogForAthlete } from "./resultsLog";
 import { allTimeOf, teamRank } from "./topTen";
+import { profileName } from "../athlete";
 
 // ---- Latest results feed (home dashboard) --------------------------------
 
@@ -215,7 +216,7 @@ const rowsAt = (meets: Meet[]): MeetRow[] => {
   for (const id of athleteIds) {
     const a = getAthlete(id);
     if (!a) continue;
-    const name = `${a.nickname ?? a.first_name} ${a.last_name}`;
+    const name = profileName(a);
     for (const season of resultsLogForAthlete(id).seasons) {
       // oldest first, to tell a first qualifying mark from a repeat
       const qualified = new Set<number>();

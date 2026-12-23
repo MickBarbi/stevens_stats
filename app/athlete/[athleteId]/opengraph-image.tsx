@@ -4,6 +4,7 @@ import { formatXcTime, xcDistanceName } from "@/lib/xc";
 import { cardHonors, honorsFor, type HonorLine } from "@/lib/championships";
 import { getAthlete, ogBests, ogInitials, ogPhotoUrl, ogYearLabel } from "@/lib/ogCard";
 import { BRAND, Brand, INK, MUTED } from "@/lib/ogParts";
+import { profileName } from "@/lib/athlete";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -67,7 +68,7 @@ export default async function Image({
   const a = getAthlete(id) ?? xcAthlete(id);
   const sport = a?.xc_only ? "Cross Country" : "Track & Field";
 
-  const name = a ? `${a.nickname ?? a.first_name} ${a.last_name}` : "Athlete";
+  const name = a ? profileName(a) : "Athlete";
   const year = a ? ogYearLabel(a) : "";
   const team = a?.sex === "f" ? `Women's ${sport}` : a?.sex === "m" ? `Men's ${sport}` : "";
   const photo = a ? await ogPhotoUrl(a, 440, 630) : null;

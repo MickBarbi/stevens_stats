@@ -7,6 +7,7 @@ import Link from "@/components/ui/Link";
 import { ordinal } from "@/lib/format";
 import { allMeets, seasonYearOf, xcMeets, type XcMeet } from "@/lib/data";
 import { xcRaceQualifier } from "@/lib/xc";
+import { DAY, formatDay } from "@/lib/dates";
 
 /** One row of the list: a track meet or a cross country meet. */
 export type ListMeet = { slug: string; name: string; date: string; detail: string; kind: MeetKind };
@@ -74,12 +75,7 @@ export const seasonLabel = (yr: number) => `${yr - 1}–${String(yr).slice(-2)}`
 export const seasonSlug = (yr: number) => `${yr - 1}-${String(yr).slice(-2)}`;
 export const seasonHref = (yr: number) => `/meet/season/${seasonSlug(yr)}`;
 
-const longDate = (iso: string) =>
-  new Date(iso + "T00:00:00").toLocaleDateString(undefined, {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+const longDate = (iso: string) => formatDay(iso, DAY);
 
 /** "5 cross country · 14 indoor · 12 outdoor" */
 export const seasonCounts = (s: MeetSeason) =>

@@ -9,6 +9,7 @@ import { type LinkedMeet, type Schedule, type ScheduleMeet } from "../schedule";
 import { type Performance, athletes, eventNameById, higherIsBetterById, latestMarkDate, performances, seasonName } from "./core";
 import { allTimeOf, teamRank } from "./topTen";
 import { xcMeets } from "./xc";
+import { profileName } from "../athlete";
 
 // ---- Indoor track type (banked / flat) ---------------------------------------
 // data/meet_tracks.json, written by scraper/track_types.py from the "200m
@@ -127,7 +128,7 @@ export const allMeets = (): Meet[] => {
       performance_id: p.performance_id,
       athlete_id: p.athlete_id,
       athlete_name: a
-        ? `${a.nickname ?? a.first_name} ${a.last_name}`
+        ? profileName(a)
         : String(p.athlete_id),
       sex: a?.sex ?? null,
       event_id: p.event_id,

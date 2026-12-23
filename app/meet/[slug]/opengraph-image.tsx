@@ -6,6 +6,7 @@ import { getAthlete, ogPhotoUrl } from "@/lib/ogCard";
 import { Avatar, BRAND, BRAND_DEEP, Brand, INK, MUTED, OG_SIZE, clip, initialsOf } from "@/lib/ogParts";
 import { formatXcTime, xcRaceQualifier } from "@/lib/xc";
 import { raceName } from "./XcMeet";
+import { profileName } from "@/lib/athlete";
 
 // Meet share card: a calendar-page date on brand red, then the meet and its
 // three best Stevens marks (all-time places first, then PBs), with faces.
@@ -83,7 +84,7 @@ async function xcImage(meet: XcMeet) {
   const best: Standout[] = await Promise.all(
     picked.map(async ({ race, u }) => {
       const a = u.athlete_id != null ? getAthlete(u.athlete_id) : null;
-      const name = a ? `${a.nickname ?? a.first_name} ${a.last_name}` : u.name;
+      const name = a ? profileName(a) : u.name;
       const res = rows.find((r) => r.athlete_id === u.athlete_id && Math.abs(r.mark - u.time!) < 0.05);
       return {
         name,
@@ -132,7 +133,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     standouts(meet.results, champ != null)
       .slice(0, long ? 2 : 3).map(async (r) => {
       const a = getAthlete(r.athlete_id);
-      const name = a ? `${a.nickname ?? a.first_name} ${a.last_name}` : r.athlete_name;
+      const name = a ? profileName(a) : r.athlete_name;
       return {
         name,
         line: [

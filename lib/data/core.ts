@@ -11,7 +11,7 @@ import standardsJson from "@/data/qualifying_standards.json";
 import postsJson from "@/data/blog_posts.json";
 import coachesJson from "@/data/coaches.json";
 import alumniJson from "@/data/alumni.json";
-import { isFormerAthlete } from "../athlete";
+import { profileName, isFormerAthlete } from "../athlete";
 import { clubRecords as clubRecordsRaw, type ClubRecord } from "../clubRecords";
 
 export type Athlete = {
@@ -136,7 +136,7 @@ export const clubRecords: ClubRecord[] = (() => {
   const byId = new Map(athletes.map((a) => [a.athlete_id, a]));
   return clubRecordsRaw.map((r) => {
     const a = r.athlete_id != null ? byId.get(r.athlete_id) : undefined;
-    return a ? { ...r, name: `${a.nickname || a.first_name} ${a.last_name}` } : r;
+    return a ? { ...r, name: profileName(a) } : r;
   });
 })();
 export const qualifyingStandards = standardsJson as unknown as QualifyingStandard[];

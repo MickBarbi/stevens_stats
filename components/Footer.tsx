@@ -2,6 +2,7 @@ import Link from "next/link";
 import { latestResultDate } from "@/lib/data";
 import { SITE_NAME } from "@/lib/site";
 import { RECORDS_DEFAULT } from "@/lib/recordsPath";
+import { DAY_LONG, formatDay } from "@/lib/dates";
 
 const LINKS = [
   { href: "/", label: "Home" },
@@ -15,11 +16,7 @@ const LINKS = [
 export default function Footer() {
   const last = latestResultDate();
   const asOf = last
-    ? new Date(last + "T00:00:00").toLocaleDateString(undefined, {
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-      })
+    ? formatDay(last, DAY_LONG)
     : null;
 
   return (

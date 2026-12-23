@@ -16,6 +16,7 @@ import {
 } from "@/lib/data";
 import { abs, deltaText, h, markText, rss, type RssItem } from "@/lib/rss";
 import { recapLinks } from "@/lib/schedule";
+import { profileName } from "./athlete";
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const list = (xs: string[]) =>
@@ -165,7 +166,7 @@ const relayLine = (r: LogRelay) => {
  *  athletes (a graduate has no new results coming). */
 export function athleteFeed(athleteId: number): Response {
   const a = getAthlete(athleteId)!;
-  const name = `${a.nickname ?? a.first_name} ${a.last_name}`;
+  const name = profileName(a);
   const profile = abs(`/athlete/${a.athlete_id}`);
 
   const items: RssItem[] = resultsLogForAthlete(a.athlete_id)

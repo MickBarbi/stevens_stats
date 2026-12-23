@@ -10,6 +10,8 @@ import RelayName from "@/components/ui/RelayName";
 import { xcLatestResults, type XcFeedMeet, type XcFeedRow } from "@/lib/xcHome";
 import { formatXcTime, xcGap } from "@/lib/xc";
 import XcHonorChip from "@/components/XcHonorChip";
+import { profileName } from "@/lib/athlete";
+import { WEEKDAY_DAY, formatDay } from "@/lib/dates";
 
 // Each meet opens on its highlights: up to this many athletes, the most
 // notable first (the weekend recap's scoring: records, titles, top-10 marks,
@@ -22,12 +24,7 @@ const PREVIEW = 10;
 const latestTrackDate = () => allMeets()[0]?.date ?? "";
 
 const dateLabel = (iso: string, withYear = true) =>
-  new Date(iso + "T00:00:00").toLocaleDateString(undefined, {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    ...(withYear ? { year: "numeric" } : {}),
-  });
+  formatDay(iso, withYear ? { ...WEEKDAY_DAY, year: "numeric" } : WEEKDAY_DAY);
 
 /** "Sat, Dec 13, 2026", or "Fri, Dec 12 – Sat, Dec 13, 2026" over two days */
 const datesLabel = (first: string, last: string) =>
@@ -69,7 +66,7 @@ const LIST =
 
 function ResultRow({ r }: { r: FeedResult }) {
   const kind = markKind(r.event_id);
-  const name = `${r.athlete.nickname ? r.athlete.nickname : r.athlete.first_name} ${r.athlete.last_name}`;
+  const name = profileName(r.athlete);
 
   const markEl = r.result_link ? (
     <a

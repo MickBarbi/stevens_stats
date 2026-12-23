@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "@/components/ui/Link";
 import { SearchX } from "lucide-react";
-import { alumniLabel, isFormerAthlete } from "@/lib/athlete";
+import { profileName, alumniLabel, isFormerAthlete } from "@/lib/athlete";
 import type { RosterEntry } from "@/lib/data";
 import { formatMark, markKind } from "@/lib/format";
 import { formatXcTime, isXcEventId } from "@/lib/xc";
@@ -223,7 +223,7 @@ const RosterClient = ({
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {visible.map((e, i) => {
             const a = e.athlete;
-            const name = `${a.nickname ? a.nickname : a.first_name} ${a.last_name}`;
+            const name = profileName(a);
             const mark = selectedEvent
               ? e.marks[selectedEvent.event_id]
               : null;

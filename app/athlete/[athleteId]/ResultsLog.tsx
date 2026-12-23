@@ -31,15 +31,11 @@ import {
 import Badge from "@/components/ui/Badge";
 import AllTimeBadge from "@/components/AllTimeBadge";
 import RelayName from "@/components/ui/RelayName";
+import { WEEKDAY_DAY, formatDay } from "@/lib/dates";
 
 const LIST_MARK_NOTE = "From the team records list; this meet isn't on TFRRS";
 
-const dateLabel = (iso: string) =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-  });
+const dateLabel = (iso: string) => formatDay(iso, WEEKDAY_DAY);
 
 /** How far short of the current PB: "0.21", "12 cm", "91 pts" off PB. */
 const offLabel = (d: number, kind: MarkKind): string => {

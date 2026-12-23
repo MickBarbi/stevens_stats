@@ -36,18 +36,16 @@ import {
   xcResultsForAthlete,
 } from "./data";
 import { formatXcTime, hasXcList, xcDistanceName, xcEventId } from "./xc";
-import { alumniLabel, isFormerAthlete } from "./athlete";
+import { profileName, alumniLabel, isFormerAthlete } from "./athlete";
 import { clippings, isHighlight } from "./archives";
 import { formatMark, listMarkValue, markKind, ordinal } from "./format";
 import { xcRunsByResult } from "./xcHome";
 import { seasonYearOf } from "./season";
+import { DAY, formatDay } from "./dates";
 
 const eventName = new Map(events.map((e) => [e.event_id, e.event_name]));
 const higherIsBetter = new Map(events.map((e) => [e.event_id, e.higher_is_better]));
 const athleteById = new Map(athletes.map((a) => [a.athlete_id, a]));
-
-const displayName = (a: { nickname: string | null; first_name: string; last_name: string }) =>
-  `${a.nickname || a.first_name} ${a.last_name}`;
 
 // "Kristopher" should find someone shown as "Kris"
 const altName = (a: { nickname: string | null; first_name: string; last_name: string }) =>
@@ -55,12 +53,7 @@ const altName = (a: { nickname: string | null; first_name: string; last_name: st
     ? `${a.first_name} ${a.last_name}`
     : undefined;
 
-const shortDate = (iso: string) =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+const shortDate = (iso: string) => formatDay(iso, DAY);
 
 // ---- /search-index.json ---------------------------------------------------
 
@@ -129,7 +122,7 @@ export const buildSearchIndex = () => {
           : "Current athlete";
       const row: { id: number; name: string; sub: string; alt?: string; alum?: 1 } = {
         id: a.athlete_id,
-        name: displayName(a),
+        name: profileName(a),
         sub,
       };
       const alt = altName(a);
@@ -268,7 +261,7 @@ export const buildCompareData = () => {
     if (evOut.length === 0) continue;
     evOut.sort((x, y) => x.e - y.e || x.s.localeCompare(y.s));
 
-    const row: (typeof out)[number] = { id: a.athlete_id, n: displayName(a), x: a.sex, ev: evOut };
+    const row: (typeof out)[number] = { id: a.athlete_id, n: profileName(a), x: a.sex, ev: evOut };
     if (courses.length) row.c = courses;
     // every mark, track and cross country, for the head-to-head count (two
     // athletes in the same event on the same day)
@@ -376,7 +369,7 @@ export const buildCalendar = () => {
         row: {
           y: year,
           id: p.athlete_id,
-          n: displayName(a),
+          n: profileName(a),
           e: eventName.get(p.event_id) ?? String(p.event_id),
           m: formatMark(p.mark, markKind(p.event_id)),
           pb: p.is_personal_best ? 1 : 0,
@@ -426,7 +419,7 @@ export const buildCalendar = () => {
       row: {
         y: year,
         id: r.athlete_id,
-        n: displayName(a),
+        n: profileName(a),
         e: `${xcDistanceName(r.distance)} XC`,
         m: formatXcTime(r.mark),
         pb: r.is_pb ? 1 : 0,
@@ -542,7 +535,7 @@ export const buildProgression = () => {
       y: year,
       m: p.mark,
       id: p.athlete_id,
-      n: displayName(a),
+      n: profileName(a),
       d: p.date,
       l: p.result_link,
       r: null,
@@ -567,6 +560,6 @@ export type AthleteListItem = { id: number; name: string; alum: boolean };
 export const buildAthleteList = (): AthleteListItem[] =>
   athletePickerList().map((a) => ({
     id: a.athlete_id,
-    name: displayName(a),
+    name: profileName(a),
     alum: isFormerAthlete(a),
   }));

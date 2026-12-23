@@ -7,6 +7,7 @@ import top10ExclusionsJson from "@/data/top10_exclusions.json";
 import { seasonYearOf, currentSeasonYear } from "../season";
 import { formatMark, listMarkValue, markKind } from "../format";
 import { type Performance, type RelayMember, type Season, athletes, higherIsBetterById, performances, seasonName } from "./core";
+import { profileName } from "../athlete";
 
 // ---- Official all-time top-10 lists ---------------------------------------
 // Hand-maintained (data/top10.json). Includes events and athletes not in the
@@ -41,7 +42,7 @@ export const topTen = topTenJson as unknown as TopTenList[];
 // managed in one place (athletes.json: TFRRS name + optional nickname). The
 // stored `name` is only the fallback for unlinked entries.
 {
-  const shown = new Map(athletes.map((a) => [a.athlete_id, `${a.nickname || a.first_name} ${a.last_name}`]));
+  const shown = new Map(athletes.map((a) => [a.athlete_id, profileName(a)]));
   for (const list of topTen)
     for (const e of list.entries)
       for (const m of list.relay ? e.members ?? [] : [e])
@@ -185,7 +186,7 @@ export const pendingTop10 = (): PendingTop10[] => {
     out.push({
       performance_id: p.performance_id,
       athlete_id: p.athlete_id,
-      name: `${a.nickname ?? a.first_name} ${a.last_name}`,
+      name: profileName(a),
       event_id: p.event_id,
       event_name: list.event_name,
       gender: a.sex,

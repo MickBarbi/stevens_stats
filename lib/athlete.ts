@@ -7,6 +7,17 @@ export const isFormerAthlete = (a: {
   status: string | null;
 }): boolean => !a.active || a.status != null;
 
+/** The name the site shows: the nickname they go by, else their first
+ *  name, then their last name ("Izzy Gabay"). */
+export const firstName = (a: { first_name: string; nickname?: string | null }): string =>
+  a.nickname || a.first_name;
+
+export const profileName = (a: {
+  first_name: string;
+  last_name: string;
+  nickname?: string | null;
+}): string => `${firstName(a)} ${a.last_name}`;
+
 export const alumniLabel = (a: {
   graduation_year: number | null;
   status: string | null;

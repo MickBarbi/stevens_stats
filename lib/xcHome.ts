@@ -19,6 +19,7 @@ import {
 } from "./data";
 import { type ScheduleRecap } from "./schedule";
 import { XC_LIST_DISTANCES, formatXcTime, hasXcList, xcDistanceName, xcMeetUrl, xcRaceName } from "./xc";
+import { profileName } from "./athlete";
 
 /** true when the newest meet is a cross country one. */
 export const xcIsLatest = (): boolean => {
@@ -29,7 +30,7 @@ export const xcIsLatest = (): boolean => {
 
 const nameOf = (id: number) => {
   const a = xcAthlete(id);
-  return a ? `${a.nickname || a.first_name} ${a.last_name}` : String(id);
+  return a ? profileName(a) : String(id);
 };
 
 /** A result's place on its all-time list (list distances only), today. */

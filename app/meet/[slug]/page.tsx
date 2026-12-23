@@ -24,6 +24,7 @@ import JsonLd from "@/components/JsonLd";
 import RelayName from "@/components/ui/RelayName";
 import XcMeetView from "./XcMeet";
 import MeetWeather from "@/components/MeetWeather";
+import { DAY_FULL, formatDay } from "@/lib/dates";
 
 export function generateStaticParams() {
   // cross country meets share the route; their slugs start "xc-<id>-"
@@ -32,13 +33,7 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-const longDate = (iso: string) =>
-  new Date(iso + "T00:00:00").toLocaleDateString(undefined, {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
+const longDate = (iso: string) => formatDay(iso, DAY_FULL);
 
 const seasonWord = (results: MeetResult[]): string | null => {
   const s = new Set(results.map((r) => r.season));

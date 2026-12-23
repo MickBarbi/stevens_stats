@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { athletePhotoUrl, cloudinaryLoader } from "@/lib/photo";
+import { firstName } from "@/lib/athlete";
 
 type A = {
   athlete_id: number;
@@ -24,7 +25,7 @@ export default function AthletePhoto({
   priority?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
-  const name = athlete.nickname || athlete.first_name;
+  const name = firstName(athlete);
   const initials = ((name[0] ?? "") + (athlete.last_name[0] ?? "")).toUpperCase();
 
   if (failed) {

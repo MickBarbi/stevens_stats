@@ -7,6 +7,7 @@ import { listMarkValue } from "../format";
 import { type RelayMember, type Season, athletes, seasonName } from "./core";
 import { meetBySlug, parseMeetLink } from "./meets";
 import { type TopTenList, top10Exclusions, topTen } from "./topTen";
+import { profileName } from "../athlete";
 
 // ---- Relays ---------------------------------------------------------------
 // Stevens relays from TFRRS meet pages (scraper/relays.py -> data/relays.json;
@@ -85,7 +86,7 @@ export const relayResults = (): RelayResult[] => {
         legs: r.legs.map((l) => {
           const a = l.athlete_id != null ? byId.get(l.athlete_id) : undefined;
           return a
-            ? { name: `${a.nickname ?? a.first_name} ${a.last_name}`, athlete_id: a.athlete_id }
+            ? { name: profileName(a), athlete_id: a.athlete_id }
             : { name: l.name, athlete_id: null };
         }),
         link: r.link,

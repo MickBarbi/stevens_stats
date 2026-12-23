@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getAthlete, ogHeadline, ogInitials, ogPhotoUrl, ogYearLabel } from "@/lib/ogCard";
+import { profileName } from "@/lib/athlete";
 
 // Dynamic share card for a specific comparison: /api/og/compare?a=<id>&b=<id>.
 // Unlike the athlete card, this can't be a file-convention opengraph-image.tsx —
@@ -23,7 +24,7 @@ async function loadSide(id: number | null): Promise<Side> {
   const a = getAthlete(id);
   if (!a) return null;
   return {
-    name: `${a.nickname ?? a.first_name} ${a.last_name}`,
+    name: profileName(a),
     year: ogYearLabel(a),
     headline: ogHeadline(id, a.sex),
     initials: ogInitials(a),

@@ -16,19 +16,15 @@ import { ordinal } from "@/lib/format";
 import { SITE_URL, TEAM_NAME } from "@/lib/site";
 import MeetWeather from "@/components/MeetWeather";
 import { formatXcTime, xcDistanceName, xcGap, xcKm, xcRaceName } from "@/lib/xc";
+import { profileName } from "@/lib/athlete";
+import { DAY_FULL, formatDay } from "@/lib/dates";
 
-const longDate = (iso: string) =>
-  new Date(iso + "T00:00:00").toLocaleDateString(undefined, {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
+const longDate = (iso: string) => formatDay(iso, DAY_FULL);
 
 // every runner with an athlete page (track athletes and the XC-only ones),
 // by the name the site uses for them ("Izzy Gabay", not TFRRS's "Isabella")
-const profileName = new Map(
-  [...athletes, ...xcOnlyAthletes()].map((a) => [a.athlete_id, `${a.nickname || a.first_name} ${a.last_name}`])
+const nameById = new Map(
+  [...athletes, ...xcOnlyAthletes()].map((a) => [a.athlete_id, profileName(a)])
 );
 
 /** "Men's 8K", "Men's 8K (Open)" when the meet had two (lib/xc.ts). */
@@ -194,7 +190,7 @@ function Race({ race, meet, runs }: { race: XcRace; meet: XcMeet; runs: Map<numb
                 ? rows.find((r) => r.athlete_id === u.athlete_id && Math.abs(r.mark - u.time!) < 0.05)
                 : undefined;
             const run = res ? runs.get(res.result_id) : undefined;
-            const profile = u.athlete_id != null ? profileName.get(u.athlete_id) : undefined;
+            const profile = u.athlete_id != null ? nameById.get(u.athlete_id) : undefined;
             return (
               <li
                 key={`${u.tfrrs_id ?? u.name}-${i}`}
