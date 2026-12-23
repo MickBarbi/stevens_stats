@@ -44,7 +44,7 @@ jobs:
       - name: Anything new?
         id: diff
         run: |
-          # (xc_schedule.json is new the first time, so ask git status, not diff)
+          # git status, not diff: it also sees a file that's new (untracked)
           if [ -z "$(git status --porcelain data/schedule.json data/xc_schedule.json)" ]; then
             echo "Schedule unchanged — nothing to do."
             echo "changed=false" >> "$GITHUB_OUTPUT"

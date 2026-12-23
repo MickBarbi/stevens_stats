@@ -21,8 +21,8 @@ warning (an annotation in Actions) and exits 0. Track and cross country are
 fetched and kept independently: one failing doesn't stop the other.
 
 The XC pages title their season with one year ("2026"); it's read as the
-academic year it starts ("2026-27"), the same as track's. The site doesn't
-use xc_schedule.json yet (docs/XC_PLAN.md, Phase 3).
+academic year it starts ("2026-27"), the same as track's. The site shows it
+alongside track's (lib/data/meets.ts).
 """
 
 from __future__ import annotations
