@@ -143,44 +143,43 @@ Each step kept the server build working until ST-1.7 switched over.
   (it was rendered per visit), and the server's error page
   (`_global-error`) is gone.
 
-## Phase 2: The two functions
+## Phase 2: The two functions (done Dec 23)
 
-- [ ] **ST-2.1** Small data for the functions: the build writes
-  `compare-card-data.json`, only what the card and the titles need (each
-  athlete's name, class, gender, photo, sports and top marks, as
-  `lib/ogCard.ts` computes them). It's measured; the target is under 1 MB
-  rather than 9.7 MB of JSON.
-- [ ] **ST-2.2** `lib/og/compareCard.tsx` and `lib/compareMeta.ts` read from
-  that data, not `lib/data`. The page side keeps using `lib/data`. The
-  logo comes in as an import (inlined at bundle time) instead of
-  `readFileSync(process.cwd()/public/...)`.
-- [ ] **ST-2.3** `functions/og-compare.tsx`: Node handler, query → PNG.
-  - Ids validated as positive integers; up to three; unknown ids → the
-    general site card.
-  - `Cache-Control: public, max-age=86400, s-maxage=604800`, so Vercel's
-    edge answers repeats without calling the function. Each deploy
-    clears it.
-- [ ] **ST-2.4** `functions/compare-page.ts`: Node handler.
-  - Reads the exported `compare.html` (shipped inside the function).
-  - Swaps in the matchup's `<title>`, description, canonical, and the
-    Open Graph and Twitter tags. Everything is HTML-escaped; only names
-    from the data appear, never text from the URL.
-  - Unknown or missing ids → the page unchanged.
-  - Same caching as ST-2.3.
-- [ ] **ST-2.5** Bundling: `scripts/build-functions.mjs` with esbuild (new
-  dev dependency).
-  - One file per function, ESM, Node 24.
-  - `@/` paths resolved from `tsconfig.json`.
-  - `next/og` pointed at Next's compiled `@vercel/og` and left external;
-    its folder (`index.node.js`, `resvg.wasm`, `yoga.wasm`,
-    `Geist-Regular.ttf`) is copied beside the bundle (finding: wasm loaded
-    by `import.meta.url`).
-- [ ] **ST-2.6** Local check: run each bundle from a plain Node script.
-  - The card for 2 and 3 athletes, each sport mix, and bad ids, as PNGs
-    that match today's `/api/og/compare` output pixel for pixel (same
-    photos).
-  - The Compare page HTML with the right tags.
-  - Cold-start time and bundle size noted.
+- [x] **ST-2.1** The build writes `/compare-card-data.json`
+  (`lib/og/compareData.ts`, `app/compare-card-data.json/route.ts`): for each
+  of the 562 athletes with a profile, the name, year label, top mark,
+  initials, photo id and sports, all from the share cards' own helpers.
+  80 KB.
+- [x] **ST-2.2** The card's parts no longer need the disk or `lib/data`:
+  - `lib/og/logo.ts` holds the logo, which the bundle swaps for an
+    inlined copy;
+  - `lib/og/photo.ts` has `ogPhotoUrlFor(publicId, w, h)`;
+  - `lib/compareMeta.ts` already took a lookup (ST-1.3).
+
+  Seven share cards pixel-identical to the last build.
+- [x] **ST-2.3** `functions/og-compare.ts`: the card.
+  - Ids validated as in `lib/compareMeta.ts`; up to three; unknown ids are
+    left out, as before.
+  - It sends the old route's Cache-Control (a day at the edge, then
+    stale-while-revalidate a week). `@vercel/og` adds a year-long immutable
+    one by itself, which the function drops.
+- [x] **ST-2.4** `functions/compare-page.ts`: the built Compare page with the
+  matchup's values in the same 19 tags the per-visit page had (title,
+  description, canonical, 8 Open Graph, 8 Twitter), HTML-escaped. Any
+  surprise (unknown ids, a tag missing or doubled) serves the page
+  unchanged. Same caching. `TITLE_TEMPLATE` moved to `lib/site.ts`.
+- [x] **ST-2.5** `scripts/build-functions.mjs` (esbuild, a new dev
+  dependency) writes `build/functions/<name>/index.mjs`, about 210 KB each,
+  with `@vercel/og`'s folder (2.4 MB) beside the card's.
+- [x] **ST-2.6** Run in plain Node, outside Next:
+  - The card for six links (2 and 3 athletes, XC-only plus an old
+    athlete, an unknown id, two unknown ids, no query) is
+    **pixel-identical** to the old route's.
+  - The page's 19 tags for five links are **identical** to the old
+    server-rendered page's. Without a query it serves the built page
+    byte for byte, and after `</head>` it never changes anything.
+  - Cold start from a fresh process: card 0.6 s (mostly drawing), page
+    0.07 s.
 
 ## Phase 3: Vercel's Build Output
 
@@ -231,6 +230,10 @@ Each step kept the server build working until ST-1.7 switched over.
   - [ ] the service worker registers, and `/offline` works with the
     network off;
   - [ ] no console errors on any page visited.
+  - [ ] a function-served Compare page (`/compare?a=…&b=…`) hydrates
+    cleanly: its head now differs from the page data's generic metadata,
+    so check for hydration warnings, doubled tags, and what the tab title
+    ends up as.
 - [ ] **ST-4.2** Screenshots: home, an athlete, a track meet, an XC meet,
   records, events, history, compare, at desktop and phone width. They must
   be pixel-identical to the current build (the same check as the page
