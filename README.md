@@ -1,9 +1,9 @@
 # Stevens Stats
 
-The unofficial stats home of Stevens track & field: every result since 2005,
-athlete profiles with career bests and progression, meet recaps, the all-time
-top-ten board, program history, and the Castle Point Racing (alumni club)
-records. Built for teammates, families, and alumni who want to follow along,
+The unofficial stats home of Stevens track & field and cross country: every
+result since 2005, athlete profiles with career bests and progression, meet
+recaps, team scores and course bests, the all-time top-ten boards, program
+history, and the Castle Point Racing (alumni club) records. Built for teammates, families, and alumni who want to follow along,
 whether or not they know the events.
 
 **Live:** [stevens-stats.com](https://stevens-stats.com)
@@ -14,9 +14,10 @@ whether or not they know the events.
 > which the site reads at build time. There's no database: the site is static
 > pages, rebuilt whenever the data changes.
 
-**At a glance:** 558 athletes · 15,700+ results · 423 meets · 769 relays ·
-93 all-time top-ten lists · 473 *Stute* clippings · results refreshed
-automatically every weekend.
+**At a glance:** 558 athletes · 15,700+ track results and 2,300+ cross
+country results · 423 track meets and 112 cross country meets · 769 relays ·
+93 all-time top-ten lists plus the cross country lists · 473 *Stute*
+clippings · results refreshed automatically every weekend.
 
 ## Screenshots
 
@@ -31,13 +32,23 @@ automatically every weekend.
 | ![Athlete profile: player card with a school-record badge, championship finishes with places and relay teammates, then per-event bests with all-time ranks and sparklines](public/screenshots/athlete.jpg) | ![Top 10: all-time top-ten tables for every women's indoor event](public/screenshots/records.png) |
 | **Events**: season and all-time leaderboards with conference standards | **Meets**: every meet's results with PB / SB badges |
 | ![Events page: per-event leaderboards with ranks, PBs and banked-track markers](public/screenshots/events.png) | ![Meet page: results by event with PB and SB badges](public/screenshots/meet.png) |
-| **Compare**: two athletes head to head, event by event | **History**: notable alumni and head coaches |
-| ![Compare: two athletes' bests and progression lines in each shared event](public/screenshots/compare.png) | ![Program history: notable alumni write-ups](public/screenshots/history.png) |
+| **Compare**: two or three athletes, their head-to-head record and every shared event | **Cross country meets**: places, team scores, All-Conference, course bests and race-day weather |
+| ![Compare: three athletes, their head-to-head records pair by pair and in races all three ran, personal-best tally, and overlaid progression lines](public/screenshots/compare.png) | ![Cross country meet: the men's 8K at the conference championship, each Stevens runner's place, points, All-Conference team and course-best gain, beside the team standings](public/screenshots/xc-meet.png) |
+| **Cross country records**: all-time lists by distance, then course records | **History**: notable alumni and head coaches |
+| ![Cross country records: the men's all-time 8K list, with each runner's course and date](public/screenshots/xc-records.png) | ![Program history: notable alumni write-ups](public/screenshots/history.png) |
 | **CPR club records**: Castle Point Racing, road / track / XC | |
 | ![Castle Point Racing club records by surface](public/screenshots/club.png) | |
 
 ## Features
 
+- **Cross country** is a third season alongside indoor and outdoor, back to
+  the first meet on TFRRS: a page per meet (each Stevens runner's place,
+  team points, displacers, All-Conference honors, PB / SB / course-best
+  badges with the gain, the team standings, and the race-day weather from
+  Open-Meteo), all-time lists (men 8K and 5K, women 6K and 5K) with course
+  records, an XC season in every profile (bests per distance and per course,
+  championship finishes), and the schedule. From August to November the
+  home page leads with cross country.
 - **Home**: this season's school records and top-10 count first, then the
   next meet (dates, place, a countdown that rolls on by itself) and a recap
   of the latest meet weekend (totals, up to five standouts: school records,
@@ -62,7 +73,8 @@ automatically every weekend.
   outdoor / season bests and all-time ranks (relays too: the fastest team
   they ran on and its all-time place), and time-scaled progression charts
   that show how long each improvement took. A meet-by-meet results log by
-  season (latest open; older seasons are drawn when opened), with places, PBs and how much they improved, SBs, "#N
+  season (latest open; older seasons are drawn when opened; cross country
+  seasons included), with places, PBs and how much they improved, SBs, "#N
   all-time" marks, this season's MAC / AARTFC qualifiers, their relays (leg,
   teammates, all-time place), and an event filter.
   Prev / next through the roster, share and compare buttons, and a generated
@@ -85,13 +97,22 @@ automatically every weekend.
   recap and latest results. All-time places follow the lists' rule: one team
   per season (indoor and outdoor apart), the season's fastest, whoever ran.
 - **Top 10**: the official all-time top-ten board for every event, gender and
-  season, relays included; one page each at `/records/<indoor|outdoor>/<men|women>`,
-  two boards across on a wide screen, marks lined up on the decimal point.
-  Names link to profiles, marks to the TFRRS result.
+  season, relays included, and the cross country lists; one page each at
+  `/records/<indoor|outdoor|xc>/<men|women>`, two boards across on a wide
+  screen, marks lined up on the decimal point. Names link to profiles, marks
+  to the TFRRS result. `/records` opens on the season's board as of the
+  build (indoor Dec 1 – Mar 17, outdoor Mar 18 – Jul 31, cross country Aug –
+  Nov), men in odd months and women in even ones
+  ([`lib/recordsDefault.mjs`](lib/recordsDefault.mjs)).
 - **CPR club records**: Castle Point Racing, the Stevens alumni running club
   (`/records/club/<men|women>`).
-- **Compare**: any two athletes side by side in every event they share, with
-  overlaid progression lines and a shareable link and image.
+- **Compare**: two or three athletes (red, blue, green) side by side. A
+  head-to-head record counts every race they ran on the same day in the same
+  event (the faster one gets the point), pair by pair and, with three, in the
+  races all three ran; each race is listed with its meet. A personal-best
+  tally, then every shared event with overlaid progression lines, and the
+  courses they've raced in common. A Track / XC / All toggle filters it all;
+  in cross country season the XC cards come first. Shareable link and image.
 - **History**: notable alumni and the program's head coaches back to the
   1910s, researched from the Stevens archives and athletics site.
 - **From the Archives**: about 470 *Stute* clippings on Stevens cross country
@@ -104,8 +125,10 @@ automatically every weekend.
   clipping with its full text, a link to the scan and its own share card,
   names linked to the History page, a random-clipping button, and a clipping
   in On this day.
-- **Search**: `⌘K` / `Ctrl-K` (or the search button) finds athletes, meets,
-  CPR club records, archive clippings and pages.
+- **Search**: `⌘K` / `Ctrl-K` (or the search button) finds athletes (each
+  with their headline event and all-time rank), meets (newest first, track
+  and cross country; "MAC" and "Middle Atlantic Conference" are the same
+  name), CPR club records, archive clippings and pages.
 - **Installable app**: add it to your home screen; pages you've opened recently
   work offline. Light and dark mode.
 - **SEO**: per-page titles and descriptions, a sitemap, and structured data.
@@ -121,8 +144,11 @@ automatically every weekend.
    results disappear or a value looks wrong, so a TFRRS layout change can't wipe
    the site. Each run's summary page lists the new results.
 3. If the site still builds, the Action commits to `master` and Vercel deploys.
-4. The same run fetches the **meet schedule** from stevensducks.com
-   ([`scraper/schedule.py`](scraper/schedule.py)), and a Thursday run
+4. The same run fetches the **meet schedule** (track and cross country) from
+   stevensducks.com ([`scraper/schedule.py`](scraper/schedule.py)) and the
+   **race-day weather** of meets a week old from Open-Meteo's archive
+   ([`scraper/weather.py`](scraper/weather.py), cached in `data/weather.json`;
+   venues are placed by `scraper/venue_coords.csv`), and a Thursday run
    ([`update-schedule.yml`](.github/workflows/update-schedule.yml)) catches
    midweek changes. A schedule problem never blocks the results.
 5. Any new result that would make an all-time top-10 list opens a **GitHub
@@ -140,7 +166,10 @@ TFRRS isn't perfect, so a few hand-maintained files in `scraper/` correct it on
 every run: duplicate profiles (`athlete_aliases.csv`), one profile holding
 several people's results (`performance_owners.csv`), meets filed under the
 wrong season (`meet_seasons.csv`), and top-10 marks from meets that never made
-it onto TFRRS (`list_marks.csv`). The top-10 lists, club records, coaches,
+it onto TFRRS (`list_marks.csv`); for cross country, course names
+(`xc_courses.csv`), runners TFRRS gives the wrong status, such as a DNF listed as
+"entered" (`xc_status.csv`), and race
+distances (`xc_distances.csv`). The top-10 lists, club records, coaches,
 alumni and qualifying standards are maintained by hand in `data/`. See
 [`scraper/README.md`](scraper/README.md) and [`data/README.md`](data/README.md).
 
@@ -167,15 +196,15 @@ TFRRS ──► scraper/ (Python) ──► data/*.json ──► lib/data/ ─�
 Athlete photos come from Cloudinary.
 ```
 
-- About 1,500 pages are prerendered at build (every athlete, meet and top-10
-  board), plus a share image per athlete. Pages are Server Components that
+- About 3,700 routes are prerendered at build: every athlete, meet and
+  top-10 board, and a share image for each. Pages are Server Components that
   read `lib/data`; the interactive parts (filters, charts, search, compare)
   are small Client Components given only the data they need.
 - Large client-only datasets (search index, compare data, the "on this day"
   calendar, team progression) are built from the same `lib/data` by
   `lib/publicData.ts` and written out at build as static files
   (`/search-index.json`, ...; see `app/*.json/route.ts`), fetched when needed.
-- The only server-rendered routes are Compare (it reads its two athletes from
+- The only server-rendered routes are Compare (it reads its athletes from
   the URL) and its share image, `/api/og/compare`.
 - No database. A "career best" is a `data/performances.json` row with an
   `is_*_best` flag, recomputed by the scraper on every run.
@@ -190,18 +219,21 @@ app/
   athlete/        Athlete picker + profile pages ([athleteId]/, with share image)
   roster/         Team roster
   events/         Event leaderboards; progression/ is the team progression page
-  meet/           Meet list + one page per meet
-  records/        Top 10 and CPR club records: [view]/[gender]/
+  meet/           Meet list + one page per meet (track, and xc-<id>-… for cross country)
+  records/        Top 10, cross country lists and CPR club records: [view]/[gender]/
   compare/        Head-to-head comparison (+ api/og/compare share image)
   history/        Notable alumni and head coaches
   home/[post_id]/ News posts (when there are any)
 components/       Navbar, bottom tabs, search, home-page sections, shared UI
-lib/              data/ (typed loaders and derived data, split by area), format.ts, photo.ts, ...
+lib/              data/ (typed loaders and derived data, split by area), shared helpers
+                  (format.ts marks, dates.ts dates, athlete.ts names, xc.ts cross
+                  country, recordsDefault.mjs the Top 10 default, ...)
 data/             The dataset (see data/README.md)
 scraper/          Python data collection and fixes (see scraper/README.md)
 scripts/          gen-favicon.mjs (raster icons from app/icon.svg)
 public/           Icons, service worker, README screenshots
-docs/             Design history (REDESIGN.md) and the brand-asset brief
+docs/             Design history (REDESIGN.md), the cross country plan (XC_PLAN.md),
+                  the overnight audit (AUDIT.md) and the brand-asset brief
 prisma/           Data-model reference
 ```
 
@@ -245,7 +277,8 @@ npm run data
 | `python scraper/check_data.py` | Data consistency checks (run on every push) |
 | `python scraper/check_refresh.py` | Compare the data with the last commit (the refresh safety check) |
 | `python scraper/top10_report.py` | List results waiting to go on a top-10 list (after a build) |
-| `python scraper/schedule.py` | Fetch the meet schedule from stevensducks.com into `data/schedule.json` |
+| `python scraper/schedule.py` | Fetch the meet schedule from stevensducks.com into `data/schedule.json` and `data/xc_schedule.json` |
+| `python scraper/weather.py` | Fetch race-day weather for finished meets into `data/weather.json` |
 
 ## Deployment
 
@@ -260,13 +293,11 @@ Settings only the owner can change (GitHub page, Vercel domains) are tracked in
 
 Next up, in order (best value for the effort first):
 
-1. Cross country results (XC meets, course bests, team scores, XC all-time
-   lists). In progress: the plan is [`docs/XC_PLAN.md`](docs/XC_PLAN.md).
-2. More Castle Point Racing: roster, race results, links to alumni profiles.
-3. Email digest (needs a sending service). Its source is ready: RSS feeds
+1. More Castle Point Racing: roster, race results, links to alumni profiles.
+2. Email digest (needs a sending service). Its source is ready: RSS feeds
    for the team and each current athlete, built by `lib/feeds.ts` but not
    served for now (no subscribers); that file says how to put them back.
-4. Real brand assets to replace the placeholders
+3. Real brand assets to replace the placeholders
    ([`docs/BRAND_ASSETS.md`](docs/BRAND_ASSETS.md)).
 
 ## Author

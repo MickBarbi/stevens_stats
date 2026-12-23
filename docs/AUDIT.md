@@ -213,3 +213,12 @@ well before the cutoff.
 Each commit above is self-contained. `git revert <hash>` on the side
 branch undoes one theme; the others don't depend on it, except that
 `label-caps` and `btn-outline` sit in the same commit.
+
+## 5. Follow-ups after review
+- `/records` now opens on the season's board, men in odd months and women
+  in even ones (`lib/recordsDefault.mjs`, commit `841e213`).
+- Search treats "MAC" and "Middle Atlantic Conference" as the same name,
+  and its scorer stops early (same commit).
+- README updated for cross country and the three-athlete Compare, with new
+  screenshots.
+- Compare's share image is unchanged, pending the share-card review.
