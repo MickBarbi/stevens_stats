@@ -103,43 +103,45 @@ Other notes:
   Static files add to data transfer (roughly the bytes the ISR reads
   counted, 911k × 8 KB ≈ 7.5 GB a month at most), well inside 100 GB.
 
-## Phase 1: The app exports cleanly
+## Phase 1: The app exports cleanly (done Dec 23)
 
-Each step keeps `next build` (the current server build) working until
-ST-1.7 flips the switch.
+Each step kept the server build working until ST-1.7 switched over.
 
-- [ ] **ST-1.1** `export const dynamic = "force-static"` on the four
-  metadata files (finding 1). No change to their output.
-- [ ] **ST-1.2** Blog posts with none to show: `generateStaticParams` in
-  `app/home/[post_id]/page.tsx` handles an empty list. Either one
-  placeholder that renders the 404 page, or the route only built when
-  posts exist, whichever Next accepts in an export. Test both cases (no
-  posts, and one post).
-- [ ] **ST-1.3** Compare's metadata in one place: a pure helper
-  `lib/compareMeta.ts` (ids → title, social title, description, card URL,
-  or `null` when the ids aren't athletes). It's lifted from today's
-  `generateMetadata` and used by both the page (generic) and the function
-  (per matchup).
-- [ ] **ST-1.4** `/compare` page becomes static: plain `metadata`
-  (generic), and a real `Suspense` fallback (the pickers and a "Loading…"
-  line in the page's layout) instead of a blank page.
-- [ ] **ST-1.5** The Compare card's drawing moves out of the route:
-  `app/api/og/compare/route.tsx` → `lib/og/compareCard.tsx`, a function
-  from ids to an `ImageResponse`. The route stays for now as a one-line
-  wrapper, so nothing changes yet.
-- [ ] **ST-1.6** Redirects move to `lib/routes.mjs` (`/home`, `/records` by
-  build day), read by `next.config.mjs` for `next dev` and later by the
-  output script.
-- [ ] **ST-1.7** Flip the switch: `output: "export"` in `next.config.mjs`
-  (redirects kept only under `next dev`), and the route from ST-1.5 deleted.
-  `npx next build` writes `out/`.
-- [ ] **ST-1.8** `scraper/top10_report.py` reads `out/top10-pending*.json`
-  (finding: `.next/server/app/...` paths), falling back to the old path so
-  an older build still works.
-- [ ] **ST-1.9** Check: the export's HTML for 20 sample pages (home, an
-  athlete in each sport, track and XC meet pages, records, events,
-  history, an archive clipping, roster, compare) matches the current
-  build's HTML apart from build ids. Same pages, same sizes.
+- [x] **ST-1.1** `export const dynamic = "force-static"` on the four
+  metadata files (finding 1); `app/robots.ts` and `app/sitemap.ts` needed it
+  too (added in ST-1.7). Their output didn't change.
+- [x] **ST-1.2** Blog posts with none to show: `generateStaticParams` returns
+  one placeholder, `/home/0`, when there are no posts. It isn't a post, so
+  it renders the 404 page (post ids start at 1, and the sitemap lists only
+  real posts). Checked in the export.
+- [x] **ST-1.3** `lib/compareMeta.ts`: a shared link's title, social
+  title, description, canonical and card URL, from the query and a lookup
+  (id → name and sports). `sportsOf` moved to `lib/sports.ts` (ogParts reads
+  the logo from disk). Compare's tags were byte-identical before and after
+  for six test links.
+- [x] **ST-1.4** Compare's `Suspense` fallback is the title and "Loading the
+  comparison…", not a blank page. Checked in the exported HTML.
+- [x] **ST-1.5** `lib/og/compareCard.tsx` draws the card from ready-made
+  panels; loading them is the caller's job. The card was pixel-identical
+  before and after for six test links.
+- [x] **ST-1.6** `lib/routes.mjs` holds the two redirects; `next.config.mjs`
+  reads them.
+- [x] **ST-1.7** `output: "export"`: `next build` writes `out/` (10,299
+  files). Gone from the app: `/api/og/compare` and Compare's per-matchup
+  metadata, which the functions take over in Phase 2. Next's redirects
+  apply only under `next dev`.
+- [x] **ST-1.8** `scraper/top10_report.py` reads `out/top10-pending*.json`
+  (falling back to the old server-build path).
+- [x] **ST-1.9** The export against a server build of the commit before the
+  switch, ignoring build ids and script file names:
+  - all **1,624 pages** byte-identical;
+  - all 1,581 share images identical;
+  - all 527 Compare data files identical;
+  - the data files identical except `schedule.ics`'s build timestamp.
+
+  The only changes are the two expected ones: Compare is now a built page
+  (it was rendered per visit), and the server's error page
+  (`_global-error`) is gone.
 
 ## Phase 2: The two functions
 
