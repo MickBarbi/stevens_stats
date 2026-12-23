@@ -31,7 +31,7 @@ const config = [
     rules: { "no-restricted-imports": "off" },
   },
   {
-    ignores: [".next/**", "out/**", "node_modules/**", "next-env.d.ts", "scraper/**"],
+    ignores: [".next/**", "out/**", "build/**", ".vercel/**", "node_modules/**", "next-env.d.ts", "scraper/**"],
   },
 ];
 

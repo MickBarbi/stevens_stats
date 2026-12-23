@@ -5,7 +5,12 @@
 #   links and rank order, the scraper fix files, linked athletes in the club
 #   records / coaches / alumni, sane result values). Catches a bad hand edit to
 #   top10.json or a fix file.
-# - site: a full static build, type check and lint.
+# - site: a full static build, type check and lint, then the smoke test
+#   (scripts/smoke.mjs) against the built site served the way Vercel serves
+#   it: every page and share image, the 404 page, redirects, Compare's
+#   functions, the data files. The browser half of the smoke test (navigation,
+#   search, offline) needs Playwright, so it's run by hand before a launch:
+#   npm run build && npm start, then node scripts/smoke.mjs.
 #
 # A failure shows a red X on the commit and GitHub emails you; it doesn't stop
 # Vercel, which deploys master on its own. Pushes made by the "Update data"
@@ -44,7 +49,7 @@ jobs:
 
   site:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -60,3 +65,8 @@ jobs:
         run: npx tsc --noEmit
       - name: Lint
         run: npm run lint
+      - name: Smoke test
+        run: |
+          node scripts/serve.mjs 3000 &
+          for i in $(seq 30); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 1; done
+          node scripts/smoke.mjs http://localhost:3000 --no-browser
