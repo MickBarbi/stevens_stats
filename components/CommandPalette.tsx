@@ -47,17 +47,19 @@ type RecordHit = Common & { kind: "record" };
 type ClipHit = Common & { kind: "clip" };
 type Hit = PageHit | RecordHit | AthleteHit | MeetHit | PostHit | ClipHit;
 
-const PAGES: { name: string; sub: string; href: string }[] = [
+// k: extra words a page answers to, ahead of its description's
+const PAGES: { name: string; sub: string; href: string; k?: string }[] = [
   { name: "Home", sub: "Latest results feed", href: "/" },
   { name: "Roster", sub: "The full team, filterable", href: "/roster" },
   { name: "Events", sub: "Leaderboards & qualifying standards", href: "/events" },
   { name: "Progression", sub: "Team best by year, event by event", href: "/events/progression" },
-  { name: "Meets", sub: "Every meet, newest first", href: "/meet" },
+  { name: "Meets", sub: "The schedule and every meet, by sport", href: "/meet" },
   { name: "Top 10", sub: "All-time top-ten board, indoor & outdoor", href: RECORDS_DEFAULT },
   {
     name: "Cross country records",
     sub: "All-time lists by distance, and course records",
     href: recordsHref("xc", "men"),
+    k: "xc 8k 6k 5k",
   },
   {
     name: "CPR club records",
@@ -65,7 +67,7 @@ const PAGES: { name: string; sub: string; href: string }[] = [
     href: recordsHref("club", "men"),
   },
   { name: "Athletes", sub: "Browse every athlete", href: "/athlete" },
-  { name: "Compare", sub: "Two athletes head to head", href: "/compare" },
+  { name: "Compare", sub: "Two or three athletes head to head", href: "/compare" },
   { name: "History", sub: "Notable alumni and head coaches", href: "/history" },
   {
     name: "From the Archives",
@@ -96,6 +98,20 @@ const fold = (s: string) =>
 const words = (...parts: string[]) =>
   fold(parts.join(" ")).split(" ").filter(Boolean);
 
+/** Meets: how well a meet matches, coarsely — 0 when every term starts a
+ *  word, one more for each term only found inside a word, null for no
+ *  match. Where in the name it matched doesn't count, so a leading year or
+ *  a long name doesn't push a meet down: equal meets stay newest first. */
+const meetScore = (hit: Hit, terms: string[]): number | null => {
+  let total = 0;
+  for (const t of terms) {
+    if (hit._words.some((w) => w.startsWith(t))) continue;
+    if (hit._words.some((w) => w.includes(t))) total++;
+    else return null;
+  }
+  return total;
+};
+
 // Every query term must be a prefix of some word; score rewards earlier and
 // exact-word matches so "kris alv" ranks Kristopher Alvarez first.
 const score = (hit: Hit, terms: string[]): number | null => {
@@ -116,7 +132,7 @@ const score = (hit: Hit, terms: string[]): number | null => {
 const PAGE_HITS: PageHit[] = PAGES.map((p) => ({
   ...p,
   kind: "page" as const,
-  _words: words(p.name, p.sub),
+  _words: words(p.name, p.k ?? "", p.sub),
 }));
 
 // Castle Point Racing club records — handed in by the layout (a small list,
@@ -254,9 +270,9 @@ export default function CommandPalette() {
     // ties keep the list's own order — athletes are current-team-then-alpha,
     // meets and posts are newest-first — which beats a name-length tiebreak
     // (that buried "2025 TCNJ Invite" under a dozen shorter TCNJ meets).
-    const rank = <T extends Hit>(list: readonly T[], cap: number): T[] =>
+    const rank = <T extends Hit>(list: readonly T[], cap: number, by = score): T[] =>
       list
-        .map((h, i) => ({ h, i, s: score(h, terms) }))
+        .map((h, i) => ({ h, i, s: by(h, terms) }))
         .filter((x): x is { h: T; i: number; s: number } => x.s !== null)
         .sort((a, b) => a.s - b.s || a.i - b.i)
         .slice(0, cap)
@@ -266,7 +282,7 @@ export default function CommandPalette() {
       ...rank(PAGE_HITS, 6),
       ...rank(index.athletes, 6),
       ...rank(index.records, 4),
-      ...rank(index.meets, 6),
+      ...rank(index.meets, 6, meetScore),
       ...rank(index.posts, 4),
       ...rank(index.clips, 4),
     ];

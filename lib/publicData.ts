@@ -29,6 +29,7 @@ import {
   topTen,
   type Performance,
   xcAllTime,
+  xcDistances,
   xcMeets,
   xcOnlyAthletes,
   xcResultRows,
@@ -92,13 +93,31 @@ export const buildSearchIndex = () => {
     return top ? `${xcDistanceName(top[0])} XC` : null;
   };
 
+  // The event an athlete is best known for, as the profile and Compare
+  // headline it: their best all-time team rank, track or cross country (a
+  // tie goes to track), with that rank; the men's 5K XC only when it's all
+  // they have. Without a ranked mark: the event they've run most.
+  const xcName = new Map(xcDistances().map((d) => [xcEventId(d.distance), `${xcDistanceName(d.distance)} XC`]));
+  const men5k = xcEventId("5k");
+  const headline = (a: { athlete_id: number; sex: string | null }): string | null => {
+    const ev = compareRow(a.athlete_id)?.ev ?? [];
+    const isM5k = (e: (typeof ev)[number]) => a.sex === "m" && e.e === men5k;
+    const pool = ev.some((e) => !isM5k(e)) ? ev.filter((e) => !isM5k(e)) : ev;
+    const top = pool
+      .filter((e) => e.r != null)
+      .sort((x, y) => x.r! - y.r! || Number(x.s === "x") - Number(y.s === "x") || y.p.length - x.p.length || x.e - y.e)[0];
+    if (!top) return null;
+    const name = top.s === "x" ? xcName.get(top.e) : eventName.get(top.e);
+    return name ? `${name} · ${top.r === 1 ? "School Record" : `#${top.r} all-time`}` : null;
+  };
+
   const athleteRows = [...athletes, ...xcOnlyAthletes()]
     .sort(
       (a, b) => Number(isFormerAthlete(a)) - Number(isFormerAthlete(b)) || byName(a, b)
     )
     .map((a) => {
       const former = isFormerAthlete(a);
-      const ev = topEvent(a.athlete_id) ?? xcTop(a.athlete_id);
+      const ev = headline(a) ?? topEvent(a.athlete_id) ?? xcTop(a.athlete_id);
       // main event; alumni also get their class year; a status word for the
       // few with no results
       const sub = ev
