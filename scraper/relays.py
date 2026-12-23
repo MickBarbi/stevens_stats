@@ -328,7 +328,7 @@ def main(argv: list[str] | None = None) -> int:
             entry = {**meets[mid], "relays": relays}
             if entry.pop("relay_only", False):
                 if date is None:
-                    print(f"    ! no date in the meet header; skipped")
+                    print("    ! no date in the meet header; skipped")
                     failed += 1
                     return
                 entry.update(date=date, season=season, relay_only=True)

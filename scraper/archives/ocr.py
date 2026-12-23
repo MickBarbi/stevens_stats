@@ -18,7 +18,6 @@ Cache: scraper/archives/data/ocr/<page_id>.txt (git-ignored, like scraper/data).
 
 from __future__ import annotations
 
-import io
 import json
 import os
 import pathlib
