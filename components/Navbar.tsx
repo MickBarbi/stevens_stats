@@ -5,7 +5,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, Search, X } from "lucide-react";
-import DesignerLogo from "../public/Designer.jpeg";
 import ThemeToggle from "./ThemeToggle";
 import { openSearch } from "@/lib/search";
 import { isMacPlatform } from "@/lib/platform";
@@ -101,7 +100,10 @@ export default function Navbar() {
         <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2">
           <Link href="/" className="shrink-0">
             <Image
-              src={DesignerLogo}
+              src="/logo-nav.jpg"
+              // a static site has no image resizer (/_next/image): the logo is
+              // public/logo-nav.jpg, pre-sized for 3x screens
+              unoptimized
               alt="Stevens Stats"
               width={96}
               height={72}

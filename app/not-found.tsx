@@ -1,6 +1,5 @@
 import Link from "@/components/ui/Link";
 import Image from "next/image";
-import DesignerLogo from "../public/Designer.jpeg";
 import { RECORDS_DEFAULT } from "@/lib/recordsPath";
 
 const LINKS = [
@@ -15,7 +14,10 @@ export default function NotFound() {
   return (
     <div className="mx-auto flex max-w-md flex-col items-center gap-4 py-16 text-center sm:py-24">
       <Image
-        src={DesignerLogo}
+        src="/logo-nav.jpg"
+        // a static site has no image resizer (/_next/image): the logo is
+        // public/logo-nav.jpg, pre-sized for 3x screens
+        unoptimized
         alt=""
         width={110}
         height={82}
