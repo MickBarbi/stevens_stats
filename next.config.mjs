@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { dirname } from "node:path";
-import { recordsDefaultFor, todayInNewYork } from "./lib/recordsDefault.mjs";
+import { todayInNewYork } from "./lib/recordsDefault.mjs";
+import { siteRedirects } from "./lib/routes.mjs";
 
 const projectRoot = dirname(fileURLToPath(import.meta.url));
 
@@ -30,24 +31,9 @@ const nextConfig = {
       },
     ],
   },
+  // lib/routes.mjs, shared with the static build's routing table
   async redirects() {
-    return [
-      {
-        // the home page used to live at /home (with / redirecting to it); keep
-        // old links and bookmarks working. News posts stay at /home/<id>.
-        source: '/home',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        // the records board lives at /records/<view>/<men|women>; this opens
-        // the season's board, alternating men and women by month
-        // (lib/recordsDefault.mjs). Temporary (307), since it changes.
-        source: '/records',
-        destination: recordsDefaultFor(BUILD_DAY),
-        permanent: false,
-      },
-    ];
+    return siteRedirects(BUILD_DAY);
   },
 };
 
