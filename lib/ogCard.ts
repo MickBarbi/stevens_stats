@@ -14,10 +14,7 @@ import {
 } from "@/lib/data";
 import { formatMark, markKind, shortEventName } from "@/lib/format";
 import { formatXcTime, xcDistanceName } from "@/lib/xc";
-import photoRev from "@/data/photo_rev.json";
-
-const PHOTO_REV = (photoRev as { rev: number }).rev;
-const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+import { ogPhotoUrlFor } from "@/lib/og/photo";
 
 const YEAR_LABEL: Record<number, string> = {
   1: "First-Year",
@@ -67,18 +64,7 @@ export async function ogPhotoUrl(
   w: number,
   h: number
 ): Promise<string | null> {
-  if (!CLOUD) return null;
-  const publicId = a.image_path ?? String(a.athlete_id);
-  const url = `https://res.cloudinary.com/${CLOUD}/image/upload/c_fill,g_face,w_${w},h_${h},f_jpg/${publicId}?v=${PHOTO_REV}`;
-  try {
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 5000);
-    const r = await fetch(url, { signal: ctrl.signal, cache: "force-cache" });
-    clearTimeout(t);
-    return r.ok ? url : null;
-  } catch {
-    return null;
-  }
+  return ogPhotoUrlFor(a.image_path ?? String(a.athlete_id), w, h);
 }
 
 /** Any athlete, track or cross country only. */

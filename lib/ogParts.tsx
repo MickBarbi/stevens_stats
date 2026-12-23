@@ -1,7 +1,6 @@
 // Pieces the share cards share (Satori JSX: every box needs display:flex).
 // Server-only, like lib/ogCard.ts.
-import { readFileSync } from "fs";
-import { join } from "path";
+import { LOGO } from "@/lib/og/logo";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const BRAND = "#992211";
@@ -12,11 +11,6 @@ export const NEWSPRINT = "#f6f1e6";
 
 /** The sports, as the cards name them (lib/sports.ts). */
 export { BOTH_SPORTS, sportsOf } from "@/lib/sports";
-
-/** The nav logo, inlined so Satori can draw it at build time. */
-const LOGO = `data:image/jpeg;base64,${readFileSync(
-  join(process.cwd(), "public", "Designer.jpeg")
-).toString("base64")}`;
 
 /** A round photo, or initials on brand red when there's none. */
 export function Avatar({
