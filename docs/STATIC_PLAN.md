@@ -211,41 +211,63 @@ Each step kept the server build working until ST-1.7 switched over.
   "Deployment has completed". This container can't reach preview
   addresses, so how it behaves there is Phase 5's checklist.
 
-## Phase 4: Local verification
+## Phase 4: Local verification (done Dec 23)
 
-- [ ] **ST-4.1** Smoke test, `scripts/smoke.mjs` (Playwright against
-  `npm start`). Every check below is pass/fail:
-  - [ ] status 200 and `text/html` for a sample of every route (all 8
-    record boards, 20 athletes, 20 meets, 10 clippings, roster, events,
-    history, compare, the season pages);
-  - [ ] 404 page and status for a bad athlete id, bad meet slug, bad path;
-  - [ ] redirects: `/home` → `/` (308), `/records` → the season's board
+- [x] **ST-4.1** Smoke test, `scripts/smoke.mjs [base] [--quick]
+  [--no-browser]`, against `npm start`. Pass/fail; exit 1 on any failure.
+  On the final build, 1,637 checks, all passing:
+  - [x] every page in the sitemap (1,617): 200, `text/html`, a title, a
+    share image, and nothing pointing at `/_next/image` (this is wider than
+    the planned sample);
+  - [x] 404 page and status for a bad athlete id, bad meet slug, bad path,
+    and the functions' private `compare-card-data.json`;
+  - [x] redirects: `/home` → `/` (308), `/records` → the season's board
     (307), `/athlete/8919557/` → no slash (308);
-  - [ ] every page's `og:image` resolves to a 1200×630 `image/png`;
-  - [ ] in-site navigation: click from home → athlete → meet → records with
-    no full page reloads, and the page-data requests return 200;
-  - [ ] search (Ctrl K) finds an athlete and a meet;
-  - [ ] Compare with 2 and 3 athletes: the matchup title is in the raw
-    HTML, the page fills in, and the card URL returns a PNG;
-  - [ ] `robots.txt`, `sitemap.xml`, `manifest.webmanifest`,
-    `schedule.ics`, and every `*.json` data file, with the right types;
-  - [ ] the service worker registers, and `/offline` works with the
-    network off;
-  - [ ] no console errors on any page visited.
-  - [ ] a function-served Compare page (`/compare?a=…&b=…`) hydrates
-    cleanly: its head now differs from the page data's generic metadata,
-    so check for hydration warnings, doubled tags, and what the tab title
-    ends up as.
-- [ ] **ST-4.2** Screenshots: home, an athlete, a track meet, an XC meet,
-  records, events, history, compare, at desktop and phone width. They must
-  be pixel-identical to the current build (the same check as the page
-  slimming).
-- [ ] **ST-4.3** Page sizes: HTML and page data per route the same as the
-  current build (the units script). Nothing should change: the same
-  bytes, just served as files.
-- [ ] **ST-4.4** The "Update data" and "Checks" workflows still pass with
-  the new `npm run build` (run Checks on the branch). Add the smoke test
-  to `checks.yml` so a broken export can't reach `master`.
+  - [x] every distinct share image they name (1,577) is a 1200×630 PNG;
+  - [x] in-site navigation, home → athlete → meet → Top 10, with no full
+    page reload (a marker on `window` survives) and no failed requests;
+  - [x] search (Ctrl K) finds an athlete and a meet;
+  - [x] Compare with 2 and 3 athletes: the matchup title and card URL in
+    the raw HTML, the card a PNG not cached forever, the page fills in;
+    an unknown athlete gets the generic page;
+  - [x] `robots.txt` (with the AI block), `sitemap.xml`,
+    `manifest.webmanifest`, `schedule.ics`, every `*.json` data file,
+    Compare's data, `sw.js`, `/offline`, all with the right types; hashed
+    assets cached a year;
+  - [x] the service worker registers, and an unvisited page shows the
+    offline page with the network off;
+  - [x] no console errors on nine kinds of page (an athlete without a
+    photo is a Cloudinary 404 shown as initials: expected, not counted);
+  - [x] a function-served Compare page loads cleanly: each head tag once,
+    the tab names the matchup, no errors.
+- It found two bugs, both fixed:
+  - **The logo was a 404 on every page.** `next/image` with the default
+    loader points at Vercel's resizer (`/_next/image`), which a static
+    site doesn't have, and the export doesn't warn. The navbar and 404
+    logo are now `public/logo-nav.jpg`, pre-sized (330×247, 20 KB) and
+    served as is. Pages got about 1.4 KB smaller (no resizer URL list).
+  - **Compare's head went generic once the page loaded.** React renders
+    the head again from the page data, which held the generic metadata:
+    the tab went back to "Compare Athletes" and generic tags sat beside
+    the matchup's. `functions/compare-page.ts` now swaps the same 12
+    values in the page data's metadata row too (exactly one line of page
+    data changes; the rest re-encodes byte for byte).
+- [x] **ST-4.2** Screenshots of the 8 pages at desktop (1280) and phone
+  (iPhone 13) width against the pre-switch build (`a053636`, a normal Next
+  server): pixel-identical outside the logo's own 96×71 box, which is a
+  different resize of the same picture (sharper on 3x screens). The first
+  try was 1 px taller everywhere (the logo's height from its new aspect
+  ratio); the logo now has the old sizes set exactly.
+- [x] **ST-4.3** Page sizes, the units script against the same pre-switch
+  build: every route the same or smaller (−1% to −3%; the home page −6%),
+  one full crawl 18,318 → 18,029 units. All HTML: 143.45 → 141.20 MB.
+- [x] **ST-4.4** `npm run lint` skips `build/` and `.vercel/` (it walked
+  into the minified functions and failed). Checks' site job ends with the
+  smoke test's HTTP half against `scripts/serve.mjs` (1,613 checks, a few
+  seconds); the browser half needs Playwright, so it's run by hand before
+  a launch. Update data and Update schedule needed no change (they
+  already run `npm run build`; `top10_report.py` reads `out/`). Checks
+  passed on the branch (run 51457823217: build, lint, smoke all green).
 
 ## Phase 5: Vercel preview
 
