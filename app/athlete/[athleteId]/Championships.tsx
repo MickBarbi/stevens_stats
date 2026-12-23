@@ -33,6 +33,42 @@ const LEVEL_TAG: Record<ChampFinish["meet"]["level"], string> = {
   conference: "Conference",
 };
 
+/** What a finish earned, beside its event: a title, an XC honor (written
+ *  out on desktop, shortened on a phone), All-American, or prelims. */
+function FinishTag({ f }: { f: ChampFinish }) {
+  const tag = "ml-2 text-xs font-bold uppercase tracking-wide text-brand-ink";
+  if (f.final && f.place === 1)
+    return <span className={tag}>{f.meet.level === "national" ? "National Champion" : "Champion"}</span>;
+  if (f.xc?.honor)
+    return (
+      <span className="block whitespace-nowrap text-xs font-bold uppercase tracking-wide text-brand-ink sm:ml-2 sm:inline-block">
+        <span className="hidden sm:inline">{f.xc.honor}</span>
+        <span className="sm:hidden">{shortHonor(f.xc.honor)}</span>
+      </span>
+    );
+  if (!f.xc && f.meet.level === "national" && f.final && f.place <= 8)
+    return <span className={tag}>All-American</span>;
+  if (!f.final) return <span className="ml-2 text-xs uppercase tracking-wide text-fg-subtle">Prelims</span>;
+  return null;
+}
+
+/** The finishes by meet, newest meet first (they come newest first). */
+function byMeet(finishes: ChampFinish[]) {
+  const meets: { key: string; name: string; slug: string | null; level: string; finishes: ChampFinish[] }[] = [];
+  for (const f of finishes) {
+    const key = f.meet_slug ?? `${f.date}|${f.meet.label}`;
+    let m = meets.find((x) => x.key === key);
+    if (!m) {
+      // "XC" on a cross country meet, whose rows show only the distance
+      const name = `${f.year} ${f.meet.label}${f.xc ? " XC" : ""}`;
+      m = { key, name, slug: f.meet_slug, level: LEVEL_TAG[f.meet.level], finishes: [] };
+      meets.push(m);
+    }
+    m.finishes.push(f);
+  }
+  return meets;
+}
+
 export default function Championships({ finishes }: { finishes: ChampFinish[] }) {
   const [all, setAll] = useState(false);
   if (finishes.length === 0) return null;
@@ -48,77 +84,65 @@ export default function Championships({ finishes }: { finishes: ChampFinish[] })
           Conference, regional and national meets
         </p>
       </div>
-      <Card className="divide-y divide-border">
-        {shown.map((f) => (
-          <div key={f.key} className="flex items-center gap-3 px-4 py-3">
-            {/* a fixed slot, so a wide place ("183rd") doesn't shift the text */}
-            <span className="flex w-12 shrink-0 justify-center">
-              <PlaceMark place={f.place} final={f.final} />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="font-semibold text-fg">
-                {f.event}
-                {f.final && f.place === 1 && (
-                  <span className="ml-2 text-xs font-bold uppercase tracking-wide text-brand-ink">
-                    {f.meet.level === "national" ? "National Champion" : "Champion"}
-                  </span>
-                )}
-                {f.xc?.honor && f.place > 1 && (
-                  // written out on desktop, shortened on a phone
-                  <span className="block whitespace-nowrap text-xs font-bold uppercase tracking-wide text-brand-ink sm:ml-2 sm:inline-block">
-                    <span className="hidden sm:inline">{f.xc.honor}</span>
-                    <span className="sm:hidden">{shortHonor(f.xc.honor)}</span>
-                  </span>
-                )}
-                {!f.xc && f.meet.level === "national" && f.final && f.place > 1 && f.place <= 8 && (
-                  <span className="ml-2 text-xs font-bold uppercase tracking-wide text-brand-ink">
-                    All-American
-                  </span>
-                )}
-                {!f.final && (
-                  <span className="ml-2 text-xs uppercase tracking-wide text-fg-subtle">
-                    Prelims
-                  </span>
-                )}
-              </p>
-              <p className="truncate text-sm text-fg-muted">
-                {f.meet_slug ? (
-                  <Link href={`/meet/${f.meet_slug}`} className="hover:text-link hover:underline">
-                    {f.year} {f.meet.label}
+      {/* one card per meet, its events as rows; on wide screens in two
+          columns, newest down the first then the second, as on a meet page */}
+      <div className="space-y-4 lg:columns-2 lg:gap-x-4 lg:space-y-0">
+        {byMeet(shown).map((m) => (
+          <Card key={m.key} className="overflow-hidden lg:mb-4 lg:break-inside-avoid">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 border-b border-border bg-surface px-4 py-2.5">
+              <h3 className="font-semibold text-fg">
+                {m.slug ? (
+                  <Link href={`/meet/${m.slug}`} className="hover:text-link hover:underline">
+                    {m.name}
                   </Link>
                 ) : (
-                  `${f.year} ${f.meet.label}`
+                  m.name
                 )}
-                {f.xc && ` · ${xcDistanceName(f.xc.distance)}`}
-                <span className="hidden text-fg-subtle sm:inline"> · {LEVEL_TAG[f.meet.level]}</span>
-              </p>
-              {f.teammates.length > 0 && (
-                <p className="truncate text-xs text-fg-subtle">
-                  with{" "}
-                  {f.teammates.map((t, i) => (
-                    <span key={i}>
-                      {i > 0 && ", "}
-                      <RelayName name={t} />
-                    </span>
-                  ))}
-                </p>
-              )}
+              </h3>
+              <span className="text-xs uppercase tracking-wide text-fg-subtle">{m.level}</span>
             </div>
-            {f.link ? (
-              <a
-                href={f.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 font-mono tabular-nums text-fg hover:text-link"
-              >
-                {f.mark}
-              </a>
-            ) : (
-              <span className="shrink-0 font-mono tabular-nums text-fg">{f.mark}</span>
-            )}
-          </div>
+            <ul className="divide-y divide-border">
+              {m.finishes.map((f) => (
+                <li key={f.key} className="flex items-center gap-3 px-4 py-2.5">
+                  {/* a fixed slot, so a wide place ("183rd") doesn't shift the text */}
+                  <span className="flex w-12 shrink-0 justify-center">
+                    <PlaceMark place={f.place} final={f.final} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium text-fg">
+                      {f.xc ? xcDistanceName(f.xc.distance) : f.event}
+                      <FinishTag f={f} />
+                    </p>
+                    {f.teammates.length > 0 && (
+                      <p className="truncate text-xs text-fg-subtle">
+                        with{" "}
+                        {f.teammates.map((t, i) => (
+                          <span key={i}>
+                            {i > 0 && ", "}
+                            <RelayName name={t} />
+                          </span>
+                        ))}
+                      </p>
+                    )}
+                  </div>
+                  {f.link ? (
+                    <a
+                      href={f.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 font-mono tabular-nums text-fg hover:text-link"
+                    >
+                      {f.mark}
+                    </a>
+                  ) : (
+                    <span className="shrink-0 font-mono tabular-nums text-fg">{f.mark}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Card>
         ))}
-      </Card>
+      </div>
       {hidden > 0 && top.length > 0 && (
         <button
           type="button"
