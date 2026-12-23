@@ -144,6 +144,7 @@ function AthleteCombobox({
           <ComboboxInput
             className="w-full bg-transparent py-2.5 text-sm text-fg placeholder:text-fg-subtle focus:outline-hidden"
             placeholder={placeholder}
+            aria-label={placeholder.replace("…", "")}
             displayValue={(a: PickerAthlete | null) => (a ? label(a) : "")}
             onChange={(e) => setQuery(e.target.value)}
           />

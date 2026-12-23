@@ -193,6 +193,12 @@
 
 /* the base of every place / PB / SB / rank chip (Badge, Place): one short
    class instead of the same nine utilities on each of hundreds of chips */
+/* A sticky row of jump links under the navbar (Events, History): full
+   bleed on a phone, a bordered bar from sm up. 87px is the navbar's height. */
+@utility jump-bar {
+  @apply sticky top-[calc(87px+env(safe-area-inset-top))] z-30 -mx-4 flex gap-1.5 overflow-x-auto border-y border-border bg-bg px-4 py-2 sm:mx-0 sm:rounded-lg sm:border;
+}
+
 @utility pill {
   @apply inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-1.5 py-px text-2xs leading-none;
 }

@@ -55,6 +55,7 @@ const AthletePicker = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search athlete..."
+            aria-label="Search athletes"
             className="w-full rounded-md border border-border bg-surface px-2 py-1 text-sm text-fg outline-hidden focus:border-link"
           />
         </div>

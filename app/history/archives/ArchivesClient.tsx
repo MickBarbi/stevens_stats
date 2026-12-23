@@ -149,7 +149,7 @@ export default function ArchivesClient({
               onFocus={load}
               onPointerEnter={load}
               placeholder={front ? "Search names, meets, years" : `Search the ${decade}s`}
-              className="w-full rounded-lg border border-border bg-surface-raised py-2 pl-9 pr-3 text-sm text-fg placeholder:text-fg-subtle focus:border-link focus:outline-hidden"
+              className="w-full rounded-md border border-border bg-surface-raised py-2 pl-9 pr-3 text-sm text-fg placeholder:text-fg-subtle focus:border-link focus:outline-hidden"
             />
           </label>
           {/* the front page, before a search: any clipping (RandomClipping

@@ -88,7 +88,7 @@ function ArchiveCallout() {
       <div className="flex flex-wrap gap-2">
         <Link
           href="/history/archives"
-          className="inline-flex items-center rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-brand-fg hover:opacity-90"
+          className="inline-flex items-center rounded-md bg-brand px-3 py-2 text-sm font-semibold text-brand-fg hover:opacity-90"
         >
           Browse all →
         </Link>

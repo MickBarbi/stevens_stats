@@ -257,7 +257,7 @@ const EventsClient = ({
       {/* jump-to-event bar — sticks just under the app header */}
       <nav
         aria-label="Jump to event"
-        className="sticky top-[calc(87px+env(safe-area-inset-top))] z-30 -mx-4 mb-6 flex gap-1.5 overflow-x-auto border-y border-border bg-bg px-4 py-2 sm:mx-0 sm:rounded-lg sm:border"
+        className="jump-bar mb-6"
       >
         {visibleEvents.map((e) => (
           <button
