@@ -102,13 +102,14 @@ export default function Navbar() {
             <Image
               src="/logo-nav.jpg"
               // a static site has no image resizer (/_next/image): the logo is
-              // public/logo-nav.jpg, pre-sized for 3x screens
+              // public/logo-nav.jpg, pre-sized for 3x screens. Shown at 96x71, the
+              // size the resizer's copy had, so the header keeps its height.
               unoptimized
               alt="Stevens Stats"
               width={96}
               height={72}
               priority
-              className="rounded-lg object-cover shadow-card"
+              className="h-[71px] rounded-lg object-cover shadow-card"
             />
           </Link>
 

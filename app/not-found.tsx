@@ -16,12 +16,13 @@ export default function NotFound() {
       <Image
         src="/logo-nav.jpg"
         // a static site has no image resizer (/_next/image): the logo is
-        // public/logo-nav.jpg, pre-sized for 3x screens
+        // public/logo-nav.jpg, pre-sized for 3x screens. Shown at 110x82.5,
+        // the size the resizer's copy had.
         unoptimized
         alt=""
         width={110}
         height={82}
-        className="rounded-xl opacity-90 shadow-card"
+        className="h-[82.5px] rounded-xl object-cover opacity-90 shadow-card"
       />
       <h1 className="page-title after:mx-auto">Off the track</h1>
       <p className="text-fg-muted">
