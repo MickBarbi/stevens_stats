@@ -88,23 +88,20 @@ Other notes:
 
 ## Decisions
 
-- [?] **D1. When it goes live.** The cross country branch is ready to
-  launch, and this work sits on top of it.
-  - **(Recommended) One push:** cross country and static together, as soon
-    as Phase 5 passes. One live update, as you wanted, and sooner than
-    porting it.
-  - Static first, alone: port this work onto `master`, ship it, then launch
-    cross country later. Two live updates, and the porting adds time.
-- [?] **D2. Compare share previews.** (Recommended) keep them, with the two
-  functions above. The other choice is to drop them: Compare links show the
-  general site card, and no functions are needed.
-- [?] **D3. Host.** (Recommended) stay on Vercel. Cloudflare Pages is free with
-  no bandwidth limit and could serve the same files later; it would mean
-  moving the domain and the deploy setup. Not now.
-- [ ] **D4. Baseline numbers (owner, 2 minutes).** From Vercel → Usage, the
-  current 30-day totals and limits for **Edge Requests**, **Fast Data
-  Transfer** and **Function Invocations**. A static site still uses the
-  first two, so we want to see the headroom before the switch.
+- [x] **D1. When it goes live.** Decided Dec 23: one push, cross country
+  and static together, once Phase 5 passes.
+- [x] **D2. Compare share previews.** Decided Dec 23: keep the per-matchup
+  cards, with the two functions.
+- [x] **D3. Host.** Decided Dec 23: stay on Vercel for now.
+- [x] **D4. Baseline (Dec 23, 30 days).**
+  - ISR reads: 911k of 1M.
+  - Fast Data Transfer: 2.52 GB of 100 GB (outgoing about 100–270 MB a day).
+  - Function invocations: 5,904 of 1M (today's server-rendered Compare
+    pages, up to ~870 a day).
+  - Edge requests: not shown on the Usage page.
+
+  Static files add to data transfer (roughly the bytes the ISR reads
+  counted, 911k × 8 KB ≈ 7.5 GB a month at most), well inside 100 GB.
 
 ## Phase 1: The app exports cleanly
 

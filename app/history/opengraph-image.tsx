@@ -9,6 +9,8 @@ import { BRAND_DEEP, Brand, OG_SIZE } from "@/lib/ogParts";
 // is left off.
 export const size = OG_SIZE;
 export const contentType = "image/png";
+// Built once at build time (needed for the static export, docs/STATIC_PLAN.md).
+export const dynamic = "force-static";
 export const alt = "Stevens Stats — program history";
 
 const X0 = 60; // left edge of the timeline inside the card

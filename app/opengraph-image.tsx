@@ -5,6 +5,8 @@ import { BOTH_SPORTS, Brand } from "@/lib/ogParts";
 // Roster, Meets, Athletes, the archive decades).
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+// Built once at build time (needed for the static export, docs/STATIC_PLAN.md).
+export const dynamic = "force-static";
 export const alt =
   "Stevens Stats — Stevens track & field and cross country results, rosters and records";
 

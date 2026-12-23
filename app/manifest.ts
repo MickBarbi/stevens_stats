@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
 
+// Built once at build time (needed for the static export, docs/STATIC_PLAN.md).
+export const dynamic = "force-static";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Stevens Stats",

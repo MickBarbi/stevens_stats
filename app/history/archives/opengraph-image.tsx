@@ -6,6 +6,8 @@ import { BRAND, Brand, INK, MUTED, NEWSPRINT, OG_SIZE, clip } from "@/lib/ogPart
 // like clippings on a desk.
 export const size = OG_SIZE;
 export const contentType = "image/png";
+// Built once at build time (needed for the static export, docs/STATIC_PLAN.md).
+export const dynamic = "force-static";
 export const alt = "Stevens Stats — From the Archives";
 
 const SPOTS = [
