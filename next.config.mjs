@@ -8,7 +8,9 @@ const projectRoot = dirname(fileURLToPath(import.meta.url));
 // The day this build ran (New York). The Top 10 board's default view goes by
 // it, in the /records redirect here and, through NEXT_PUBLIC_BUILD_DAY, in
 // the navbar, footer and search (lib/recordsPath.ts).
-const BUILD_DAY = todayInNewYork();
+// scripts/build.mjs sets BUILD_DAY so the routing table's /records redirect
+// uses the same day.
+const BUILD_DAY = process.env.BUILD_DAY || todayInNewYork();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
