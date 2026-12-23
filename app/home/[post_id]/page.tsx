@@ -5,7 +5,12 @@ import { blogPosts, getPost } from "@/lib/data";
 import { OG_IMAGE, SITE_NAME } from "@/lib/site";
 import Card from "@/components/ui/Card";
 
+// A static export must build at least one page per route, and there may be
+// no posts at all (there are none now). Then it builds one placeholder,
+// /home/0, which isn't a post and so renders the 404 page. Post ids start
+// at 1, and the sitemap lists only real posts.
 export function generateStaticParams() {
+  if (!blogPosts.length) return [{ post_id: "0" }];
   return blogPosts.map((p) => ({ post_id: String(p.post_id) }));
 }
 
