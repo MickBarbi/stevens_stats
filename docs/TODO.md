@@ -24,3 +24,8 @@ repo-settings writes through its proxy; Vercel settings need the dashboard).
       (their note says "GUESS"), 15 unknown and left out. A wrong course
       only affects course records and course-best (CB) badges. Fix a row,
       and the next refresh (or `python scraper/xc_meets.py`) applies it.
+- [ ] **Vercel → Firewall: turn on the AI bot block** (optional). robots.txt
+      asks AI crawlers to stay out (`app/robots.ts`), but only polite ones
+      obey it. Vercel → Project → Firewall → Bot Management → "AI Bots" →
+      Block stops the rest before they cost any ISR reads. Search engines
+      aren't affected. Worth it if Usage → Reads stays near the limit.
