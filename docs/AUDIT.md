@@ -131,10 +131,10 @@ well before the cutoff.
   all 13 tab stops before the first athlete box show a visible focus
   ring, and an athlete can be picked with the arrow keys and Enter. After
   picking, Tab goes to the clear button, then the athlete's name link,
-  then the next box, which is a sensible order. There are about a dozen
-  stops (the navbar) before reaching the first box, so a "skip to main
-  content" link would help keyboard users site-wide. **Not added;** your
-  call, since it's a small visible element on focus.
+  then the next box, which is a sensible order. The navbar takes about a
+  dozen stops before the first box, but the site already has a "Skip to
+  content" link as the first stop (`app/layout.tsx`), so keyboard users
+  can jump past it.
 
 ### Links and features
 - **Every internal link on every built page resolves**: 88,283 links
