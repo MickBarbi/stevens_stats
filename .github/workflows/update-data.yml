@@ -58,7 +58,7 @@ jobs:
           python-version: "3.13"
 
       - name: Install scraper deps
-        run: pip install "requests>=2.31" "beautifulsoup4>=4.12"
+        run: pip install -r scraper/requirements.txt
 
       - name: Seed scraper cache from committed data
         run: python scraper/seed_cache.py
@@ -136,6 +136,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Data refresh $(date -u +%Y-%m-%d) (TFRRS scrape via GitHub Actions)"
+          # master may have moved during the run (a push by hand): put this
+          # commit on top of it rather than failing at the very end
+          git pull --rebase origin master
           git push origin HEAD:master
           echo "committed=true" >> "$GITHUB_OUTPUT"
 

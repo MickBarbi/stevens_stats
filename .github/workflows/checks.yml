@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install scraper deps
-        run: pip install "requests>=2.31" "beautifulsoup4>=4.12"
+        run: pip install -r scraper/requirements.txt
       - name: Data consistency
         run: python scraper/check_data.py
 

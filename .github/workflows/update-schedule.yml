@@ -36,7 +36,7 @@ jobs:
           python-version: "3.13"
 
       - name: Install scraper deps
-        run: pip install "requests>=2.31" "beautifulsoup4>=4.12"
+        run: pip install -r scraper/requirements.txt
 
       - name: Fetch the schedule
         run: python scraper/schedule.py
@@ -72,4 +72,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/schedule.json data/xc_schedule.json
           git commit -m "Schedule update $(date -u +%Y-%m-%d) (stevensducks.com via GitHub Actions)"
+          # master may have moved during the run (a push by hand): put this
+          # commit on top of it rather than failing at the very end
+          git pull --rebase origin master
           git push origin HEAD:master

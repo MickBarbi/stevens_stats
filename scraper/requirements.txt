@@ -1,4 +1,7 @@
+# The scraper's dependencies (the "Update data" / "Update schedule" Actions and
+# Checks install from this file).
 requests>=2.31
 beautifulsoup4>=4.12
-pyodbc>=5.1       ; extra: load.py --push only (SQL Server); not needed for scraping
-cloudinary>=1.40 ; extra: photos_upload.py only
+
+# Optional, only for uploading roster photos (photos_upload.py):
+#   pip install "cloudinary>=1.40"
