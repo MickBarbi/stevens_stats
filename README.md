@@ -26,18 +26,24 @@ clippings · results refreshed automatically every weekend.
 
 | | |
 | --- | --- |
-| **Home**: the two latest meets side by side, each opening on its highlights | **Roster**: filter by event, class year, gender, current team or alumni |
-| ![Home page: Latest Results for the two latest meets side by side, the top ten athletes at each with places, all-time ranks and PB / SB badges](public/screenshots/home.png) | ![Roster grid of athlete cards with photos, class year and event specialties](public/screenshots/roster.jpg) |
-| **Athlete profile**: honors, championship finishes, bests per event with all-time ranks, sparklines and progression charts | **Top 10**: the all-time board for every event, this and last season highlighted |
-| ![Athlete profile: player card with a school-record badge, championship finishes with places and relay teammates, then per-event bests with all-time ranks and sparklines](public/screenshots/athlete.jpg) | ![Top 10: all-time top-ten tables for every women's indoor event](public/screenshots/records.png) |
-| **Events**: season and all-time leaderboards with conference standards | **Meets**: every meet's results with PB / SB badges |
-| ![Events page: per-event leaderboards with ranks, PBs and banked-track markers](public/screenshots/events.png) | ![Meet page: results by event with PB and SB badges](public/screenshots/meet.png) |
+| **Home**: this season's school records, the next meet, the latest meet's standouts, then the latest results | **Roster**: filter by event, class year, gender, current team or alumni |
+| ![Home page: this season's school record, the next meet with the ones after it, and the latest meet's standouts lined up by name, honors, event, mark and place, above the Latest Results](public/screenshots/home.png) | ![Roster grid of athlete cards with photos, class year and event specialties](public/screenshots/roster.jpg) |
+| **Athlete profile**: honors and awards, championships by meet (track and cross country), bests per event and distance with all-time ranks | **Top 10**: the all-time board for every event, this and last season highlighted |
+| ![Athlete profile: a runner in both sports, her player card with an NCAA qualifier badge and awards, then her championship finishes as a card per meet in two columns, cross country honors and relay teammates included](public/screenshots/athlete.jpg) | ![Top 10: all-time top-ten tables for every women's indoor event](public/screenshots/records.png) |
+| **Events**: season leaderboards and personal bests, indoor, outdoor and cross country | **Meets**: every meet's results, places, PB / SB with the gain, and race-day weather |
+| ![Events page: per-event leaderboards with ranks, PBs and banked-track markers](public/screenshots/events.png) | ![Meet page: the conference championship's events in two columns, each row lined up by name, place, badges and mark](public/screenshots/meet.png) |
 | **Compare**: two or three athletes, their head-to-head record and every shared event | **Cross country meets**: places, team scores, All-Conference, course bests and race-day weather |
 | ![Compare: three athletes, their head-to-head records pair by pair and in races all three ran, personal-best tally, and overlaid progression lines](public/screenshots/compare.png) | ![Cross country meet: the men's 8K at the conference championship, each Stevens runner's place, points, All-Conference team and course-best gain, beside the team standings](public/screenshots/xc-meet.png) |
 | **Cross country records**: all-time lists by distance, then course records | **History**: notable alumni and head coaches |
 | ![Cross country records: the men's all-time 8K list, with each runner's course and date](public/screenshots/xc-records.png) | ![Program history: notable alumni write-ups](public/screenshots/history.png) |
 | **CPR club records**: Castle Point Racing, road / track / XC | |
 | ![Castle Point Racing club records by surface](public/screenshots/club.png) | |
+
+**Share cards**: every athlete, meet, Top 10 board, History page, clipping and
+comparison gets its own link-preview image, drawn at build (Compare's on
+request):
+
+![Every kind of share card: the site's, athletes with and without photos in one or both sports, a track and a cross country meet with their standouts and honors, the Top 10, cross country and club boards, History's coaching timeline, the archives and a clipping, and Compare with two and three athletes](public/screenshots/share-cards.jpg)
 
 ## Features
 
@@ -53,7 +59,9 @@ clippings · results refreshed automatically every weekend.
   next meet (dates, place, a countdown that rolls on by itself) and a recap
   of the latest meet weekend (totals, up to five standouts: school records,
   championship titles, top-10 marks, first qualifiers, biggest PB jumps, plus
-  Stevens Athletics' write-ups). Then the two latest meets (side by side on
+  Stevens Athletics' write-ups; the same card for a cross country weekend,
+  led by the team places, with name, honors, event, mark and place lined up
+  in columns). Then the two latest meets (side by side on
   a wide screen, newest on the left), each opening on its highlights: up to
   ten athletes, ranked by the recap's scoring rather than event order, so
   jumps, throws and distance get seen too. "Show all" goes to the meet's page
@@ -67,9 +75,10 @@ clippings · results refreshed automatically every weekend.
 - **Athlete profiles**: a player card (photo, class year or alumni status,
   honors at a glance, headline event with PB and all-time rank, and Awards:
   every conference / regional / national title, All-American and school
-  record spelled out, plus the athlete's own awards), a Championships list
-  (every MAC, Empire 8, CTC, ECAC, AARTFC and NCAA finish, with places and
-  medals), a tile per event with indoor /
+  record spelled out, plus the athlete's own awards), Championships (every
+  MAC, Empire 8, CTC, ECAC, AARTFC and NCAA finish, track and cross country,
+  with places, medals and honors: a card per meet, two columns on a wide
+  screen), a tile per event with indoor /
   outdoor / season bests and all-time ranks (relays too: the fastest team
   they ran on and its all-time place), and time-scaled progression charts
   that show how long each improvement took. A meet-by-meet results log by
@@ -78,10 +87,10 @@ clippings · results refreshed automatically every weekend.
   all-time" marks, this season's MAC / AARTFC qualifiers, their relays (leg,
   teammates, all-time place), and an event filter.
   Prev / next through the roster, share and compare buttons, and a generated
-  social-share card per athlete (photo, honors, top three PBs with all-time
-  ranks).
-- **Events**: season and all-time leaderboards for every event, indoor and
-  outdoor, with all-time team ranks, banked-track markers, and the MAC / AARTFC
+  social-share card per athlete (photo, the sports they've competed in,
+  honors, top three PBs with all-time ranks).
+- **Events**: season leaderboards and personal bests for every event, indoor,
+  outdoor and cross country, with all-time team ranks, banked-track markers, and the MAC / AARTFC
   qualifying standards (banked and flat) marked on the list.
 - **Team progression**: the team's best mark in each event, season by season,
   back to 2005.
@@ -90,9 +99,11 @@ clippings · results refreshed automatically every weekend.
   (`/schedule.ics`), then this season's meets and a card per earlier season,
   each with its own page (`/meet/season/2024-25`, indoor and outdoor
   together) listing every meet Stevens has results for on TFRRS. Each meet has
-  results by event and place, the relays (team, round, place, the four
-  runners) and badges for bests; championships are tagged and their share
-  cards lead with the titles.
+  results by event (two columns on a wide screen), the relays (team, round,
+  place, the four runners) and badges for bests as of that meet; championships
+  are tagged and their share cards lead with the titles. Track and cross
+  country meet pages share one row layout (`components/ui/ResultRow.tsx`):
+  name, place, badges and mark, each lined up down the list.
 - **Relays** (from TFRRS meet pages, `data/relays.json`) also show in the home
   recap and latest results. All-time places follow the lists' rule: one team
   per season (indoor and outdoor apart), the season's fastest, whoever ran.
@@ -112,7 +123,8 @@ clippings · results refreshed automatically every weekend.
   races all three ran; each race is listed with its meet. A personal-best
   tally, then every shared event with overlaid progression lines, and the
   courses they've raced in common. A Track / XC / All toggle filters it all;
-  in cross country season the XC cards come first. Shareable link and image.
+  in cross country season the XC cards come first. Shareable link, and a
+  share image with all the athletes compared.
 - **History**: notable alumni and the program's head coaches back to the
   1910s, researched from the Stevens archives and athletics site.
 - **From the Archives**: about 470 *Stute* clippings on Stevens cross country
@@ -288,7 +300,7 @@ needed at runtime beyond the Cloudinary cloud name.
 
 ## Ideas and open items
 
-Settings only the owner can change (GitHub page, Vercel domains) are tracked in
+Settings only the owner can change (a Vercel deploy hook, old workflow runs) are tracked in
 [`docs/TODO.md`](docs/TODO.md).
 
 Next up, in order (best value for the effort first):
