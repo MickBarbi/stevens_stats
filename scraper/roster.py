@@ -114,6 +114,20 @@ def _read_existing(path: pathlib.Path, xc_ids: set[int] | None = None
     return out
 
 
+def _previous_flags(path: pathlib.Path) -> list[tuple[int, str, bool, bool, bool]]:
+    """(id, sex, active, xc_active, xc-only) per row of the existing
+    roster_raw.csv, for keeping a team's flags when its page fails."""
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8") as fh:
+        return [
+            (int(r["athlete_id"]), (r.get("sex") or "").strip().upper(),
+             (r.get("active") or "").strip() == "1", (r.get("xc_active") or "").strip() == "1",
+             (r.get("sport") or "").strip() == "xc")
+            for r in csv.DictReader(fh) if r.get("athlete_id")
+        ]
+
+
 def _sex_from_url(url: str) -> str | None:
     m = _SEX_IN_URL.search(url)
     return (m.group(1) or m.group(2)).upper() if m else None
@@ -172,17 +186,21 @@ def main(argv: list[str] | None = None) -> int:
     xc_pool: dict[int, tfrrs.RosterEntry] = {}
     xc_current: set[int] = set()
 
+    # current team pages that failed or came back empty: (sport, sex)
+    empty: list[tuple[str, str]] = []
     if not args.no_current:
-        for sex, url in tfrrs.TEAM_PAGES.items():
-            print(f"[current {sex}] {url}")
-            for e in _scrape(url, sex):
-                _keep_better(pool, e)
-                current_ids.add(e.athlete_id)
-        for sex, url in tfrrs.XC_TEAM_PAGES.items():
-            print(f"[current XC {sex}] {url}")
-            for e in _scrape(url, sex):
-                _keep_better(xc_pool, e)
-                xc_current.add(e.athlete_id)
+        for sport, pages, team_pool, team_ids in (
+            ("track", tfrrs.TEAM_PAGES, pool, current_ids),
+            ("xc", tfrrs.XC_TEAM_PAGES, xc_pool, xc_current),
+        ):
+            for sex, url in pages.items():
+                print(f"[current {'XC ' if sport == 'xc' else ''}{sex}] {url}")
+                found = _scrape(url, sex)
+                if not found:
+                    empty.append((sport, sex))
+                for e in found:
+                    _keep_better(team_pool, e)
+                    team_ids.add(e.athlete_id)
 
     if args.extra_urls.exists():
         for sex, url in _read_extra(args.extra_urls):
@@ -201,6 +219,27 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 1
+
+    # One page failing (a timeout, a layout change) must not turn that whole
+    # team into alumni: keep who was current on it last time, and warn.
+    if empty:
+        if args.no_merge:
+            print("  ! a current team page came back empty; not writing with --no-merge",
+                  file=sys.stderr)
+            return 1
+        prev = _previous_flags(args.out)
+        for sport, sex in empty:
+            if sport == "track":
+                kept = {aid for aid, s, active, _x, xc_only in prev
+                        if s == sex and active and not xc_only}
+                current_ids |= kept
+            else:
+                kept = {aid for aid, s, active, xc_active, xc_only in prev
+                        if s == sex and (xc_active or (xc_only and active))}
+                xc_current |= kept
+            label = f"{'XC' if sport == 'xc' else 'track'} {sex}"
+            print(f"::warning::roster.py: the current {label} team page came back empty; "
+                  f"keeping last run's {len(kept)} current athlete(s) for it")
 
     n_scraped = len(pool)
     known_xc: set[int] = set()
