@@ -429,11 +429,17 @@ Results (Dec 21):
 
 ## Phase 6: Ship
 
-- [ ] **XC-6.1** Docs:
-  - README features, screenshots (an XC meet page) and the Open ideas list;
-  - `scraper/README.md` (new files and the courses CSV);
-  - `data/README.md`;
-  - CLAUDE.md.
+- [x] **XC-6.1** Docs (Dec 23): README (features, every screenshot re-shot
+  from the current build, and a sheet of all the share cards), CLAUDE.md
+  (the XC files, the one-look rule below, where things stand),
+  `scraper/README.md` and `data/README.md` (XC files and fix CSVs, already
+  written as each piece landed), `docs/BRAND_ASSETS.md` (every share card).
+- [x] **XC-6.3** Owner review (Dec 23): track and cross country share one
+  look, so the XC-only visuals became shared ones: one result row on both
+  meet pages (two event columns on a wide screen for track), one Latest
+  meet card, Championships as a card per meet, and every share card naming
+  the right sport (Compare redrawn for up to three athletes, the XC meet
+  card linked and showing honors).
 - [ ] **XC-6.2** One push to master. The next weekly refresh picks up XC from
   then on.
 

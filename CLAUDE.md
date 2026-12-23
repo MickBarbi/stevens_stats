@@ -5,11 +5,11 @@ Orientation for a new session. Read this, then the doc it points to.
 ## What this project is
 
 **Stevens Stats** — a static Next.js (App Router, TS) site tracking a college
-track & field team's results, for fans following teammates (often without
+track & field and cross country team's results, for fans following teammates (often without
 knowing the events). See `README.md` for the full picture.
 
 - **Static.** No database. Every route is prerendered at build from
-  `data/*.json`, imported via `lib/data` (`lib/data/index.ts`, split by area: core, meets, relays, topTen, resultsLog, home, lists, content), except Compare and its share image
+  `data/*.json`, imported via `lib/data` (`lib/data/index.ts`, split by area: core, meets, relays, topTen, resultsLog, home, lists, content, xc, weather), except Compare and its share image
   (`/api/og/compare`), which read the athletes from the URL.
   `app/*.json/route.ts` are `force-static` route handlers: build-time files
   (search index, compare data, calendar, progression) from `lib/publicData.ts`,
@@ -25,8 +25,18 @@ knowing the events). See `README.md` for the full picture.
 - `data/archives.json` is the *Stute* newspaper clippings (`/history/archives`),
   built by `scraper/archives/build_archives.py` from the transcribed batches;
   name links in `lib/archives.ts`.
-- `data/schedule.json` is the season's meet schedule from stevensducks.com
-  (`scraper/schedule.py`; refresh runs + a Thursday "Update schedule" run).
+- **Cross country** is a third season beside indoor and outdoor, in its own
+  files so no track page can pick up an XC row: `data/xc_results.json` (every
+  Stevens run, from the same athlete scrape), `data/xc_meets.json` (each
+  meet's races, team scores and Stevens runners, `scraper/xc_meets.py`),
+  `data/xc_all_conference.json` (hand overrides). Read through
+  `lib/data/xc.ts`; pure helpers (distance names, time format, XC
+  championships) in `lib/xc.ts`. The plan and its decisions:
+  `docs/XC_PLAN.md`.
+- `data/schedule.json` / `xc_schedule.json` are the season's meet schedules
+  from stevensducks.com (`scraper/schedule.py`; refresh runs + a Thursday
+  "Update schedule" run). `data/weather.json` is race-day weather from
+  Open-Meteo (`scraper/weather.py`, venues in `scraper/venue_coords.csv`).
 - `data/qualifying_standards.json` / `blog_posts.json` /
   `top10_exclusions.json` are hand-maintained —
   `data/README.md`.
@@ -39,6 +49,15 @@ knowing the events). See `README.md` for the full picture.
   `lib/champMeet.ts`.
 - Mark display: `lib/format.ts`. Photos: `lib/photo.ts` (Cloudinary,
   public_id = TFRRS id).
+- **Track and cross country share one look.** The owner wants the same
+  formats for both sports, not separate XC-only visuals: one result row on
+  both meet pages (`components/ui/ResultRow.tsx`), one Latest meet card
+  (`components/WeekendRecap.tsx`), one honor chip (`components/HonorChip.tsx`),
+  one Championships list. Build new visuals for both, and changing a track
+  page toward a shared format is fine (say so in the commit).
+- Share cards (`opengraph-image.tsx` files and `app/api/og/compare`) draw
+  from `lib/ogCard.ts` (athlete lookups, bests, which sports) and
+  `lib/ogParts.tsx` (colours, avatar, the shared footer, `sportsOf`).
 - `prisma/schema.prisma` is kept as a data-model reference only (the old
   database layout; the fields match the JSON). The old DB-backed API routes
   and the scraper's SQL Server push are gone (git history has them).
@@ -53,13 +72,17 @@ knowing the events). See `README.md` for the full picture.
 ## Where things stand
 
 The redesign in **`docs/REDESIGN.md`** is complete (it's now a design
-history). Open ideas are listed at the end of `README.md`; the user picks
-what's next. Owner-only settings to change (GitHub page, Vercel domains) are in
-`docs/TODO.md`.
+history). Cross country (**`docs/XC_PLAN.md`**) is built on a side branch and
+goes to `master` in one push when the owner says (they want as few live
+updates as possible); what's left is listed at the end of that plan. Open
+ideas are listed at the end of `README.md`; the user picks what's next.
+Owner-only settings to change (a Vercel deploy hook, old workflow runs) are
+in `docs/TODO.md`.
 
 ## Working agreements
 
 - Verify with `npx next build` (static export of all routes) before considering
   UI work done; `npx tsc --noEmit` and `npm run lint` (ESLint CLI) should be clean.
-- Commit straight to `master` in small, themed commits with detailed messages.
+- Commit in small, themed commits with detailed messages: straight to
+  `master` normally, but on the cross country side branch until it launches.
 - Don't reintroduce a database or API routes without the user asking.

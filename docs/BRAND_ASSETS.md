@@ -47,14 +47,24 @@ For the rest, exact PNGs:
 
 ## 3. Social share cards — 1200 × 630
 
-Two cards, both currently generated in code:
+Seven kinds, all generated in code and sharing one footer (logo, "Stevens
+Stats", `stevens-stats.com`, from `lib/ogParts.tsx`). See them all together in
+`public/screenshots/share-cards.jpg`:
 
-- **Site card** (`app/opengraph-image.tsx`) — brand background, logo, "Stevens
-  Stats", one-line tagline, `stevens-stats.com`. Shown when the site link is
-  posted anywhere.
+- **Site card** (`app/opengraph-image.tsx`) — brand background, "Stevens
+  Stats", the two sports, a one-line feature list. Shown when the site link
+  is posted anywhere, and for every page without its own card.
 - **Athlete card** (`app/athlete/[athleteId]/opengraph-image.tsx`) — generated
-  **per athlete**: headshot (or initials block) + name + class year + best event
-  + PB. She designs the **template / layout**, not 500 images.
+  **per athlete**: headshot (or initials block), name, class year, the sports
+  they've competed in, honors, top three PBs with all-time ranks.
+- **Meet card** (`app/meet/[slug]/opengraph-image.tsx`) — the date as a
+  calendar page, the meet, a stats line (or cross country team places), up to
+  three standouts with faces and their title or honor.
+- **Top 10 / club records** (`app/records/[view]/[gender]/opengraph-image.tsx`),
+  **History** (a coaching timeline), **Archives** and **a clipping**
+  (newsprint), and **Compare** (`app/api/og/compare`, two or three athletes).
+
+She designs the **templates / layouts**, not 4,000 images.
 
 **Delivery options** (per card): a finished 1200 × 630 PNG (static, simplest); or
 a background/frame PNG + a type spec (font, sizes, x/y positions) that the code
@@ -76,7 +86,7 @@ The background-PNG-plus-spec route is the least painful.
 
 - Masters: SVG. Editable source alongside.
 - Rasters at the **exact** pixel sizes above, sRGB, no ICC weirdness.
-- Full-bleed (zero transparent margin): `apple-icon`, `icon-maskable`, both OG
-  cards.
+- Full-bleed (zero transparent margin): `apple-icon`, `icon-maskable`, every
+  share card.
 - Transparent background fine: the standalone duck mark, spot illustrations.
 - File names matching the table above make the swap a drop-in.
