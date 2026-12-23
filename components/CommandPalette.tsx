@@ -20,7 +20,7 @@ import {
   ScrollText,
   UserRound,
 } from "lucide-react";
-import { SEARCH_EVENT } from "@/lib/search";
+import { stripAccents, SEARCH_EVENT } from "@/lib/search";
 import { surfaceLabel, type ClubRecord } from "@/lib/clubRecords";
 import { genderSlug, recordsHref, RECORDS_DEFAULT } from "@/lib/recordsPath";
 
@@ -85,12 +85,8 @@ const KIND_LABEL: Record<Kind, string> = {
   clip: "From the Archives",
 };
 
-const DIACRITICS = /[̀-ͯ]/g;
-
 const fold = (s: string) =>
-  s
-    .normalize("NFKD")
-    .replace(DIACRITICS, "")
+  stripAccents(s)
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim();

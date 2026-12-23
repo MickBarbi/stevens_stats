@@ -7,3 +7,7 @@ export const openSearch = () => {
     window.dispatchEvent(new Event(SEARCH_EVENT));
   }
 };
+
+/** Accents off ("José" → "Jose"), so a search typed without them still
+ *  matches. */
+export const stripAccents = (s: string): string => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");

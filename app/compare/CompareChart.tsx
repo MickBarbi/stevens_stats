@@ -16,12 +16,8 @@ import {
 } from "recharts";
 import { formatMark, markKind } from "@/lib/format";
 import { formatXcTime, isXcEventId } from "@/lib/xc";
+import { SIDE } from "./sides";
 
-const SIDE = [
-  { key: "a", color: "var(--brand)" },
-  { key: "b", color: "var(--link)" },
-  { key: "c", color: "var(--pb)" },
-] as const;
 
 // rounded [min,max] + tick list that reads cleanly on a T&F axis
 const NICE = [

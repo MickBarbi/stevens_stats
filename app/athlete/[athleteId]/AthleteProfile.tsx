@@ -488,7 +488,7 @@ const AthleteProfile = ({
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <AthletePicker />
         {(prev || next) && (
-          <nav className="ml-auto flex items-center gap-1 text-sm">
+          <nav aria-label="Other athletes" className="ml-auto flex items-center gap-1 text-sm">
             {prev && (
               <Link
                 href={`/athlete/${prev.athlete_id}`}

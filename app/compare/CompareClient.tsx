@@ -19,6 +19,9 @@ import { formatXcTime, isXcEventId, xcEventId, xcGap } from "@/lib/xc";
 import AthletePhoto from "@/components/ui/AthletePhoto";
 import Card from "@/components/ui/Card";
 import { DAY, MONTH_YEAR, formatDay } from "@/lib/dates";
+import Segmented from "@/components/ui/Segmented";
+import { stripAccents } from "@/lib/search";
+import { SIDE } from "./sides";
 
 // Recharts is the biggest chunk of this page's JS and doesn't tree-shake
 // well — load it only once both athletes' summary cards have rendered.
@@ -50,13 +53,6 @@ type Row = {
 };
 type EventMeta = Record<number, { name: string; hib: boolean }>;
 
-// the athletes' colours, in picking order: red, blue, and green for an
-// optional third
-const SIDE = [
-  { key: "a", color: "var(--brand)", dot: "bg-brand" },
-  { key: "b", color: "var(--link)", dot: "bg-(--link)" },
-  { key: "c", color: "var(--pb)", dot: "bg-(--pb)" },
-] as const;
 const SLOTS = ["a", "b", "c"] as const;
 
 // ---- helpers ---------------------------------------------------------------
@@ -82,11 +78,7 @@ const numOrNull = (s: string | null): number | null => {
   return s && Number.isFinite(n) ? n : null;
 };
 
-const fold = (s: string) =>
-  s
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase();
+const fold = (s: string) => stripAccents(s).toLowerCase();
 
 const seasonLabel = (s: "i" | "o" | "x") =>
   s === "i" ? "Indoor" : s === "o" ? "Outdoor" : "Cross Country";
@@ -449,7 +441,7 @@ function Tally({ title, note, counts, slots, ties, names, small = false }: {
   return (
     // centred in its column on wider screens
     <div className="sm:text-center">
-      <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">{title}</h3>
+      <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">{title}</h2>
       <p
         className={`mt-1 flex items-baseline gap-3 font-mono font-bold tabular-nums sm:justify-center ${small ? "text-3xl" : "text-4xl"}`}
       >
@@ -481,7 +473,7 @@ function PairTallies({ races, slots, names, meta }: { races: Meeting[]; slots: S
   for (let x = 0; x < slots.length; x++) for (let y = x + 1; y < slots.length; y++) pairs.push([slots[x], slots[y]]);
   return (
     <div className="sm:text-center">
-      <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Head to head</h3>
+      <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Head to head</h2>
       {/* one grid for the three rows, so the columns line up: left on a
           phone, centred on wider screens */}
       <ul className="mt-2 grid w-fit grid-cols-[auto_auto_auto_auto_auto] items-baseline gap-x-2.5 gap-y-1 text-sm sm:mx-auto sm:grid-cols-[auto_auto_auto_auto_auto_auto]">
@@ -517,7 +509,7 @@ function PairTallies({ races, slots, names, meta }: { races: Meeting[]; slots: S
       {all3.length > 0 && (
         // the races all three ran: who won each
         <div className="mt-4 border-t border-border pt-4">
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">All three</h3>
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">All three</h2>
           <p className="mt-1 flex items-baseline gap-3 font-mono text-3xl font-bold tabular-nums sm:justify-center">
             {slots.map((k, n) => (
               <span key={k} className="contents">
@@ -560,7 +552,7 @@ function HeadToHead({ rows, slots, shared, meta, names, keep }: {
       <div className="grid gap-6 sm:grid-cols-2">
         {races.length === 0 ? (
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Head to head</h3>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Head to head</h2>
             <p className="mt-2 text-sm text-fg-muted">They haven&apos;t raced the same event on the same day.</p>
           </div>
         ) : three ? (
@@ -847,13 +839,7 @@ export default function CompareClient({
       {bothPicked && data && (
         <>
           {hasBoth && (
-            <div className="segmented" role="group" aria-label="Sport">
-              {SPORTS.map((o) => (
-                <button key={o.value} type="button" aria-pressed={shownSport === o.value} onClick={() => setSport(o.value)}>
-                  {o.label}
-                </button>
-              ))}
-            </div>
+            <Segmented label="Sport" value={shownSport} onChange={setSport} options={SPORTS} />
           )}
           <HeadToHead rows={slotRows} slots={slots} shared={shared} meta={eventMeta} names={names} keep={keep} />
           <section>

@@ -17,8 +17,9 @@ const eventMeta: Record<number, { name: string; hib: boolean }> = {
 };
 
 const DESCRIPTION =
-  "Put two Stevens track & field athletes side by side — career bests, " +
-  "all-time team ranks and progression curves, event by event.";
+  "Put two or three Stevens track & field and cross country athletes side by " +
+  "side — head to head, career bests, all-time team ranks and progression " +
+  "curves, event by event.";
 
 const FALLBACK = pageMetadata({
   title: "Compare Athletes",

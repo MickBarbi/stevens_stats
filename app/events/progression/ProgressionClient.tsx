@@ -12,6 +12,7 @@ import ShareButton from "@/components/ui/ShareButton";
 import EmptyState from "@/components/ui/EmptyState";
 import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
+import Segmented from "@/components/ui/Segmented";
 
 // Recharts is the biggest chunk of this page's JS and doesn't tree-shake
 // well — load it only once the headline delta/table have already rendered.
@@ -49,33 +50,6 @@ const seasonOptionsFor = (
     { value: "outdoor", label: "Outdoor" },
   ];
 };
-
-function Segmented<T extends string>({
-  label,
-  value,
-  onChange,
-  options,
-}: {
-  label: string;
-  value: T;
-  onChange: (v: T) => void;
-  options: { value: T; label: string }[];
-}) {
-  return (
-    <div className="segmented" role="group" aria-label={label}>
-      {options.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          aria-pressed={value === o.value}
-          onClick={() => onChange(o.value)}
-        >
-          {o.label}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 const formatDelta = (d: number, kind: MarkKind): string => {
   if (kind === "points") return `${Math.round(d)} pts`;

@@ -6,6 +6,7 @@ import { Search } from "lucide-react";
 import RandomClipping from "./RandomClipping";
 import { useClientValue } from "@/lib/useClientValue";
 import type { ArchiveDecade, ArchiveItem } from "@/lib/archives";
+import { stripAccents } from "@/lib/search";
 
 const SPORTS = [
   { id: "all", label: "All" },
@@ -15,8 +16,7 @@ const SPORTS = [
 
 const decadeOf = (y: number) => Math.floor(y / 10) * 10;
 const decadeHref = (d: number) => `/history/archives/decades/${d}s`;
-const fold = (s: string) =>
-  s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const fold = (s: string) => stripAccents(s.toLowerCase());
 
 const chipCls =
   "chip shrink-0 whitespace-nowrap transition-colors hover:text-fg aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-brand-fg aria-[current=page]:border-brand aria-[current=page]:bg-brand aria-[current=page]:text-brand-fg";

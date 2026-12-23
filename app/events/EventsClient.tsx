@@ -15,6 +15,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import EmptyState from "@/components/ui/EmptyState";
 import { unpackEventsPage, type EventsPageData } from "@/lib/eventsPageData";
 import { profileName } from "@/lib/athlete";
+import Segmented from "@/components/ui/Segmented";
 
 type SexFilter = "" | "m" | "f";
 type SortKey = "rank" | "name";
@@ -42,33 +43,6 @@ function useMinWidth(px: number) {
 }
 
 // --- small building blocks --------------------------------------------------
-
-function Segmented<T extends string>({
-  label,
-  value,
-  onChange,
-  options,
-}: {
-  label: string;
-  value: T;
-  onChange: (v: T) => void;
-  options: { value: T; label: string }[];
-}) {
-  return (
-    <div className="segmented" role="group" aria-label={label}>
-      {options.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          aria-pressed={value === o.value}
-          onClick={() => onChange(o.value)}
-        >
-          {o.label}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 const MarkStat = ({
   label,
