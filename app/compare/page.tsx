@@ -71,7 +71,17 @@ export async function generateMetadata({
 
 export default function ComparePage() {
   return (
-    <Suspense fallback={null}>
+    // The athletes come from the URL, read in the browser, so the built page
+    // shows this until the script runs: the title and a line where the
+    // pickers go, instead of a blank page.
+    <Suspense
+      fallback={
+        <div className="space-y-8">
+          <h1 className="page-title">Compare</h1>
+          <p className="text-sm text-fg-muted">Loading the comparison…</p>
+        </div>
+      }
+    >
       <CompareClient athletes={[...athletePickerList(), ...xcOnlyAthletes().map(toPicker)]} eventMeta={eventMeta} />
     </Suspense>
   );
