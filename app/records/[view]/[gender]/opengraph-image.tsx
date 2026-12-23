@@ -8,6 +8,16 @@ import { Avatar, BRAND, BRAND_DEEP, Brand, INK, MUTED, OG_SIZE, clip, initialsOf
 
 // Board share card: the newest school records on a record-board panel, with
 // the faces of the people holding them along the top.
+
+/** A course short enough for its column: the venue before the town, without
+ *  "University", "College" or a parenthetical ("Delaware Valley 8K"). */
+const shortCourse = (course: string) =>
+  course
+    .split(",")[0]
+    .replace(/\s*\(.*?\)/g, "")
+    .replace(/\s+(University|College|High School)$/, "")
+    .trim();
+
 export const size = OG_SIZE;
 export const contentType = "image/png";
 export const alt = "Stevens Stats — all-time records";
@@ -39,7 +49,7 @@ const rowsFor = (view: RecordsView, g: "m" | "f"): Row[] => {
       .map((c) => ({ c, e: c.entries[0] }))
       .sort((a, b) => b.e.result.date.localeCompare(a.e.result.date))
       .map(({ c, e }) => ({
-        event: `${c.course.split(",")[0]} ${xcDistanceName(c.distance)}`,
+        event: `${shortCourse(c.course)} ${xcDistanceName(c.distance)}`,
         mark: formatXcTime(e.result.mark),
         name: e.name,
         year: e.result.date.slice(0, 4),
@@ -112,7 +122,7 @@ export default async function Image({ params }: { params: Promise<Params> }) {
               {club ? "CASTLE POINT RACING" : xc ? "STEVENS CROSS COUNTRY" : "STEVENS TRACK & FIELD"}
             </div>
             <div style={{ display: "flex", fontSize: 64, fontWeight: 800, lineHeight: 1.05, marginTop: 6 }}>
-              {club ? "Club Records" : xc ? "All-Time Records" : "All-Time Top 10"}
+              {club ? "Club Records" : "All-Time Top 10"}
             </div>
             <div style={{ display: "flex", fontSize: 28, letterSpacing: 3, marginTop: 6, opacity: 0.9 }}>
               {club ? `${who} · ALUMNI CLUB` : xc ? `${who} · LISTS & COURSES` : `${who} ${view.toUpperCase()}`}
@@ -162,7 +172,7 @@ export default async function Image({ params }: { params: Promise<Params> }) {
         </div>
 
         <div style={{ display: "flex", marginTop: "auto" }}>
-          <Brand color="#ffffff" sub="· stevens-stats.com" />
+          <Brand color="#ffffff" />
         </div>
       </div>
     ),

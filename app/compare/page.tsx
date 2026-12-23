@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { athletePickerList, events, getAthlete, toPicker, xcAthlete, xcDistances, xcOnlyAthletes } from "@/lib/data";
 import { xcDistanceName, xcEventId } from "@/lib/xc";
 import { SITE_NAME, pageMetadata } from "@/lib/site";
+import { athleteSports } from "@/lib/ogCard";
+import { sportsOf } from "@/lib/ogParts";
 import CompareClient from "./CompareClient";
 import { profileName } from "@/lib/athlete";
 
@@ -55,18 +57,20 @@ export async function generateMetadata({
   const bName = nameOf(bId);
   if (!aName || !bName) return FALLBACK;
 
-  // an optional third athlete joins the title; the share card stays the
-  // first two
+  // an optional third athlete joins the title and the share card
   const cId = idParam(sp.c);
   const cName = nameOf(cId);
   const title = cName ? `${aName} vs ${bName} vs ${cName}` : `${aName} vs ${bName}`;
-  const social = `${title} — Stevens Track & Field`;
+  // the sports these athletes have competed in, as the share card names them
+  const runs = [aId, bId, cName ? cId : null].filter((x): x is number => x != null).map(athleteSports);
+  const sport = sportsOf(runs.some((r) => r.track), runs.some((r) => r.xc));
+  const social = `${title} — Stevens ${sport}`;
   const description =
     `${title}: career bests, all-time team ranks and ` +
-    `progression, event by event, for Stevens track & field.`;
+    `progression, event by event, for Stevens ${sport.replace(" · ", " and ").toLowerCase()}.`;
   const path = `/compare?a=${aId}&b=${bId}${cName ? `&c=${cId}` : ""}`;
   const image = {
-    url: `/api/og/compare?a=${aId}&b=${bId}`,
+    url: `/api/og/compare?a=${aId}&b=${bId}${cName ? `&c=${cId}` : ""}`,
     width: 1200,
     height: 630,
     alt: `${title} — head-to-head comparison card`,

@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { SPORT_LABEL, clippingById, clippingDate, clippingSource, clippings } from "@/lib/archives";
+import { Brand, clip } from "@/lib/ogParts";
 
 // Share card for one Stute clipping: date, headline and summary on newsprint.
 export const size = { width: 1200, height: 630 };
@@ -11,7 +12,6 @@ export function generateStaticParams() {
   return clippings().map((c) => ({ id: c.id }));
 }
 
-const clip = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n).replace(/\s+\S*$/, "")}…`);
 
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const c = clippingById((await params).id);
@@ -68,15 +68,15 @@ export default async function Image({ params }: { params: Promise<{ id: string }
               display: "flex",
               marginTop: "auto",
               justifyContent: "space-between",
-              alignItems: "flex-end",
+              alignItems: "center",
               borderTop: "2px solid #d6cfc0",
-              paddingTop: 20,
-              fontSize: 24,
+              paddingTop: 18,
+              fontSize: 22,
               color: "#57534e",
             }}
           >
-            <span style={{ fontWeight: 700, color: "#1c1917" }}>Stevens Stats</span>
-            <span>Stevens track &amp; cross country, as the Stute reported it</span>
+            <Brand color="#1c1917" />
+            <span>As the Stute reported it</span>
           </div>
         </div>
       </div>

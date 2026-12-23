@@ -1,15 +1,17 @@
 import { ImageResponse } from "next/og";
-import { getAthlete, ogHeadline, ogInitials, ogPhotoUrl, ogYearLabel } from "@/lib/ogCard";
+import { anyAthlete, athleteSports, ogInitials, ogPhotoUrl, ogTopMark, ogYearLabel } from "@/lib/ogCard";
+import { Avatar, BRAND, Brand, INK, MUTED, sportsOf } from "@/lib/ogParts";
 import { profileName } from "@/lib/athlete";
 
-// Dynamic share card for a specific comparison: /api/og/compare?a=<id>&b=<id>.
-// Unlike the athlete card, this can't be a file-convention opengraph-image.tsx —
-// those only receive route `params`, never the query string a comparison lives in
-// — so it's a plain Route Handler that reads searchParams itself and returns the
-// image directly. See generateMetadata in app/compare/page.tsx for the caller.
-
-const PANEL_W = 460;
-const PHOTO = 220;
+// Dynamic share card for a specific comparison: /api/og/compare?a=<id>&b=<id>
+// (&c=<id> for a third). Unlike the athlete card, this can't be a
+// file-convention opengraph-image.tsx — those only receive route `params`,
+// never the query string a comparison lives in — so it's a plain Route Handler
+// that reads searchParams itself and returns the image directly. See
+// generateMetadata in app/compare/page.tsx for the caller.
+//
+// Drawn like the Top 10 and History cards: the red ground, a label and title,
+// white panels, the shared footer.
 
 type Side = {
   name: string;
@@ -17,86 +19,92 @@ type Side = {
   headline: string;
   initials: string;
   photo: string | null;
-} | null;
+  sports: { track: boolean; xc: boolean };
+};
 
-async function loadSide(id: number | null): Promise<Side> {
+async function loadSide(id: number | null, photo: number): Promise<Side | null> {
   if (id == null) return null;
-  const a = getAthlete(id);
+  const a = anyAthlete(id);
   if (!a) return null;
   return {
     name: profileName(a),
     year: ogYearLabel(a),
-    headline: ogHeadline(id, a.sex),
+    headline: ogTopMark(id, a.sex),
     initials: ogInitials(a),
-    photo: await ogPhotoUrl(a, PHOTO, PHOTO),
+    photo: await ogPhotoUrl(a, photo * 2, photo * 2),
+    sports: athleteSports(id),
   };
 }
 
-function Panel({ data }: { data: Side }) {
+function Panel({ side, photo, three }: { side: Side; photo: number; three: boolean }) {
   return (
     <div
       style={{
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        width: PANEL_W,
+        justifyContent: "center",
+        flex: 1,
+        background: "#ffffff",
+        borderRadius: 22,
+        padding: three ? "26px 18px 24px" : "30px 24px 28px",
       }}
     >
+      <Avatar photo={side.photo} initials={side.initials} size={photo} ring="#f4e4e0" />
       <div
         style={{
           display: "flex",
-          width: PHOTO,
-          height: PHOTO,
-          borderRadius: PHOTO / 2,
-          overflow: "hidden",
-          background: "#992211",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        {data?.photo ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={data.photo} width={PHOTO} height={PHOTO} style={{ objectFit: "cover" }} alt="" />
-        ) : (
-          <div style={{ display: "flex", fontSize: 76, fontWeight: 800, color: "#ffffff" }}>
-            {data?.initials ?? "SS"}
-          </div>
-        )}
-      </div>
-      <div
-        style={{
-          display: "flex",
-          fontSize: 42,
+          fontSize: three ? 32 : 40,
           fontWeight: 800,
-          color: "#18181b",
-          marginTop: 26,
+          color: INK,
+          marginTop: 18,
           textAlign: "center",
+          lineHeight: 1.1,
         }}
       >
-        {data?.name ?? "TBD"}
+        {side.name}
       </div>
-      {data?.year && (
-        <div style={{ display: "flex", fontSize: 24, color: "#52525b", marginTop: 8 }}>
-          {data.year}
-        </div>
-      )}
-      {data?.headline && (
+      <div style={{ display: "flex", fontSize: three ? 20 : 23, color: MUTED, marginTop: 6 }}>{side.year}</div>
+      {side.headline && (
         <div
           style={{
             display: "flex",
-            fontSize: 26,
-            fontWeight: 600,
-            color: "#992211",
-            marginTop: 18,
+            fontSize: three ? 21 : 25,
+            fontWeight: 700,
+            color: BRAND,
+            marginTop: 12,
             textAlign: "center",
           }}
         >
-          {data.headline}
+          {side.headline}
         </div>
       )}
     </div>
   );
 }
+
+const Vs = () => (
+  <div
+    style={{
+      display: "flex",
+      width: 64,
+      height: 64,
+      borderRadius: 32,
+      flexShrink: 0,
+      background: INK,
+      border: "3px solid #ffffff",
+      alignItems: "center",
+      justifyContent: "center",
+      margin: "0 16px",
+      alignSelf: "center",
+      fontSize: 24,
+      fontWeight: 800,
+      color: "#ffffff",
+    }}
+  >
+    VS
+  </div>
+);
 
 const idParam = (v: string | null): number | null => {
   const n = Number(v);
@@ -105,10 +113,15 @@ const idParam = (v: string | null): number | null => {
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
-  const [a, b] = await Promise.all([
-    loadSide(idParam(url.searchParams.get("a"))),
-    loadSide(idParam(url.searchParams.get("b"))),
-  ]);
+  const ids = ["a", "b", "c"].map((k) => idParam(url.searchParams.get(k)));
+  const three = ids[2] != null;
+  const photo = three ? 130 : 160;
+  const sides = (await Promise.all(ids.map((id) => loadSide(id, photo)))).filter((s): s is Side => !!s);
+  // the sports on the card are the ones these athletes have competed in
+  const sport = sportsOf(
+    sides.some((s) => s.sports.track) || sides.length === 0,
+    sides.some((s) => s.sports.xc)
+  );
 
   return new ImageResponse(
     (
@@ -118,45 +131,30 @@ export async function GET(request: Request) {
           flexDirection: "column",
           width: "100%",
           height: "100%",
-          background: "#ffffff",
+          padding: "52px 60px 40px",
+          background: "linear-gradient(135deg, #a3260f 0%, #7d1c0e 100%)",
+          color: "#ffffff",
           fontFamily: "sans-serif",
-          padding: "56px 60px",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            fontSize: 24,
-            fontWeight: 700,
-            letterSpacing: 3,
-            color: "#992211",
-          }}
-        >
-          STEVENS TRACK & FIELD · HEAD TO HEAD
+        <div style={{ display: "flex", fontSize: 24, letterSpacing: 4, opacity: 0.85 }}>
+          {`STEVENS ${sport.toUpperCase()}`}
+        </div>
+        <div style={{ display: "flex", fontSize: 60, fontWeight: 800, lineHeight: 1.05, marginTop: 6 }}>
+          Head to Head
         </div>
 
-        <div style={{ display: "flex", flex: 1, alignItems: "flex-start", justifyContent: "space-between" }}>
-          <Panel data={a} />
-          <div
-            style={{
-              display: "flex",
-              width: 92,
-              height: 92,
-              marginTop: PHOTO / 2 - 46,
-              borderRadius: 46,
-              background: "#992211",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <div style={{ display: "flex", fontSize: 34, fontWeight: 800, color: "#ffffff" }}>VS</div>
+        <div style={{ display: "flex", flex: 1, alignItems: "center" }}>
+          {/* the panels share a height (a long name wraps in one); VS centred */}
+          <div style={{ display: "flex", width: "100%", alignItems: "stretch" }}>
+            {sides.flatMap((s, i) => [
+              ...(i > 0 ? [<Vs key={`vs${i}`} />] : []),
+              <Panel key={i} side={s} photo={photo} three={three} />,
+            ])}
           </div>
-          <Panel data={b} />
         </div>
 
-        <div style={{ display: "flex", fontSize: 22, color: "#a1a1aa", letterSpacing: 1 }}>
-          stevens-stats.com/compare
-        </div>
+        <Brand color="#ffffff" />
       </div>
     ),
     {

@@ -34,7 +34,7 @@ export default function Image() {
             {`${all.length} newspaper clippings on Stevens track and cross country, transcribed from the original pages.`}
           </div>
           <div style={{ display: "flex", marginTop: "auto" }}>
-            <Brand sub="· stevens-stats.com" color={INK} />
+            <Brand color={INK} />
           </div>
         </div>
         {picks.map((c, i) => (

@@ -1,16 +1,12 @@
 import { ImageResponse } from "next/og";
-import { readFileSync } from "fs";
-import { join } from "path";
+import { BOTH_SPORTS, Brand } from "@/lib/ogParts";
 
+// The site's card: also every page that has none of its own (Events,
+// Roster, Meets, Athletes, the archive decades).
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt =
-  "Stevens Stats — Stevens track & field results, rosters and records";
-
-// The nav logo, inlined so Satori can render it at build time.
-const LOGO = `data:image/jpeg;base64,${readFileSync(
-  join(process.cwd(), "public", "Designer.jpeg")
-).toString("base64")}`;
+  "Stevens Stats — Stevens track & field and cross country results, rosters and records";
 
 export default function Image() {
   return new ImageResponse(
@@ -21,51 +17,25 @@ export default function Image() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
-          padding: 76,
+          padding: "60px 60px 50px",
           background: "linear-gradient(135deg, #a3260f 0%, #7d1c0e 100%)",
           color: "#ffffff",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
-          <img
-            src={LOGO}
-            width={128}
-            height={96}
-            alt=""
-            style={{ borderRadius: 16, objectFit: "cover" }}
-          />
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontSize: 25, letterSpacing: 4, opacity: 0.82 }}>
-              STEVENS INSTITUTE OF TECHNOLOGY
-            </div>
-            <div
-              style={{
-                display: "flex",
-                fontSize: 33,
-                fontWeight: 700,
-                letterSpacing: 3,
-                marginTop: 4,
-              }}
-            >
-              TRACK &amp; FIELD
-            </div>
+        <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "center" }}>
+          <div style={{ display: "flex", fontSize: 24, letterSpacing: 4, opacity: 0.85 }}>
+            STEVENS INSTITUTE OF TECHNOLOGY
           </div>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 132, fontWeight: 800, lineHeight: 1 }}>
+          <div style={{ display: "flex", fontSize: 140, fontWeight: 800, lineHeight: 1, marginTop: 14 }}>
             Stevens Stats
           </div>
-          <div style={{ display: "flex", fontSize: 39, marginTop: 24, opacity: 0.92 }}>
-            Meet results · Rosters · All-time Top 10 · Season progression
+          <div style={{ display: "flex", fontSize: 46, fontWeight: 700, marginTop: 22 }}>{BOTH_SPORTS}</div>
+          <div style={{ display: "flex", fontSize: 32, marginTop: 18, opacity: 0.85 }}>
+            Meet results · Rosters · All-time Top 10 · Head to head
           </div>
         </div>
-
-        <div style={{ display: "flex", fontSize: 30, opacity: 0.78, letterSpacing: 1 }}>
-          stevens-stats.com
-        </div>
+        <Brand color="#ffffff" />
       </div>
     ),
     { ...size }

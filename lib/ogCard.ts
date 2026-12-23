@@ -7,9 +7,13 @@ import {
   isFormerAthlete,
   progressionForAthlete,
   teamRank,
+  xcAthlete,
+  xcBestTilesForAthlete,
+  xcResultsForAthlete,
   type Athlete,
 } from "@/lib/data";
 import { formatMark, markKind, shortEventName } from "@/lib/format";
+import { formatXcTime, xcDistanceName } from "@/lib/xc";
 import photoRev from "@/data/photo_rev.json";
 
 const PHOTO_REV = (photoRev as { rev: number }).rev;
@@ -29,33 +33,6 @@ export const ogYearLabel = (a: Athlete): string =>
 
 export const ogInitials = (a: Athlete): string =>
   ((a.nickname?.[0] ?? a.first_name[0] ?? "") + (a.last_name[0] ?? "")).toUpperCase();
-
-/** The event this athlete is best known for + their PB in it: the event they
- *  rank highest on the team list, breaking ties by how much they've competed it. */
-export function ogHeadline(id: number, sex: string | null): string {
-  const prog = progressionForAthlete(id);
-  const pbs = prog.filter((p) => p.is_personal_best);
-  if (pbs.length === 0) return "";
-
-  const count = new Map<number, number>();
-  for (const p of prog) count.set(p.event_id, (count.get(p.event_id) ?? 0) + 1);
-
-  const best = pbs
-    .map((p) => {
-      const ranks = [
-        teamRank(id, p.event_id, "indoor", sex),
-        teamRank(id, p.event_id, "outdoor", sex),
-      ].filter((r): r is number => r != null);
-      return {
-        p,
-        rank: ranks.length ? Math.min(...ranks) : 99,
-        n: count.get(p.event_id) ?? 0,
-      };
-    })
-    .sort((a, b) => a.rank - b.rank || b.n - a.n)[0].p;
-
-  return `${best.event_name} · PB ${formatMark(best.mark, markKind(best.event_id))}`;
-}
 
 export type OgBest = { event: string; mark: string; rank: number | null };
 
@@ -102,6 +79,34 @@ export async function ogPhotoUrl(
   } catch {
     return null;
   }
+}
+
+/** Any athlete, track or cross country only. */
+export const anyAthlete = (id: number): Athlete | null => getAthlete(id) ?? xcAthlete(id) ?? null;
+
+/** The sports an athlete has competed in. */
+export function athleteSports(id: number): { track: boolean; xc: boolean } {
+  const xc = xcResultsForAthlete(id).length > 0;
+  const track = progressionForAthlete(id).length > 0;
+  return { track: track || !xc, xc };
+}
+
+/** The athlete's cross country PBs as share-card tiles, best all-time place
+ *  first, then the distances they've raced most. */
+export function ogXcBests(id: number, n = 3): OgBest[] {
+  return xcBestTilesForAthlete(id)
+    .sort((x, y) => (x.rank ?? 99) - (y.rank ?? 99) || y.races - x.races)
+    .slice(0, n)
+    .map((t) => ({ event: `${xcDistanceName(t.distance)} XC`, mark: formatXcTime(t.mark), rank: t.rank }));
+}
+
+/** The one mark an athlete is best known for, in either sport: the best
+ *  all-time place, track winning a tie. "Mile · PB 5:12.07" */
+export function ogTopMark(id: number, sex: string | null): string {
+  const [track] = ogBests(id, sex, 1);
+  const [xc] = ogXcBests(id, 1);
+  const best = !xc ? track : !track ? xc : (xc.rank ?? 99) < (track.rank ?? 99) ? xc : track;
+  return best ? `${best.event} · PB ${best.mark}` : "";
 }
 
 export { getAthlete };

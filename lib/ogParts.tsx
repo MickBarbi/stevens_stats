@@ -10,6 +10,11 @@ export const INK = "#18181b";
 export const MUTED = "#52525b";
 export const NEWSPRINT = "#f6f1e6";
 
+/** The sports, as the cards name them. */
+export const BOTH_SPORTS = "Track & Field · Cross Country";
+export const sportsOf = (track: boolean, xc: boolean) =>
+  track && xc ? BOTH_SPORTS : xc ? "Cross Country" : "Track & Field";
+
 /** The nav logo, inlined so Satori can draw it at build time. */
 const LOGO = `data:image/jpeg;base64,${readFileSync(
   join(process.cwd(), "public", "Designer.jpeg")
@@ -54,8 +59,8 @@ export function Avatar({
   );
 }
 
-/** "Stevens Stats" + logo, for a card's footer. */
-export function Brand({ color = INK, sub }: { color?: string; sub?: string }) {
+/** The footer every card shares: logo, "Stevens Stats" and the address. */
+export function Brand({ color = INK, sub = "· stevens-stats.com" }: { color?: string; sub?: string }) {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}

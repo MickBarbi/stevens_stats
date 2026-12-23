@@ -2,7 +2,9 @@ import { ImageResponse } from "next/og";
 import { allMeets, meetBySlug, xcMeetBySlug, xcMeets, xcResultRows, type MeetResult, type XcMeet } from "@/lib/data";
 import { formatMark, markKind, ordinal, shortEventName } from "@/lib/format";
 import { championshipOf } from "@/lib/champMeet";
-import { getAthlete, ogPhotoUrl } from "@/lib/ogCard";
+import { anyAthlete, getAthlete, ogPhotoUrl } from "@/lib/ogCard";
+import { xcRunsByResult } from "@/lib/xcHome";
+import { shortHonor } from "@/components/HonorChip";
 import { Avatar, BRAND, BRAND_DEEP, Brand, INK, MUTED, OG_SIZE, clip, initialsOf } from "@/lib/ogParts";
 import { formatXcTime, xcRaceQualifier } from "@/lib/xc";
 import { raceName } from "./XcMeet";
@@ -72,6 +74,7 @@ async function xcImage(meet: XcMeet) {
     .map((r) => `${xcTeamLabel(r, meet)} ${ordinal(r.stevens!.place!)} of ${r.teams.filter((t) => t.place != null).length}`)
     .join("  ·  ") || `${new Set(races.flatMap((r) => r.runners.filter((u) => u.time != null).map((u) => u.tfrrs_id ?? u.name))).size} runners`;
   const rows = xcResultRows().filter((r) => r.meet_id === meet.meet_id);
+  const runs = xcRunsByResult(meet); // each run's honor (All-Conference, All-Region), as on the page
   const firsts = races.flatMap((race) =>
     [...race.runners]
       .filter((u) => u.place != null && u.time != null)
@@ -79,20 +82,23 @@ async function xcImage(meet: XcMeet) {
       .map((u, i) => ({ race, u, i }))
   );
   const title = clip(meet.name, 60);
-  const long = title.length > 28;
-  const picked = [...firsts].sort((x, y) => x.i - y.i || x.u.place! - y.u.place!).slice(0, long ? 2 : 3);
+  const picked = [...firsts].sort((x, y) => x.i - y.i || x.u.place! - y.u.place!).slice(0, 3);
   const best: Standout[] = await Promise.all(
     picked.map(async ({ race, u }) => {
-      const a = u.athlete_id != null ? getAthlete(u.athlete_id) : null;
+      const a = u.athlete_id != null ? anyAthlete(u.athlete_id) : null;
       const name = a ? profileName(a) : u.name;
       const res = rows.find((r) => r.athlete_id === u.athlete_id && Math.abs(r.mark - u.time!) < 0.05);
+      const honor = res ? runs.get(res.result_id)?.honor : null;
       return {
         name,
         line: [raceName(race, meet), formatXcTime(u.time), ordinal(u.place!)].join("  ·  "),
+        // a title, then the honor the place earned, then a PB or SB
         tag:
           meet.championship && u.place === 1
             ? `${meet.championship.org.toUpperCase()} CHAMPION`
-            : res?.is_pb
+            : honor
+              ? shortHonor(honor).toUpperCase()
+              : res?.is_pb
               ? "PB"
               : res?.is_sb
                 ? "SB"
@@ -128,10 +134,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     .join("  ·  ");
 
   const title = clip(meet.name, 60);
-  const long = title.length > 28; // wraps to two lines: room for two standouts
   const best = await Promise.all(
     standouts(meet.results, champ != null)
-      .slice(0, long ? 2 : 3).map(async (r) => {
+      .slice(0, 3).map(async (r) => {
       const a = getAthlete(r.athlete_id);
       const name = a ? profileName(a) : r.athlete_name;
       return {
@@ -174,6 +179,7 @@ function card({
   const month = d.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
   const day = d.getDate();
   const weekday = d.toLocaleDateString("en-US", { weekday: "long" });
+  const small = title.length > 28 && best.length > 2; // a two-line name and three standouts
   return new ImageResponse(
     (
       <div style={{ display: "flex", width: "100%", height: "100%", background: "#ffffff", fontFamily: "sans-serif" }}>
@@ -246,10 +252,12 @@ function card({
           </div>
           <div style={{ display: "flex", fontSize: 26, color: MUTED, marginTop: 12 }}>{stats}</div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 30 }}>
+          {/* up to three standouts, centred in the room between the stats
+              and the footer; a two-line meet name makes them a little smaller */}
+          <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, gap: small ? 12 : 18 }}>
             {best.map((b) => (
               <div key={b.name} style={{ display: "flex", alignItems: "center", gap: 20 }}>
-                <Avatar photo={b.photo} initials={b.initials} size={76} ring="#f1e4e1" />
+                <Avatar photo={b.photo} initials={b.initials} size={small ? 64 : 76} ring="#f1e4e1" />
                 <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
                   <div style={{ display: "flex", fontSize: 28, fontWeight: 700, color: INK }}>{b.name}</div>
                   <div style={{ display: "flex", fontSize: 24, color: MUTED, marginTop: 2 }}>{b.line}</div>
@@ -274,7 +282,7 @@ function card({
             ))}
           </div>
 
-          <div style={{ display: "flex", marginTop: "auto" }}>
+          <div style={{ display: "flex" }}>
             <Brand />
           </div>
         </div>

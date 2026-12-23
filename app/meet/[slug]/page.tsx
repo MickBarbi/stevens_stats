@@ -140,6 +140,7 @@ export async function generateMetadata({
         `Stevens Institute of Technology cross country results from ${xc.name} on ` +
         `${longDate(xc.date)}${xc.course ? ` at ${xc.course}` : ""} — team places and ` +
         `scores, and ${runners} Stevens ${runners === 1 ? "runner" : "runners"}.`,
+      ownImage: true,
     });
   }
   const meet = meetBySlug(slug);

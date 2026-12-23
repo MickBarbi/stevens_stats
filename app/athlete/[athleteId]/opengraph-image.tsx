@@ -1,9 +1,8 @@
 import { ImageResponse } from "next/og";
-import { athletes, xcAthlete, xcBestTilesForAthlete, xcOnlyAthletes } from "@/lib/data";
-import { formatXcTime, xcDistanceName } from "@/lib/xc";
+import { athletes, xcOnlyAthletes } from "@/lib/data";
 import { cardHonors, honorsFor, type HonorLine } from "@/lib/championships";
-import { getAthlete, ogBests, ogInitials, ogPhotoUrl, ogYearLabel } from "@/lib/ogCard";
-import { BRAND, Brand, INK, MUTED } from "@/lib/ogParts";
+import { anyAthlete, athleteSports, ogBests, ogInitials, ogPhotoUrl, ogXcBests, ogYearLabel } from "@/lib/ogCard";
+import { BRAND, Brand, INK, MUTED, sportsOf } from "@/lib/ogParts";
 import { profileName } from "@/lib/athlete";
 
 export const size = { width: 1200, height: 630 };
@@ -65,12 +64,16 @@ export default async function Image({
   params: Promise<{ athleteId: string }>;
 }) {
   const id = Number((await params).athleteId);
-  const a = getAthlete(id) ?? xcAthlete(id);
-  const sport = a?.xc_only ? "Cross Country" : "Track & Field";
+  const a = anyAthlete(id);
+  // the sports they've competed in: track, cross country or both
+  const runs = athleteSports(id);
+  const sport = sportsOf(runs.track, runs.xc);
 
   const name = a ? profileName(a) : "Athlete";
   const year = a ? ogYearLabel(a) : "";
-  const team = a?.sex === "f" ? `Women's ${sport}` : a?.sex === "m" ? `Men's ${sport}` : "";
+  const teamSport = sport.replace(" · ", " and "); // "Track & Field and Cross Country"
+  const team = a?.sex === "f" ? `Women's ${teamSport}` : a?.sex === "m" ? `Men's ${teamSport}` : "";
+  const subline = [year, team].filter(Boolean).join("  ·  ");
   const photo = a ? await ogPhotoUrl(a, 440, 630) : null;
   const initials = a ? ogInitials(a) : "SS";
 
@@ -78,12 +81,7 @@ export default async function Image({
   const honors = a ? cardHonors(honorsFor(id), longName ? 2 : 3) : [];
   const trackBests = a ? ogBests(id, a.sex, 3) : [];
   // no track marks: the cross country PBs, best all-time place first
-  const bests = trackBests.length
-    ? trackBests
-    : xcBestTilesForAthlete(id)
-        .sort((x, y) => (x.rank ?? 99) - (y.rank ?? 99) || y.races - x.races)
-        .slice(0, 3)
-        .map((t) => ({ event: `${xcDistanceName(t.distance)} XC`, mark: formatXcTime(t.mark), rank: t.rank }));
+  const bests = trackBests.length ? trackBests : ogXcBests(id, 3);
   // one line each, all one size: the longest ("2024 MAC Outdoor 3000m
   // Steeplechase Champion") sets it, smaller instead of wrapping
   const longest = Math.max(0, ...honors.map((h) => h.text.length));
@@ -144,7 +142,7 @@ export default async function Image({
           {/* everything but the footer, centred in the space above it */}
           <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "center" }}>
           <div style={{ display: "flex", fontSize: 22, fontWeight: 700, letterSpacing: 3, color: BRAND }}>
-            {a?.xc_only ? "STEVENS CROSS COUNTRY" : "STEVENS TRACK & FIELD"}
+            {`STEVENS ${sport.toUpperCase()}`}
           </div>
           <div
             style={{
@@ -159,8 +157,17 @@ export default async function Image({
           >
             {name}
           </div>
-          <div style={{ display: "flex", fontSize: 26, color: MUTED, marginTop: 10, flexShrink: 0 }}>
-            {[year, team].filter(Boolean).join("  ·  ")}
+          <div
+            style={{
+              display: "flex",
+              fontSize: subline.length > 44 ? 22 : 26,
+              color: MUTED,
+              marginTop: 10,
+              flexShrink: 0,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {subline}
           </div>
 
           {honors.length > 0 ? (
