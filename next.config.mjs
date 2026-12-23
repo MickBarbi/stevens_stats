@@ -16,6 +16,9 @@ const nextConfig = {
   // package-lock.json files above the project, and guesses the wrong root for
   // output-file tracing.
   outputFileTracingRoot: projectRoot,
+  // The whole site is built as static files in out/ (docs/STATIC_PLAN.md):
+  // Vercel serves them as files, so page views aren't ISR reads.
+  output: "export",
   env: { NEXT_PUBLIC_BUILD_DAY: BUILD_DAY },
   images: {
     // Widths offered in a photo's srcset. Next's default runs to 3840, but no
@@ -31,10 +34,12 @@ const nextConfig = {
       },
     ],
   },
-  // lib/routes.mjs, shared with the static build's routing table
-  async redirects() {
-    return siteRedirects(BUILD_DAY);
-  },
+  // The redirects (lib/routes.mjs). A static export ignores Next's
+  // redirects, so in production Vercel's routing table does them (written
+  // at build, ST-3.3); here they're only for `next dev`.
+  ...(process.env.NODE_ENV === "development"
+    ? { redirects: async () => siteRedirects(BUILD_DAY) }
+    : {}),
 };
 
 export default nextConfig;

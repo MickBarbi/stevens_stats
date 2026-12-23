@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
+// Built once at build time (needed for the static export, docs/STATIC_PLAN.md).
+export const dynamic = "force-static";
+
 // Crawlers that gather pages for AI training or AI answers. They read every
 // page (and every page read counts against the Vercel plan's ISR reads,
 // docs/TODO.md) but send no visitors, so the site asks them to stay out.

@@ -1,12 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { athletePickerList, events, getAthlete, toPicker, xcAthlete, xcDistances, xcOnlyAthletes } from "@/lib/data";
+import { athletePickerList, events, toPicker, xcDistances, xcOnlyAthletes } from "@/lib/data";
 import { xcDistanceName, xcEventId } from "@/lib/xc";
-import { SITE_NAME, pageMetadata } from "@/lib/site";
-import { athleteSports } from "@/lib/ogCard";
-import { compareMeta, type CompareLookup } from "@/lib/compareMeta";
+import { pageMetadata } from "@/lib/site";
 import CompareClient from "./CompareClient";
-import { profileName } from "@/lib/athlete";
 
 const eventMeta: Record<number, { name: string; hib: boolean }> = {
   ...Object.fromEntries(
@@ -30,44 +27,11 @@ const FALLBACK = pageMetadata({
   description: DESCRIPTION,
 });
 
-// What this athlete is called and which sports they've competed in, for
-// Compare's titles (lib/compareMeta.ts).
-const lookup: CompareLookup = (id) => {
-  const a = getAthlete(id) ?? xcAthlete(id);
-  return a ? { name: profileName(a), ...athleteSports(id) } : null;
-};
-
-// A share of a specific comparison (?a=<id>&b=<id>) gets its own title and a
-// card built for that matchup — reading query params opts this route out of
-// static rendering, which is the cost of the OG image actually matching what
-// was shared. The bare /compare (no query) stays on the generic fallback.
-export async function generateMetadata({
-  searchParams,
-}: {
-  searchParams: Promise<{ a?: string; b?: string; c?: string }>;
-}): Promise<Metadata> {
-  const m = compareMeta(await searchParams, lookup);
-  if (!m) return FALLBACK;
-  return {
-    title: m.title,
-    description: m.description,
-    alternates: { canonical: m.path },
-    openGraph: {
-      type: "website",
-      siteName: SITE_NAME,
-      title: m.social,
-      description: m.description,
-      url: m.path,
-      images: [m.image],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: m.social,
-      description: m.description,
-      images: [m.image],
-    },
-  };
-}
+// The page is built once, so its metadata is the generic one. A shared link
+// with athletes in it (/compare?a=..&b=..) gets that matchup's title and card
+// from the Compare share function on Vercel instead (lib/compareMeta.ts,
+// docs/STATIC_PLAN.md).
+export const metadata: Metadata = FALLBACK;
 
 export default function ComparePage() {
   return (

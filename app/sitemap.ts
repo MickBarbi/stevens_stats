@@ -5,6 +5,9 @@ import { SITE_URL } from "@/lib/site";
 import { allMeets, athletes, blogPosts, latestResultDate, performances, xcMeets } from "@/lib/data";
 import { RECORDS_GENDERS, RECORDS_VIEWS, recordsHref } from "@/lib/recordsPath";
 
+// Built once at build time (needed for the static export, docs/STATIC_PLAN.md).
+export const dynamic = "force-static";
+
 // Kept lean: crawlers fetch this file often, and Vercel bills reads by size.
 // Only <loc> and <lastmod>: Google ignores <changefreq> and <priority>, and
 // a date is all <lastmod> needs. Pages that change with the data say so by
