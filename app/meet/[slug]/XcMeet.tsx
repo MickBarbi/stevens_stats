@@ -1,6 +1,7 @@
 // A cross country meet's page (/meet/xc-<id>-<name>): for each race Stevens
 // ran, the team's place and score, the Stevens runners with their team
 // scoring places, and the team scores. Track meets are the rest of page.tsx.
+import { ResultList, ResultRow } from "@/components/ui/ResultRow";
 import { ExternalLink } from "lucide-react";
 import Link from "@/components/ui/Link";
 import Badge from "@/components/ui/Badge";
@@ -179,11 +180,9 @@ function Race({ race, meet, runs }: { race: XcRace; meet: XcMeet; runs: Map<numb
         )}
       </p>
       <div className="grid gap-4 lg:grid-cols-[3fr_2fr] lg:items-start">
-        {/* phones: name and time on the first line, the chips under them.
-            wider: one row in shared columns (name | place | honor | points |
-            badges | time), so each lines up down the list and the times
-            line up at the right */}
-        <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised sm:grid sm:grid-cols-[auto_auto_auto_auto_minmax(0,1fr)_auto] sm:gap-x-3">
+        {/* the shared result row (components/ui/ResultRow): name | place |
+            honor | points | badges | time */}
+        <ResultList extras={2}>
           {runners.map((u, i) => {
             const res =
               u.athlete_id != null && u.time != null
@@ -192,57 +191,52 @@ function Race({ race, meet, runs }: { race: XcRace; meet: XcMeet; runs: Map<numb
             const run = res ? runs.get(res.result_id) : undefined;
             const profile = u.athlete_id != null ? nameById.get(u.athlete_id) : undefined;
             return (
-              <li
+              <ResultRow
                 key={`${u.tfrrs_id ?? u.name}-${i}`}
-                className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 px-4 py-2.5 sm:col-span-6 sm:grid-cols-subgrid ${run?.pb ? "feed-pb" : ""}`}
-              >
-                {profile ? (
-                  <Link href={`/athlete/${u.athlete_id}`} className="min-w-0 font-medium text-fg hover:text-link sm:order-1">
-                    {profile}
-                  </Link>
-                ) : (
-                  <span className="min-w-0 font-medium text-fg sm:order-1">{u.name}</span>
-                )}
-                <span className="col-start-2 row-start-1 text-right font-mono tabular-nums text-fg sm:col-start-auto sm:row-start-auto sm:order-6">
-                  {u.time != null ? formatXcTime(u.time) : "DNF"}
-                </span>
-                <span className="col-span-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:contents">
-                  <span className="sm:order-2">
-                    <Place place={u.place} />
-                  </span>
-                  <span className="sm:order-3">{run?.honor && <HonorChip honor={run.honor} />}</span>
-                  <span className="sm:order-4">
-                    <ScoringNote i={i} r={u} scored={scored} />
-                  </span>
-                  <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:order-5">
-                    {run && (
-                      <>
-                        <AllTimeBadge rank={run.rank} pending={false} />
-                        {run.pb && (
-                          <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
-                            <Badge kind="pb" />
-                            {run.pb_delta != null && run.pb_delta > 0 && (
-                              <span className="text-xs font-medium text-pb">−{xcGap(run.pb_delta)}</span>
-                            )}
-                          </span>
-                        )}
-                        {!run.pb && run.sb && <Badge kind="sb" />}
-                        {!run.pb && run.cb && (
-                          <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
-                            <Badge kind="cb" />
-                            {run.cb_delta != null && (
-                              <span className="text-xs font-medium text-cb">−{xcGap(run.cb_delta)}</span>
-                            )}
-                          </span>
-                        )}
-                      </>
-                    )}
-                  </span>
-                </span>
-              </li>
+                pb={!!run?.pb}
+                name={
+                  profile ? (
+                    <Link href={`/athlete/${u.athlete_id}`} className="hover:text-link">
+                      {profile}
+                    </Link>
+                  ) : (
+                    u.name
+                  )
+                }
+                place={<Place place={u.place} />}
+                extras={[
+                  run?.honor && <HonorChip key="h" honor={run.honor} />,
+                  <ScoringNote key="s" i={i} r={u} scored={scored} />,
+                ]}
+                mark={u.time != null ? formatXcTime(u.time) : "DNF"}
+                badges={
+                  run && (
+                    <>
+                      <AllTimeBadge rank={run.rank} pending={false} />
+                      {run.pb && (
+                        <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+                          <Badge kind="pb" />
+                          {run.pb_delta != null && run.pb_delta > 0 && (
+                            <span className="text-xs font-medium text-pb">−{xcGap(run.pb_delta)}</span>
+                          )}
+                        </span>
+                      )}
+                      {!run.pb && run.sb && <Badge kind="sb" />}
+                      {!run.pb && run.cb && (
+                        <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+                          <Badge kind="cb" />
+                          {run.cb_delta != null && (
+                            <span className="text-xs font-medium text-cb">−{xcGap(run.cb_delta)}</span>
+                          )}
+                        </span>
+                      )}
+                    </>
+                  )
+                }
+              />
             );
           })}
-        </ul>
+        </ResultList>
         <TeamScores race={race} name={name} />
       </div>
     </section>

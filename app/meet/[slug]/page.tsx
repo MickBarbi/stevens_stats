@@ -1,3 +1,4 @@
+import { ResultList, ResultRow } from "@/components/ui/ResultRow";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/ui/Link";
@@ -34,6 +35,22 @@ export function generateStaticParams() {
 export const dynamicParams = false;
 
 const longDate = (iso: string) => formatDay(iso, DAY_FULL);
+
+/** A mark, linked to its TFRRS result when there's a link. */
+function MarkLink({ text, href }: { text: string; href: string | null }) {
+  return href ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-fg no-underline hover:text-brand-ink hover:underline"
+    >
+      {text}
+    </a>
+  ) : (
+    <>{text}</>
+  );
+}
 
 const seasonWord = (results: MeetResult[]): string | null => {
   const s = new Set(results.map((r) => r.season));
@@ -221,11 +238,13 @@ export default async function MeetPage({
         <span className="text-fg-subtle">As of this meet</span>
       </p>
 
-      <div className="space-y-8">
+      {/* wide screens: the events in two columns, flowing down the first
+          then the second, so a row isn't mostly empty space */}
+      <div className="space-y-8 lg:columns-2 lg:gap-x-8 lg:space-y-0">
         {groups.map((g) => {
           const kind = markKind(g.event_id);
           return (
-            <section key={g.event_id}>
+            <section key={g.event_id} className="lg:mb-8 lg:break-inside-avoid">
               <h2 className="section-title mb-3">{g.event_name}</h2>
               <div className="space-y-4">
                 {g.bySex.map(({ sex, rows }) => (
@@ -235,7 +254,7 @@ export default async function MeetPage({
                         {sexLabel(sex)}
                       </h3>
                     )}
-                    <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised">
+                    <ResultList>
                       {rows.map((r) => {
                         // PB / SB as of this meet (the results log), as on
                         // the XC meet page and the profile
@@ -244,61 +263,37 @@ export default async function MeetPage({
                         const sb = log ? !pb && log.sb != null : !pb && r.is_season_best;
                         const gain = pb && log?.pb_delta != null && log.pb_delta > 0 ? log.pb_delta : null;
                         return (
-                        // phones: name and mark on the first line, the chips
-                        // under them; wider: one line, as before
-                        <li
-                          key={r.performance_id}
-                          className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 px-4 py-2.5 sm:flex sm:flex-wrap sm:gap-x-2.5 ${
-                            pb ? "feed-pb" : ""
-                          }`}
-                        >
-                          <Link
-                            href={`/athlete/${r.athlete_id}`}
-                            className="min-w-0 font-medium text-fg hover:text-link sm:order-1"
-                          >
-                            {r.athlete_name}
-                          </Link>
-
-                          <span className="col-start-2 row-start-1 text-right font-mono tabular-nums text-fg sm:order-3 sm:ml-auto">
-                            {r.result_link ? (
-                              <a
-                                href={r.result_link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-fg no-underline hover:text-brand-ink hover:underline"
-                              >
-                                {formatMark(r.mark, kind)}
-                              </a>
-                            ) : (
-                              formatMark(r.mark, kind)
-                            )}
-                          </span>
-
-                          <span className="col-span-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:contents">
-                            <span className="sm:order-2">
-                              <Place place={r.place} prelim={r.prelim} />
-                            </span>
-                            <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:order-4">
-                              <AllTimeBadge
-                                rank={r.all_time_rank}
-                                pending={r.all_time_pending}
-                              />
-                              {pb && <Badge kind="pb" />}
-                              {gain != null && (
-                                <span className="text-xs font-medium text-pb">{improvementLabel(gain, kind)}</span>
-                              )}
-                              {sb && <Badge kind="sb" />}
-                              {!pb && r.pb_mark != null && (
-                                <span className="text-xs text-fg-subtle">
-                                  PB {formatMark(r.pb_mark, kind)}
-                                </span>
-                              )}
-                            </span>
-                          </span>
-                        </li>
+                          <ResultRow
+                            key={r.performance_id}
+                            pb={pb}
+                            name={
+                              <Link href={`/athlete/${r.athlete_id}`} className="hover:text-link">
+                                {r.athlete_name}
+                              </Link>
+                            }
+                            place={<Place place={r.place} prelim={r.prelim} />}
+                            mark={<MarkLink text={formatMark(r.mark, kind)} href={r.result_link} />}
+                            badges={
+                              <>
+                                <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
+                                {pb && (
+                                  <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+                                    <Badge kind="pb" />
+                                    {gain != null && (
+                                      <span className="text-xs font-medium text-pb">{improvementLabel(gain, kind)}</span>
+                                    )}
+                                  </span>
+                                )}
+                                {sb && <Badge kind="sb" />}
+                                {!pb && r.pb_mark != null && (
+                                  <span className="text-xs text-fg-subtle">PB {formatMark(r.pb_mark, kind)}</span>
+                                )}
+                              </>
+                            }
+                          />
                         );
                       })}
-                    </ul>
+                    </ResultList>
                   </div>
                 ))}
               </div>
@@ -307,7 +302,7 @@ export default async function MeetPage({
         })}
 
         {relays.length > 0 && (
-          <section id="relays">
+          <section id="relays" className="lg:mb-8 lg:break-inside-avoid">
             <h2 className="section-title mb-3">Relays</h2>
             <div className="space-y-4">
               {relays.map((rs) => (
@@ -315,43 +310,34 @@ export default async function MeetPage({
                   <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-fg-subtle">
                     {sexLabel(rs[0].gender) === "Men" ? "Men's" : "Women's"} {rs[0].event}
                   </h3>
-                  <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised">
+                  <ResultList>
                     {rs.map((r) => (
-                      <li key={r.key} className="px-4 py-2.5">
-                        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                          <span className="text-sm text-fg-muted">{relayDetail(r) || "Stevens"}</span>
-                          <Place place={r.place} prelim={!!r.round && !/^f/i.test(r.round)} />
-                          <a
-                            href={r.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="ml-auto font-mono tabular-nums text-fg no-underline hover:text-brand-ink hover:underline"
-                          >
-                            {formatMark(r.mark, "time")}
-                          </a>
-                          <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
-                        </div>
-                        {r.legs.length > 0 && (
-                          <p className="mt-1 text-sm leading-relaxed">
-                            {r.legs.map((l, i) => (
-                              <span key={i}>
-                                {i > 0 && <span className="text-fg-subtle">, </span>}
-                                {l.athlete_id ? (
-                                  <Link href={`/athlete/${l.athlete_id}`} className="font-medium text-fg hover:text-link">
-                                    <RelayName name={l.name} />
-                                  </Link>
-                                ) : (
-                                  <span className="text-fg">
-                                    <RelayName name={l.name} />
-                                  </span>
-                                )}
-                              </span>
-                            ))}
-                          </p>
-                        )}
-                      </li>
+                      <ResultRow
+                        key={r.key}
+                        name={<span className="font-normal text-fg-muted">{relayDetail(r) || "Stevens"}</span>}
+                        place={<Place place={r.place} prelim={!!r.round && !/^f/i.test(r.round)} />}
+                        mark={<MarkLink text={formatMark(r.mark, "time")} href={r.link} />}
+                        badges={<AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />}
+                        below={
+                          r.legs.length > 0 &&
+                          r.legs.map((l, i) => (
+                            <span key={i}>
+                              {i > 0 && <span className="text-fg-subtle">, </span>}
+                              {l.athlete_id ? (
+                                <Link href={`/athlete/${l.athlete_id}`} className="font-medium text-fg hover:text-link">
+                                  <RelayName name={l.name} />
+                                </Link>
+                              ) : (
+                                <span className="text-fg">
+                                  <RelayName name={l.name} />
+                                </span>
+                              )}
+                            </span>
+                          ))
+                        }
+                      />
                     ))}
-                  </ul>
+                  </ResultList>
                 </div>
               ))}
             </div>
