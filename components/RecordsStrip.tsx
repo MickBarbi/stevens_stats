@@ -5,6 +5,7 @@ import { recordsHref } from "@/lib/recordsPath";
 import RelayName from "@/components/ui/RelayName";
 import { xcIsLatest, xcSeasonHighlights } from "@/lib/xcHome";
 import { formatDay } from "@/lib/dates";
+import { plural } from "@/lib/format";
 
 const fmtDate = (iso: string) => formatDay(iso, { month: "long", day: "numeric" });
 
@@ -141,8 +142,8 @@ export default function RecordsStrip() {
         {/* open the board on the season in progress (cross country in the
             fall, then indoor until Feb) */}
         <Link href={recordsHref(xcIsLatest() ? "xc" : currentSeason())} className="text-link hover:underline">
-          {records.length} school record{records.length === 1 ? "" : "s"} ·{" "}
-          {topTenCount} top-10 mark{topTenCount === 1 ? "" : "s"} this season — see
+          {plural(records.length, "school record")} ·{" "}
+          {plural(topTenCount, "top-10 mark")} this season — see
           the all-time board →
         </Link>
       </p>

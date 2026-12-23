@@ -38,7 +38,7 @@ import {
 import { formatXcTime, hasXcList, xcDistanceName, xcEventId } from "./xc";
 import { profileName, alumniLabel, isFormerAthlete } from "./athlete";
 import { clippings, isHighlight } from "./archives";
-import { formatMark, listMarkValue, markKind, ordinal } from "./format";
+import { plural, formatMark, listMarkValue, markKind, ordinal } from "./format";
 import { xcRunsByResult } from "./xcHome";
 import { seasonYearOf } from "./season";
 import { DAY, formatDay } from "./dates";
@@ -137,7 +137,7 @@ export const buildSearchIndex = () => {
     date: m.date,
     slug: m.slug,
     name: m.name,
-    sub: `${shortDate(m.date)} · ${m.athlete_count} ${m.athlete_count === 1 ? "athlete" : "athletes"}`,
+    sub: `${shortDate(m.date)} · ${plural(m.athlete_count, "athlete")}`,
   }));
   // cross country meets, findable by course too ("holmdel", "van cortlandt")
   const xcMeetRows = xcMeets().map((m) => {
@@ -148,7 +148,7 @@ export const buildSearchIndex = () => {
       date: m.date,
       slug: m.slug,
       name: m.name,
-      sub: `${shortDate(m.date)} · Cross country · ${m.course ?? `${runners} ${runners === 1 ? "runner" : "runners"}`}`,
+      sub: `${shortDate(m.date)} · Cross country · ${m.course ?? plural(runners, "runner")}`,
     };
     // the venue (not its town: "gallo" shouldn't find Galloway, NJ meets),
     // and a championship's short name ("MAC XC" for the Middle Atlantic
@@ -448,7 +448,7 @@ export const buildCalendar = () => {
       t: 4.5,
       row: {
         y: year,
-        tm: teams.length ? [...new Set(teams)].join(" · ") : `${runners} Stevens runner${runners === 1 ? "" : "s"}`,
+        tm: teams.length ? [...new Set(teams)].join(" · ") : plural(runners, "Stevens runner"),
         meet: { name: m.name, slug: m.slug },
       },
     });

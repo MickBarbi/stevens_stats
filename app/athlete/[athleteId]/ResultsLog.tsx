@@ -22,7 +22,7 @@ export const seasonOrder = (key: string) => {
   const [y, f] = key.split("-");
   return Number(y) * 3 + (f === "o" ? 2 : f === "i" ? 1 : 0);
 };
-import {
+import { plural,
   formatMark,
   improvementLabel,
   markKind,
@@ -47,8 +47,6 @@ const offLabel = (d: number, kind: MarkKind): string => {
   return `${formatMark(d, "time")} off PB`;
 };
 
-const plural = (n: number, one: string, many = `${one}s`) =>
-  `${n} ${n === 1 ? one : many}`;
 
 function Row({ r }: { r: LogRow }) {
   const kind = markKind(r.event_id);

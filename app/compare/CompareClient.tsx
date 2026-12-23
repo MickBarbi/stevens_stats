@@ -14,7 +14,7 @@ import {
 import { ArrowLeftRight, ChevronsUpDown, Search, UserPlus, X } from "lucide-react";
 import type { PickerAthlete } from "@/lib/data";
 import { profileName, isFormerAthlete } from "@/lib/athlete";
-import { formatMark, markKind } from "@/lib/format";
+import { plural, formatMark, markKind } from "@/lib/format";
 import { formatXcTime, isXcEventId, xcEventId, xcGap } from "@/lib/xc";
 import AthletePhoto from "@/components/ui/AthletePhoto";
 import Card from "@/components/ui/Card";
@@ -423,7 +423,6 @@ const meetings = (rows: (Row | undefined)[], meta: EventMeta): Meeting[] => {
   return out.sort((x, y) => y.date.localeCompare(x.date));
 };
 
-const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
 /** A big "12 – 3" (or "3 – 4 – 2") in the athletes' colours, who leads,
  *  and a note. */

@@ -1,7 +1,7 @@
 import Link from "@/components/ui/Link";
 import { ExternalLink, Sparkles } from "lucide-react";
 import { weekendRecap, type RecapStandout } from "@/lib/data";
-import { formatMark, improvementLabel, markKind, ordinal } from "@/lib/format";
+import { plural, formatMark, improvementLabel, markKind, ordinal } from "@/lib/format";
 import { xcIsLatest, xcWeekendRecap, type XcRecapStandout } from "@/lib/xcHome";
 import { formatXcTime, xcDistanceName, xcGap } from "@/lib/xc";
 import Place from "@/components/ui/Place";
@@ -12,7 +12,6 @@ import AllTimeBadge from "@/components/AllTimeBadge";
 import Card from "@/components/ui/Card";
 import JumpLink from "@/components/ui/JumpLink";
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 function Standout({ s }: { s: RecapStandout }) {
   return (

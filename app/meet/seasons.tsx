@@ -4,7 +4,7 @@
 // one; each year has its own page, /meet/season/2024-25, so no page lists
 // all 500+ meets.
 import Link from "@/components/ui/Link";
-import { ordinal } from "@/lib/format";
+import { plural, ordinal } from "@/lib/format";
 import { allMeets, seasonYearOf, xcMeets, type XcMeet } from "@/lib/data";
 import { xcRaceQualifier } from "@/lib/xc";
 import { DAY, formatDay } from "@/lib/dates";
@@ -17,7 +17,6 @@ type MeetKind = "xc" | "indoor" | "outdoor";
 
 export type MeetSeason = { year: number; meets: ListMeet[]; xc: number; indoor: number; outdoor: number };
 
-const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 
 /** "Men 4th of 12 · Women 6th of 14", or the runner count when Stevens
  *  wasn't scored as a team. */

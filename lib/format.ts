@@ -54,6 +54,9 @@ export const shortEventName = (name: string): string =>
     .replace(/^(\d+) (Hurdles|Steeplechase)$/, "$1m $2");
 
 /** 1 -> "1st", 2 -> "2nd", 13 -> "13th", 22 -> "22nd". */
+/** "1 race", "3 races"; `many` for an irregular plural. */
+export const plural = (n: number, one: string, many = `${one}s`): string => `${n} ${n === 1 ? one : many}`;
+
 export const ordinal = (n: number): string => {
   const t = n % 100;
   const s = t >= 11 && t <= 13 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th");

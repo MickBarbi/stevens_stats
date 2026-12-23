@@ -17,8 +17,8 @@ import {
 import { abs, deltaText, h, markText, rss, type RssItem } from "@/lib/rss";
 import { recapLinks } from "@/lib/schedule";
 import { profileName } from "./athlete";
+import { plural } from "./format";
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const list = (xs: string[]) =>
   xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} & ${xs.at(-1)}`;
 
