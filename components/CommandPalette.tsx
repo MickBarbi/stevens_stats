@@ -54,7 +54,7 @@ const PAGES: { name: string; sub: string; href: string; k?: string }[] = [
   { name: "Events", sub: "Leaderboards & qualifying standards", href: "/events" },
   { name: "Progression", sub: "Team best by year, event by event", href: "/events/progression" },
   { name: "Meets", sub: "The schedule and every meet, by sport", href: "/meet" },
-  { name: "Top 10", sub: "All-time top-ten board, indoor & outdoor", href: RECORDS_DEFAULT },
+  { name: "Top 10", sub: "All-time top-ten boards: indoor, outdoor & cross country", href: RECORDS_DEFAULT },
   {
     name: "Cross country records",
     sub: "All-time lists by distance, and course records",
@@ -91,8 +91,20 @@ const fold = (s: string) =>
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
-const words = (...parts: string[]) =>
-  fold(parts.join(" ")).split(" ").filter(Boolean);
+// Names that mean the same thing: a text with one also answers to the
+// other ("mac indoor" finds "2019 Middle Atlantic Conference Indoor ...",
+// "middle atlantic" finds "2026 MAC Indoor ..."). Matched on folded text.
+const ALIASES: [RegExp, string][] = [
+  [/\bmac\b/, "middle atlantic conference"],
+  [/\bmiddle atlantic conference\b/, "mac"],
+];
+
+/** A text's search words, folded, with any aliases added at the end. */
+const words = (...parts: string[]) => {
+  const text = fold(parts.join(" "));
+  const extra = ALIASES.filter(([re]) => re.test(text)).map(([, also]) => also);
+  return (extra.length ? `${text} ${extra.join(" ")}` : text).split(" ").filter(Boolean);
+};
 
 /** Meets: how well a meet matches, coarsely — 0 when every term starts a
  *  word, one more for each term only found inside a word, null for no
@@ -101,9 +113,18 @@ const words = (...parts: string[]) =>
 const meetScore = (hit: Hit, terms: string[]): number | null => {
   let total = 0;
   for (const t of terms) {
-    if (hit._words.some((w) => w.startsWith(t))) continue;
-    if (hit._words.some((w) => w.includes(t))) total++;
-    else return null;
+    let inside = false;
+    let start = false;
+    for (const w of hit._words) {
+      if (w.startsWith(t)) {
+        start = true;
+        break;
+      }
+      if (!inside && w.includes(t)) inside = true;
+    }
+    if (start) continue;
+    if (!inside) return null;
+    total++;
   }
   return total;
 };
@@ -113,12 +134,16 @@ const meetScore = (hit: Hit, terms: string[]): number | null => {
 const score = (hit: Hit, terms: string[]): number | null => {
   let total = 0;
   for (const t of terms) {
+    // one pass over the words, stopping once nothing later can beat the
+    // best so far (an exact word at i scores i; later words score more)
     let best = Infinity;
-    hit._words.forEach((w, i) => {
-      if (w === t) best = Math.min(best, i);
+    const ws = hit._words;
+    for (let i = 0; i < ws.length && i < best; i++) {
+      const w = ws[i];
+      if (w === t) best = i;
       else if (w.startsWith(t)) best = Math.min(best, i + 1);
-      else if (w.includes(t)) best = Math.min(best, i + 8);
-    });
+      else if (i + 8 < best && w.includes(t)) best = i + 8;
+    }
     if (best === Infinity) return null;
     total += best;
   }
@@ -168,7 +193,8 @@ async function loadIndex() {
       sub: r.sub,
       href: `/athlete/${r.id}`,
       alum: r.alum,
-      _words: words(r.name, r.alt ?? ""),
+      // a person's name takes no aliases (a "Mac" isn't a conference)
+      _words: fold(`${r.name} ${r.alt ?? ""}`).split(" ").filter(Boolean),
     })),
     meets: data.meets.map((r) => ({
       kind: "meet",

@@ -1,7 +1,13 @@
 import { fileURLToPath } from "node:url";
 import { dirname } from "node:path";
+import { recordsDefaultFor, todayInNewYork } from "./lib/recordsDefault.mjs";
 
 const projectRoot = dirname(fileURLToPath(import.meta.url));
+
+// The day this build ran (New York). The Top 10 board's default view goes by
+// it, in the /records redirect here and, through NEXT_PUBLIC_BUILD_DAY, in
+// the navbar, footer and search (lib/recordsPath.ts).
+const BUILD_DAY = todayInNewYork();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -9,6 +15,7 @@ const nextConfig = {
   // package-lock.json files above the project, and guesses the wrong root for
   // output-file tracing.
   outputFileTracingRoot: projectRoot,
+  env: { NEXT_PUBLIC_BUILD_DAY: BUILD_DAY },
   images: {
     // Widths offered in a photo's srcset. Next's default runs to 3840, but no
     // photo here shows wider than ~300 CSS px (a roster card), so 1200 covers
@@ -33,10 +40,11 @@ const nextConfig = {
         permanent: true,
       },
       {
-        // the records board lives at /records/<indoor|outdoor|club>/<men|women>;
-        // temporary (307) so the default view can change without stale caches
+        // the records board lives at /records/<view>/<men|women>; this opens
+        // the season's board, alternating men and women by month
+        // (lib/recordsDefault.mjs). Temporary (307), since it changes.
         source: '/records',
-        destination: '/records/indoor/men',
+        destination: recordsDefaultFor(BUILD_DAY),
         permanent: false,
       },
     ];
