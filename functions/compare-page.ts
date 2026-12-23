@@ -7,9 +7,10 @@
 // scripts, so a shared matchup needs its own title and card in the HTML.
 // This serves the built page with those tags' values swapped in: the same
 // 19 tags, in the same order, as when the page was rendered per visit
-// (lib/compareMeta.ts says what they are). Everything else is untouched; the
-// page reads its athletes from the URL in the browser as before. Unknown ids,
-// or a page that doesn't look as expected, get the built page unchanged.
+// (lib/compareMeta.ts says what they are), in the head and in the page data
+// React renders the head from. Everything else is untouched; the page reads
+// its athletes from the URL in the browser as before. Unknown ids, or a page
+// that doesn't look as expected, get the built page unchanged.
 import type { IncomingMessage, ServerResponse } from "node:http";
 import html from "virtual:compare-html";
 import data from "virtual:compare-card-data";
@@ -25,38 +26,99 @@ const lookup: CompareLookup = (id) => {
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const meta = (attr: "name" | "property", key: string) =>
-  new RegExp(`(<meta ${attr}="${key}" content=")[^"]*(")`);
+/** As Next escapes the page data it writes into a <script> (htmlEscapeJsonString). */
+const escScript = (s: string) =>
+  s
+    .replace(/&/g, "\\u0026")
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
 
-/** The page with this matchup's tags, or null if any tag isn't there exactly once. */
+/** One tag to change: the <title>, or the tag whose `attr` is `key`, by its `prop`. */
+type Swap = { attr: "title" | "name" | "property" | "rel"; key?: string; prop?: "content" | "href"; value: string };
+
+const headPattern = ({ attr, key, prop }: Swap): RegExp =>
+  attr === "title"
+    ? /(<title>)[^<]*(<\/title>)/
+    : attr === "rel"
+      ? new RegExp(`(<link rel="${key}" href=")[^"]*(")`)
+      : new RegExp(`(<meta ${attr}="${key}" ${prop}=")[^"]*(")`);
+
+/** The <head>: each tag's value, swapped. Null if a tag isn't there exactly once. */
+function swapHead(head: string, swaps: Swap[]): string | null {
+  for (const s of swaps) {
+    const re = headPattern(s);
+    if (head.match(new RegExp(re.source, "g"))?.length !== 1) return null;
+    head = head.replace(re, (_, open: string, close: string) => `${open}${esc(s.value)}${close}`);
+  }
+  return head;
+}
+
+// The page data: Next writes the page's React tree into <script> tags as
+// self.__next_f.push([1,"<rows>"]). One row (`<id>:[...]`) is the metadata,
+// the same tags as the head, as JSON: ["$","meta","1",{"name":..,"content":..}].
+// When the page loads, React renders that row into the head; if it still held
+// the generic values, the tab title would go back to "Compare Athletes" and the
+// generic tags would sit beside the matchup's. So it gets the same swaps.
+const PUSH = /<script>self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)<\/script>/g;
+const META_ROW = /^([0-9a-f]+):(\[\["\$","title",.*)$/;
+
+type El = [string, string, string, Record<string, unknown>];
+
+/** The page data with the metadata row's values swapped. Null unless there's
+ *  exactly one metadata row, holding each tag exactly once. */
+function swapPageData(body: string, swaps: Swap[]): string | null {
+  let rows = 0;
+  let ok = true;
+  const out = body.replace(PUSH, (whole, encoded: string) => {
+    const text: string = JSON.parse(`"${encoded}"`);
+    const lines = text.split("\n");
+    const at = lines.findIndex((l) => META_ROW.test(l));
+    if (at < 0) return whole;
+    rows++;
+    const [, id, json] = lines[at].match(META_ROW)!;
+    const els = JSON.parse(json) as El[];
+    for (const s of swaps) {
+      const hits = els.filter(([, type, , props]) =>
+        s.attr === "title" ? type === "title" : props[s.attr] === s.key
+      );
+      if (hits.length !== 1) ok = false;
+      else if (s.attr === "title") hits[0][3].children = s.value;
+      else hits[0][3][s.prop!] = s.value;
+    }
+    lines[at] = `${id}:${JSON.stringify(els)}`;
+    return `<script>self.__next_f.push([1,${escScript(JSON.stringify(lines.join("\n")))}])</script>`;
+  });
+  return ok && rows === 1 ? out : null;
+}
+
+/** The page with this matchup's tags, or null (serve it unchanged) if anything
+ *  isn't where it's expected. */
 export function withMatchup(page: string, q: URLSearchParams): string | null {
   const m = compareMeta({ a: q.get("a"), b: q.get("b"), c: q.get("c") }, lookup);
   if (!m) return null;
   const abs = (path: string) => `${SITE_URL}${path}`;
+  const swaps: Swap[] = [
+    { attr: "title", value: TITLE_TEMPLATE.replace("%s", m.title) },
+    { attr: "name", key: "description", prop: "content", value: m.description },
+    { attr: "rel", key: "canonical", prop: "href", value: abs(m.path) },
+    { attr: "property", key: "og:title", prop: "content", value: m.social },
+    { attr: "property", key: "og:description", prop: "content", value: m.description },
+    { attr: "property", key: "og:url", prop: "content", value: abs(m.path) },
+    { attr: "property", key: "og:image", prop: "content", value: abs(m.image.url) },
+    { attr: "property", key: "og:image:alt", prop: "content", value: m.image.alt },
+    { attr: "name", key: "twitter:title", prop: "content", value: m.social },
+    { attr: "name", key: "twitter:description", prop: "content", value: m.description },
+    { attr: "name", key: "twitter:image", prop: "content", value: abs(m.image.url) },
+    { attr: "name", key: "twitter:image:alt", prop: "content", value: m.image.alt },
+  ];
 
   const end = page.indexOf("</head>");
   if (end < 0) return null;
-  let head = page.slice(0, end);
-  const swaps: [RegExp, string][] = [
-    [/(<title>)[^<]*(<\/title>)/, TITLE_TEMPLATE.replace("%s", m.title)],
-    [meta("name", "description"), m.description],
-    [/(<link rel="canonical" href=")[^"]*(")/, abs(m.path)],
-    [meta("property", "og:title"), m.social],
-    [meta("property", "og:description"), m.description],
-    [meta("property", "og:url"), abs(m.path)],
-    [meta("property", "og:image"), abs(m.image.url)],
-    [meta("property", "og:image:alt"), m.image.alt],
-    [meta("name", "twitter:title"), m.social],
-    [meta("name", "twitter:description"), m.description],
-    [meta("name", "twitter:image"), abs(m.image.url)],
-    [meta("name", "twitter:image:alt"), m.image.alt],
-  ];
-  for (const [re, value] of swaps) {
-    const all = head.match(new RegExp(re.source, "g"));
-    if (!all || all.length !== 1) return null;
-    head = head.replace(re, (_, open: string, close: string) => `${open}${esc(value)}${close}`);
-  }
-  return head + page.slice(end);
+  const head = swapHead(page.slice(0, end), swaps);
+  const body = swapPageData(page.slice(end), swaps);
+  return head && body ? head + body : null;
 }
 
 export default function handler(req: IncomingMessage, res: ServerResponse) {
