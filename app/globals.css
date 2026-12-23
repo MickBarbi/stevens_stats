@@ -195,6 +195,17 @@
    class instead of the same nine utilities on each of hundreds of chips */
 /* A sticky row of jump links under the navbar (Events, History): full
    bleed on a phone, a bordered bar from sm up. 87px is the navbar's height. */
+/* A small outlined button: Share, and Compare's Add athlete / Swap beside it. */
+@utility btn-outline {
+  @apply inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border px-2.5 py-1 text-sm text-fg-muted transition-[transform,color,background-color] hover:bg-surface hover:text-fg active:scale-95;
+}
+
+/* A small capitals label over a block: Meets' sport headings, Compare's
+   head-to-head headings, the navbar menu's group names. */
+@utility label-caps {
+  @apply text-sm font-semibold uppercase tracking-wide text-fg-muted;
+}
+
 @utility jump-bar {
   @apply sticky top-[calc(87px+env(safe-area-inset-top))] z-30 -mx-4 flex gap-1.5 overflow-x-auto border-y border-border bg-bg px-4 py-2 sm:mx-0 sm:rounded-lg sm:border;
 }

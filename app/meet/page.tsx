@@ -93,7 +93,7 @@ const SUMMARY =
 function SportSchedule({ label, meets, today }: { label: string; meets: LinkedMeet[]; today: string }) {
   const done = meets.filter((m) => isOver(m, today));
   const row = (m: LinkedMeet) => <ScheduleRow key={`${m.start}-${m.name}`} m={m} today={today} />;
-  const heading = <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-fg-muted">{label}</h3>;
+  const heading = <h3 className="mb-2 label-caps">{label}</h3>;
   if (done.length === meets.length)
     return (
       <details className={`group ${LIST}`}>

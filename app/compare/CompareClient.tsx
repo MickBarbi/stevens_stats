@@ -441,7 +441,7 @@ function Tally({ title, note, counts, slots, ties, names, small = false }: {
   return (
     // centred in its column on wider screens
     <div className="sm:text-center">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">{title}</h2>
+      <h2 className="label-caps">{title}</h2>
       <p
         className={`mt-1 flex items-baseline gap-3 font-mono font-bold tabular-nums sm:justify-center ${small ? "text-3xl" : "text-4xl"}`}
       >
@@ -473,7 +473,7 @@ function PairTallies({ races, slots, names, meta }: { races: Meeting[]; slots: S
   for (let x = 0; x < slots.length; x++) for (let y = x + 1; y < slots.length; y++) pairs.push([slots[x], slots[y]]);
   return (
     <div className="sm:text-center">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Head to head</h2>
+      <h2 className="label-caps">Head to head</h2>
       {/* one grid for the three rows, so the columns line up: left on a
           phone, centred on wider screens */}
       <ul className="mt-2 grid w-fit grid-cols-[auto_auto_auto_auto_auto] items-baseline gap-x-2.5 gap-y-1 text-sm sm:mx-auto sm:grid-cols-[auto_auto_auto_auto_auto_auto]">
@@ -509,7 +509,7 @@ function PairTallies({ races, slots, names, meta }: { races: Meeting[]; slots: S
       {all3.length > 0 && (
         // the races all three ran: who won each
         <div className="mt-4 border-t border-border pt-4">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">All three</h2>
+          <h2 className="label-caps">All three</h2>
           <p className="mt-1 flex items-baseline gap-3 font-mono text-3xl font-bold tabular-nums sm:justify-center">
             {slots.map((k, n) => (
               <span key={k} className="contents">
@@ -552,7 +552,7 @@ function HeadToHead({ rows, slots, shared, meta, names, keep }: {
       <div className="grid gap-6 sm:grid-cols-2">
         {races.length === 0 ? (
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Head to head</h2>
+            <h2 className="label-caps">Head to head</h2>
             <p className="mt-2 text-sm text-fg-muted">They haven&apos;t raced the same event on the same day.</p>
           </div>
         ) : three ? (
@@ -768,7 +768,7 @@ export default function CompareClient({
               <button
                 type="button"
                 onClick={() => setThirdOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm text-fg-muted transition-colors hover:border-(--border-hover) hover:text-fg"
+                className="btn-outline"
               >
                 <UserPlus className="h-4 w-4" aria-hidden />
                 <span className="hidden sm:inline">Add athlete</span>
@@ -779,7 +779,7 @@ export default function CompareClient({
               <button
                 type="button"
                 onClick={() => setIds([ids[1], ids[0], null])}
-                className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm text-fg-muted transition-colors hover:border-(--border-hover) hover:text-fg"
+                className="btn-outline"
               >
                 <ArrowLeftRight className="h-4 w-4" aria-hidden />
                 Swap

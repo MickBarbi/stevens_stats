@@ -102,7 +102,7 @@ export function MeetRows({ meets }: { meets: ListMeet[] }) {
         if (shown.length === 0) return null;
         return (
           <section key={kind}>
-            <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-fg-muted">
+            <h3 className="mb-2 label-caps">
               {label} <span className="font-normal normal-case tracking-normal text-fg-subtle">· {shown.length}</span>
             </h3>
             {/* row styles live in .meet-rows (globals.css): written once,
