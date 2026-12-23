@@ -193,9 +193,10 @@ Left for you, not blocking Phase 2:
 
 - [x] **XC-1.11** The 12 track/XC pairs: all confirmed by you and merged
   (a track profile always wins the fold, so no track athlete changed).
-- [ ] **XC-1.12** `xc_courses.csv`: drafted for all 112 meets (81 from the
-  venue text, 16 marked "GUESS from the meet name", 15 left blank). Waiting
-  on your review.
+- [x] **XC-1.12** `xc_courses.csv`: drafted for all 112 meets (81 from the
+  venue text, 16 marked "GUESS from the meet name", 15 left blank). The
+  owner launches with the draft as is (Dec 23); checking it is a later
+  owner task in `docs/TODO.md`, not a launch blocker.
 
 ## Phase 2: Site data layer understands three seasons
 

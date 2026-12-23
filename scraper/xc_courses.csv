@@ -9,10 +9,11 @@
 # (it's what course records group by). Leave a meet out if you don't know.
 #
 #
-# DRAFT (Dec 2026), for the owner to check. Most rows come from TFRRS's venue
-# text, tidied to one spelling per course. Where TFRRS has no venue, the
-# course comes from the Stevens recap on stevensducks.com (noted "Stevens
-# recap: ..."). An empty course is unknown and is left out until filled in.
+# DRAFT (Dec 2026), in use as is; the owner checks it later (docs/TODO.md).
+# Most rows come from TFRRS's venue text, tidied to one spelling per
+# course. Where TFRRS has no venue, the course comes from the Stevens recap
+# on stevensducks.com (noted "Stevens recap: ..."). An empty course is
+# unknown and is left out until filled in.
 # A host can move its race between courses over the years (Rowan: Sewell,
 # then Glassboro, then DREAM Park), so check those especially.
 

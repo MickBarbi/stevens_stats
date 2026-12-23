@@ -18,3 +18,9 @@ repo-settings writes through its proxy; Vercel settings need the dashboard).
       five temporary ones whose files are gone (`update-data-dryrun.yml`,
       Weather backfill, XC backfill, XC recon, XC meets re-fetch). Open each,
       "…" → Delete all workflow runs, and it drops off the list.
+- [ ] **Check the cross country courses** (`scraper/xc_courses.csv`), when
+      there's time; not needed for the launch. The draft is in use as is:
+      81 courses from TFRRS's venue text, 16 guessed from the meet name
+      (their note says "GUESS"), 15 unknown and left out. A wrong course
+      only affects course records and course-best (CB) badges. Fix a row,
+      and the next refresh (or `python scraper/xc_meets.py`) applies it.
