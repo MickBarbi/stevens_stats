@@ -1,17 +1,14 @@
 "use client";
 
+import { scrollToEl } from "@/lib/scroll";
+
 const SECTIONS = [
   { id: "alumni", label: "Notable Alumni" },
   { id: "coaches", label: "Head Coaches" },
   { id: "archives", label: "From the Archives" },
 ];
 
-const scrollTo = (id: string) => {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document
-    .getElementById(id)
-    ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-};
+const scrollTo = (id: string) => scrollToEl(document.getElementById(id));
 
 // Jump bar mirroring the /events "jump-to-event" nav — sticks just under the
 // app header so you can hop straight to Head Coaches without scrolling past

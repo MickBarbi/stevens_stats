@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { scrollToEl } from "@/lib/scroll";
 
 /** A link to a section further down the same page that glides there (like the
  *  History jump chips) instead of jumping. Plain jump with reduced motion, and
@@ -22,8 +23,7 @@ export default function JumpLink({
         const el = document.getElementById(to);
         if (!el) return;
         e.preventDefault();
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        scrollToEl(el);
         history.replaceState(null, "", `#${to}`);
       }}
     >

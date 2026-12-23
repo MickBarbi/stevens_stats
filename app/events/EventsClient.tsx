@@ -16,6 +16,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import { unpackEventsPage, type EventsPageData } from "@/lib/eventsPageData";
 import { profileName } from "@/lib/athlete";
 import Segmented from "@/components/ui/Segmented";
+import { scrollToEl } from "@/lib/scroll";
 
 type SexFilter = "" | "m" | "f";
 type SortKey = "rank" | "name";
@@ -169,12 +170,7 @@ const EventsClient = ({
       }));
     });
 
-  const scrollTo = (id: number) => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document
-      .getElementById(`ev-${id}`)
-      ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  };
+  const scrollTo = (id: number) => scrollToEl(document.getElementById(`ev-${id}`));
 
   // Deal events alternately into two columns on wide screens so reading order is
   // across-then-down (60 · 200 / 400 · 800 …), not down-one-column-then-the-next.
