@@ -27,9 +27,9 @@ export default function Badge({
   return (
     <span
       title={c.title}
-      className={`pill font-bold uppercase tracking-wide ${
-        kind === "sr" ? "" : "border-current"
-      } ${past ? "border-dashed text-fg-subtle" : c.color}`}
+      className={`pill-badge${kind === "sr" ? "" : " border-current"} ${
+        past ? "border-dashed text-fg-subtle" : c.color
+      }`}
     >
       {c.label}
     </span>

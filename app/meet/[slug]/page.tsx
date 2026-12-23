@@ -43,7 +43,7 @@ function MarkLink({ text, href }: { text: string; href: string | null }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-fg no-underline hover:text-brand-ink hover:underline"
+      className="mark-link"
     >
       {text}
     </a>
@@ -245,13 +245,13 @@ export default async function MeetPage({
         {groups.map((g) => {
           const kind = markKind(g.event_id);
           return (
-            <section key={g.event_id} className="lg:mb-8 lg:break-inside-avoid">
+            <section key={g.event_id} className="col-item">
               <h2 className="section-title mb-3">{g.event_name}</h2>
               <div className="space-y-4">
                 {g.bySex.map(({ sex, rows }) => (
                   <div key={sex ?? "x"}>
                     {showSexHeadings(g) && sexLabel(sex) && (
-                      <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-fg-subtle">
+                      <h3 className="group-label">
                         {sexLabel(sex)}
                       </h3>
                     )}
@@ -278,7 +278,7 @@ export default async function MeetPage({
                               <>
                                 <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
                                 {pb && (
-                                  <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+                                  <span className="with-gain">
                                     <Badge kind="pb" />
                                     {gain != null && (
                                       <span className="text-xs font-medium text-pb">{improvementLabel(gain, kind)}</span>
@@ -303,12 +303,12 @@ export default async function MeetPage({
         })}
 
         {relays.length > 0 && (
-          <section id="relays" className="lg:mb-8 lg:break-inside-avoid">
+          <section id="relays" className="col-item">
             <h2 className="section-title mb-3">Relays</h2>
             <div className="space-y-4">
               {relays.map((rs) => (
                 <div key={`${rs[0].gender}|${rs[0].event}`}>
-                  <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-fg-subtle">
+                  <h3 className="group-label">
                     {sexLabel(rs[0].gender) === "Men" ? "Men's" : "Women's"} {rs[0].event}
                   </h3>
                   <ResultList>

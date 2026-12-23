@@ -23,9 +23,7 @@ export default function Place({
   return (
     <span
       title={prelim ? `${ordinal(place)} in the prelims` : `${ordinal(place)} place`}
-      className={`pill font-semibold tabular-nums ${
-        medal || "border-border text-fg-muted"
-      }`}
+      className={`pill-place ${medal || "pill-muted"}`}
     >
       {ordinal(place)}
       {prelim && <span className="ml-0.5 font-normal text-fg-subtle">P</span>}

@@ -86,3 +86,9 @@ in `docs/TODO.md`.
 - Commit in small, themed commits with detailed messages: straight to
   `master` normally, but on the cross country side branch until it launches.
 - Don't reintroduce a database or API routes without the user asking.
+- Keep pages small: Vercel bills each page view by its size (ISR reads, 8 KB
+  a unit, on a 1M-a-month plan that is near its limit), and every class
+  name is sent twice (HTML and page data). Anything repeated hundreds of
+  times on a page (result rows, badges) gets a named class in
+  `app/globals.css` rather than a long Tailwind list; compare page sizes
+  against `master` when a change touches rows.

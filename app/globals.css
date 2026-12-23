@@ -214,6 +214,90 @@
   @apply inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-1.5 py-px text-2xs leading-none;
 }
 
+/* The badges and places, named once: thousands on the meet pages, and
+   each page carries its class names twice (the HTML and the page data), so
+   long lists here cost Vercel reads (docs/TODO.md) */
+@utility pill-place {
+  @apply inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-1.5 py-px text-2xs leading-none font-semibold tabular-nums;
+}
+@utility pill-muted {
+  @apply border-border text-fg-muted;
+}
+@utility pill-badge {
+  @apply inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-1.5 py-px text-2xs leading-none font-bold uppercase tracking-wide;
+}
+/* a mark linked to its TFRRS result */
+@utility mark-link {
+  @apply text-fg no-underline hover:text-brand-ink hover:underline;
+}
+/* a badge with its gain beside it ("PB −0.04") */
+@utility with-gain {
+  @apply inline-flex items-baseline gap-2 whitespace-nowrap;
+}
+/* "Men" / "Women" over a list */
+@utility group-label {
+  @apply mb-1.5 text-xs font-semibold uppercase tracking-wide text-fg-subtle;
+}
+/* a block in a two-column flow (meet events, championship cards) */
+@utility col-item {
+  @apply lg:mb-8 lg:break-inside-avoid;
+}
+
+/* Meet-page result rows (components/ui/ResultRow.tsx), both sports. Phones:
+   name and mark on the first line, place and chips beneath. Wider: shared
+   columns (name | place | extras | badges | mark) on a subgrid. */
+@utility rr-list {
+  @apply divide-y divide-border overflow-hidden rounded-card border border-border bg-surface-raised sm:grid sm:gap-x-3;
+}
+@utility rr-list-0 {
+  @apply sm:grid-cols-[auto_auto_minmax(0,1fr)_auto];
+}
+@utility rr-list-2 {
+  @apply sm:grid-cols-[auto_auto_auto_auto_minmax(0,1fr)_auto];
+}
+@utility rr-row {
+  @apply grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 px-4 py-2.5 sm:grid-cols-subgrid;
+}
+@utility rr-row-0 {
+  @apply sm:col-span-4;
+}
+@utility rr-row-2 {
+  @apply sm:col-span-6;
+}
+@utility rr-name {
+  @apply min-w-0 font-medium text-fg sm:order-1;
+}
+@utility rr-mark {
+  @apply col-start-2 row-start-1 text-right font-mono tabular-nums text-fg sm:order-9 sm:col-start-auto sm:row-start-auto;
+}
+@utility rr-chips {
+  @apply col-span-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:contents;
+}
+/* an empty cell takes no gap on phones; wider, it holds its column */
+@utility rr-cell {
+  @apply empty:hidden sm:empty:block;
+}
+@utility rr-badges {
+  @apply flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:order-8;
+}
+@utility rr-below {
+  @apply col-span-2 text-sm leading-relaxed sm:order-10 sm:col-span-full;
+}
+
+/* Site chrome, on every page */
+@utility nav-link {
+  @apply whitespace-nowrap rounded-md px-3 py-2 text-base transition-colors hover:bg-white/10;
+}
+@utility menu-link {
+  @apply block rounded-md px-3 py-2.5 text-base transition-colors hover:bg-surface;
+}
+@utility tab-link {
+  @apply flex flex-1 flex-col items-center gap-0.5 py-2 text-2xs font-medium transition-colors active:bg-surface;
+}
+@utility footer-link {
+  @apply inline-flex min-h-6 items-center hover:text-fg hover:underline;
+}
+
 /* Results-log rows (athlete profile): a long career is hundreds of rows,
    so their parts are named once here instead of spelled out on each row */
 /* gap-y-1: on phones a relay's mark sits over its teammate links, and the

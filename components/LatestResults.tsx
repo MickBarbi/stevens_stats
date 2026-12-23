@@ -73,7 +73,7 @@ function ResultRow({ r }: { r: FeedResult }) {
       href={r.result_link}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-fg no-underline hover:text-brand-ink hover:underline"
+      className="mark-link"
     >
       {formatMark(r.mark, kind)}
     </a>
@@ -149,7 +149,7 @@ function XcRow({ r }: { r: XcFeedRow }) {
           href={r.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-fg no-underline hover:text-brand-ink hover:underline"
+          className="mark-link"
         >
           {formatXcTime(r.mark)}
         </a>
@@ -159,14 +159,14 @@ function XcRow({ r }: { r: XcFeedRow }) {
         {r.honor && <HonorChip honor={r.honor} />}
         <AllTimeBadge rank={r.rank} pending={false} />
         {r.pb && (
-          <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+          <span className="with-gain">
             <Badge kind="pb" />
             {r.pb_delta != null && <span className="text-xs font-medium text-pb">−{xcGap(r.pb_delta)}</span>}
           </span>
         )}
         {r.sb && <Badge kind="sb" />}
         {r.cb && (
-          <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+          <span className="with-gain">
             <Badge kind="cb" />
             {r.cb_delta != null && <span className="text-xs font-medium text-cb">−{xcGap(r.cb_delta)}</span>}
           </span>
@@ -335,7 +335,7 @@ export default function LatestResults() {
                       href={r.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="ml-auto shrink-0 font-mono tabular-nums text-fg no-underline hover:text-brand-ink hover:underline"
+                      className="ml-auto shrink-0 font-mono tabular-nums mark-link"
                     >
                       {formatMark(r.mark, "time")}
                     </a>

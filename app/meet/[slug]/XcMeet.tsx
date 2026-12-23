@@ -214,7 +214,7 @@ function Race({ race, meet, runs }: { race: XcRace; meet: XcMeet; runs: Map<numb
                     <>
                       <AllTimeBadge rank={run.rank} pending={false} />
                       {run.pb && (
-                        <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+                        <span className="with-gain">
                           <Badge kind="pb" />
                           {run.pb_delta != null && run.pb_delta > 0 && (
                             <span className="text-xs font-medium text-pb">−{xcGap(run.pb_delta)}</span>
@@ -223,7 +223,7 @@ function Race({ race, meet, runs }: { race: XcRace; meet: XcMeet; runs: Map<numb
                       )}
                       {!run.pb && run.sb && <Badge kind="sb" />}
                       {!run.pb && run.cb && (
-                        <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+                        <span className="with-gain">
                           <Badge kind="cb" />
                           {run.cb_delta != null && (
                             <span className="text-xs font-medium text-cb">−{xcGap(run.cb_delta)}</span>

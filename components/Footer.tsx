@@ -50,7 +50,7 @@ export default function Footer() {
             <Link
               key={l.href}
               href={l.href}
-              className="inline-flex min-h-6 items-center hover:text-fg hover:underline"
+              className="footer-link"
             >
               {l.label}
             </Link>
@@ -59,7 +59,7 @@ export default function Footer() {
             href="https://github.com/MickBarbi/stevens_stats"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-6 items-center hover:text-fg hover:underline"
+            className="footer-link"
           >
             Source
           </a>

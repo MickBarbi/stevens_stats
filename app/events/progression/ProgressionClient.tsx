@@ -215,7 +215,7 @@ export default function ProgressionClient({ events }: { events: EventInfo[] }) {
                         href={r.l}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-fg no-underline hover:text-brand-ink hover:underline"
+                        className="mark-link"
                       >
                         {formatMark(r.m, kind)}
                       </a>

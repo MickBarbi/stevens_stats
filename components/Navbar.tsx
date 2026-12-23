@@ -118,7 +118,7 @@ export default function Navbar() {
                 <Link
                   href={l.href}
                   aria-current={isActive(l.href) ? "page" : undefined}
-                  className={`whitespace-nowrap rounded-md px-3 py-2 text-base transition-colors hover:bg-white/10 ${
+                  className={`nav-link ${
                     isActive(l.href) ? "bg-white/15 font-semibold" : ""
                   }`}
                 >
@@ -210,7 +210,7 @@ export default function Navbar() {
                 href={l.href}
                 tabIndex={open ? 0 : -1}
                 aria-current={isActive(l.href) ? "page" : undefined}
-                className={`block rounded-md px-3 py-2.5 text-base transition-colors hover:bg-surface ${
+                className={`menu-link ${
                   isActive(l.href)
                     ? "bg-surface font-semibold text-brand-ink"
                     : "text-fg"
