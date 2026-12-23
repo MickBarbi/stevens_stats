@@ -9,7 +9,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import RelayName from "@/components/ui/RelayName";
 import { xcLatestResults, type XcFeedMeet, type XcFeedRow } from "@/lib/xcHome";
 import { formatXcTime, xcGap } from "@/lib/xc";
-import XcHonorChip from "@/components/XcHonorChip";
+import HonorChip from "@/components/HonorChip";
 import { profileName } from "@/lib/athlete";
 import { WEEKDAY_DAY, formatDay } from "@/lib/dates";
 
@@ -156,7 +156,7 @@ function XcRow({ r }: { r: XcFeedRow }) {
       </span>
       <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <Place place={r.place} />
-        {r.honor && <XcHonorChip honor={r.honor} />}
+        {r.honor && <HonorChip honor={r.honor} />}
         <AllTimeBadge rank={r.rank} pending={false} />
         {r.pb && (
           <span className="inline-flex items-baseline gap-2 whitespace-nowrap">

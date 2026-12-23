@@ -4,12 +4,12 @@ export const shortHonor = (honor: string): string =>
     .replace(/^(First|Second|Third) Team/, (_, w: string) => `${{ First: "1st", Second: "2nd", Third: "3rd" }[w]} Team`)
     .replace(/All-Conference$/, "All-Conf");
 
-/** A cross country honor as a chip, all in gold so every one reads as an
+/** An honor as a chip (a track or cross country title, an XC team), all in gold so every one reads as an
  *  honor: titles, All-American, All-Region and First Team All-Conference
  *  filled; Second Team a pale gold wash; Third Team gold-outlined. The three
  *  teams read apart without medal colours (silver and bronze already mean
  *  2nd and 3rd place). */
-export default function XcHonorChip({ honor }: { honor: string }) {
+export default function HonorChip({ honor }: { honor: string }) {
   const tier = /^Second Team/.test(honor)
     ? "border-gold-edge bg-gold/30 text-fg"
     : /^Third Team/.test(honor)

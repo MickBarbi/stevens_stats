@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "@/components/ui/Link";
 import { CalendarClock } from "lucide-react";
 import Badge from "@/components/ui/Badge";
-import XcHonorChip from "@/components/XcHonorChip";
+import HonorChip from "@/components/HonorChip";
 
 // a Stute clipping from this date (From the Archives)
 type ClipRow = { y: number; a: string; h: string };
@@ -126,7 +126,7 @@ export default function OnThisDay() {
                 {r.hon && !r.sr && !r.t10 ? (
                   // phone: on the second line (it would push the name out)
                   <span className="hidden sm:inline">
-                    <XcHonorChip honor={r.hon} />
+                    <HonorChip honor={r.hon} />
                   </span>
                 ) : r.sr ? (
                   // a filled #1 next to the #N pills; "School record" would
@@ -147,7 +147,7 @@ export default function OnThisDay() {
             <div className="mt-0.5 text-xs text-fg-subtle sm:contents">
               {r.hon && !r.sr && !r.t10 && (
                 <span className="mr-1.5 sm:hidden">
-                  <XcHonorChip honor={r.hon} />
+                  <HonorChip honor={r.hon} />
                 </span>
               )}
               <span className="sm:order-3 sm:truncate sm:text-sm sm:text-fg-muted">{r.e}</span>

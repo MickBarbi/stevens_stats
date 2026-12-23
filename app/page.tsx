@@ -1,5 +1,5 @@
 import Link from "@/components/ui/Link";
-import { allMeets, fullSchedule, shiftDay, sortedPosts } from "@/lib/data";
+import { allMeets, fullSchedule, shiftDay, sortedPosts, xcMeets } from "@/lib/data";
 import { todayIso } from "@/lib/schedule";
 import { SITE_DESCRIPTION, pageMetadata } from "@/lib/site";
 import Card from "@/components/ui/Card";
@@ -18,7 +18,8 @@ export const metadata = pageMetadata({
 
 export default function HomePage() {
   const posts = sortedPosts();
-  const meetCount = allMeets().length;
+  // every meet, track and cross country (the Meets page counts the same)
+  const meetCount = allMeets().length + xcMeets().length;
   // the next-meet card needs only the schedule itself, not our meet links,
   // and only meets not over at build (a day's slack: the build runs on UTC,
   // a visitor in New York can still be on the day before), since in the

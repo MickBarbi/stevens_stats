@@ -8,7 +8,7 @@ import Card from "@/components/ui/Card";
 import { MEDAL_FILL as MEDAL } from "@/components/ui/Place";
 import RelayName from "@/components/ui/RelayName";
 import { xcDistanceName } from "@/lib/xc";
-import { shortHonor } from "@/components/XcHonorChip";
+import { shortHonor } from "@/components/HonorChip";
 
 const PlaceMark = ({ place, final = true }: { place: number; final?: boolean }) => (
   <span

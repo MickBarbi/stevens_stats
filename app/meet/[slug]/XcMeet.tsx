@@ -9,7 +9,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import ShareButton from "@/components/ui/ShareButton";
 import JsonLd from "@/components/JsonLd";
 import AllTimeBadge from "@/components/AllTimeBadge";
-import XcHonorChip from "@/components/XcHonorChip";
+import HonorChip from "@/components/HonorChip";
 import { athletes, xcOnlyAthletes, xcResultRows, type XcMeet, type XcRace, type XcRunner } from "@/lib/data";
 import { xcRunsByResult, type XcRun } from "@/lib/xcHome";
 import { ordinal } from "@/lib/format";
@@ -210,7 +210,7 @@ function Race({ race, meet, runs }: { race: XcRace; meet: XcMeet; runs: Map<numb
                   <span className="sm:order-2">
                     <Place place={u.place} />
                   </span>
-                  <span className="sm:order-3">{run?.honor && <XcHonorChip honor={run.honor} />}</span>
+                  <span className="sm:order-3">{run?.honor && <HonorChip honor={run.honor} />}</span>
                   <span className="sm:order-4">
                     <ScoringNote i={i} r={u} scored={scored} />
                   </span>

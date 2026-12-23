@@ -9,7 +9,7 @@ import { ChevronDown } from "lucide-react";
 import Link from "@/components/ui/Link";
 import Place from "@/components/ui/Place";
 import Badge from "@/components/ui/Badge";
-import XcHonorChip from "@/components/XcHonorChip";
+import HonorChip from "@/components/HonorChip";
 import { useHonors } from "./honorContext";
 import type { XcLogRow, XcLogSeason } from "@/lib/data";
 import { formatXcTime, xcDistanceName, xcGap, xcMeetUrl, xcMilePace } from "@/lib/xc";
@@ -34,7 +34,7 @@ function Row({ r }: { r: XcLogRow }) {
       </span>
       <Place place={r.place} />
       <span className="log-extras">
-        {honor && <XcHonorChip honor={honor} />}
+        {honor && <HonorChip honor={honor} />}
         {r.pb && (
           <Badge
             kind="pb"

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "@/components/ui/Link";
+import CardTitle from "@/components/ui/CardTitle";
 import { CalendarDays, MapPin, ExternalLink } from "lucide-react";
 import {
   countdown,
@@ -33,10 +34,7 @@ export default function NextMeet({
   return (
     <Card className="flex h-full flex-col p-5">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-fg">
-          <CalendarDays className="h-4 w-4 text-brand-ink" aria-hidden />
-          Next meet
-        </h2>
+        <CardTitle icon={CalendarDays}>Next meet</CardTitle>
         {m && <span className="chip">{countdown(m, today)}</span>}
       </div>
 

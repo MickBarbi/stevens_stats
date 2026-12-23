@@ -141,6 +141,8 @@ export type RecapStandout = {
   pending: boolean; // a top-10 mark not on the list yet
   qualifier: "mac" | "aartfc" | null;
   pb_delta: number | null;
+  place: number | null;
+  prelim: boolean; // the place is a prelim's (didn't make the final)
   date: string; // the meet's date
 };
 
@@ -296,6 +298,8 @@ const recapOf = (weekend: Meet[], limit: number): WeekendRecap => {
         pending: r.all_time_pending,
         qualifier: r.qualifier,
         pb_delta: r.pb && r.pb_delta != null ? r.pb_delta : null,
+        place: r.place,
+        prelim: r.prelim,
         date: r.date,
         relay: null,
         title: s.title,
@@ -308,11 +312,8 @@ const recapOf = (weekend: Meet[], limit: number): WeekendRecap => {
   // events, so event_id 0 just formats the mark as a time)
   const weekRelays = relayResults().filter((r) => meetIds.has(r.meet_id));
   for (const r of weekRelays) {
-    const title = won(
-      championshipOf(r.meet_name, r.season)?.label ?? null,
-      r.place,
-      !!r.round && !/^f/i.test(r.round)
-    );
+    const prelim = !!r.round && !/^f/i.test(r.round);
+    const title = won(championshipOf(r.meet_name, r.season)?.label ?? null, r.place, prelim);
     if (r.all_time_rank == null && !title) continue;
     candidates.push({
       athlete_id: null,
@@ -328,6 +329,8 @@ const recapOf = (weekend: Meet[], limit: number): WeekendRecap => {
       pending: r.all_time_pending,
       qualifier: null,
       pb_delta: null,
+      place: r.place,
+      prelim,
       date: r.date,
       score:
         (r.all_time_rank === 1 ? 4000 : title ? 0 : 3000 - r.all_time_rank!) + titleBonus(title),

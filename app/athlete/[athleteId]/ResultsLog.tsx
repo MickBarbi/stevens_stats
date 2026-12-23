@@ -6,7 +6,7 @@ import { ChevronDown } from "lucide-react";
 import type { LogMeet, LogRelay, LogRow, LogSeason, ResultsLog as Log, XcLogSeason } from "@/lib/data";
 import Place from "@/components/ui/Place";
 import XcSeason, { xcMeetCount } from "./XcLog";
-import XcHonorChip from "@/components/XcHonorChip";
+import HonorChip from "@/components/HonorChip";
 import type { ChampFinish } from "@/lib/championships";
 import { buildHonors, HonorContext, useHonors } from "./honorContext";
 
@@ -95,7 +95,7 @@ function Row({ r }: { r: LogRow }) {
       <Place place={r.place} prelim={r.prelim} />
       {hasExtras && (
         <span className="log-extras">
-          {honor && <XcHonorChip honor={honor} />}
+          {honor && <HonorChip honor={honor} />}
           <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
           {r.pb && (
             <Badge
@@ -169,7 +169,7 @@ function RelayRow({ r, meetKey }: { r: LogRelay; meetKey: string }) {
       </span>
       <Place place={r.place} prelim={!!r.round && !/^f/i.test(r.round)} />
       <span className="log-extras lg:flex-1">
-        {honor && <XcHonorChip honor={honor} />}
+        {honor && <HonorChip honor={honor} />}
         <AllTimeBadge rank={r.all_time_rank} pending={r.all_time_pending} />
         <span className="text-xs text-fg-subtle">
           {detail}
