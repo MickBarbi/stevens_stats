@@ -149,17 +149,24 @@ function Race({ race, meet, runs }: { race: XcRace; meet: XcMeet; runs: Map<numb
   return (
     <section>
       <h2 className="section-title mb-1">{name}</h2>
-      <p className="mb-3 text-sm text-fg-muted">
-        {scored ? (
-          <>
-            Stevens <span className="font-semibold text-fg">{ordinal(st!.place!)}</span> of {teams} teams ·{" "}
-            {st!.score} points
-            {st!.avg_time && <> · {st!.avg_time} average</>}
-          </>
-        ) : (
-          <>Stevens ran without a team score</>
-        )}
-        {race.finishers > 0 && <> · {race.finishers} finishers</>}
+      <div className="mb-3 text-sm text-fg-muted">
+      {/* dot-row (globals.css): no dot left dangling when it wraps */}
+      <div className="dot-wrap">
+        <p className="dot-row">
+          {scored ? (
+            <>
+              <span>
+                Stevens <span className="font-semibold text-fg">{ordinal(st!.place!)}</span> of {teams} teams
+              </span>
+              <span className="dot whitespace-nowrap">{st!.score} points</span>
+              {st!.avg_time && <span className="dot whitespace-nowrap">{st!.avg_time} average</span>}
+            </>
+          ) : (
+            <span>Stevens ran without a team score</span>
+          )}
+          {race.finishers > 0 && <span className="dot whitespace-nowrap">{race.finishers} finishers</span>}
+        </p>
+      </div>
         {/* scraper/xc_distances.csv: say what TFRRS has, a fold of a near-
             identical label (8.001k counted as 8K) worded apart from a real
             correction */}
@@ -178,7 +185,7 @@ function Race({ race, meet, runs }: { race: XcRace; meet: XcMeet; runs: Map<numb
             )}
           </span>
         )}
-      </p>
+      </div>
       <div className="grid gap-4 lg:grid-cols-[3fr_2fr] lg:items-start">
         {/* the shared result row (components/ui/ResultRow): name | place |
             honor | points | badges | time */}
