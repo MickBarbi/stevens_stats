@@ -176,7 +176,13 @@ export default async function MeetPage({
   const logRows = meetLogRows(meet);
   const relays = groupRelays(relaysForMeet(meet.meet_id));
   const season = seasonWord(meet.results);
-  const showSexHeadings = (g: EventGroup) => g.bySex.length > 1;
+  // Label men / women whenever the meet had both, even on an event only one
+  // of them ran (else a lone 100m reads as unlabeled); a men-only or
+  // women-only meet needs no labels.
+  const mixedMeet =
+    new Set(groups.flatMap((g) => g.bySex.map(({ sex }) => sexLabel(sex)).filter(Boolean)))
+      .size > 1;
+  const showSexHeadings = (g: EventGroup) => mixedMeet || g.bySex.length > 1;
   const champ = championshipOf(meet.name, meet.results[0]?.season ?? "o");
 
   const jsonLd = {
@@ -195,37 +201,36 @@ export default async function MeetPage({
 
       <PageHeader title={meet.name} share={<ShareButton title={`${meet.name} — Stevens Stats`} />} />
 
-      <p className="-mt-3 mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-muted">
-        {champ && (
-          <span className="rounded-sm bg-brand px-1.5 py-px text-2xs font-semibold uppercase tracking-wide text-brand-fg">
-            {champ.label} Championship
-          </span>
-        )}
-        <span>{longDate(meet.date)}</span>
-        {season && (
-          <>
-            <span aria-hidden>·</span>
-            <span>{season}</span>
-          </>
-        )}
-        <span aria-hidden>·</span>
+      {/* as on the XC meet page: phones put each part on its own line (no
+          dots left dangling at a line's end); wider, one line with dots */}
+      <div className="-mt-3 mb-8 flex flex-col gap-y-1 text-sm text-fg-muted sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2">
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          {champ && (
+            <span className="rounded-sm bg-brand px-1.5 py-px text-2xs font-semibold uppercase tracking-wide text-brand-fg">
+              {champ.label} Championship
+            </span>
+          )}
+          <span>{longDate(meet.date)}</span>
+        </span>
+        <span aria-hidden className="hidden sm:inline">·</span>
         <span>
+          {season && <>{season} · </>}
           {meet.athlete_count}{" "}
           {meet.athlete_count === 1 ? "athlete" : "athletes"} ·{" "}
           {meet.result_count} {meet.result_count === 1 ? "result" : "results"} ·{" "}
           {meet.event_count} {meet.event_count === 1 ? "event" : "events"}
         </span>
-        <span aria-hidden>·</span>
+        <span aria-hidden className="hidden sm:inline">·</span>
         <a
           href={meet.tfrrs_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-link hover:underline"
+          className="inline-flex w-fit items-center gap-1 text-link hover:underline"
         >
           Full results on TFRRS
           <ExternalLink className="h-3.5 w-3.5" aria-hidden />
         </a>
-      </p>
+      </div>
 
       <MeetWeather meetId={meet.meet_id} sport="track" />
       {/* the badges, for fans who don't know them */}

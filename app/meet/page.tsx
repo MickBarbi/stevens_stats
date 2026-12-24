@@ -46,7 +46,15 @@ function ScheduleRow({ m, today }: { m: LinkedMeet; today: string }) {
       <span className="min-w-0 flex-1">
         <span className={over ? "text-fg-muted" : "font-medium text-fg"}>{m.name}</span>
         <span className="block text-xs text-fg-subtle">
-          {[placeLabel(m), teamsSportLabel(m), !over && m.time].filter(Boolean).join(" · ")}
+          {/* the teams and time never break mid-phrase ("Men / & women") */}
+          {[placeLabel(m), teamsSportLabel(m), !over && m.time]
+            .filter(Boolean)
+            .map((s, i) => (
+              <span key={i} className={i ? "whitespace-nowrap" : undefined}>
+                {i ? " · " : ""}
+                {s}
+              </span>
+            ))}
         </span>
       </span>
       <span className="flex flex-wrap gap-x-3 gap-y-0.5 text-sm sm:justify-end">
@@ -98,8 +106,8 @@ function SportSchedule({ label, meets, today }: { label: string; meets: LinkedMe
     return (
       <details className={`group ${LIST}`}>
         <summary className={SUMMARY}>
-          <span className="font-semibold uppercase tracking-wide text-fg-muted">{label}</span>
-          <span className="text-fg-subtle">
+          <span className="whitespace-nowrap font-semibold uppercase tracking-wide text-fg-muted">{label}</span>
+          <span className="min-w-0 text-fg-subtle">
             · {meets.length} {meets.length === 1 ? "meet" : "meets"} · season complete
           </span>
           <ChevronDown className="ml-auto h-4 w-4 text-fg-subtle transition-transform group-open:rotate-180" aria-hidden />
