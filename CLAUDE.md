@@ -55,6 +55,10 @@ knowing the events). See `README.md` for the full picture.
   (`components/WeekendRecap.tsx`), one honor chip (`components/HonorChip.tsx`),
   one Championships list. Build new visuals for both, and changing a track
   page toward a shared format is fine (say so in the commit).
+- A wrapping line of facts with dots between them ("Cloudy · Wind …") uses
+  `.dot-wrap` / `.dot-row` in `app/globals.css`, so no dot dangles at a
+  line's end or leads the next. In-page links glide (`JumpLink`, and
+  `scroll-behavior: smooth` on `<html>` for plain anchors).
 - Share cards (`opengraph-image.tsx` files and `app/api/og/compare`) draw
   from `lib/ogCard.ts` (athlete lookups, bests, which sports) and
   `lib/ogParts.tsx` (colours, avatar, the shared footer, `sportsOf`).
