@@ -99,6 +99,9 @@ Other notes:
   - Function invocations: 5,904 of 1M (today's server-rendered Compare
     pages, up to ~870 a day).
   - Edge requests: not shown on the Usage page.
+  - Fast Origin Transfer: Vercel warned at 75% (Dec 24; about 7.5 GB of
+    Hobby's 10 GB). It counts bytes sent from functions and the ISR cache
+    to the edge, so it's the same server-rendered pages as the ISR reads.
 
   Static files add to data transfer (roughly the bytes the ISR reads
   counted, 911k × 8 KB ≈ 7.5 GB a month at most), well inside 100 GB.
@@ -305,8 +308,9 @@ Each step kept the server build working until ST-1.7 switched over.
 ## Phase 7: After
 
 - [ ] **ST-7.1** Watch Usage for a week: ISR reads should stop growing
-  from launch day; check edge requests, data transfer and function calls
-  against D4's baseline.
+  from launch day, and so should Fast Origin Transfer (only the two
+  Compare functions still send from the origin); check edge requests, data
+  transfer and function calls against D4's baseline.
 - [ ] **ST-7.2** Docs:
   - CLAUDE.md's "Static" bullet (the export, the two functions, the
     output script, `npm start`; the page-size rule kept, since edge data
