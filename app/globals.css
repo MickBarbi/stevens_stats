@@ -394,9 +394,8 @@
  The inline script in app/layout.tsx sets data-theme before first paint,
  from the saved choice or else the OS setting (ThemeToggle changes it).
 
- NOTE: many per-page .css / .module.css files and inline style={{}} objects
- still hold hard-coded colours. Migrating them onto these tokens is task T0.5
- in docs/REDESIGN.md.
+ Pages use only these tokens (no per-page stylesheets or hard-coded colours);
+ the share cards (opengraph-image.tsx, lib/ogParts.tsx) draw with their own.
  ========================================================================== */
 
 :root {
@@ -514,6 +513,12 @@
   h4 {
     line-height: 1.2;
     text-wrap: balance;
+  }
+  /* body text never ends a paragraph on one lonely word (bios, clippings) */
+  p,
+  li,
+  blockquote {
+    text-wrap: pretty;
   }
   a {
     color: inherit;
