@@ -65,7 +65,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import tfrrs
 from fixcsv import bad, read_rows
-from load import (ALIASES_CSV, OWNERS_CSV, XC_DISTANCES_CSV, load_aliases, load_owners,
+from load import (tidy_name, ALIASES_CSV, OWNERS_CSV, XC_DISTANCES_CSV, load_aliases, load_owners,
                   load_xc_distances, mark_key, owner_link)
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -176,7 +176,7 @@ def parse_individual_table(table, aliases: dict[int, int]) -> tuple[list[dict], 
         runners.append({
             "athlete_id": aliases.get(aid, aid) if aid else None,
             "tfrrs_id": aid,
-            "name": _cell(tds, cols, "NAME"),
+            "name": " ".join(tidy_name(w) for w in _cell(tds, cols, "NAME").split()),
             "place": place if place else None,  # DNF rows say 0
             "time": float(time) if time is not None else None,
             # TFRRS's word when there's no time ("DNF", "DNS"): entrants who
