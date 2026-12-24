@@ -77,7 +77,7 @@ export default function Championships({ finishes }: { finishes: ChampFinish[] })
   const hidden = finishes.length - top.length;
 
   return (
-    <section id="championships" className="scroll-mt-20">
+    <section id="championships" className="scroll-mt-[calc(104px+env(safe-area-inset-top))]">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="section-title">Championships</h2>
         <p className="text-sm text-fg-muted">

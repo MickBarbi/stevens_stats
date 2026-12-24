@@ -155,6 +155,33 @@
     @apply no-underline hover:underline;
   }
 
+  /* A wrapping line of facts with dots between them ("Cloudy · Wind …")
+     that never leaves a dot dangling at a line's end or leading the next:
+     each item after the first carries its dot in the gap to its left, and
+     the row sits 1rem left of its clipping wrapper, so the dot of an item
+     that wraps to the start of a line is cut off. */
+  .dot-wrap {
+    overflow: hidden;
+  }
+  .dot-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-left: -1rem;
+  }
+  .dot-row > * {
+    position: relative;
+    padding-left: 1rem;
+  }
+  .dot-row > .dot::before {
+    content: "·";
+    content: "·" / ""; /* decorative: not read aloud */
+    position: absolute;
+    left: 0;
+    width: 1rem;
+    text-align: center;
+  }
+
   /* Recency accent on the Top 10 lists: a mark from this season stands out,
      one from last season is still tinted but quieter. `color-mix` keeps the
      row opaque so hover still reads. */
@@ -460,6 +487,11 @@
   /* font-family comes from --font-sans in the @theme block (Geist + fallbacks) */
   html {
     @apply font-sans;
+    /* every in-page link glides instead of jumping (JumpLink does it in JS;
+       this catches plain #links such as the skip link). Off with reduced
+       motion (below). data-scroll-behavior on <html> tells Next to switch it
+       off while changing pages, so a new page still starts at the top at once. */
+    scroll-behavior: smooth;
   }
   /* Installed iOS app: the band behind the status bar takes its color from
      the page's canvas background. With no background on <html>, the canvas
