@@ -905,7 +905,7 @@ export default function CompareClient({
                               >
                                 {fmtMark(row.e, row.pb)}
                               </span>
-                              <span className="w-14 shrink-0 text-right text-xs text-fg-subtle">
+                              <span className="w-16 shrink-0 whitespace-nowrap text-right text-xs text-fg-subtle">
                                 {row.r != null
                                   ? row.r === 1
                                     ? "SR"
