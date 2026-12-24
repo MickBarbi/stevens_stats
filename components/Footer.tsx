@@ -10,7 +10,9 @@ const LINKS = [
   { href: "/events", label: "Events" },
   { href: "/meet", label: "Meets" },
   { href: RECORDS_DEFAULT, label: "Top 10" },
+  { href: "/athlete", label: "Athletes" },
   { href: "/compare", label: "Compare" },
+  { href: "/history", label: "History" },
 ];
 
 export default function Footer() {
@@ -44,7 +46,7 @@ export default function Footer() {
 
         <nav
           aria-label="Footer"
-          className="flex flex-wrap gap-x-4 text-xs"
+          className="flex flex-wrap gap-x-4 gap-y-2 text-xs"
         >
           {LINKS.map((l) => (
             <Link
