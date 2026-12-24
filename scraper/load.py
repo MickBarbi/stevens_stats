@@ -173,19 +173,6 @@ def load_xc_distances(path: pathlib.Path) -> dict[tuple[str, str], str]:
     return out
 
 
-# A typo in a TFRRS name: one stray capital at the very end ("DanieL"). Real
-# names keep inner capitals (LaPenna, McKenzie, DeAndre) but never end on a
-# lone one, so only that shape is fixed.
-_STRAY_LAST_CAP = re.compile(r"^([A-Z][a-z]+)([A-Z])$")
-
-
-def tidy_name(name: str) -> str:
-    """The name, trimmed, with a stray final capital lowered ("DanieL" -> "Daniel")."""
-    name = name.strip()[:50]
-    m = _STRAY_LAST_CAP.match(name)
-    return m.group(1) + m.group(2).lower() if m else name
-
-
 def load_athletes(roster_csv: pathlib.Path, aliases: dict[int, int]) -> list[dict]:
     if not roster_csv.exists():
         sys.exit(f"missing {roster_csv} (run roster.py)")
@@ -202,8 +189,8 @@ def load_athletes(roster_csv: pathlib.Path, aliases: dict[int, int]) -> list[dic
             cid = aliases.get(aid, aid)
             rec = {
                 "athlete_id": cid,
-                "first_name": tidy_name(row["first_name"]),
-                "last_name": tidy_name(row["last_name"]),
+                "first_name": row["first_name"].strip()[:50],
+                "last_name": row["last_name"].strip()[:50],
                 "year": class_year_to_int(row.get("class_year")),
                 "sex": (row.get("sex") or "").strip()[:1] or None,
                 "active": active,
