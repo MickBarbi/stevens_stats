@@ -148,7 +148,8 @@ export default function ArchivesClient({
               onChange={(e) => setQ(e.target.value)}
               onFocus={load}
               onPointerEnter={load}
-              placeholder={front ? "Search names, meets, years" : `Search the ${decade}s`}
+              placeholder={front ? "Name, meet or year" : `Search the ${decade}s`}
+              aria-label={front ? "Search the clippings by name, meet or year" : `Search the ${decade}s clippings`}
               className="w-full rounded-md border border-border bg-surface-raised py-2 pl-9 pr-3 text-sm text-fg placeholder:text-fg-subtle focus:border-link focus:outline-hidden"
             />
           </label>

@@ -105,17 +105,22 @@ export default async function ClippingPage({
 
       <article className="wrap-anywhere">
         <div className="flex items-start justify-between gap-3">
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-fg-subtle">
-            <span>{clippingDate(c)}</span>
-            {SPORT_LABEL[c.sport] && <span>· {SPORT_LABEL[c.sport]}</span>}
-            <span>
-              · <i>{source.paper}</i>
-            </span>
-            {KIND[c.notability] && (
-              <span className="rounded-full border border-current px-1.5 py-px text-2xs font-bold uppercase leading-none tracking-wide text-brand-ink">
-                {KIND[c.notability]}
+          {/* dot-row (globals.css): no dot left leading a wrapped line */}
+          <div className="dot-wrap">
+            <div className="dot-row gap-y-1 text-sm text-fg-subtle">
+              <span>{clippingDate(c)}</span>
+              {SPORT_LABEL[c.sport] && <span className="dot whitespace-nowrap">{SPORT_LABEL[c.sport]}</span>}
+              <span className="dot">
+                <i>{source.paper}</i>
               </span>
-            )}
+              {KIND[c.notability] && (
+                <span>
+                  <span className="rounded-full border border-current px-1.5 py-px text-2xs font-bold uppercase leading-none tracking-wide text-brand-ink">
+                    {KIND[c.notability]}
+                  </span>
+                </span>
+              )}
+            </div>
           </div>
           <ShareButton title={`${c.headline} (${c.year}) — From the Archives`} />
         </div>
