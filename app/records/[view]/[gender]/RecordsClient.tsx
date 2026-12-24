@@ -215,10 +215,14 @@ export default function RecordsClient({
                         #
                       </th>
                       <th scope="col">Athlete</th>
-                      <th scope="col" className="text-center">
+                      {/* fixed from sm up, so the columns line up from one
+                          event's table to the next (phones need the room) */}
+                      <th scope="col" className="text-center sm:w-28">
                         Mark
                       </th>
-                      <th scope="col">{l.relay ? "Year" : "Date"}</th>
+                      <th scope="col" className="sm:w-44">
+                        {l.relay ? "Year" : "Date"}
+                      </th>
                     </tr>
                   </thead>
                   <tbody>

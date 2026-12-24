@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function OfflinePage() {
   return (
-    <EmptyState icon={WifiOff} title="You're offline">
+    <EmptyState icon={WifiOff} title="You're offline" heading>
       {
         "Pages you've opened recently still work from the cache. Reconnect to load anything new."
       }

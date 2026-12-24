@@ -88,10 +88,12 @@ function DistanceList({
                 #
               </th>
               <th scope="col">Athlete</th>
-              <th scope="col" className="text-center">
+              <th scope="col" className="text-center sm:w-28">
                 Time
               </th>
-              <th scope="col">Date</th>
+              <th scope="col" className="sm:w-44">
+                Date
+              </th>
             </tr>
           </thead>
           <tbody>
