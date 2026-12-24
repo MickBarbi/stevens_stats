@@ -234,6 +234,15 @@ const EventsClient = ({
           See the team&apos;s best by year, event by event →
         </Link>
       </p>
+      {/* the key to the B after a mark: a hover title alone never reaches a
+          phone (like the PB / SB keys on the meet pages) */}
+      {season === "indoor" && (
+        <p className="-mt-3 mb-6 text-xs text-fg-muted">
+          <span className="font-sans text-2xs font-bold text-fg-subtle">B</span> Run on a
+          banked track (raised turns), held to the banked qualifying standard where
+          there is one
+        </p>
+      )}
 
       {visibleEvents.length === 0 ? (
         <EmptyState
@@ -419,7 +428,7 @@ const EventsClient = ({
                             {/* marks group — indented under the name on mobile,
                                 its own column on desktop. The primary mark has a
                                 fixed width so every row's mark aligns. */}
-                            <div className="col-start-2 flex items-baseline gap-x-3 whitespace-nowrap sm:col-start-3">
+                            <div className="col-start-2 flex items-baseline gap-x-4 whitespace-nowrap sm:col-start-3">
                               <MarkStat
                                 cell={best}
                                 kind={kind}
