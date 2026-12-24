@@ -127,8 +127,17 @@ async function httpChecks() {
     const img = ogImage(html) ?? "";
     check(`Compare ?${q} points at its card`, img.includes(`/api/og/compare?${q}`), img);
     await checkImage(`Compare card ?${q}`, local(img || `/api/og/compare?${q}`));
-    const cache = (await get(`/api/og/compare?${q}`)).headers.get("cache-control") ?? "";
-    check(`Compare card ?${q} isn't cached forever`, !cache.includes("immutable") && cache.includes("s-maxage"), cache);
+    // Locally the function's own header shows (s-maxage, a day at the edge).
+    // On Vercel the edge takes s-maxage for itself and sends browsers
+    // "public, max-age=0"; there, x-vercel-cache says the edge caches it.
+    const cr = await get(`/api/og/compare?${q}`);
+    const cache = cr.headers.get("cache-control") ?? "";
+    const edge = cr.headers.get("x-vercel-cache");
+    check(
+      `Compare card ?${q} is cached at the edge, not forever`,
+      !cache.includes("immutable") && (cache.includes("s-maxage") || !!edge),
+      `${cache}${edge ? `; x-vercel-cache ${edge}` : ""}`
+    );
   }
   const unknown = await (await get(`/compare?a=${A}&b=999`)).text();
   check("Compare with an unknown athlete is the generic page", title(unknown) === "Compare Athletes — Stevens Stats", title(unknown));
