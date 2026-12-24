@@ -96,6 +96,11 @@ const niceDomain = (
       hi = Math.ceil(max / step) * step;
     }
   }
+  // The PB label sits just past the PB line, toward the axis edge (below it
+  // for races, above for jumps). A PB on or right at the edge would put the
+  // label over the date ticks ("PB 2:23.02Jun '25"), so give it a step.
+  if (min - lo < step * 0.15) lo -= step;
+  if (hi - max < step * 0.15) hi += step;
   const ticks: number[] = [];
   for (let v = lo; v <= hi + step / 2; v += step) ticks.push(Number(v.toFixed(6)));
   return { domain: [Number(lo.toFixed(6)), Number(hi.toFixed(6))], ticks };
